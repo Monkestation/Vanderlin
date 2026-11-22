@@ -724,3 +724,61 @@
 		var/starting_rand  = rand(100, 50)
 		prices[path] = list("[starting_rand]", "[round(starting_rand * 0.5, 1)]")
 	sell_prices = prices
+
+
+////// MAIL //////
+/obj/item/mail
+	name = "mail"
+	desc = "I wonder who it is from?"
+	icon_state = "paper_prep"
+	icon = 'icons/roguetown/items/misc.dmi'
+	w_class = WEIGHT_CLASS_SMALL
+	throwforce = 0
+	var/list/possible_contents = list()
+	var/list/real_contents = list()
+	var/item_amount = 2
+	var/recipient
+	var/slip_attached = FALSE
+	resistance_flags = FLAMMABLE
+	grid_height = 32
+	grid_width = 32
+	item_weight = 100 GRAMS
+
+/obj/item/mail/Initialize()
+	. = ..()
+	for(var/i = 1 to item_amount)
+		var/obj/item/item = pick(possible_contents)
+		if(item)
+			real_contents += item
+
+/obj/item/mail/attack_self(mob/user)
+	if(!user?.mind)
+		return ..()
+
+	if(user.real_name != recipient)
+		to_chat(user, "You don't want to open up another person's mail, that's an invasion of their privacy!")
+
+	if(do_after(user, 1 SECONDS, target = user) && !QDELETED(src))
+		to_chat(user, "You begin to open the envelope.")
+		playsound(loc, 'sound/effects/boing.ogg', 50, TRUE)
+		for(var/obj/item/I in real_contents)
+			user.put_in_hands(I)
+		qdel(src)
+
+/obj/item/mail/generic
+	var/list/possible_contents = list(
+		/obj/item/coin/gold,
+		/obj/item/coin/silver,
+		/obj/item/statue/bronze/figurine,
+		/obj/item/child_toy/stick_doll,
+		/obj/item/child_toy/soft_toy/bear,
+	)
+
+/obj/item/mail/serf
+	var/list/possible_contents = list(
+		/obj/item/coin/silver,
+		/obj/item/coin/gold,
+		/obj/item/statue/bronze/figurine,
+		/obj/item/child_toy/stick_doll,
+		/obj/item/child_toy/soft_toy/bear,
+	)
