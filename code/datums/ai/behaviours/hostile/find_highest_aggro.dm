@@ -87,12 +87,11 @@
 		// Skip dead mobs
 		if(pot_target.stat == DEAD)
 			continue
-		if (!targetting_datum.can_attack(living_mob, pot_target))
+		if(!targetting_datum.can_attack(living_mob, pot_target))
 			continue
 		// Skip sneaking mobs with a chance to detect them
-		if(pot_target.rogue_sneaking)
-			var/extra_chance = (living_mob.health <= living_mob.maxHealth * 0.5) ? 30 : 0
-			if(!living_mob.npc_detect_sneak(pot_target, extra_chance))
+		if(pot_target.m_intent == MOVE_INTENT_SNEAK)
+			if(!living_mob.npc_detect_sneak(pot_target))
 				continue
 
 		// Add to filtered targets
@@ -160,10 +159,11 @@
 		var/mob/living/living_target = checking
 		if(living_target.stat == DEAD)
 			return FALSE
-		if(living_target.rogue_sneaking)
+		if(!(living_target in view(9, pawn)))
+			return FALSE
+		if(living_target.m_intent == MOVE_INTENT_SNEAK)
 			var/mob/living/living_pawn = pawn
-			var/extra_chance = (living_pawn.health <= living_pawn.maxHealth * 0.5) ? 30 : 0
-			if(!living_pawn.npc_detect_sneak(living_target, extra_chance))
+			if(!living_pawn.npc_detect_sneak(living_target))
 				return FALSE
 	return TRUE
 

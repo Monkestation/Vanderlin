@@ -492,8 +492,8 @@ have ways of interacting with a specific atom and control it. They posses a blac
 			if(isliving(current_movement_target))
 				var/mob/living/living_pawn = pawn
 				var/mob/living/living_target = current_movement_target
-				if(living_target.rogue_sneaking)
-					if(!living_pawn.npc_detect_sneak(living_target, 0))
+				if(living_target.m_intent == MOVE_INTENT_SNEAK)
+					if(!living_pawn.npc_detect_sneak(living_target))
 						failed_sneak_check++
 				else
 					failed_sneak_check = 0

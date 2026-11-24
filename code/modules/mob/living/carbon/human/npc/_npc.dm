@@ -128,27 +128,35 @@
 
 
 /mob/living/proc/npc_detect_sneak(mob/living/target, extra_prob = 0)
-	if (target.alpha > 0 || !target.rogue_sneaking)
+	if(!MOBTIMER_FINISHED(target, MT_FOUNDSNEAK, 5 SECONDS) && MOBTIMER_EXISTS(target, MT_FOUNDSNEAK))
+		to_chat(target, span_danger("You're already spotted, you can't sneak no more!"))
+		if(get_dist(get_turf(src), get_turf(target)) < 6) //to allow to disengage
+			MOBTIMER_SET(target, MT_FOUNDSNEAK)
 		return TRUE
 	var/probby = 4 * GET_MOB_ATTRIBUTE_VALUE(src, STAT_PERCEPTION) //this is 10 by default - npcs get an easier time to detect to slightly thwart cheese
+	if(target.alpha > 0)
+		probby += round(target.alpha/10)
 	probby += extra_prob
+	probby -= get_dist(get_turf(src), get_turf(target)) * 10 //each tile of distance reduces detection chance by 10%
 	var/sneak_bonus = 0
 	if(target.mind)
 		if(target.has_status_effect(/datum/status_effect/invisibility))
 			// we're invisible as per the spell effect, so use the highest of our arcane magic (or holy) skill instead of our sneaking
-			sneak_bonus = (max(GET_MOB_SKILL_VALUE_OLD(target, /datum/attribute/skill/magic/arcane), GET_MOB_SKILL_VALUE_OLD(target, /datum/attribute/skill/magic/holy)) * 10)
+			sneak_bonus = (max(GET_MOB_SKILL_VALUE(target, /datum/attribute/skill/magic/arcane), GET_MOB_SKILL_VALUE_OLD(target, /datum/attribute/skill/magic/holy)))
 			probby -= 20 // also just a fat lump of extra difficulty for the npc since spells are hard, you know?
 		else
-			sneak_bonus = (GET_MOB_SKILL_VALUE_OLD(target, /datum/attribute/skill/misc/sneaking) * 5)
+			sneak_bonus = (GET_MOB_SKILL_VALUE(target, /datum/attribute/skill/misc/sneaking))
 		probby -= sneak_bonus
 
-	probby += 100 * ENCUMBRANCE_TO_SIGMOID(target.encumbrance)
-	if (target.stat_roll(STAT_FORTUNE,5,10,TRUE))
+	probby += 100 * round(ENCUMBRANCE_TO_SIGMOID(target.encumbrance), 0.1)
+	if(target.stat_roll(STAT_FORTUNE,5,10,TRUE))
 		probby += (10 - GET_MOB_ATTRIBUTE_VALUE(target, STAT_FORTUNE)) * 5 // drop 5% chance for every bit of fortune we're missing
-	if (target.stat_roll(STAT_FORTUNE,5,10))
+	if(target.stat_roll(STAT_FORTUNE,5,10))
 		probby -= (10 - GET_MOB_ATTRIBUTE_VALUE(target, STAT_FORTUNE)) * 5 // make it 5% harder for every bit of fortune over 10 that we do have
 
-	if (prob(probby))
+	to_chat(target, span_danger("My chance to be detected is: [probby]"))
+
+	if(prob(probby))
 		// whoops it saw us
 		MOBTIMER_SET(target, MT_FOUNDSNEAK)
 		to_chat(target, span_danger("[src] sees me! I'm found!"))
