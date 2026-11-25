@@ -128,41 +128,63 @@
 
 
 /mob/living/proc/npc_detect_sneak(mob/living/target, extra_prob = 0)
+	if(stat == DEAD || !(target in viewers(src, 8)))
+		return FALSE
 	if(!MOBTIMER_FINISHED(target, MT_FOUNDSNEAK, 5 SECONDS) && MOBTIMER_EXISTS(target, MT_FOUNDSNEAK))
-		to_chat(target, span_danger("You're already spotted, you can't sneak no more!"))
-		if(get_dist(get_turf(src), get_turf(target)) < 6) //to allow to disengage
-			MOBTIMER_SET(target, MT_FOUNDSNEAK)
+		MOBTIMER_SET(target, MT_FOUNDSNEAK)
+		addtimer(CALLBACK(target, PROC_REF(stealth_detection_decay)), 5 SECONDS, TIMER_UNIQUE | TIMER_OVERRIDE)
 		return TRUE
 	var/probby = 4 * GET_MOB_ATTRIBUTE_VALUE(src, STAT_PERCEPTION) //this is 10 by default - npcs get an easier time to detect to slightly thwart cheese
 	if(target.alpha > 0)
-		probby += round(target.alpha/10)
+		probby += round(target.alpha/5)
 	probby += extra_prob
-	probby -= get_dist(get_turf(src), get_turf(target)) * 10 //each tile of distance reduces detection chance by 10%
+	probby += 80 - get_dist(get_turf(src), get_turf(target)) * 10 //each tile of distance reduces detection chance by 10%
 	var/sneak_bonus = 0
 	if(target.mind)
 		if(target.has_status_effect(/datum/status_effect/invisibility))
 			// we're invisible as per the spell effect, so use the highest of our arcane magic (or holy) skill instead of our sneaking
-			sneak_bonus = (max(GET_MOB_SKILL_VALUE(target, /datum/attribute/skill/magic/arcane), GET_MOB_SKILL_VALUE_OLD(target, /datum/attribute/skill/magic/holy)))
+			sneak_bonus = (max(GET_MOB_SKILL_VALUE(target, /datum/attribute/skill/magic/arcane), GET_MOB_SKILL_VALUE_OLD(target, /datum/attribute/skill/magic/holy) * 2))
 			probby -= 20 // also just a fat lump of extra difficulty for the npc since spells are hard, you know?
 		else
-			sneak_bonus = (GET_MOB_SKILL_VALUE(target, /datum/attribute/skill/misc/sneaking))
+			sneak_bonus = (GET_MOB_SKILL_VALUE(target, /datum/attribute/skill/misc/sneaking) * 2)
 		probby -= sneak_bonus
 
-	probby += 100 * round(ENCUMBRANCE_TO_SIGMOID(target.encumbrance), 0.1)
+	probby += 200 * round(ENCUMBRANCE_TO_SIGMOID(target.encumbrance), 0.1)
 	if(target.stat_roll(STAT_FORTUNE,5,10,TRUE))
 		probby += (10 - GET_MOB_ATTRIBUTE_VALUE(target, STAT_FORTUNE)) * 5 // drop 5% chance for every bit of fortune we're missing
 	if(target.stat_roll(STAT_FORTUNE,5,10))
 		probby -= (10 - GET_MOB_ATTRIBUTE_VALUE(target, STAT_FORTUNE)) * 5 // make it 5% harder for every bit of fortune over 10 that we do have
+	if(probby > 0)
+		target.detection_meter += probby
+		target.update_detection_indicator()
+		addtimer(CALLBACK(target, PROC_REF(stealth_detection_decay)), 5 SECONDS, TIMER_UNIQUE | TIMER_OVERRIDE)
+		if(target.detection_meter > 1000)
+			MOBTIMER_SET(target, MT_FOUNDSNEAK)
+			to_chat(target, span_danger("[src] sees me! I'm found!"))
+			target.update_sneak_invis(TRUE)
+			target.playsound_local(get_turf(target), 'sound/items/blackeye_warn.ogg', 100)
+			return TRUE
+	return FALSE
 
-	to_chat(target, span_danger("My chance to be detected is: [probby]"))
+/mob/living/proc/update_detection_indicator()
+	if(!client)
+		return
+	if(!detection_indicator)
+		detection_indicator = image('icons/effects/32x48.dmi', src, "alert_effect")
+		detection_indicator.alpha = 0
+		detection_indicator.pixel_y = 32
+	if(!(detection_indicator in client.images))
+		client.images += detection_indicator
+	var/new_alpha = clamp(round(detection_meter / 1000 * 255), 0, 255)
+	animate(detection_indicator, alpha = new_alpha, time = 0.1 SECONDS)
 
-	if(prob(probby))
-		// whoops it saw us
-		MOBTIMER_SET(target, MT_FOUNDSNEAK)
-		to_chat(target, span_danger("[src] sees me! I'm found!"))
-		target.update_sneak_invis(TRUE)
-		return TRUE
-	else
-		return FALSE
+/mob/living/proc/stealth_detection_decay()
+	detection_meter = 0
+	if(!detection_indicator)
+		return
+	animate(detection_indicator, alpha = 0, time = 1 SECONDS)
+	if(client)
+		client.images -= detection_indicator
+	detection_indicator = null
 
 #undef MAX_RANGE_FIND
