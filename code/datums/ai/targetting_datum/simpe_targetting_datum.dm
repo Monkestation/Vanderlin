@@ -39,8 +39,8 @@
 		var/mob/living/L = the_target
 		if(faction_check(living_mob, L) || L.stat >= DEAD) //basic targetting doesn't target dead people
 			return FALSE
-		if(L.m_intent == MOVE_INTENT_SNEAK)
-			return npc_detect_sneak(L, 500)
+		// if(L.m_intent == MOVE_INTENT_SNEAK)
+		// 	return living_mob.npc_detect_sneak(L)
 		return TRUE
 
 	return FALSE

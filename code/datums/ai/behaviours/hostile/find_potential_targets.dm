@@ -52,10 +52,9 @@ GLOBAL_LIST_INIT(target_interested_atoms, typecacheof(list(/mob)))
 		if(living_target.stat == DEAD)
 			filtered_targets -= living_target
 			continue
-		if(!living_target.m_intent == MOVE_INTENT_SNEAK)
-			continue
-		if (!living_mob.npc_detect_sneak(living_target))
-			filtered_targets -= living_target
+		if(living_target.m_intent == MOVE_INTENT_SNEAK)
+			if(!living_mob.npc_detect_sneak(living_target))
+				filtered_targets -= living_target
 
 	if(!filtered_targets.len)
 		failed_to_find_anyone(controller, target_key, targetting_datum_key, hiding_location_key)

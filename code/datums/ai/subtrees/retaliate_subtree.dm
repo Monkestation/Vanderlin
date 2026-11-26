@@ -66,7 +66,7 @@
 	for(var/mob/living/living_target in potential_targets)
 		if(can_attack_target(living_mob, living_target, targetting_datum))
 			continue
-		if(living_mob.npc_detect_sneak(living_target, 50))
+		if(living_mob.npc_detect_sneak(living_target))
 			continue
 		potential_targets -= living_target
 
