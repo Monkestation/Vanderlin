@@ -138,11 +138,11 @@
 		addtimer(CALLBACK(target, PROC_REF(stealth_detection_decay)), 5 SECONDS, TIMER_UNIQUE | TIMER_OVERRIDE)
 		return TRUE
 	if(target.detection_meter == 0) //similiar to payday's concealment system, the more weight we carry the higher is detection meter we start with (doesn't apply to none)
-		target.detection_meter = target.encumbrance * target.carry_weight
-	var/detection_added = 15 * round((GET_MOB_ATTRIBUTE_VALUE(src, STAT_PERCEPTION) - GET_MOB_SKILL_VALUE_OLD(target, /datum/attribute/skill/misc/sneaking)))
+		target.detection_meter = 10 * target.encumbrance * target.carry_weight
+	var/detection_added = 5 * round((GET_MOB_ATTRIBUTE_VALUE(src, STAT_PERCEPTION) - GET_MOB_SKILL_VALUE_OLD(target, /datum/attribute/skill/misc/sneaking)))
 	detection_added += extra_detection
-	detection_added *= (8/max(1, get_dist(get_turf(src), get_turf(target))))/2
-	detection_added *= clamp(target.alpha/255, 0.5, 1) //light level, capped at 0.5 as to not completly remove detection in darkness
+	detection_added *= (4/max(1, get_dist(get_turf(src), get_turf(target))))
+	detection_added *= clamp(target.alpha/255, 0.25, 1) //light level, capped at 0.5 as to not completly remove detection in darkness
 
 	// if(target.stat_roll(STAT_FORTUNE,5,10,TRUE))
 	// 	probby += (10 - GET_MOB_ATTRIBUTE_VALUE(target, STAT_FORTUNE)) * 5 // drop 5% chance for every bit of fortune we're missing
@@ -167,8 +167,7 @@
 		detection_indicator = image('icons/effects/32x48.dmi', src, "alert_effect")
 		detection_indicator.alpha = 0
 		detection_indicator.pixel_x = 10
-		detection_indicator.pixel_y = 6
-		detection_indicator.mouse_opacity = 0
+		detection_indicator.pixel_y = 8
 		detection_indicator.plane = ABOVE_LIGHTING_PLANE
 		detection_indicator.appearance_flags = RESET_ALPHA
 		detection_indicator.transform = matrix().Scale(0.5, 0.5)
