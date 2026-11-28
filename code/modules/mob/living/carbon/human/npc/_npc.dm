@@ -139,15 +139,11 @@
 		return TRUE
 	if(target.detection_meter == 0) //similiar to payday's concealment system, the more weight we carry the higher is detection meter we start with (doesn't apply to none)
 		target.detection_meter = 10 * target.encumbrance * target.carry_weight
-	var/detection_added = 5 * round((GET_MOB_ATTRIBUTE_VALUE(src, STAT_PERCEPTION) - GET_MOB_SKILL_VALUE_OLD(target, /datum/attribute/skill/misc/sneaking)))
+	var/detection_added = 10 * round((GET_MOB_ATTRIBUTE_VALUE(src, STAT_PERCEPTION) - GET_MOB_SKILL_VALUE_OLD(target, /datum/attribute/skill/misc/sneaking)))
 	detection_added += extra_detection
 	detection_added *= (4/max(1, get_dist(get_turf(src), get_turf(target))))
-	detection_added *= clamp(target.alpha/255, 0.25, 1) //light level, capped at 0.5 as to not completly remove detection in darkness
+	detection_added *= clamp(target.alpha/255, 0.25, 1) //light level, capped at 0.25 as to not completly remove detection in darkness
 
-	// if(target.stat_roll(STAT_FORTUNE,5,10,TRUE))
-	// 	probby += (10 - GET_MOB_ATTRIBUTE_VALUE(target, STAT_FORTUNE)) * 5 // drop 5% chance for every bit of fortune we're missing
-	// if(target.stat_roll(STAT_FORTUNE,5,10))
-	// 	probby -= (10 - GET_MOB_ATTRIBUTE_VALUE(target, STAT_FORTUNE)) * 5 // make it 5% harder for every bit of fortune over 10 that we do have
 	if(detection_added > 0)
 		target.detection_meter += detection_added
 		target.update_detection_indicator()
@@ -171,7 +167,6 @@
 		detection_indicator.plane = ABOVE_LIGHTING_PLANE
 		detection_indicator.appearance_flags = RESET_ALPHA
 		detection_indicator.transform = matrix().Scale(0.5, 0.5)
-
 
 	if(!(detection_indicator in client.images))
 		client.images += detection_indicator
