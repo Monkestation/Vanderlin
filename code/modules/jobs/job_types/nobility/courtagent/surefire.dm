@@ -53,9 +53,8 @@
 /datum/outfit/courtagent/surefire/pre_equip(mob/living/carbon/human/H)
 	. = ..()
 	if(H.gender == FEMALE)
-		H.underwear = "Femleotard"
 		H.underwear_color = CLOTHING_SOOT_BLACK
-		H.update_body()
+		H.set_underwear("Femleotard")
 
 /datum/job/advclass/courtagent/grenzsurefire/after_spawn(mob/living/carbon/human/H)
 	. = ..()
