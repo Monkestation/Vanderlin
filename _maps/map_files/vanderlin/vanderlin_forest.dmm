@@ -3806,9 +3806,6 @@
 /obj/structure/flora/ausbushes/brflowers,
 /turf/open/floor/grass,
 /area/outdoors/wilderness/plains)
-"oe" = (
-/turf/closed/wall/mineral/stone,
-/area/indoors/wilderness/gallowband/cell)
 "of" = (
 /obj/structure/kneestingers,
 /turf/open/water/river{
@@ -5326,6 +5323,9 @@
 	},
 /turf/open/floor/tile/diamond/purple,
 /area/indoors/town/noble_manor)
+"tn" = (
+/turf/closed/wall/mineral/stone,
+/area/indoors/wilderness/forestguard/cell)
 "to" = (
 /obj/structure/fluff/walldeco/painting/skull,
 /turf/closed/wall/mineral/craftstone,
@@ -5571,13 +5571,6 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/cobble,
 /area/indoors/dungeon)
-"ul" = (
-/obj/structure/bars,
-/turf/open/floor/grass,
-/area/indoors/wilderness/gallowband/cell)
-"um" = (
-/turf/open/floor/hay,
-/area/indoors/wilderness/gallowband/cell)
 "un" = (
 /obj/structure/table/wood/counter,
 /obj/effect/decal/cleanable/dirt/dust,
@@ -5688,6 +5681,10 @@
 /obj/structure/carpet/purple,
 /turf/open/floor/wood,
 /area/indoors/town/noble_manor)
+"uD" = (
+/obj/structure/bars,
+/turf/open/floor/grass,
+/area/indoors/wilderness/forestguard/cell)
 "uE" = (
 /turf/open/floor/grass,
 /area/outdoors/wilderness/safe)
@@ -5715,10 +5712,6 @@
 /obj/effect/decal/cleanable/blood/old,
 /turf/open/floor/dirt,
 /area/outdoors/wilderness/central)
-"uJ" = (
-/obj/structure/toilet/filled,
-/turf/open/floor/dirt,
-/area/indoors/wilderness/gallowband/cell)
 "uK" = (
 /turf/closed/basic,
 /area/outdoors/wilderness/central)
@@ -5741,13 +5734,6 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/churchbrick,
 /area/indoors/dungeon)
-"uO" = (
-/obj/structure/door/iron/bars{
-	name = "Cell Door"
-	},
-/obj/effect/mapping_helpers/access/locker,
-/turf/open/floor/dirt/road,
-/area/indoors/wilderness/gallowband/cell)
 "uP" = (
 /obj/structure/table/wood/counter/end{
 	dir = 4
@@ -5875,16 +5861,6 @@
 /obj/structure/closet/crate/drawer,
 /turf/open/floor/wood,
 /area/indoors/town/noble_manor)
-"vi" = (
-/obj/structure/fluff/traveltile/fast/vanderlin/basin_forest{
-	aportalgoesto = "vanderlin-basin_forest"
-	},
-/obj/structure/fluff/traveltile/fast/vanderlin/basin_forest{
-	aportalid = "vanderlin-forest_basin";
-	aportalgoesto = "vanderlin-basin_forest"
-	},
-/turf/open/floor/cobble,
-/area/outdoors/wilderness/outpost/vanderlin/outskirts)
 "vj" = (
 /obj/structure/flora/grass/water,
 /obj/structure/flora/grass/water,
@@ -5912,14 +5888,6 @@
 /obj/structure/kneestingers,
 /turf/open/water/river,
 /area/outdoors/wilderness/central)
-"vp" = (
-/obj/structure/door/stone{
-	name = "Forest Guard"
-	},
-/obj/effect/mapping_helpers/access/locker,
-/obj/effect/mapping_helpers/access/keyset/garrison/forest,
-/turf/open/floor/ruinedwood/spiral,
-/area/indoors/wilderness/forestguard)
 "vq" = (
 /obj/structure/table/wood/fancy/purple,
 /obj/item/clothing/face/spectacles/sglasses,
@@ -6345,6 +6313,9 @@
 /obj/structure/fluff/walldeco/vinez,
 /turf/open/floor/herringbone,
 /area/indoors/dungeon)
+"wI" = (
+/turf/open/floor/hay,
+/area/indoors/wilderness/forestguard/cell)
 "wJ" = (
 /obj/structure/flora/grass/water,
 /turf/open/water/river{
@@ -6472,14 +6443,6 @@
 /obj/item/jingle_bells,
 /turf/open/floor/herringbone,
 /area/indoors/dungeon)
-"xe" = (
-/obj/structure/door/stone{
-	name = "Armoury"
-	},
-/obj/effect/mapping_helpers/access/locker,
-/obj/effect/mapping_helpers/access/keyset/garrison/forest,
-/turf/open/floor/ruinedwood/spiral,
-/area/indoors/wilderness/forestguard)
 "xf" = (
 /obj/effect/decal/cleanable/debris/stone,
 /turf/open/floor/naturalstone,
@@ -7613,6 +7576,14 @@
 /obj/structure/handcart,
 /turf/open/floor/grass,
 /area/outdoors/wilderness/outpost/vanderlin)
+"AJ" = (
+/obj/structure/door/iron/bars{
+	name = "Cell Door"
+	},
+/obj/effect/mapping_helpers/access/locker,
+/obj/effect/mapping_helpers/access/keyset/forest_guard/secure,
+/turf/open/floor/dirt/road,
+/area/indoors/wilderness/forestguard/cell)
 "AK" = (
 /obj/structure/fluff/walldeco/vinez,
 /turf/closed/wall/mineral/stone/window,
@@ -7685,14 +7656,6 @@
 	},
 /turf/open/floor/cobblerock,
 /area/indoors/wilderness)
-"AY" = (
-/obj/structure/door/iron/bars{
-	name = "Armoury"
-	},
-/obj/effect/mapping_helpers/access/locker,
-/obj/effect/mapping_helpers/access/keyset/garrison/forest,
-/turf/open/floor/cobblerock,
-/area/indoors/wilderness/forestguard)
 "AZ" = (
 /obj/structure/flora/grass/water,
 /turf/open/water/clean/dirt,
@@ -7798,18 +7761,6 @@
 /obj/machinery/light/fueled/torchholder/l,
 /turf/open/floor/dirt/road,
 /area/indoors/wilderness/forestguard)
-"Bp" = (
-/obj/structure/closet/keyrack{
-	pixel_y = 0;
-	pixel_x = 32
-	},
-/obj/effect/mapping_helpers/access/locker,
-/obj/item/key/forrestgarrison,
-/obj/item/key/forrestgarrison,
-/obj/item/key/forrestgarrison,
-/obj/effect/mapping_helpers/access/keyset/garrison/forest,
-/turf/open/floor/blocks,
-/area/indoors/wilderness/forestguard)
 "Bq" = (
 /obj/structure/fluff/walldeco/sparrowflag{
 	pixel_x = 32
@@ -7823,14 +7774,6 @@
 	},
 /turf/open/floor/ruinedwood/spiral,
 /area/indoors/wilderness/forestguard)
-"Bs" = (
-/obj/structure/door/stone{
-	name = "Gatehouse"
-	},
-/obj/effect/mapping_helpers/access/locker,
-/obj/effect/mapping_helpers/access/keyset/garrison/forest,
-/turf/open/floor/cobblerock,
-/area/indoors/wilderness/forestguard/garrison/gatehouse)
 "Bt" = (
 /obj/structure/flora/grass,
 /turf/open/floor/dirt/road,
@@ -8179,14 +8122,6 @@
 	},
 /turf/open/floor/carpet/red,
 /area/indoors/wilderness/forestguard)
-"Cf" = (
-/obj/structure/door/stone{
-	name = "Bridge Gatehouse"
-	},
-/obj/effect/mapping_helpers/access/locker,
-/obj/effect/mapping_helpers/access/keyset/garrison/forest,
-/turf/open/floor/cobblerock,
-/area/indoors/wilderness/forestguard/garrison/gatehouse)
 "Cg" = (
 /obj/item/natural/rock,
 /obj/effect/decal/cleanable/dirt/dust,
@@ -8196,14 +8131,6 @@
 /obj/item/fertilizer/ash,
 /turf/open/floor/dirt,
 /area/outdoors/wilderness)
-"Ci" = (
-/obj/structure/door/stone{
-	name = "Forest Guard"
-	},
-/obj/effect/mapping_helpers/access/locker,
-/obj/effect/mapping_helpers/access/keyset/garrison/forest,
-/turf/open/floor/ruinedwood,
-/area/indoors/wilderness/forestguard)
 "Cj" = (
 /obj/item/natural/rock,
 /turf/open/floor/cobblerock,
@@ -8584,14 +8511,6 @@
 /obj/machinery/loom,
 /turf/open/floor/twig,
 /area/outdoors/wilderness/outpost/vanderlin)
-"DA" = (
-/obj/effect/mapping_helpers/access/locker,
-/obj/structure/door/stone{
-	name = "Warden's room"
-	},
-/obj/effect/mapping_helpers/access/keyset/garrison/forest,
-/turf/open/floor/ruinedwood/spiral,
-/area/indoors/wilderness/forestguard)
 "DB" = (
 /obj/effect/waterfall,
 /turf/open/water/river{
@@ -9561,6 +9480,10 @@
 	},
 /turf/open/floor/carpet/red,
 /area/indoors/wilderness/forestguard)
+"Gu" = (
+/obj/structure/toilet/filled,
+/turf/open/floor/dirt,
+/area/indoors/wilderness/forestguard/cell)
 "Gv" = (
 /obj/structure/rack/shelf/biggest,
 /obj/item/weapon/axe/iron,
@@ -9604,6 +9527,14 @@
 	},
 /turf/open/floor/hexstone,
 /area/indoors/wilderness/forestguard)
+"Gz" = (
+/obj/structure/door/stone{
+	name = "Forest Guard"
+	},
+/obj/effect/mapping_helpers/access/locker,
+/obj/effect/mapping_helpers/access/keyset/forest_guard/general,
+/turf/open/floor/ruinedwood/spiral,
+/area/indoors/wilderness/forestguard)
 "GA" = (
 /obj/structure/fluff/walldeco/wantedposter/r,
 /turf/open/floor/dirt/road,
@@ -9619,14 +9550,6 @@
 /obj/structure/flora/grass/water,
 /turf/open/water/clean/dirt,
 /area/outdoors/wilderness/central)
-"GD" = (
-/obj/structure/door/stone{
-	name = "Bedroom"
-	},
-/obj/effect/mapping_helpers/access/locker,
-/obj/effect/mapping_helpers/access/keyset/garrison/forest,
-/turf/open/floor/ruinedwood/spiral,
-/area/indoors/wilderness/forestguard)
 "GE" = (
 /obj/machinery/light/fueled/wallfire/candle,
 /turf/open/floor/hexstone,
@@ -9648,6 +9571,14 @@
 "GI" = (
 /obj/effect/landmark/start/forestsupport,
 /turf/open/floor/hexstone,
+/area/indoors/wilderness/forestguard)
+"GJ" = (
+/obj/structure/door/stone{
+	name = "Armoury"
+	},
+/obj/effect/mapping_helpers/access/locker,
+/obj/effect/mapping_helpers/access/keyset/forest_guard/secure,
+/turf/open/floor/ruinedwood/spiral,
 /area/indoors/wilderness/forestguard)
 "GK" = (
 /obj/machinery/light/fueled/wallfire/candle,
@@ -9902,6 +9833,25 @@
 /obj/machinery/light/fueled/wallfire/candle,
 /turf/open/floor/cobble,
 /area/indoors/wilderness/forestguard/garrison/gatehouse)
+"HE" = (
+/obj/structure/door/iron/bars{
+	name = "Armoury"
+	},
+/obj/effect/mapping_helpers/access/locker,
+/obj/effect/mapping_helpers/access/keyset/forest_guard/secure,
+/turf/open/floor/cobblerock,
+/area/indoors/wilderness/forestguard)
+"HF" = (
+/obj/structure/closet/keyrack{
+	pixel_y = 0;
+	pixel_x = 32
+	},
+/obj/effect/mapping_helpers/access/locker,
+/obj/item/key/forrestgarrison,
+/obj/item/key/forrestgarrison,
+/obj/item/key/forrestgarrison,
+/turf/open/floor/blocks,
+/area/indoors/wilderness/forestguard)
 "HG" = (
 /obj/structure/flora/grass/bush,
 /turf/open/floor/grass,
@@ -10267,6 +10217,14 @@
 	dir = 8
 	},
 /area/outdoors/wilderness/south)
+"IK" = (
+/obj/structure/door/stone{
+	name = "Gatehouse"
+	},
+/obj/effect/mapping_helpers/access/locker,
+/obj/effect/mapping_helpers/access/keyset/forest_guard/general,
+/turf/open/floor/cobblerock,
+/area/indoors/wilderness/forestguard/garrison/gatehouse)
 "IL" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
@@ -10294,6 +10252,14 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/herringbone,
 /area/indoors/dungeon)
+"IQ" = (
+/obj/structure/door/stone{
+	name = "Bridge Gatehouse"
+	},
+/obj/effect/mapping_helpers/access/locker,
+/obj/effect/mapping_helpers/access/keyset/forest_guard/general,
+/turf/open/floor/cobblerock,
+/area/indoors/wilderness/forestguard/garrison/gatehouse)
 "IR" = (
 /turf/open/floor/sandstone_tile/five,
 /area/indoors/dungeon)
@@ -10410,14 +10376,6 @@
 "Jk" = (
 /turf/open/floor/cobblerock,
 /area/outdoors/wilderness/outpost/vanderlin)
-"Jl" = (
-/obj/effect/mapping_helpers/access/locker,
-/obj/structure/door/stone{
-	name = "Kitchen"
-	},
-/obj/effect/mapping_helpers/access/keyset/garrison/forest,
-/turf/open/floor/ruinedwood/spiral,
-/area/indoors/wilderness/forestguard)
 "Jm" = (
 /obj/structure/table/wood/plain,
 /obj/item/candle/yellow{
@@ -10428,6 +10386,14 @@
 	pixel_y = 7
 	},
 /turf/open/floor/ruinedwood/spiral,
+/area/indoors/wilderness/forestguard)
+"Jn" = (
+/obj/structure/door/stone{
+	name = "Forest Guard"
+	},
+/obj/effect/mapping_helpers/access/locker,
+/obj/effect/mapping_helpers/access/keyset/forest_guard/general,
+/turf/open/floor/ruinedwood,
 /area/indoors/wilderness/forestguard)
 "Jo" = (
 /obj/machinery/light/fueled/wallfire/candle,
@@ -10539,6 +10505,30 @@
 /obj/structure/kneestingers,
 /turf/open/water/river,
 /area/outdoors/wilderness/east)
+"JF" = (
+/obj/effect/mapping_helpers/access/locker,
+/obj/structure/door/stone{
+	name = "Warden's room"
+	},
+/obj/effect/mapping_helpers/access/keyset/forest_guard/warden,
+/turf/open/floor/ruinedwood/spiral,
+/area/indoors/wilderness/forestguard)
+"JG" = (
+/obj/structure/door/stone{
+	name = "Bedroom"
+	},
+/obj/effect/mapping_helpers/access/locker,
+/obj/effect/mapping_helpers/access/keyset/forest_guard/general,
+/turf/open/floor/ruinedwood/spiral,
+/area/indoors/wilderness/forestguard)
+"JH" = (
+/obj/effect/mapping_helpers/access/locker,
+/obj/structure/door/stone{
+	name = "Kitchen"
+	},
+/obj/effect/mapping_helpers/access/keyset/forest_guard/general,
+/turf/open/floor/ruinedwood/spiral,
+/area/indoors/wilderness/forestguard)
 "JI" = (
 /obj/structure/fluff/walldeco/vinez,
 /turf/open/floor/dirt,
@@ -20857,7 +20847,7 @@ AM
 AM
 AM
 AM
-vp
+Gz
 HI
 HI
 HI
@@ -21256,7 +21246,7 @@ Gd
 Gd
 Gd
 xF
-Bs
+IK
 xF
 xF
 Fq
@@ -21464,9 +21454,9 @@ FJ
 Fy
 Bh
 xF
-ul
-ul
-oe
+uD
+uD
+tn
 Hg
 HI
 HI
@@ -21666,9 +21656,9 @@ Fy
 Fy
 Bj
 xF
-uJ
-um
-ul
+Gu
+wI
+uD
 GU
 GS
 HI
@@ -21868,9 +21858,9 @@ Fy
 FJ
 Bl
 xF
-um
-um
-ul
+wI
+wI
+uD
 GU
 GU
 HI
@@ -22070,9 +22060,9 @@ Fy
 FM
 Bm
 xI
-ul
-uO
-oe
+uD
+AJ
+tn
 HI
 HI
 HI
@@ -22856,7 +22846,7 @@ yK
 SI
 "}
 (51,1,1) = {"
-vi
+vb
 Px
 Px
 Px
@@ -23887,7 +23877,7 @@ Bu
 Bu
 Bu
 Bu
-xe
+GJ
 HI
 HI
 Jg
@@ -24288,7 +24278,7 @@ qT
 Cp
 BD
 BD
-AY
+HE
 BD
 BD
 AT
@@ -25499,7 +25489,7 @@ rb
 qT
 AR
 Hb
-Bp
+HF
 Gx
 Gk
 BN
@@ -59439,7 +59429,7 @@ AR
 Qs
 AR
 AR
-Ci
+Jn
 AR
 Co
 Rv
@@ -60851,7 +60841,7 @@ pS
 AR
 Jj
 Bu
-DA
+JF
 Bu
 HL
 AR
@@ -62467,7 +62457,7 @@ pR
 Qs
 Jj
 Bu
-GD
+JG
 Bu
 Br
 AR
@@ -62693,7 +62683,7 @@ tR
 tR
 tR
 Qg
-Cf
+IQ
 FJ
 Fy
 Fy
@@ -63275,7 +63265,7 @@ pR
 AR
 Jj
 Bu
-GD
+JG
 Bu
 Br
 AR
@@ -63879,7 +63869,7 @@ pR
 pR
 pR
 AR
-Jl
+JH
 AR
 AR
 AR
