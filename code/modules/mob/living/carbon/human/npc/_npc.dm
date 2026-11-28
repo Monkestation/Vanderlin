@@ -138,11 +138,11 @@
 		addtimer(CALLBACK(target, PROC_REF(stealth_detection_decay)), 5 SECONDS, TIMER_UNIQUE | TIMER_OVERRIDE)
 		return TRUE
 	if(target.detection_meter == 0) //similiar to payday's concealment system, the more weight we carry the higher is detection meter we start with (doesn't apply to none)
-		target.detection_meter = 10 * target.encumbrance * target.carry_weight
+		target.detection_meter = 5 * target.encumbrance * target.carry_weight
 	var/detection_added = 10 * round((GET_MOB_ATTRIBUTE_VALUE(src, STAT_PERCEPTION) - GET_MOB_SKILL_VALUE_OLD(target, /datum/attribute/skill/misc/sneaking)))
 	detection_added += extra_detection
 	detection_added *= (4/max(1, get_dist(get_turf(src), get_turf(target))))
-	detection_added *= clamp(target.alpha/255, 0.25, 1) //light level, capped at 0.25 as to not completly remove detection in darkness
+	detection_added *= clamp(target.alpha/255, 0.25, 1) //capped at 0.25 as to not completly remove detection in darkness
 
 	if(detection_added > 0)
 		target.detection_meter += detection_added

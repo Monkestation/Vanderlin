@@ -8,7 +8,7 @@
 	return ..()
 
 /datum/ai_behavior/find_aggro_targets/perform(seconds_per_tick, datum/ai_controller/controller, target_key, targetting_datum_key, hiding_location_key)
-	. = ..()
+	controller.behavior_cooldowns[type] = world.time + get_cooldown(controller)
 
 	var/mob/living/living_mob = controller.pawn
 	if(!living_mob || living_mob.pet_passive)
@@ -79,7 +79,6 @@
 
 	if(!potential_targets.len)
 		failed_to_find_anyone(controller, target_key, targetting_datum_key, hiding_location_key)
-		finish_action(controller, succeeded = FALSE)
 		return
 
 	var/list/filtered_targets = list()
@@ -89,21 +88,19 @@
 			continue
 		if(!targetting_datum.can_attack(living_mob, pot_target))
 			continue
-		// Skip sneaking mobs with a chance to detect them
-		if(pot_target.m_intent == MOVE_INTENT_SNEAK)
-			if(!living_mob.npc_detect_sneak(pot_target))
-				continue
 
 		// Add to filtered targets
 		filtered_targets += pot_target
 
 	if(!filtered_targets.len)
 		failed_to_find_anyone(controller, target_key, targetting_datum_key, hiding_location_key)
-		finish_action(controller, succeeded = FALSE)
 		return
 
 	// Choose a random mob from filtered targets to add initial threat
 	var/mob/living/chosen_target = pick(filtered_targets)
+
+	if(chosen_target.m_intent == MOVE_INTENT_SNEAK && !living_mob.npc_detect_sneak(chosen_target))
+		return
 
 	// Find the aggro component on our mob
 	var/datum/component/ai_aggro_system/aggro_comp = living_mob.GetComponent(/datum/component/ai_aggro_system)
@@ -123,8 +120,6 @@
 			controller.set_blackboard_key(hiding_location_key, potential_hiding_location)
 
 		finish_action(controller, succeeded = TRUE)
-	else
-		finish_action(controller, succeeded = FALSE)
 
 /datum/ai_behavior/find_aggro_targets/proc/failed_to_find_anyone(datum/ai_controller/controller, target_key, targeting_strategy_key, hiding_location_key)
 	if(HAS_TRAIT(controller.pawn, TRAIT_FRESHSPAWN))
@@ -161,10 +156,6 @@
 			return FALSE
 		if(!(living_target in view(9, pawn)))
 			return FALSE
-		if(living_target.m_intent == MOVE_INTENT_SNEAK)
-			var/mob/living/living_pawn = pawn
-			if(!living_pawn.npc_detect_sneak(living_target))
-				return FALSE
 	return TRUE
 
 /// Called when proximity field detects new turf - quick validity check
@@ -198,6 +189,8 @@
 	var/datum/component/ai_aggro_system/aggro_comp = pawn.GetComponent(/datum/component/ai_aggro_system)
 	if(aggro_comp)
 		for(var/mob/living/target in accepted_targets)
+			if(target.m_intent == MOVE_INTENT_SNEAK && !pawn.npc_detect_sneak(target))
+				continue
 			aggro_comp.add_threat_to_mob_capped(target, 15, 15)
 			aggro_comp.add_threat_to_mob(target, 3)
 
@@ -211,6 +204,8 @@
 
 		finish_action(controller, succeeded = TRUE)
 	else
+		var/datum/proximity_monitor/field = controller.blackboard[BB_FIND_TARGETS_FIELD(type)]
+		qdel(field)
 		controller.modify_cooldown(src, world.time)
 
 /// Helper proc to find if a mob is hiding in something
@@ -226,7 +221,7 @@
 		var/datum/proximity_monitor/field = controller.blackboard[BB_FIND_TARGETS_FIELD(type)]
 		qdel(field) // autoclears so it's fine
 		controller.CancelActions() // Cancel any further queued actions so they setup again with new target
-		controller.modify_cooldown(controller, world.time + get_cooldown(controller))
+		controller.modify_cooldown(src, world.time + get_cooldown(controller))
 
 /datum/ai_behavior/find_aggro_targets/bum/finish_action(datum/ai_controller/controller, succeeded, ...)
 	. = ..()
