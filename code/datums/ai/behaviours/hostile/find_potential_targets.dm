@@ -4,7 +4,7 @@
 GLOBAL_LIST_INIT(target_interested_atoms, typecacheof(list(/mob)))
 
 /datum/ai_behavior/find_potential_targets
-	action_cooldown = 0.5 SECONDS
+	action_cooldown = 0.2 SECONDS
 	/// How far can we see stuff?
 	var/vision_range = 9
 

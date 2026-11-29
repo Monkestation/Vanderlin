@@ -142,7 +142,7 @@
 		return FALSE
 	if(target.detection_meter == 0) //similiar to payday's concealment system, with more weight and encumbrance the higher is the detection we start from
 		target.detection_meter = 3 * target.encumbrance * target.carry_weight
-	var/detection_added = 10 * round((GET_MOB_ATTRIBUTE_VALUE(src, STAT_PERCEPTION) - GET_MOB_SKILL_VALUE_OLD(target, /datum/attribute/skill/misc/sneaking)))
+	var/detection_added = 15 * round((GET_MOB_ATTRIBUTE_VALUE(src, STAT_PERCEPTION) - GET_MOB_SKILL_VALUE_OLD(target, /datum/attribute/skill/misc/sneaking)))
 	detection_added *= (4/max(1, get_dist(get_turf(src), get_turf(target))))
 	detection_added *= clamp(target.alpha/255, 0.1, 1) //capped at 0.1 as to not completly remove detection in darkness
 	detection_added += extra_detection

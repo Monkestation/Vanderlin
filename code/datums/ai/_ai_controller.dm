@@ -476,7 +476,7 @@ have ways of interacting with a specific atom and control it. They posses a blac
 
 		if(!(current_behavior.behavior_flags & AI_BEHAVIOR_EXECUTE_ALONGSIDE))
 			continue
-		if(behavior_cooldowns[current_behavior] > world.time)
+		if(behavior_cooldowns[current_behavior.type] > world.time)
 			continue
 		ProcessBehavior(action_delta_time, current_behavior)
 
@@ -503,7 +503,7 @@ have ways of interacting with a specific atom and control it. They posses a blac
 				if(ai_movement.moving_controllers[src] == current_movement_target) //We are close enough, if we're moving stop.
 					ai_movement.stop_moving_towards(src)
 
-				if(behavior_cooldowns[current_behavior] > world.time) //Still on cooldown
+				if(behavior_cooldowns[current_behavior.type] > world.time) //Still on cooldown
 					continue
 				ProcessBehavior(action_delta_time, current_behavior)
 				return
@@ -512,12 +512,12 @@ have ways of interacting with a specific atom and control it. They posses a blac
 				ai_movement.start_moving_towards(src, current_movement_target) //Then start moving
 
 			if(current_behavior.behavior_flags & AI_BEHAVIOR_MOVE_AND_PERFORM) //If we can move and perform then do so.
-				if(behavior_cooldowns[current_behavior] > world.time) //Still on cooldown
+				if(behavior_cooldowns[current_behavior.type] > world.time) //Still on cooldown
 					continue
 				ProcessBehavior(action_delta_time, current_behavior)
 				return
 		else //No movement required
-			if(behavior_cooldowns[current_behavior] > world.time) //Still on cooldown
+			if(behavior_cooldowns[current_behavior.type] > world.time) //Still on cooldown
 				continue
 			ProcessBehavior(action_delta_time, current_behavior)
 			return

@@ -1,6 +1,6 @@
 /datum/ai_behavior/find_aggro_targets
 	behavior_flags = AI_BEHAVIOR_CAN_PLAN_DURING_EXECUTION | AI_BEHAVIOR_EXECUTE_ALONGSIDE
-	action_cooldown = 0.5 SECONDS
+	action_cooldown = 0.2 SECONDS
 
 /datum/ai_behavior/find_aggro_targets/get_cooldown(datum/ai_controller/cooldown_for)
 	if(cooldown_for.blackboard[BB_FIND_TARGETS_FIELD(type)])
