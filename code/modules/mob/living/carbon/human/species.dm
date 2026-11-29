@@ -1161,9 +1161,11 @@
 			if(H.wear_armor)
 				if(istype(H.wear_armor, I.type))
 					return FALSE
+				/* // commenting this out possible unveils a bug, but this solution was really stupid anyways, so find a better one. - grungussuss
 				if(I.blocksound)
 					if(I.blocksound == H.wear_armor.blocksound)
 						return FALSE
+				*/
 			if( !(I.slot_flags & ITEM_SLOT_SHIRT) )
 				return FALSE
 			return equip_delay_self_check(I, H, bypass_equip_delay_self)
