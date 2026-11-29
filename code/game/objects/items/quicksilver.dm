@@ -14,7 +14,7 @@
 
 /obj/item/quicksilver/Initialize(mapload)
 	. = ..()
-	enchant(/datum/enchantment/silver)
+	enchant(/datum/enchantment/on_hit/silver)
 
 /obj/item/quicksilver/luxinfused
 	name = "absolving silver"
@@ -48,7 +48,7 @@
 		to_chat(user, span_warning("Upon closer inspection, [M] is already anointed with quicksilver."))
 		return
 
-	if(!inquisitor && !GET_MOB_SKILL_VALUE_OLD(user, /datum/attribute/skill/magic/holy) >= SKILL_EXP_EXPERT)
+	if(!inquisitor && !GET_MOB_SKILL_VALUE_OLD(user, /datum/attribute/skill/magic/holy) >= SKILL_RANK_EXPERT)
 		to_chat(user, span_warning("I do not have the divine knowledge to properly apply [src]."))
 		return
 
