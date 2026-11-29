@@ -134,7 +134,7 @@ SUBSYSTEM_DEF(throwing)
 		speed = time_to_land,
 		loops = 1,
 		clockwise = _clockwise,
-		segments = 4,
+		segments = 3,
 		parallel = TRUE,
 		randomize = TRUE,
 		)
@@ -295,8 +295,8 @@ SUBSYSTEM_DEF(throwing)
 #undef MAX_THROWING_DIST
 #undef MAX_TICKS_TO_MAKE_UP
 
-/turf/proc/make_landing_effect(_x = 0, _y = 0)
+/turf/proc/make_landing_effect(_x = 0, _y = 8)
 	var/obj/effect/temp_visual/item_land/landing_effect = new(src)
 
 	landing_effect.pixel_x += _x
-	landing_effect.pixel_y += _y
+	landing_effect.pixel_z += _y

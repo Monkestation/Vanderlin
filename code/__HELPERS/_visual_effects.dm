@@ -62,19 +62,19 @@
 		var/matrix/last = matrix(transform)
 		matrices += last
 	else
-		var/rand_modifier = rand(10, 30)
+		var/rand_modifier = rand(10, 50)
+		var/rando = pick(-1,1)
 		for(var/i in 1 to segments)
 			var/matrix/segment_matrix = matrix(transform)
-			segment_matrix.Turn((angle + rand_modifier) * i)
+			segment_matrix.Turn((angle + rand_modifier * rando) * i)
 			matrices += segment_matrix
 
 	speed /= segments
 
 	if(parallel)
 		for(var/i in 1 to segments)
-			animate(src, transform = matrices[1], time = speed, loop = loops, tag = "[REF(src)]throw_spin_anim", flags = ANIMATION_CONTINUE)
+			animate(src, transform = matrices[i], time = speed, loop = loops, tag = "[REF(src)]throw_spin_anim", flags = ANIMATION_CONTINUE)
 	else
 		animate(src, transform = matrices[1], time = speed, loop = loops)
 		for(var/i in 2 to segments) //2 because 1 is covered above
 			animate(transform = matrices[i], time = speed)
-
