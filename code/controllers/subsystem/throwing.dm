@@ -286,11 +286,17 @@ SUBSYSTEM_DEF(throwing)
 	if(thrownthing)
 		SEND_SIGNAL(thrownthing, COMSIG_MOVABLE_THROW_LANDED, src)
 
+	var/turf/turf_thing = get_turf(thrownthing)
 
+	turf_thing.make_landing_effect()
 
 	qdel(src)
 
 #undef MAX_THROWING_DIST
 #undef MAX_TICKS_TO_MAKE_UP
 
-/turf/proc/make_landing_effect()
+/turf/proc/make_landing_effect(_x = 0, _y = 0)
+	var/obj/effect/temp_visual/item_land/landing_effect = new(src)
+
+	landing_effect.pixel_x += _x
+	landing_effect.pixel_y += _y
