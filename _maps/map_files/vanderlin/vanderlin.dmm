@@ -794,8 +794,8 @@
 /obj/item/clothing/cloak/raincloak/colored/mortus{
 	name = "cloak"
 	},
-/obj/item/clothing/head/inqarticles/blackbag/civilian,
 /obj/structure/closet/crate/crafted_closet/dark,
+/obj/item/clothing/face/sack,
 /turf/open/floor/blocks,
 /area/indoors/town/keep/dungeoneer)
 "acg" = (
