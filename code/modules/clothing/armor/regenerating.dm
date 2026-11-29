@@ -105,7 +105,7 @@
 
 /obj/item/clothing/armor/regenerating/skin/absolver
 	name = "Absolver Skin"
-	desc = "Your devotion to Psydon have not gone unrewarded. Silver sigils of the All-Father mark your body, may you ENDURE for those who cannot."
+	desc = "Your devotion to Psydon has not gone unrewarded. Silver sigils of the All-Father mark your body, may you ENDURE for those who cannot."
 	color = "#C4C4C4"
 	armor_type = /datum/armor/skin/absolver
 	prevent_crits = list(BCLASS_CUT, BCLASS_BLUNT,)
