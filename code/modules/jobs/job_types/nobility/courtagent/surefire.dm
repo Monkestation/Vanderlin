@@ -19,7 +19,7 @@
 	tutorial = "You are one of the Hand's loyal Agents. \
 	You have a gun. \
 	<i>BACKSTORY TO BE FINISHED LATER</i>."
-	allowed_races = list(SPEC_ID_TIEFLING, RACES_PLAYER_GRENZ_MERC)
+	allowed_races = list(SPEC_ID_TIEFLING, SPEC_ID_HUMEN, SPEC_ID_DWARF, SPEC_ID_HALF_ELF, SPEC_ID_AASIMAR)
 	outfit = /datum/outfit/courtagent/surefire
 
 	attribute_sheet = /datum/attribute_holder/sheet/job/courtagent/surefire
