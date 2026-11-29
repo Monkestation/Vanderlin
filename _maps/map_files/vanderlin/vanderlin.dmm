@@ -891,9 +891,6 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/closed/wall/mineral/stone,
 /area/indoors/town/noble_manor/red)
-"adK" = (
-/turf/closed/mineral/bedrock,
-/area/under/tomb/cave/wet)
 "adO" = (
 /obj/structure/fake_machine/hailer,
 /obj/machinery/light/fueled/wallfire/candle/l,
@@ -1544,9 +1541,6 @@
 /obj/structure/chair/wood/alt/chair3,
 /turf/open/floor/ruinedwood/spiral,
 /area/indoors/town/merc_guild)
-"asj" = (
-/turf/open/water/clean,
-/area/under/tomb/cave/wet)
 "ast" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/structure/window/openclose/reinforced{
@@ -3631,11 +3625,6 @@
 	},
 /turf/open/floor/metal,
 /area/indoors/town/clocktower)
-"bpy" = (
-/turf/open/water/river{
-	dir = 8
-	},
-/area/under/tomb/cave/wet)
 "bpA" = (
 /obj/effect/decal/cleanable/blood/splatter,
 /turf/open/floor/greenstone,
@@ -4897,7 +4886,7 @@
 	pixel_x = -5
 	},
 /turf/open/water/river,
-/area/under/tomb/cave/wet)
+/area/under/cavewet)
 "bON" = (
 /obj/structure/table/wood{
 	dir = 8;
@@ -7527,7 +7516,7 @@
 /obj/item/clothing/cloak/raincloak/colored/mortus{
 	name = "cloak"
 	},
-/obj/item/clothing/head/sack,
+/obj/item/clothing/head/inqarticles/blackbag/civilian,
 /obj/structure/closet/crate/crafted_closet/dark,
 /turf/open/floor/blocks,
 /area/indoors/town/keep/dungeoneer)
@@ -7558,11 +7547,6 @@
 	},
 /turf/open/floor/church,
 /area/indoors/town/church/chapel)
-"cQH" = (
-/turf/open/water/river{
-	dir = 1
-	},
-/area/under/tomb/cave/wet)
 "cQI" = (
 /obj/structure/table/wood/counter/end{
 	dir = 1
@@ -17899,11 +17883,6 @@
 	},
 /turf/open/floor/ruinedwood/darker,
 /area/indoors/town/keep/hand)
-"hdC" = (
-/turf/open/water/river{
-	dir = 4
-	},
-/area/under/tomb/cave/wet)
 "hdF" = (
 /obj/structure/fluff/big_chain{
 	pixel_y = 12
@@ -23028,7 +23007,7 @@
 /area/indoors/town/keep/halls/e)
 "jhK" = (
 /turf/closed/wall/mineral/decorstone,
-/area/under/tomb/cave/wet)
+/area/under/cavewet)
 "jhX" = (
 /obj/structure/fluff/railing/wood{
 	dir = 8;
@@ -27702,9 +27681,6 @@
 	},
 /turf/open/floor/cobblerock,
 /area/outdoors/town)
-"kYU" = (
-/turf/open/floor/naturalstone,
-/area/under/tomb/cave/wet)
 "kZd" = (
 /obj/machinery/light/fueled/torchholder{
 	pixel_y = -10
@@ -30030,10 +30006,10 @@
 /area/under/town/basement)
 "lUy" = (
 /obj/structure/closet/crate/crafted_closet,
-/obj/item/clothing/head/sack{
+/obj/item/clothing/head/inqarticles/blackbag/civilian{
 	pixel_y = -5
 	},
-/obj/item/clothing/head/sack{
+/obj/item/clothing/head/inqarticles/blackbag/civilian{
 	pixel_x = -5;
 	pixel_y = 7
 	},
@@ -31100,7 +31076,7 @@
 /area/indoors/town/tavern)
 "mqa" = (
 /turf/open/openspace,
-/area/under/tomb/cave/wet)
+/area/under/cavewet)
 "mqc" = (
 /turf/open/floor/carpet/lord/corner{
 	dir = 8
@@ -36637,9 +36613,6 @@
 	},
 /turf/open/floor/grass,
 /area/outdoors/town)
-"oEs" = (
-/turf/open/water/river,
-/area/under/tomb/cave/wet)
 "oEt" = (
 /obj/structure/water_pipe,
 /turf/open/floor/naturalstone,
@@ -39229,7 +39202,7 @@
 	dir = 8
 	},
 /turf/open/floor/naturalstone,
-/area/under/tomb/cave/wet)
+/area/under/cavewet)
 "pHq" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/tile/kitchen,
@@ -43505,7 +43478,7 @@
 /turf/open/water/river{
 	dir = 4
 	},
-/area/under/tomb/cave/wet)
+/area/under/cavewet)
 "rkj" = (
 /obj/item/reagent_containers/food/snacks/egg,
 /obj/item/reagent_containers/food/snacks/egg,
@@ -48142,9 +48115,6 @@
 	},
 /turf/open/floor/carpet/lord/center,
 /area/indoors/town/keep/garrison)
-"sVT" = (
-/turf/closed/mineral,
-/area/under/tomb/cave/wet)
 "sVV" = (
 /obj/structure/bed/shit,
 /turf/open/floor/wood,
@@ -56725,7 +56695,7 @@
 	pixel_x = -5
 	},
 /turf/open/water/river,
-/area/under/tomb/cave/wet)
+/area/under/cavewet)
 "wtd" = (
 /obj/structure/door/stone,
 /obj/effect/mapping_helpers/access/locker,
@@ -59800,7 +59770,7 @@
 	pixel_x = 5
 	},
 /turf/open/water/river,
-/area/under/tomb/cave/wet)
+/area/under/cavewet)
 "xws" = (
 /obj/structure/fluff/walldeco/church/line{
 	dir = 4
@@ -85615,8 +85585,8 @@ qFx
 qFx
 qFx
 qFx
-asj
-asj
+nKi
+nKi
 qFx
 qFx
 qFx
@@ -85816,10 +85786,10 @@ qFx
 qFx
 qFx
 qFx
-asj
-asj
-asj
-asj
+nKi
+nKi
+nKi
+nKi
 qFx
 qFx
 qFx
@@ -86015,13 +85985,13 @@ qFx
 qFx
 qFx
 qFx
-hdC
-hdC
-cQH
-cQH
-asj
-asj
-asj
+dbO
+dbO
+lFJ
+lFJ
+nKi
+nKi
+nKi
 qFx
 qFx
 qFx
@@ -86216,15 +86186,15 @@ nZm
 qFx
 qFx
 qFx
-hdC
-cQH
-cQH
-cQH
+dbO
+lFJ
+lFJ
+lFJ
 qFx
-asj
-asj
-asj
-asj
+nKi
+nKi
+nKi
+nKi
 qFx
 qFx
 qFx
@@ -86417,17 +86387,17 @@ ozq
 ozq
 qFx
 qFx
-hdC
-cQH
-cQH
+dbO
+lFJ
+lFJ
 qFx
 qFx
 qFx
 qFx
 qFx
-asj
-asj
-cQH
+nKi
+nKi
+lFJ
 qFx
 qFx
 qFx
@@ -86628,8 +86598,8 @@ cyz
 qFx
 qFx
 qFx
-bpy
-bpy
+fJM
+fJM
 qFx
 qFx
 qFx
@@ -86831,8 +86801,8 @@ cyz
 cyz
 qFx
 qFx
-bpy
-cQH
+fJM
+lFJ
 qFx
 qFx
 qFx
@@ -179364,7 +179334,7 @@ qFx
 qFx
 qFx
 qFx
-kYU
+gCP
 nNY
 nNY
 nNY
@@ -179566,7 +179536,7 @@ qFx
 qFx
 qFx
 nNY
-kYU
+gCP
 nNY
 hWI
 vUZ
@@ -179766,10 +179736,10 @@ jpA
 jpA
 con
 uHr
-sVT
-kYU
-kYU
-kYU
+unl
+gCP
+gCP
+gCP
 hWI
 glV
 glV
@@ -179968,10 +179938,10 @@ uHr
 uHr
 con
 uHr
-kYU
-kYU
-kYU
-adK
+gCP
+gCP
+gCP
+fwd
 hWI
 hWI
 hWI
@@ -180169,11 +180139,11 @@ qFx
 qFx
 uHr
 uHr
-sVT
-kYU
-kYU
-kYU
-adK
+unl
+gCP
+gCP
+gCP
+fwd
 dID
 dID
 dID
@@ -180371,11 +180341,11 @@ qFx
 qFx
 qFx
 qFx
-kYU
-kYU
-kYU
-adK
-adK
+gCP
+gCP
+gCP
+fwd
+fwd
 dID
 dID
 dID
@@ -180564,21 +180534,21 @@ qFx
 qFx
 qFx
 dID
-adK
+fwd
 bOK
-hdC
-adK
-adK
+dbO
+fwd
+fwd
 dID
-kYU
-kYU
-kYU
-kYU
-kYU
-kYU
-adK
-adK
-adK
+gCP
+gCP
+gCP
+gCP
+gCP
+gCP
+fwd
+fwd
+fwd
 dID
 dID
 dID
@@ -180766,21 +180736,21 @@ qFx
 qFx
 dID
 dID
-adK
+fwd
 wsI
-oEs
-hdC
-adK
-kYU
-kYU
-kYU
-kYU
-kYU
-kYU
+pGM
+dbO
+fwd
+gCP
+gCP
+gCP
+gCP
+gCP
+gCP
 mqa
 mqa
-adK
-adK
+fwd
+fwd
 dID
 qFx
 qFx
@@ -180968,17 +180938,17 @@ qFx
 dID
 dID
 dID
-adK
-oEs
-oEs
-oEs
-hdC
-kYU
-kYU
-adK
-adK
-adK
-adK
+fwd
+pGM
+pGM
+pGM
+dbO
+gCP
+gCP
+fwd
+fwd
+fwd
+fwd
 mqa
 mqa
 mqa
@@ -181172,22 +181142,22 @@ dID
 dID
 dID
 dID
-oEs
-oEs
-oEs
-oEs
-hdC
-adK
-adK
-adK
-adK
-adK
+pGM
+pGM
+pGM
+pGM
+dbO
+fwd
+fwd
+fwd
+fwd
+fwd
 mqa
 mqa
 mqa
 mqa
 mqa
-sVT
+unl
 qFx
 dID
 hlw
@@ -181374,16 +181344,16 @@ jhK
 jhK
 jhK
 jhK
-adK
-adK
-oEs
-oEs
-oEs
-hdC
-adK
-adK
-adK
-adK
+fwd
+fwd
+pGM
+pGM
+pGM
+dbO
+fwd
+fwd
+fwd
+fwd
 mqa
 mqa
 mqa
@@ -181576,14 +181546,14 @@ jhK
 pHm
 pHm
 jhK
-adK
-adK
-adK
-oEs
-oEs
-oEs
-oEs
-oEs
+fwd
+fwd
+fwd
+pGM
+pGM
+pGM
+pGM
+pGM
 mqa
 mqa
 mqa
@@ -181775,17 +181745,17 @@ qFx
 dID
 dID
 jhK
-kYU
-kYU
+gCP
+gCP
 jhK
-adK
-adK
-adK
-kYU
-kYU
-oEs
-oEs
-oEs
+fwd
+fwd
+fwd
+gCP
+gCP
+pGM
+pGM
+pGM
 mqa
 mqa
 mqa
@@ -181976,15 +181946,15 @@ con
 qFx
 qFx
 dID
-sVT
-kYU
-kYU
-kYU
-kYU
-kYU
-kYU
-kYU
-kYU
+unl
+gCP
+gCP
+gCP
+gCP
+gCP
+gCP
+gCP
+gCP
 dID
 dID
 dID
@@ -182178,16 +182148,16 @@ con
 jpA
 uHr
 qFx
-sVT
-sVT
-kYU
-kYU
-kYU
-kYU
-kYU
-kYU
-kYU
-kYU
+unl
+unl
+gCP
+gCP
+gCP
+gCP
+gCP
+gCP
+gCP
+gCP
 dID
 dID
 dID
@@ -182388,9 +182358,9 @@ qFx
 qFx
 qFx
 qFx
-kYU
-kYU
-kYU
+gCP
+gCP
+gCP
 qFx
 dID
 dID
@@ -219550,7 +219520,7 @@ qFx
 dID
 dID
 dID
-adK
+fwd
 jhK
 jhK
 jhK
@@ -219749,10 +219719,10 @@ qFx
 qFx
 dID
 dID
-adK
-adK
+fwd
+fwd
 dID
-adK
+fwd
 jhK
 pHm
 pHm
@@ -219950,14 +219920,14 @@ dID
 qFx
 qFx
 dID
-adK
+fwd
 xwl
 rkb
-adK
-adK
+fwd
+fwd
 jhK
-kYU
-kYU
+gCP
+gCP
 jhK
 dID
 qFx
@@ -220152,14 +220122,14 @@ dID
 qFx
 qFx
 dID
-adK
-oEs
-oEs
-hdC
-adK
-kYU
-kYU
-kYU
+fwd
+pGM
+pGM
+dbO
+fwd
+gCP
+gCP
+gCP
 dID
 dID
 qFx
@@ -220354,14 +220324,14 @@ dID
 qFx
 qFx
 dID
-adK
-oEs
-oEs
-oEs
-hdC
-kYU
-kYU
-kYU
+fwd
+pGM
+pGM
+pGM
+dbO
+gCP
+gCP
+gCP
 dID
 dID
 qFx
@@ -220556,14 +220526,14 @@ qFx
 qFx
 qFx
 qFx
-adK
-adK
-oEs
-oEs
-oEs
-hdC
-kYU
-adK
+fwd
+fwd
+pGM
+pGM
+pGM
+dbO
+gCP
+fwd
 dID
 qFx
 qFx
@@ -220759,13 +220729,13 @@ qFx
 qFx
 qFx
 dID
-adK
-adK
-oEs
-oEs
-oEs
-hdC
-adK
+fwd
+fwd
+pGM
+pGM
+pGM
+dbO
+fwd
 dID
 qFx
 qFx
@@ -220964,8 +220934,8 @@ qFx
 dID
 dID
 dID
-kYU
-oEs
+gCP
+pGM
 mqa
 mqa
 dID
@@ -221166,8 +221136,8 @@ qFx
 qFx
 dID
 dID
-kYU
-kYU
+gCP
+gCP
 mqa
 mqa
 mqa
@@ -221368,8 +221338,8 @@ qFx
 qFx
 dID
 dID
-kYU
-kYU
+gCP
+gCP
 mqa
 mqa
 mqa
@@ -221569,10 +221539,10 @@ qFx
 qFx
 qFx
 dID
-adK
-kYU
-kYU
-adK
+fwd
+gCP
+gCP
+fwd
 mqa
 mqa
 mqa
