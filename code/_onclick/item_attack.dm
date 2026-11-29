@@ -618,7 +618,7 @@
 /obj/item/proc/funny_attack_effects(mob/living/target, mob/living/user)
 	return
 
-#define TAKE_DAMAGE_PIXEL_DIFF 5
+#define TAKE_DAMAGE_PIXEL_DIFF 3
 #define TAKE_DAMAGE_ANIMATION_TIME 0.75
 /mob/living/proc/got_attacked_effects(obj/item/I, mob/living/user)
 
@@ -631,26 +631,25 @@
 	var/turn_dir = 1
 
 	if(attack_dir & NORTH)
-		pixel_y_diff = TAKE_DAMAGE_PIXEL_DIFF + rand(1, 3)
+		pixel_y_diff = TAKE_DAMAGE_PIXEL_DIFF + rand(1, 2)
 		turn_dir = prob(50) ? -1 : 1
 	else if(attack_dir & SOUTH)
-		pixel_y_diff = -TAKE_DAMAGE_PIXEL_DIFF + rand(1, 3)
+		pixel_y_diff = -TAKE_DAMAGE_PIXEL_DIFF + rand(1, 2)
 		turn_dir = prob(50) ? -1 : 1
 
 	if(attack_dir & EAST)
-		pixel_x_diff = TAKE_DAMAGE_PIXEL_DIFF + rand(1, 3)
+		pixel_x_diff = TAKE_DAMAGE_PIXEL_DIFF + rand(1, 2)
 	else if(attack_dir & WEST)
-		pixel_x_diff = -TAKE_DAMAGE_PIXEL_DIFF + rand(1, 3)
+		pixel_x_diff = -TAKE_DAMAGE_PIXEL_DIFF + rand(1, 2)
 		turn_dir = -1
 
 	var/matrix/initial_transform = matrix(transform)
-	var/matrix/rotated_transform = transform.Turn(rand(4, 7) * turn_dir)
+	var/matrix/rotated_transform = transform.Turn(rand(5, 8) * turn_dir)
 
 	animate( // sync it up with the attack animation
 		src,
 		time = TAKE_DAMAGE_ANIMATION_TIME,
-		tag = "[REF(src)]_get_attacked_blowback_anim",
-		flags = ANIMATION_END_NOW,
+		flags = ANIMATION_PARALLEL,
 		)
 	animate(
 		pixel_x = pixel_x + pixel_x_diff,
@@ -669,7 +668,7 @@
 
 	// screen shake for extra pizzazz
 
-	shake_camera(src, 3, 1)
+	shake_camera(src, 1, 1)
 
 /mob/living/attacked_by(obj/item/I, mob/living/user)
 	var/hitlim = simple_limb_hit(user.zone_selected)
