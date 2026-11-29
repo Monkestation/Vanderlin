@@ -646,35 +646,6 @@
 	var/matrix/initial_transform = matrix(transform)
 	var/matrix/rotated_transform = transform.Turn(rand(4, 7) * turn_dir)
 
-	animate( // *jitters
-		src,
-		time = TAKE_DAMAGE_ANIMATION_TIME,
-		tag = "[REF(src)]_get_attacked_jitter_anim",
-		flags = ANIMATION_END_NOW,
-		)
-	animate(
-		time = TAKE_DAMAGE_ANIMATION_TIME,
-		tag = "[REF(src)]_get_attacked_jitter_anim",
-		pixel_x = 1,
-		pixel_y = 1,
-		flags = ANIMATION_CONTINUE,
-		)
-	animate(
-		time = TAKE_DAMAGE_ANIMATION_TIME * 2,
-		tag = "[REF(src)]_get_attacked_jitter_anim",
-		flags = ANIMATION_CONTINUE,
-		pixel_x = -2,
-		pixel_y = -2,
-		)
-	animate(
-		time = TAKE_DAMAGE_ANIMATION_TIME,
-		tag = "[REF(src)]_get_attacked_jitter_anim",
-		flags = ANIMATION_CONTINUE,
-		easing = CUBIC_EASING,
-		pixel_x = 1,
-		pixel_y = 1,
-		)
-
 	animate( // sync it up with the attack animation
 		src,
 		time = TAKE_DAMAGE_ANIMATION_TIME,
