@@ -1087,7 +1087,7 @@
 					return FALSE
 				if(istype(H.wear_shirt, I.type))
 					return FALSE
-				/*
+				/* // commenting this out possible unveils a bug, but this solution was really stupid anyways, so find a better one. - grungussuss
 				if(I.blocksound)
 					if(I.blocksound == H.wear_shirt.blocksound)
 						return FALSE
