@@ -1142,7 +1142,7 @@
 		var/mob/thrower_mob = thrower
 		target_zone = thrower_mob.zone_selected
 
-	var/datum/thrownthing/thrown_thing = new(src, target, get_dir(src, target), range, speed, thrower, diagonals_first, force, gentle, callback, target_zone)
+	var/datum/thrownthing/thrown_thing = new(src, target, get_dir(src, target), range, speed, thrower, diagonals_first, force, gentle, callback, target_zone, TRUE)
 
 	var/dist_x = abs(target.x - src.x)
 	var/dist_y = abs(target.y - src.y)
@@ -1179,16 +1179,11 @@
 			if(istype(above, /turf/open/openspace))
 				forceMove(above)
 
-	if(spin)
-		do_spin_animation(5, 1)
-
 	SEND_SIGNAL(src, COMSIG_MOVABLE_POST_THROW, thrown_thing, spin)
 
 	SSthrowing.processing[src] = thrown_thing
 	if(SSthrowing.state == SS_PAUSED && length(SSthrowing.currentrun))
 		SSthrowing.currentrun[src] = thrown_thing
-
-	thrown_thing.tick()
 
 	return TRUE
 
