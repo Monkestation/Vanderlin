@@ -273,7 +273,7 @@
 		visible_message("<span class='danger'>[src] throws [thrown_thing].</span>", \
 						"<span class='danger'>I toss [thrown_thing].</span>")
 		log_message("has thrown [thrown_thing]", LOG_ATTACK)
-		thrown_thing.safe_throw_at(end_T, thrown_range, thrown_speed, src, spin_it, null, null, move_force)
+		thrown_thing.safe_throw_at(end_T, thrown_range, thrown_speed, src, spin_it, null, null, move_force, spinny = spin_it)
 		if(!used_sound)
 			used_sound = pick(PUNCHWOOSH)
 		playsound(src, used_sound, 60, FALSE)
