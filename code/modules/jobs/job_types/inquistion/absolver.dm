@@ -113,8 +113,8 @@
 			spawned.equip_to_slot_or_del(new /obj/item/clothing/armor/cuirass/psydon, ITEM_SLOT_ARMOR, TRUE)
 			spawned.equip_to_slot_or_del(new /obj/item/clothing/armor/gambeson/heavy/inq, ITEM_SLOT_SHIRT, TRUE)
 		if("Absolver Skin")
-			spawned.equip_to_slot_or_del(new /obj/item/clothing/armor/gambeson/heavy/inq, ITEM_SLOT_SHIRT, TRUE)
-			spawned.equip_to_slot_or_del(new /obj/item/clothing/armor/regenerating/skin/absolver, ITEM_SLOT_ARMOR, TRUE)
+			spawned.equip_to_slot_or_del(new /obj/item/clothing/armor/gambeson/heavy/inq, ITEM_SLOT_ARMOR, TRUE)
+			spawned.equip_to_slot_or_del(new /obj/item/clothing/armor/regenerating/skin/absolver, ITEM_SLOT_SHIRT, TRUE)
 
 /datum/outfit/absolver
 	name = JOB_ABSOLVER
