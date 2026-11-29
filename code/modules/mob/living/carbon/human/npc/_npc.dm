@@ -128,21 +128,24 @@
 
 
 /mob/living/proc/npc_detect_sneak(mob/living/target, extra_detection = 0)
-	if(stat == DEAD || !(target in viewers(src, 8)))
+	if(stat == DEAD)
 		return FALSE
 	if(!MOBTIMER_FINISHED(target, MT_FOUNDSNEAK, 5 SECONDS) && MOBTIMER_EXISTS(target, MT_FOUNDSNEAK))
-		if(target.detection_meter < 1000)
+		if(target.detection_meter < 1000) //if you sneak mid combat
 			target.detection_meter = 1000
 			target.update_detection_indicator()
-		MOBTIMER_SET(target, MT_FOUNDSNEAK)
-		addtimer(CALLBACK(target, PROC_REF(stealth_detection_decay)), 5 SECONDS, TIMER_UNIQUE | TIMER_OVERRIDE)
+		if(target in viewers(src, 8))
+			MOBTIMER_SET(target, MT_FOUNDSNEAK)
+			addtimer(CALLBACK(target, PROC_REF(stealth_detection_decay)), 5 SECONDS, TIMER_UNIQUE | TIMER_OVERRIDE)
 		return TRUE
-	if(target.detection_meter == 0) //similiar to payday's concealment system, the more weight we carry the higher is detection meter we start with (doesn't apply to none)
-		target.detection_meter = 5 * target.encumbrance * target.carry_weight
+	if(!(target in viewers(src, 8)))
+		return FALSE
+	if(target.detection_meter == 0) //similiar to payday's concealment system, with more weight and encumbrance the higher is the detection we start from
+		target.detection_meter = 3 * target.encumbrance * target.carry_weight
 	var/detection_added = 10 * round((GET_MOB_ATTRIBUTE_VALUE(src, STAT_PERCEPTION) - GET_MOB_SKILL_VALUE_OLD(target, /datum/attribute/skill/misc/sneaking)))
-	detection_added += extra_detection
 	detection_added *= (4/max(1, get_dist(get_turf(src), get_turf(target))))
-	detection_added *= clamp(target.alpha/255, 0.25, 1) //capped at 0.25 as to not completly remove detection in darkness
+	detection_added *= clamp(target.alpha/255, 0.1, 1) //capped at 0.1 as to not completly remove detection in darkness
+	detection_added += extra_detection
 
 	if(detection_added > 0)
 		target.detection_meter += detection_added

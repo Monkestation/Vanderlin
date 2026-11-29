@@ -1,6 +1,6 @@
 /datum/ai_behavior/find_aggro_targets
 	behavior_flags = AI_BEHAVIOR_CAN_PLAN_DURING_EXECUTION | AI_BEHAVIOR_EXECUTE_ALONGSIDE
-	action_cooldown = 1 SECONDS
+	action_cooldown = 0.5 SECONDS
 
 /datum/ai_behavior/find_aggro_targets/get_cooldown(datum/ai_controller/cooldown_for)
 	if(cooldown_for.blackboard[BB_FIND_TARGETS_FIELD(type)])
@@ -8,7 +8,7 @@
 	return ..()
 
 /datum/ai_behavior/find_aggro_targets/perform(seconds_per_tick, datum/ai_controller/controller, target_key, targetting_datum_key, hiding_location_key)
-	controller.behavior_cooldowns[type] = world.time + get_cooldown(controller)
+	. = ..()
 
 	var/mob/living/living_mob = controller.pawn
 	if(!living_mob || living_mob.pet_passive)
@@ -79,6 +79,7 @@
 
 	if(!potential_targets.len)
 		failed_to_find_anyone(controller, target_key, targetting_datum_key, hiding_location_key)
+		finish_action(controller, succeeded = FALSE)
 		return
 
 	var/list/filtered_targets = list()
@@ -94,6 +95,7 @@
 
 	if(!filtered_targets.len)
 		failed_to_find_anyone(controller, target_key, targetting_datum_key, hiding_location_key)
+		finish_action(controller, succeeded = FALSE)
 		return
 
 	// Choose a random mob from filtered targets to add initial threat
@@ -120,6 +122,8 @@
 			controller.set_blackboard_key(hiding_location_key, potential_hiding_location)
 
 		finish_action(controller, succeeded = TRUE)
+	else
+		finish_action(controller, succeeded = FALSE)
 
 /datum/ai_behavior/find_aggro_targets/proc/failed_to_find_anyone(datum/ai_controller/controller, target_key, targeting_strategy_key, hiding_location_key)
 	if(HAS_TRAIT(controller.pawn, TRAIT_FRESHSPAWN))

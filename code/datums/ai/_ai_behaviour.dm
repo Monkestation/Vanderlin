@@ -19,7 +19,7 @@
 
 ///Called by the AI controller when this action is performed
 /datum/ai_behavior/proc/perform(delta_time, datum/ai_controller/controller, ...)
-	controller.behavior_cooldowns[src] = world.time + get_cooldown(controller)
+	controller.behavior_cooldowns[type] = world.time + get_cooldown(controller)
 	return
 
 ///Called when the action is finished. This needs the same args as perform besides the default ones
