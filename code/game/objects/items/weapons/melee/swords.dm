@@ -28,7 +28,9 @@
 	drop_sound = 'sound/foley/dropsound/blade_drop.ogg'
 	flags_1 = CONDUCT_1
 	thrown_bclass = BCLASS_CUT
-	smeltresult = /obj/item/ingot/iron
+	smeltresult = null
+	melting_material = /datum/material/iron
+	melt_amount = 100
 	sellprice = 30
 	grid_height = 96
 	grid_width = 64
@@ -68,7 +70,7 @@
 	sellprice = 30
 	item_weight = 700 GRAMS
 	max_integrity = INTEGRITY_SWORD * INTEGRITY_MOD_STEEL
-	smeltresult = /obj/item/ingot/steel_slag
+	melting_material = /datum/material/steel
 	weapon_special = /datum/special_intent/triple_stab
 
 /obj/item/weapon/sword/short/iron
@@ -77,7 +79,7 @@
 	wdefense = GOOD_PARRY
 	max_blade_int = 200
 	max_integrity = INTEGRITY_SWORD * INTEGRITY_MOD_IRON
-	smeltresult = /obj/item/ingot/iron
+	melting_material = /datum/material/iron
 	sellprice = 15
 	item_weight = 750 GRAMS
 
@@ -88,7 +90,7 @@
 	wdefense = GOOD_PARRY
 	max_blade_int = 150
 	max_integrity = INTEGRITY_SWORD * INTEGRITY_MOD_BRONZE
-	smeltresult = /obj/item/ingot/bronze
+	melting_material = /datum/material/bronze
 	sellprice = 10
 	item_weight = 700 GRAMS
 
@@ -101,13 +103,13 @@
 	wdefense = GOOD_PARRY
 	max_blade_int = 250
 	max_integrity = INTEGRITY_SWORD * INTEGRITY_MOD_SILVER
-	smeltresult = /obj/item/ingot/silver
+	melting_material = /datum/material/silver
 	sellprice = 60
 	item_weight = 650 GRAMS
 
 /obj/item/weapon/sword/short/silver/Initialize(mapload)
 	. = ..()
-	enchant(/datum/enchantment/silver)
+	enchant(/datum/enchantment/on_hit/silver)
 
 /obj/item/weapon/sword/short/psy
 	name = "psydonian shortsword"
@@ -119,6 +121,7 @@
 	grid_height = 96
 	item_weight = 650 GRAMS
 	smeltresult = /obj/item/ingot/silverblessed
+	melting_material = /datum/material/silver
 	max_integrity = INTEGRITY_SWORD * INTEGRITY_MOD_SILVER
 
 /obj/item/weapon/sword/short/psy/Initialize(mapload)
@@ -133,7 +136,6 @@
 	sellprice = 0
 	item_weight = 600 GRAMS
 	melting_material = /datum/material/bloodsteel
-	melt_amount = 100
 	max_integrity = INTEGRITY_SWORD * INTEGRITY_MOD_BLOODSTEEL
 
 /obj/item/weapon/sword/short/ida //Worse thrust but more damage for cutting.
@@ -161,7 +163,7 @@
 	desc = "A trustworthy blade design, the first dedicated tool of war since before the age of history."
 	icon_state = "sword1"
 	sellprice = 30
-	smeltresult = /obj/item/ingot/steel_slag
+	melting_material = /datum/material/steel
 
 	weapon_special = /datum/special_intent/shin_swipe
 	item_weight = 1.2 KILOGRAMS
@@ -177,6 +179,7 @@
 	icon_state = "decsword1"
 	sellprice = 140
 	item_weight = 1.2 KILOGRAMS
+	melting_material = /datum/material/steel
 
 /obj/item/weapon/sword/decorated/Initialize()
 	. = ..()
@@ -189,24 +192,27 @@
 	icon_state = "silversword"
 	max_blade_int = 240
 	max_integrity = INTEGRITY_SWORD * INTEGRITY_MOD_SILVER
-	smeltresult = /obj/item/ingot/silver
+	melting_material = /datum/material/silver
 	sellprice = 45
 	last_used = 0
 	item_weight = 1.1 KILOGRAMS
 
 /obj/item/weapon/sword/silver/Initialize(mapload)
 	. = ..()
-	enchant(/datum/enchantment/silver)
+	enchant(/datum/enchantment/on_hit/silver)
 
-/obj/item/weapon/sword/silver/truesilver
+/obj/item/weapon/sword/truesilver
 	name = "truesilver sword"
 	desc = "A gleaming sword forged of truesilver, the perfect implement for keeping the nite safe."
 	icon_state = "lunar_sword"
+	max_blade_int = 240
 	sellprice = 80
-	smeltresult = null
-	melt_amount = 100
 	melting_material = /datum/material/truesilver
 	max_integrity = INTEGRITY_SWORD * INTEGRITY_MOD_TRUESILVER
+
+/obj/item/weapon/sword/truesilver/Initialize(mapload)
+	. = ..()
+	enchant(/datum/enchantment/on_hit/truesilver)
 
 /obj/item/weapon/sword/bloodsteel
 	name = "bloodsteel sword"
@@ -217,13 +223,12 @@
 	max_blade_int = 240
 	max_integrity = INTEGRITY_SWORD * INTEGRITY_MOD_BLOODSTEEL
 	melting_material = /datum/material/bloodsteel
-	melt_amount = 100
 	sellprice = 0
 	item_weight = 1 KILOGRAMS
 
 /obj/item/weapon/sword/bloodsteel/Initialize(mapload)
 	. = ..()
-	enchant(/datum/enchantment/bloodcurse)
+	enchant(/datum/enchantment/on_hit/bloodcurse)
 
 /obj/item/weapon/sword/iron
 	desc = "A simple iron sword with a tested edge, sharp and true."
@@ -231,7 +236,6 @@
 	wdefense = GOOD_PARRY
 	max_blade_int = 200
 	max_integrity = INTEGRITY_SWORD * INTEGRITY_MOD_IRON
-	smeltresult = /obj/item/ingot/iron
 	item_weight = 1.3 KILOGRAMS
 
 /obj/item/weapon/sword/bronze
@@ -241,7 +245,7 @@
 	wdefense = GOOD_PARRY
 	max_blade_int = 150
 	max_integrity = INTEGRITY_SWORD * INTEGRITY_MOD_BRONZE
-	smeltresult = /obj/item/ingot/bronze
+	melting_material = /datum/material/bronze
 	item_weight = 1.2 KILOGRAMS
 
 /obj/item/weapon/sword/kaskara
@@ -253,7 +257,7 @@
 	gripped_intents = list(SWORD_CUT, SWORD_THRUST, SWORD_CHOP)
 	alt_intents = null
 	item_weight = 1.2 KILOGRAMS
-	smeltresult = /obj/item/ingot/steel_slag
+	melting_material = /datum/material/steel
 	max_integrity = INTEGRITY_SWORD * INTEGRITY_MOD_STEEL
 
 /obj/item/weapon/sword/kaskara/iron
@@ -263,7 +267,7 @@
 	wdefense = GOOD_PARRY
 	max_blade_int = 200
 	max_integrity = INTEGRITY_SWORD * INTEGRITY_MOD_IRON
-	smeltresult = /obj/item/ingot/iron
+	melting_material = /datum/material/iron
 	item_weight = 1.3 KILOGRAMS
 
 /obj/item/weapon/sword/stone
@@ -276,7 +280,6 @@
 	max_blade_int = 50
 	max_integrity = INTEGRITY_SWORD * INTEGRITY_MOD_IMPROV
 	item_weight = 900 GRAMS
-	smeltresult = null
 
 /obj/item/weapon/sword/blacksteel
 	name = "blacksteel arming sword"
@@ -287,9 +290,7 @@
 	force_wielded = DAMAGE_SWORD_WIELD + 2
 	max_blade_int = 360
 	max_integrity = INTEGRITY_SWORD * INTEGRITY_MOD_BLACKSTEEL
-	smeltresult = null
 	melting_material = /datum/material/blacksteel
-	melt_amount = 100
 	item_weight = 1.1 KILOGRAMS
 
 /obj/item/weapon/sword/blacksteel/decorated
@@ -311,7 +312,7 @@
 	possible_item_intents = list(SWORD_CUT, CURVED_THRUST)
 	gripped_intents = null
 	alt_intents = null
-	smeltresult = /obj/item/ingot/steel_slag
+	melting_material = /datum/material/steel
 	parrysound = list('sound/combat/parry/bladed/bladedthin (1).ogg', 'sound/combat/parry/bladed/bladedthin (2).ogg', 'sound/combat/parry/bladed/bladedthin (3).ogg')
 	swingsound = BLADEWOOSH_SMALL
 	item_weight = 900 GRAMS
@@ -348,12 +349,12 @@
 	possible_item_intents = list(SWORD_CUT, CURVED_THRUST, SWORD_CHOP)
 	max_integrity = INTEGRITY_SWORD * INTEGRITY_MOD_TRUESILVER
 	item_weight = 950 GRAMS
-	smeltresult = /obj/item/ingot/silver/truesilver
+	melting_material = /datum/material/truesilver
 	examine_highlight_type = /datum/examine_highlight/divine_weapon/noc
 
 /obj/item/weapon/sword/sabre/noc/Initialize(mapload)
 	. = ..()
-	enchant(/datum/enchantment/silver)
+	enchant(/datum/enchantment/on_hit/truesilver)
 
 //................ Cutlass ............... //
 /obj/item/weapon/sword/sabre/cutlass
@@ -381,7 +382,7 @@
 	icon_state = "dadao_iron"
 	max_blade_int = 200
 	max_integrity = INTEGRITY_SWORD * INTEGRITY_MOD_IRON
-	smeltresult = /obj/item/ingot/iron
+	melting_material = /datum/material/iron
 	item_weight = 1.3 KILOGRAMS
 
 /obj/item/weapon/sword/sabre/dadao/bronze
@@ -389,7 +390,7 @@
 	icon_state = "dadao_bronze"
 	max_blade_int = 150
 	max_integrity = INTEGRITY_SWORD * INTEGRITY_MOD_BRONZE
-	smeltresult = /obj/item/ingot/bronze
+	melting_material = /datum/material/bronze
 	item_weight = 1.1 KILOGRAMS
 
 //................ Shalal Sabre ............... //
@@ -449,7 +450,7 @@
 	possible_item_intents = list(SWORD_CUT, SWORD_CHOP)
 	swingsound = BLADEWOOSH_LARGE
 	item_weight = 1.1 KILOGRAMS
-	smeltresult = /obj/item/ingot/steel_slag
+	melting_material = /datum/material/steel
 	max_integrity = INTEGRITY_SWORD * INTEGRITY_MOD_STEEL
 
 /obj/item/weapon/sword/scimitar/falchion
@@ -470,7 +471,7 @@
 	possible_item_intents = list(SWORD_CUT, AXE_CHOP)
 	gripped_intents = list(SWORD_CUT, AXE_CHOP)
 	max_blade_int = 200
-	smeltresult = /obj/item/ingot/iron
+	melting_material = /datum/material/iron
 	sellprice = 20
 	item_weight = 1.4 KILOGRAMS
 	max_integrity = INTEGRITY_SWORD * INTEGRITY_MOD_IRON
@@ -481,7 +482,7 @@
 	icon = 'icons/roguetown/weapons/32/lakkari.dmi'
 	icon_state = "khopesh_iron"
 	max_blade_int = 200
-	smeltresult = /obj/item/ingot/iron
+	melting_material = /datum/material/iron
 	sellprice = 20
 	item_weight = 1.2 KILOGRAMS
 	max_integrity = INTEGRITY_SWORD * INTEGRITY_MOD_IRON
@@ -503,7 +504,7 @@
 	icon_state = "sengese_iron"
 	max_blade_int = 200
 	max_integrity = INTEGRITY_SWORD * INTEGRITY_MOD_IRON
-	smeltresult = /obj/item/ingot/iron
+	melting_material = /datum/material/iron
 	sellprice = 20
 	item_weight = 1.1 KILOGRAMS
 
@@ -525,7 +526,7 @@
 	icon_state = "sengese_bronze"
 	max_blade_int = 150
 	max_integrity = INTEGRITY_SWORD * INTEGRITY_MOD_BRONZE
-	smeltresult = /obj/item/ingot/bronze
+	melting_material = /datum/material/bronze
 	sellprice = 15
 	item_weight = 1 KILOGRAMS
 
@@ -535,13 +536,13 @@
 	icon_state = "sengese_silver"
 	max_blade_int = 240
 	max_integrity = INTEGRITY_SWORD * INTEGRITY_MOD_SILVER
-	smeltresult = /obj/item/ingot/silver
+	melting_material = /datum/material/silver
 	sellprice = 30
 	item_weight = 1 KILOGRAMS
 
 /obj/item/weapon/sword/scimitar/sengese/silver/Initialize(mapload)
 	. = ..()
-	enchant(/datum/enchantment/silver)
+	enchant(/datum/enchantment/on_hit/silver)
 
 /obj/item/weapon/sword/scimitar/wodao
 	name = "steel wo dao"
@@ -561,7 +562,7 @@
 	force_wielded = DAMAGE_SWORD_WIELD -1
 	max_blade_int = 160
 	max_integrity = INTEGRITY_SWORD * INTEGRITY_MOD_IRON * INTEGRITY_SPECIAL_MALUS
-	smeltresult = /obj/item/ingot/iron
+	melting_material = /datum/material/iron
 	item_weight = 950 GRAMS
 
 /*--------\
@@ -578,7 +579,7 @@
 	possible_item_intents = list(RAPIER_THRUST, RAPIER_CUT, ESTOC_LUNGE)
 	gripped_intents = null
 	alt_intents = null
-	smeltresult = /obj/item/ingot/steel_slag
+	melting_material = /datum/material/steel
 	bigboy = TRUE
 	parrysound = list('sound/combat/parry/bladed/bladedthin (1).ogg', 'sound/combat/parry/bladed/bladedthin (2).ogg', 'sound/combat/parry/bladed/bladedthin (3).ogg')
 	parrysound = "rapier"
@@ -672,6 +673,7 @@
 	max_blade_int = 300
 	item_weight = 700 GRAMS
 	smeltresult = /obj/item/ingot/silverblessed
+	melting_material = /datum/material/silver
 
 /obj/item/weapon/sword/rapier/psy/Initialize(mapload)
 	. = ..()
@@ -749,15 +751,21 @@
 
 /obj/item/weapon/sword/rapier/silver/Initialize(mapload)
 	. = ..()
-	enchant(/datum/enchantment/silver)
+	enchant(/datum/enchantment/on_hit/silver)
 
-/obj/item/weapon/sword/rapier/silver/truesilver
+/obj/item/weapon/sword/rapier/truesilver
 	name = "truesilver rapier"
 	desc = "An elegant rapier forged of truesilver. An aristocratic take on hunting nite creachers."
 	icon_state = "lunar_rapier"
+	force = DAMAGE_SWORD - 2
+	max_blade_int = 240 // .8 of base steel
 	melting_material = /datum/material/truesilver
 	sellprice = 80
 	max_integrity = INTEGRITY_RAPIER * INTEGRITY_MOD_TRUESILVER
+
+/obj/item/weapon/sword/rapier/truesilver/Initialize(mapload)
+	. = ..()
+	enchant(/datum/enchantment/on_hit/truesilver)
 
 /obj/item/weapon/sword/rapier/eora
 	name = "\proper heartstring"
@@ -775,7 +783,6 @@
 	doesn't actually have a cutting edge to call its own. Not like that matters as much, of course, when it can pierce straight through plate armor."
 	icon_state = "blacksteelrapier"
 	force = DAMAGE_SWORD + 2
-	smeltresult = /obj/item/ingot/blacksteel
 	melting_material = /datum/material/blacksteel
 	melt_amount = 100
 	max_blade_int = 400
@@ -788,13 +795,12 @@
 	icon_state = "corruptrapier"
 	force = DAMAGE_SWORD + 2
 	melting_material = /datum/material/bloodsteel
-	melt_amount = 100
 	item_weight = 600 GRAMS
 	max_integrity = INTEGRITY_RAPIER * INTEGRITY_MOD_BLOODSTEEL
 
 /obj/item/weapon/sword/rapier/bloodsteel/Initialize(mapload)
 	. = ..()
-	enchant(/datum/enchantment/bloodcurse)
+	enchant(/datum/enchantment/on_hit/bloodcurse)
 
 // Hoplite Kophesh
 /obj/item/weapon/sword/khopesh
@@ -817,7 +823,7 @@
 	SET_BASE_PIXEL(-16, -16)
 	bigboy = TRUE // WHY DOES THIS FUCKING VARIABLE CONTROL WHETHER THE BLOOD OVERLAY WORKS ON 64x64 WEAPONS
 	slot_flags = ITEM_SLOT_BACK|ITEM_SLOT_HIP
-	smeltresult = /obj/item/ingot/bronze
+	melting_material = /datum/material/bronze
 	sellprice = 200 // A noble collector would love to get his/her hands on one of these blades
 	item_weight = 1.3 KILOGRAMS
 
@@ -838,7 +844,6 @@
 	wlength = WLENGTH_LONG
 	possible_item_intents = list(SWORD_CUT, SWORD_THRUST, SWORD_STRIKE)
 	gripped_intents = list(SWORD_CUT, SWORD_THRUST, SWORD_STRIKE, SWDLONG_CHOP)
-	smeltresult = null
 	melt_amount = 200
 	melting_material = /datum/material/steel
 	swingsound = BLADEWOOSH_LARGE
@@ -1032,7 +1037,7 @@
 
 /obj/item/weapon/sword/long/judgement/Initialize(mapload)
 	. = ..()
-	enchant(/datum/enchantment/silver)
+	enchant(/datum/enchantment/on_hit/silver)
 
 /obj/item/weapon/sword/long/judgement/getonmobprop(tag)
 	. = ..()
@@ -1136,7 +1141,7 @@
 
 /obj/item/weapon/sword/long/forgotten/Initialize(mapload)
 	. = ..()
-	enchant(/datum/enchantment/silver)
+	enchant(/datum/enchantment/on_hit/silver)
 
 /obj/item/weapon/sword/long/ravox
 	name = "duel settler"
@@ -1213,15 +1218,20 @@
 
 /obj/item/weapon/sword/long/silver/Initialize(mapload)
 	. = ..()
-	enchant(/datum/enchantment/silver)
+	enchant(/datum/enchantment/on_hit/silver)
 
-/obj/item/weapon/sword/long/silver/truesilver
+/obj/item/weapon/sword/long/truesilver
 	name = "truesilver longsword"
 	desc = "A finely-crafted longsword forged from truesilver."
 	icon_state = "lunar_longsword"
+	max_blade_int = 240
 	sellprice = 180
 	melting_material = /datum/material/truesilver
 	max_integrity = INTEGRITY_LONGSWORD * INTEGRITY_MOD_TRUESILVER
+
+/obj/item/weapon/sword/long/truesilver/Initialize(mapload)
+	. = ..()
+	enchant(/datum/enchantment/on_hit/truesilver)
 
 /obj/item/weapon/sword/long/oldpsysword //Not attainable
 	name = "old psydonian longsword"
@@ -1339,7 +1349,7 @@
 
 /obj/item/weapon/sword/long/greatsword/psydon/unforgotten
 	name = "unforgotten blade"
-	desc = "High Inquisitor Archibald once recorded an expedition of seven brave order members, who ventured into the eastern snow-felled wastes to root out evil. Its leader, Holy Ordinator Guillemin, was said to have held on for seven daes and seven nights against darksteel-clad heretics before Psydon acknowledged his endurance. Nothing but his blade remained - his psycross wrapped around its hilt in remembrance."
+	desc = "High Inquisitor Archibald once recorded an expedition of seven brave order members, who ventured into the eastern snow-felled wastes to root out evil. Its leader, Holy Ordinator Guillemin, was said to have held on for seven daes and seven nights against avantyne-clad heretics before Psydon acknowledged his endurance. Nothing but his blade remained - his psycross wrapped around its hilt in remembrance."
 	icon_state = "forgottenblade"
 	item_weight = 2.5 KILOGRAMS
 	max_integrity = INTEGRITY_GREATSWORD * INTEGRITY_MOD_SILVER * INTEGRITY_SPECIAL_BONUS
@@ -1498,7 +1508,7 @@
 
 /obj/item/weapon/sword/long/greatsword/claymore/silver/Initialize(mapload)
 	. = ..()
-	enchant(/datum/enchantment/silver)
+	enchant(/datum/enchantment/on_hit/silver)
 
 /obj/item/weapon/sword/long/greatsword/claymore/silver/getonmobprop(tag)
 	. = ..()
@@ -1524,7 +1534,7 @@
 
 /obj/item/weapon/sword/long/greatsword/claymore/bloodsteel/Initialize(mapload)
 	. = ..()
-	enchant(/datum/enchantment/bloodcurse)
+	enchant(/datum/enchantment/on_hit/bloodcurse)
 
 /obj/item/weapon/sword/long/greatsword/claymore/bloodsteel/getonmobprop(tag)
 	. = ..()
@@ -1603,7 +1613,7 @@
 
 /obj/item/weapon/sword/long/greatsword/gutsclaymore/silverslab/Initialize(mapload)
 	. = ..()
-	enchant(/datum/enchantment/silver)
+	enchant(/datum/enchantment/on_hit/silver)
 
 /obj/item/weapon/sword/long/greatsword/gutsclaymore/silverslab/getonmobprop(tag)
 	. = ..()
@@ -1663,7 +1673,7 @@
 
 /obj/item/weapon/sword/long/exe/silver/Initialize(mapload)
 	. = ..()
-	enchant(/datum/enchantment/silver)
+	enchant(/datum/enchantment/on_hit/silver)
 
 //................ Terminus Est ............... //
 /obj/item/weapon/sword/long/exe/cloth
@@ -1706,7 +1716,7 @@
 	inhand_x_dimension = 64
 	inhand_y_dimension = 64
 	slot_flags = ITEM_SLOT_BACK|ITEM_SLOT_HIP
-	smeltresult = /obj/item/ingot/copper
+	melting_material = /datum/material/copper
 	sellprice = 10
 	item_weight = 1.8 KILOGRAMS
 
@@ -1765,7 +1775,7 @@
 	inhand_y_dimension = 64
 	gripsprite = TRUE
 	w_class = WEIGHT_CLASS_BULKY
-	smeltresult = /obj/item/ingot/iron
+	melting_material = /datum/material/iron
 	item_weight = 1.4 KILOGRAMS
 
 /obj/item/weapon/estoc/getonmobprop(tag)
@@ -1832,7 +1842,7 @@
 	max_blade_int = 150
 	max_integrity = INTEGRITY_SWORD * INTEGRITY_MOD_BRONZE
 
-	smeltresult = /obj/item/ingot/bronze
+	melting_material = /datum/material/bronze
 	item_weight = 700 GRAMS
 
 //A weapon meant to be used with two hands.
@@ -1842,7 +1852,7 @@
 	icon_state = "eastsword1"
 	force_wielded = DAMAGE_SWORD_WIELD + 3
 	wdefense = GOOD_PARRY
-	possible_item_intents = list(KATANA_ONEHAND, SWORD_STRIKE)
+	possible_item_intents = list(KATANA_CUT, KATANA_ARC, SWORD_STRIKE, PRECISION_CUT)
 	gripped_intents = list(KATANA_CUT, KATANA_ARC, SWORD_STRIKE, PRECISION_CUT)
 	alt_intents = null
 
@@ -1850,7 +1860,7 @@
 	pickup_sound = "brandish_blade"
 	slot_flags = ITEM_SLOT_BACK|ITEM_SLOT_HIP
 	melt_amount = 75
-	smeltresult = /obj/item/ingot/steel_slag
+	melting_material = /datum/material/steel
 	item_weight = 1.1 KILOGRAMS
 	max_integrity = INTEGRITY_SWORD * INTEGRITY_MOD_STEEL
 
@@ -2040,7 +2050,7 @@
 
 	parrysound = "bladedmedium"
 	pickup_sound = 'sound/foley/equip/swordlarge2.ogg'
-	smeltresult = /obj/item/ingot/gold
+	melting_material = /datum/material/gold
 	item_weight = 2.2 KILOGRAMS
 
 /datum/intent/sword/cut/martyr
