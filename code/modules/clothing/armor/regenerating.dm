@@ -108,7 +108,7 @@
 	desc = "Your devotion to Psydon has not gone unrewarded. Silver sigils of the All-Father mark your body, may you ENDURE for those who cannot."
 	color = "#C4C4C4"
 	armor_type = /datum/armor/skin/absolver
-	prevent_crits = list(BCLASS_CUT, BCLASS_BLUNT,)
+	prevent_crits = list(BCLASS_CUT, BCLASS_BLUNT)
 	max_integrity = 300
 	repair_time = 20 SECONDS
 
