@@ -635,7 +635,7 @@
 	)
 	craftdiff = 1
 
-/datum/blueprint_recipe/carpentry/keyrack
+/datum/blueprint_recipe/carpentry/celebflags
 	name = "small flags"
 	desc = "Little flags to hang between things as decor."
 	result_type = /obj/structure/fluff/celebration/flags
