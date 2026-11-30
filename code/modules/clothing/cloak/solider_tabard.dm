@@ -15,6 +15,12 @@
 	sellprice = VALUE_LIGHT_GAMBESSON
 	var/picked
 
+/obj/item/clothing/cloak/stabard/examine(mob/user)
+	. = ..()
+
+	if(!picked)
+		. += span_notice("<b>Alt+click</b> to customize.")
+
 /obj/item/clothing/cloak/stabard/AltClick(mob/user, list/modifiers)
 	. = ..()
 	if(. == SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN)
@@ -82,7 +88,6 @@
 	uses_lord_coloring = LORD_PRIMARY | LORD_DETAIL_AND_COLOR
 
 /obj/item/clothing/cloak/stabard/guard/AltClick(mob/user, list/modifiers)
-	. = ..()
 	if(. == SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN)
 		return
 
@@ -160,6 +165,7 @@
 	sleeved = 'icons/roguetown/clothing/special/onmob/templar.dmi'
 	detail_tag = null
 	detail_color = null
+	picked = TRUE
 
 /obj/item/clothing/cloak/stabard/templar/astrata
 	name = "surcoat of the solar order"
