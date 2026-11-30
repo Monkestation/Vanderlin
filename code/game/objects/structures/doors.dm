@@ -118,13 +118,13 @@
 	if(obj_broken || switching_states)
 		return
 	if(door_opened)
-		playsound(src, pick(attacked_sound), 100)
+		playsound(src, attacked_sound, 100)
 		user.visible_message(span_warning("[user] kicks [src] shut!"), \
 			span_notice("I kick [src] shut!"))
 		force_closed()
 		return
 	if(!locked())
-		playsound(src, pick(attacked_sound), 100)
+		playsound(src, attacked_sound, 100)
 		user.visible_message(span_warning("[user] kicks [src] open!"), \
 			span_notice("I kick [src] open!"))
 		force_open(user)
@@ -132,18 +132,18 @@
 	if(isliving(user))
 		var/mob/living/L = user
 		if(GET_MOB_ATTRIBUTE_VALUE(L, STAT_STRENGTH) < initial(kickthresh))
-			playsound(src, pick(attacked_sound), 100)
+			playsound(src, attacked_sound, 100)
 			user.visible_message(span_warning("[user] kicks [src]! It's not effective."), \
 			span_notice("I kick [src]! It's not effective."))
 			return
 		if((prob(GET_MOB_ATTRIBUTE_VALUE(L, STAT_STRENGTH) * 0.5) || kickthresh-- == 0))
-			playsound(src, pick(attacked_sound), 100)
+			playsound(src, attacked_sound, 100)
 			user.visible_message(span_warning("[user] kicks open [src]!"), \
 				span_notice("I kick open [src]!"))
 			unlock()
 			force_open(user)
 			return
-		playsound(src, pick(attacked_sound), 100)
+		playsound(src, attacked_sound, 100)
 		user.visible_message(span_warning("[user] kicks [src]!"), \
 			span_notice("I kick [src]!"))
 

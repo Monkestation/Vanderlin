@@ -35,7 +35,7 @@
 	if(isliving(user))
 		var/mob/living/L = user
 		user.changeNext_move(CLICK_CD_MELEE)
-		playsound(src, "plantcross", 80, FALSE, -1)
+		playsound(src, /datum/sound_effect/plantcross, 80, FALSE, -1)
 		if(do_after(L, rand(3,5) DECISECONDS ,src))
 			if(!LAZYLEN(looty))
 				return
