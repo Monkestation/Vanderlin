@@ -1,8 +1,0 @@
-author: "SSensum13"
-delete-after: True
-changes:
-  - rscadd: "You now can choose \"No Accent\" on some species."
-  - rscadd: "Accent will not be applied to speach in language related to that accent."
-  - rscadd: "Now some species can have double accent. For example halflings or kobolds, who have their own \"forced native\" accent, that will be applied on top of chosen accent via prefs or gamespawn."
-  - bugfix: "Fixed a bug, where some species had no accent despite being able to select one."
-  - refactor: "Whole accents code was refactored."
