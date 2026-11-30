@@ -1,0 +1,11 @@
+author: "Spitegremlin"
+delete-after: True
+changes:
+  - rscadd: "Added new hatchet and crossbow, and new zigars along with new palette for old zigar"
+  - rscadd: "Added new cloak, called bush cloak"
+  - balance: "rebalanced something, made zigs and zigars give two on craft, lowered zigar diff to average, made a few axes stronger (copper hatchet, bone axe)"
+  - balance: "Made it so arrows and bolts are crafted by the 20s, so your not paying a fortune for a full quiver."
+  - bugfix: "fixed a few things, leather hood coverage, fat to make it properly edible, fixed iron kukri's int"
+  - image: "added/modified/removed some icons or images, mainly hatchet, crossbows, and updated my old hunting items"
+  - image: "switched the huntingknife and combat knife sprites"
+  - spellcheck: "fixed a few typos in descriptions"
