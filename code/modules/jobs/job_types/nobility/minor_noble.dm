@@ -74,7 +74,7 @@
 		STAT_SPEED = 1,
 		/datum/attribute/skill/combat/swords = 20,
 		/datum/attribute/skill/misc/riding = 30,
-		/datum/attribute/skill/misc/athletics = 10,
+		/datum/attribute/skill/misc/climbing = 10,
 		/datum/attribute/skill/misc/swimming = 10,
 		/datum/attribute/skill/educated/reading = 20,
 		/datum/attribute/skill/misc/sneaking = 20,
