@@ -32,12 +32,9 @@
 	defprob = 50
 	defdrain = 20
 	speak_emote = list("burbles")
-	faction = list("deepone")
+	faction = list(FACTION_DEEP)
 	footstep_type = FOOTSTEP_MOB_BAREFOOT
 	animal_type = /datum/blood_type/human/triton
-
-
-
 	ai_controller = /datum/ai_controller/deepone
 
 /mob/living/simple_animal/hostile/deepone/Initialize()
@@ -86,7 +83,7 @@
 	minimum_distance = 5
 	ranged_cooldown_time = 70
 	ai_controller = /datum/ai_controller/deepone_ranged
-	var/allowed_projectile_types = list(/obj/projectile/magic/frostbolt, /obj/projectile/magic/energy/rogue3, /obj/projectile/magic/repel)
+	var/allowed_projectile_types = list(/obj/projectile/magic/frostbolt, /obj/projectile/magic/arcyne_bolt, /obj/projectile/magic/repel)
 
 /mob/living/simple_animal/hostile/deepone/wiz/boss
 	wander = FALSE
@@ -127,4 +124,4 @@
 	add_filter("elite_glow", 2, outline_filter(1, "#3366FF"))
 
 /mob/living/simple_animal/hostile/deepone/elite/boss
-	faction = list("deepone")
+	faction = list(FACTION_DEEP)

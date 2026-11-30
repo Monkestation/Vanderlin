@@ -124,12 +124,14 @@ SUBSYSTEM_DEF(ambience)
 
 	if(!used && music_enabled)
 		used = my_area?.get_current_buzz(has_light_nearby())
-		if(!used || islist(used))
+		if(islist(used))
+			stack_trace("List passed from get_current_buzz on area! this should only return sound files directly!")
 			return
+
 	if(cmode && cmode_music)
 		used = cmode_music
 		vol *= 1.2
-	else if(music_enabled && HAS_TRAIT(src, TRAIT_SCHIZO_AMBIENCE))
+	else if(music_enabled && (HAS_TRAIT(src, TRAIT_SCHIZO_AMBIENCE) || HAS_TRAIT(src, TRAIT_LEVIATHAN_CURSE)))
 		used = 'sound/music/dreamer_is_still_asleep.ogg'
 	else if(music_enabled && has_stress_type(/datum/stress_event/black_briar2))
 		used = 'sound/music/briar.ogg'
@@ -144,7 +146,9 @@ SUBSYSTEM_DEF(ambience)
 		return
 
 	client.current_ambient_sound = used
-	SEND_SOUND(src, sound(used, repeat = 1, wait = 0, volume = vol, channel = CHANNEL_BUZZ))
+	var/sound/buzz = sound(used, repeat = 1, wait = 0, volume = vol, channel = CHANNEL_BUZZ)
+	buzz.status = SOUND_STREAM
+	SEND_SOUND(src, buzz)
 
 /mob/proc/cancel_looping_ambience()
 	if(!client)

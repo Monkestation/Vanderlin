@@ -88,9 +88,8 @@ GLOBAL_VAR_INIT(mobids, 1)
 	prepare_huds()
 	for(var/datum/atom_hud/alternate_appearance/alt_hud as anything in GLOB.active_alternate_appearances)
 		alt_hud.apply_to_new_mob(src)
-	set_nutrition(rand(NUTRITION_LEVEL_START_MIN, NUTRITION_LEVEL_START_MAX))
-	set_hydration(rand(HYDRATION_LEVEL_START_MIN, HYDRATION_LEVEL_START_MAX))
 	attribute_initialize()
+	set_nutrition(rand(NUTRITION_LEVEL_START_MIN, NUTRITION_LEVEL_START_MAX))
 	. = ..()
 	initialize_actionspeed()
 	update_config_movespeed()
@@ -446,11 +445,16 @@ GLOBAL_VAR_INIT(mobids, 1)
 		to_chat(src, span_warning("Something is there but I can't see it!"))
 		return
 
+	var/turf/our_turf = get_turf(src)
+	var/turf/their_turf = get_turf(examinify)
+	/// Prevents people being examined from another Z-level from getting tipped off
+	var/cross_z_examine = our_turf && their_turf && our_turf.z != their_turf.z
+
 	if(isturf(examinify.loc) && isliving(src) && stat == CONSCIOUS)
 		face_atom(examinify)
 		if(m_intent != MOVE_INTENT_SNEAK)
 			visible_message(span_emote("[src] looks at [examinify]."), span_emote("I look at [examinify]."))
-		else if(isliving(examinify))
+		else if(isliving(examinify) && !cross_z_examine)
 			var/mob/living/examaniee = examinify
 			if(examaniee.peek_examine_check(src))
 				to_chat(src, span_info("My peeking went unnoticed.."))
@@ -474,7 +478,8 @@ GLOBAL_VAR_INIT(mobids, 1)
 		else
 			client.recent_examines[ref_to_atom] = world.time // set to when we last normal examine'd them
 			addtimer(CALLBACK(src, PROC_REF(clear_from_recent_examines), ref_to_atom), RECENT_EXAMINE_MAX_WINDOW)
-			handle_eye_contact(examinify)
+			if(!cross_z_examine)
+				handle_eye_contact(examinify)
 
 	if(!result_combined)
 		var/list/result = examinify.examine(src)
@@ -1233,14 +1238,14 @@ GLOBAL_VAR_INIT(mobids, 1)
 
 /mob/proc/adjust_hydration(change, forced)
 	if(HAS_TRAIT(src, TRAIT_NOHUNGER) && !forced)
-		hydration = HYDRATION_LEVEL_HYDRATED
+		hydration = HYDRATION_LEVEL_WELL_HYDRATED
 		return
 
 	hydration = clamp(hydration + change, 0, HYDRATION_LEVEL_FULL)
 
 /mob/proc/set_hydration(set_to, forced)
 	if(HAS_TRAIT(src, TRAIT_NOHUNGER) && !forced)
-		hydration = HYDRATION_LEVEL_HYDRATED
+		hydration = HYDRATION_LEVEL_WELL_HYDRATED
 		return
 
 	hydration = clamp(set_to, 0, HYDRATION_LEVEL_FULL)
@@ -1344,3 +1349,14 @@ GLOBAL_VAR_INIT(mobids, 1)
 /mob/get_examine_name(mob/user, use_article=FALSE)
 	return use_article && article ? "[article] <EM>[real_name]</EM>" : "\a <EM>[real_name]</EM>"
 
+/mob/proc/adjust_form_mastery_points(points, used_points = FALSE, specific_form = null)
+	return
+
+/mob/proc/adjust_technique_mastery_points(points, used_points = FALSE, specific_technique = null)
+	return
+
+/mob/proc/reset_form_mastery_points(silent = TRUE)
+	return
+
+/mob/proc/reset_technique_mastery_points(silent = TRUE)
+	return

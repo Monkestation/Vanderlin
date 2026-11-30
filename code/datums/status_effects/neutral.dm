@@ -12,6 +12,45 @@
 	desc = "I am knocked off balance!"
 	icon_state = "off_balanced"
 
+/datum/status_effect/aasimar_stasis
+	id = "aasimar_stasis"
+	examine_text = span_notice("SUBJECTPRONOUN is as still as a statue.")
+
+/datum/status_effect/aasimar_stasis/on_apply()
+	. = ..()
+	ADD_TRAIT(owner, TRAIT_IMMOBILIZED, "stasis")
+	to_chat(owner, span_notice("My stone settles into stillness."))
+
+/datum/status_effect/aasimar_stasis/on_remove()
+	. = ..()
+	REMOVE_TRAIT(owner, TRAIT_IMMOBILIZED, "stasis")
+	to_chat(owner, span_notice("It's time to serve once more."))
+
+/datum/status_effect/aasimar_stasis/deep
+	id = "aasimar_stasis_deep"
+	duration = 60 SECONDS
+
+/datum/status_effect/aasimar_stasis/deep/on_apply()
+	. = ..()
+	to_chat(owner, span_notice("I let my 'self' sink deep."))
+	ADD_TRAIT(owner, TRAIT_DEAF, "stasis")
+	ADD_TRAIT(owner, TRAIT_MUTE, "stasis")
+	owner.adjust_temp_blindness(55 SECONDS) // 5 seconds shoter so you can look around a bit
+	owner.remove_status_effect(/datum/status_effect/debuff/sleepytime) // Removes the debuff, but no sleep Triumph or dream XP boost
+
+/datum/status_effect/aasimar_stasis/deep/on_remove()
+	. = ..()
+	to_chat(owner, span_notice("I return to the surface."))
+	REMOVE_TRAIT(owner, TRAIT_DEAF, "stasis")
+	REMOVE_TRAIT(owner, TRAIT_MUTE, "stasis")
+
+/datum/status_effect/aasimar_stasis/deep/tick()
+	. = ..()
+	owner.adjust_energy((owner.max_energy * 0.02))
+	if(!(owner.blood_volume == BLOOD_VOLUME_MAXIMUM))
+		owner.blood_volume = min(owner.blood_volume + 2, BLOOD_VOLUME_NORMAL)
+	owner.heal_overall_damage(1, 1, BODYPART_ORGANIC, TRUE)
+
 //ENDROGUE
 
 /datum/status_effect/sigil_mark //allows the affected target to always trigger sigils while mindless

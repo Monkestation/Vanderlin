@@ -99,7 +99,7 @@
 	desc = "A fuzzy helmet of fur typically worn by frontiersmen of the far steppes."
 	icon_state = "papakha"
 	sellprice = VALUE_FINE_CLOTHING
-	max_integrity = INTEGRITY_POOR
+	max_integrity = INTEGRITY_OLD_POOR
 	min_cold_protection_temperature = -20
 	item_weight = 155 GRAMS
 
@@ -187,7 +187,7 @@
 	armor_type = /datum/armor/head/padded
 	body_parts_covered = HEAD|HAIR|EARS
 	prevent_crits =  MINOR_CRITICALS
-	max_integrity = INTEGRITY_POOR
+	max_integrity = INTEGRITY_OLD_POOR
 	item_weight = 120 GRAMS
 
 
@@ -218,31 +218,6 @@
 //............... Wizard Hat ........................... (unique effects for court mage. Not any more so just a plain hat)
 
 //............... Thermal Vision Circlet ............... //
-
-//............... Black bag for inquisition ............... //
-/obj/item/clothing/head/sack
-	name = "black bag"
-	desc = "An eyeless sack, used to blindfold prisoners or hostages."
-	icon_state = "sacked"
-	item_state = "sacked"
-	flags_inv = HIDEEARS|HIDEFACE|HIDEHAIR|HIDEFACIALHAIR
-	tint = TINT_BLIND
-	item_weight = 55 GRAMS
-
-/obj/item/clothing/head/sack/attack(mob/living/target, mob/living/user, list/modifiers)
-	if(target.get_item_by_slot(ITEM_SLOT_HEAD))
-		to_chat(user, "<span class='warning'>Remove [target.p_their()] headgear first!</span>")
-		return
-	target.visible_message("<span class='warning'>[user] forces [src] onto [target]'s head!</span>", \
-	"<span class='danger'>[target] forces [src] onto your head!</span>", "<i>I can't see anything.</i>")
-	if(ishuman(target)) // If the target is human and not in combat mode, stun them the same way a feint would.
-		var/mob/living/carbon/human/T = target
-		if(!T.cmode)
-			T.emote("whimper", intentional = FALSE)
-			T.changeNext_move(8)
-			T.Immobilize(10)
-	user.dropItemToGround(src)
-	target.equip_to_slot_if_possible(src, ITEM_SLOT_HEAD)
 
 //............... Adept's Cowl ............... //
 
@@ -296,6 +271,7 @@
 
 /obj/item/clothing/head/vampire
 	name = "crown of darkness"
+	desc = "A dark crown set with bloodstones. Something is very wrong if you are unfortunate enough to see it."
 	icon_state = "vcrown"
 	body_parts_covered = null
 	slot_flags = ITEM_SLOT_HEAD
@@ -303,6 +279,11 @@
 	sellprice = 1000
 	resistance_flags = FIRE_PROOF
 	item_weight = 600 GRAMS
+	examine_highlight_type = /datum/examine_highlight/heresy_alarming/vampire
+
+/obj/item/clothing/head/vampire/Initialize(mapload)
+	. = ..()
+	enchant(/datum/enchantment/on_hit/bloodcurse)
 
 //................ Faceless Hood ............... //	- Faceless One
 
@@ -365,6 +346,7 @@
 	anvilrepair = /datum/attribute/skill/craft/armor_repair
 	sewrepair = null
 	item_weight = 1.23 KILOGRAMS
+	melting_material = /datum/material/steel
 
 /obj/item/clothing/head/roguehood/psydon
 	name = "psydonian hood"
@@ -454,3 +436,26 @@
 	icon_state = "explorerhat"
 	item_state = "explorerhat"
 	sewrepair = TRUE
+
+/obj/item/clothing/head/rosa
+	name = "scarlet hat"
+	desc = "A finely crafted hat from Wintermare, typically worn by their nobility."
+	icon_state = "rosahat2"
+	icon = 'icons/roguetown/clothing/special/rosewood.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/rosewood.dmi'
+
+/obj/item/clothing/head/rosa/three
+	name = "velvet hat"
+	icon_state = "rosahat3"
+
+/obj/item/clothing/head/rosa/four
+	name = "obsidian hat"
+	icon_state = "rosahat4"
+
+/obj/item/clothing/head/rosa/five
+	name = "sable hat"
+	icon_state = "rosahat5"
+
+/obj/item/clothing/head/rosa/six
+	name = "maroon cap"
+	icon_state = "rosahat6"

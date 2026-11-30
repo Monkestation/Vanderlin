@@ -1,6 +1,3 @@
-/mob/dead/observer/check_emote(message, forced)
-	return emote(copytext(message, length(message[1]) + 1), intentional = !forced, force_silence = TRUE)
-
 //Modified version of get_message_mods, removes the trimming, the only thing we care about here is admin channels
 /mob/dead/observer/get_message_mods(message, list/mods)
 	var/key = message[1]
@@ -24,22 +21,10 @@
 			client.dsay(message)
 		return
 
-	if(check_emote(message, forced))
+	if(check_emote(message, forced, force_silence = TRUE))
 		return
 
 	. = say_dead(message)
-
-/mob/dead/observer/rogue/arcaneeye/say(message, bubble_type, list/spans = list(), sanitize = TRUE, datum/language/language = null, ignore_spam = FALSE, forced = null)
-	return
-
-/mob/dead/observer/rogue/arcaneeye/say_dead(message)
-	return
-
-/mob/dead/observer/screye/say(message, bubble_type, list/spans = list(), sanitize = TRUE, datum/language/language = null, ignore_spam = FALSE, forced = null)
-	return
-
-/mob/dead/observer/screye/say_dead(message)
-	return
 
 /mob/dead/observer/profane/say(message, bubble_type, list/spans = list(), sanitize = TRUE, datum/language/language = null, ignore_spam = FALSE, forced = null)
 	if (!message)

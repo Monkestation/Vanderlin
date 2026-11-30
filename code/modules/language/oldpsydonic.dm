@@ -1,6 +1,6 @@
 /datum/language/oldpsydonic
 	name = "Old Psydonic"
-	desc = ""
+	desc = "A nearly forgotten tongue now practiced almost exclusively by the Order of the Empty Throne."
 	icon_state = "psydon"
 	spans = list(SPAN_PSYDON_OLD)
 	speech_verb = "states"
@@ -14,6 +14,10 @@
 	additional_syllable_low = 1
 	additional_syllable_high = 2
 	default_priority = 80
+
+	mutual_understanding = list(
+		/datum/language/newpsydonic = 35,
+	)
 
 	syllables = list(
 		"ja",

@@ -22,7 +22,7 @@
 		/datum/attribute/skill/craft/bombs = 20,
 		/datum/attribute/skill/craft/crafting = 20,
 		/datum/attribute/skill/craft/traps = 40,
-		/datum/attribute/skill/labor/mathematics = 30,
+		/datum/attribute/skill/educated/mathematics = 30,
 		/datum/attribute/skill/misc/athletics = 60,
 		/datum/attribute/skill/misc/lockpicking = 30,
 		/datum/attribute/skill/misc/climbing = 50,
@@ -30,7 +30,7 @@
 		/datum/attribute/skill/misc/riding = 40,
 		/datum/attribute/skill/misc/swimming = 50,
 		/datum/attribute/skill/misc/sneaking = 50,
-		/datum/attribute/skill/misc/reading = 30,
+		/datum/attribute/skill/educated/reading = 30,
 	)
 
 /datum/antagonist/vampire/lord/daewalker
@@ -44,10 +44,12 @@
 	)
 	isgoodguy = TRUE
 	chooses_name = FALSE
-	ascended = 4
+	ascension_level = 4
 	outfit = /datum/outfit/daewalker
 	patron = /datum/patron/divine/astrata
 	innate_traits = list(
+		TRAIT_BLOOD_SENSE,
+		TRAIT_VITAE_USER,
 		TRAIT_SILVER_BLESSED,
 		TRAIT_HARDDISMEMBER,
 		TRAIT_CRITICAL_RESISTANCE,
@@ -117,6 +119,8 @@
 	. = ..()
 
 /datum/antagonist/vampire/lord/daewalker/examine_friendorfoe(datum/antagonist/examined_datum, mob/examiner, mob/examined)
+	if(istype(examined_datum, /datum/antagonist/vampire/lord/nitewarden))
+		return SPAN_GOD_NOC("My Lunar Counterpart.")
 	if(istype(examined_datum, /datum/antagonist/zombie))
 		return span_boldnotice("A deadite.")
 	if(istype(examined_datum, /datum/antagonist/skeleton))
@@ -125,21 +129,22 @@
 		return span_red("Silverblood.")
 
 
-/datum/antagonist/vampire/lord/daewalker/proc/on_examine(mob/living/carbon/human/blade, mob/living/carbon/human/user, list/examine_list)
-	if(!istype(blade) || !istype(user))
+/datum/antagonist/vampire/lord/daewalker/proc/on_examine(mob/living/daewalker, mob/living/carbon/human/user, list/examine_list, list/P)
+	SIGNAL_HANDLER
+	if(daewalker == user)
 		return
-	if(blade == user)
+	if(!is_human_part_visible(daewalker, HIDEFACE))
 		return
 	if(HAS_TRAIT(user, TRAIT_INQUISITION))
-		examine_list += span_boldred("TRAITOR! His capture has been ordered by the highest authority!")
+		LAZYADDASSOCLIST(examine_list, EXAMINE_SECT_FACE, span_boldred("TRAITOR! His capture has been ordered by the highest authority!"))
 	else if(user.mind?.has_antag_datum(/datum/antagonist/werewolf))
-		examine_list += span_boldred("The bloodsucker of Astrata...")
+		LAZYADDASSOCLIST(examine_list, EXAMINE_SECT_FACE, span_boldred("The bloodsucker of Astrata..."))
 	else if(is_priest_job(user.mind?.assigned_role))
-		examine_list += SPAN_GOD_ASTRATA("The servant of our Sun Queen!")
+		LAZYADDASSOCLIST(examine_list, EXAMINE_SECT_FACE, SPAN_GOD_ASTRATA("The servant of our Sun Queen!"))
 	else if(istype(user.culture, /datum/culture/universal/grenzelhoft))
-		examine_list += span_boldred("The nitebeast of Grenz! He's here!")
+		LAZYADDASSOCLIST(examine_list, EXAMINE_SECT_FACE, span_boldred("The nitebeast of Grenz! He's here!"))
 	else if(user.mind?.has_antag_datum(/datum/antagonist/maniac))
-		examine_list += span_green("The legally distinct vampire hunter!")
+		LAZYADDASSOCLIST(examine_list, EXAMINE_SECT_FACE, span_green("The legally distinct vampire hunter!"))
 
 
 /datum/antagonist/vampire/lord/daewalker/greet()
@@ -193,7 +198,6 @@
 	wdefense = ULTMATE_PARRY
 	max_blade_int = 50000
 	max_integrity = 50000
-	randomize_blade_int = FALSE
 	resistance_flags = INDESTRUCTIBLE
 	sellprice = 0
 	slot_flags = 0 //scabbard only
@@ -201,7 +205,7 @@
 /obj/item/weapon/sword/long/daewalker/Initialize(mapload)
 	. = ..()
 	enchant(/datum/enchantment/on_hit/vampiric)
-	enchant(/datum/enchantment/silver)
+	enchant(/datum/enchantment/on_hit/silver)
 	RegisterSignal(src, COMSIG_ITEM_AFTER_PICKUP, PROC_REF(hands_off))
 
 /obj/item/weapon/sword/long/daewalker/examine(mob/user)
@@ -235,7 +239,7 @@
 		return
 	if(!istype(user))
 		return
-	if(user.status_flags & GODMODE)
+	if(HAS_TRAIT(user, TRAIT_GODMODE))
 		return
 	if(user.mind?.has_antag_datum(/datum/antagonist/vampire/lord/daewalker))
 		return
@@ -269,7 +273,7 @@
 	color = CLOTHING_ROYAL_BLACK
 	armor_type = /datum/armor/boots/leather/daewalker
 	prevent_crits = list(BCLASS_CUT, BCLASS_BLUNT, BCLASS_TWIST, BCLASS_CHOP)
-	max_integrity = INTEGRITY_STRONG
+	max_integrity = INTEGRITY_OLD_STRONG
 	misc_flags = CRAFTING_TEST_EXCLUDE
 
 /obj/item/clothing/shoes/boots/leather/daewalker/Initialize()
@@ -280,13 +284,13 @@
 	color = CLOTHING_ROYAL_BLACK
 	armor_type = /datum/armor/pants/leather/daewalker
 	prevent_crits = list(BCLASS_CUT, BCLASS_BLUNT, BCLASS_TWIST)
-	max_integrity = INTEGRITY_STRONG
+	max_integrity = INTEGRITY_OLD_STRONG
 	misc_flags = CRAFTING_TEST_EXCLUDE
 
 /obj/item/clothing/wrists/bracers/leather/scabbard/daewalker
 	armor_type = /datum/armor/wrist/leather/advanced
 	prevent_crits = list(BCLASS_CUT, BCLASS_BLUNT, BCLASS_TWIST)
-	max_integrity = INTEGRITY_STANDARD + 50
+	max_integrity = INTEGRITY_OLD_STANDARD + 50
 	misc_flags = CRAFTING_TEST_EXCLUDE
 
 /obj/item/clothing/wrists/bracers/leather/scabbard/daewalker/Initialize()

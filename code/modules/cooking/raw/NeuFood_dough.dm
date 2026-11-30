@@ -293,56 +293,6 @@
 	tastes = list("bread" = 1)
 	item_weight = 80 GRAMS
 
-/obj/item/reagent_containers/food/snacks/breadslice/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
-	if(modified || !is_type_in_list(tool, list(
-		/obj/item/reagent_containers/food/snacks/meat/salami/slice,
-		/obj/item/reagent_containers/food/snacks/cheddarslice,
-		/obj/item/reagent_containers/food/snacks/cooked/egg,
-		/obj/item/reagent_containers/food/snacks/fat/salo/slice,
-		/obj/item/reagent_containers/food/snacks/butterslice,
-		/obj/item/reagent_containers/food/snacks/meat/mince/beef/mett)))
-		return ..()
-
-	var/obj/item/reagent_containers/food/snacks/S = tool
-	var/cooking = 5 SECONDS - (GET_MOB_SKILL_VALUE_OLD(user, /datum/attribute/skill/craft/cooking))*8
-	playsound(user, 'sound/foley/dropsound/food_drop.ogg', 50, TRUE, -1)
-	if(!do_after(user, cooking, src, display_over_user=TRUE))
-		return ITEM_INTERACT_BLOCKING
-
-	modified = TRUE
-	user.mind.add_sleep_experience(/datum/attribute/skill/craft/cooking/baking, (GET_MOB_ATTRIBUTE_VALUE(user, STAT_INTELLIGENCE)*0.2))
-	user.nobles_seen_servant_work()
-	S.reagents?.trans_to(src, S.reagents.total_volume)
-	LAZYADDASSOC(bonus_reagents, /datum/reagent/consumable/nutriment, S.nutrition * 0.75)
-	LAZYADDASSOC(bonus_reagents, /datum/reagent/consumable/nutriment/vitamin, S.nutrition * 0.25)
-	tastes |= S.tastes
-	foodtype |= S.foodtype
-	faretype++
-
-	if(istype(tool, /obj/item/reagent_containers/food/snacks/meat/salami/slice))
-		name = "[name] & salumoi"
-		desc = "[desc] A thick slice of salumoi has been added."
-		add_overlay("salumoid")
-	else if(istype(tool, /obj/item/reagent_containers/food/snacks/cheddarslice))
-		name = "[name] & cheese"
-		desc = "[desc] Fat cheese slices has been added."
-		add_overlay("cheesed")
-	else if(istype(tool, /obj/item/reagent_containers/food/snacks/cooked/egg))
-		name = "[name] & egg"
-		add_overlay("egged")
-	else if(istype(tool, /obj/item/reagent_containers/food/snacks/fat/salo/slice))
-		name = "[name] & salo"
-		add_overlay("salod")
-	else if(istype(tool, /obj/item/reagent_containers/food/snacks/butterslice))
-		name = "buttered [name]"
-		add_overlay("buttered")
-	else if(istype(tool, /obj/item/reagent_containers/food/snacks/meat/mince/beef/mett))
-		name = "[name] & mett"
-		add_overlay("metted")
-
-	qdel(tool)
-	return ITEM_INTERACT_SUCCESS
-
 /obj/item/reagent_containers/food/snacks/breadslice/toast
 	name = "toasted bread"
 	icon_state = "toast"
@@ -352,6 +302,21 @@
 	faretype = FARE_NEUTRAL
 	tastes = list("bread" = 1)
 	item_weight = 80 GRAMS
+	mill_result = /obj/item/reagent_containers/food/snacks/toastcrumbs
+
+/obj/item/reagent_containers/food/snacks/toastcrumbs
+	name = "toast crumbs"
+	desc = "Perfect for adding some crunch to deep-fried food."
+	icon = 'icons/obj/food/raw/raw_deep_fried.dmi'
+	icon_state = "toastcrumbs"
+	slices_num = 0
+	list_reagents = list(/datum/reagent/consumable/nutriment = 6)
+	w_class = WEIGHT_CLASS_TINY
+	tastes = list("crunch" = 1)
+	item_weight = 40 GRAMS
+	foodtype = GRAIN
+	bitesize = 1
+	rotprocess = SHELFLIFE_DECENT
 
 /obj/item/reagent_containers/food/snacks/stale_bread
 	name = "stale bread"
@@ -377,7 +342,7 @@
 	nutrition = BREAD_NUTRITION * 0.5 + RAISIN_NUTRITION
 
 /obj/item/reagent_containers/food/snacks/stale_bread/raisin/poison
-	list_reagents = list(/datum/reagent/berrypoison = 5)
+	list_reagents = list(/datum/reagent/poison/berry = 5)
 
 /*	.................   Raisin bread   ................... */
 /obj/item/reagent_containers/food/snacks/raisindough
@@ -409,7 +374,7 @@
 	tastes = list("bread" = 1,"dried fruit" = 1)
 
 /obj/item/reagent_containers/food/snacks/bread/raisin/poison
-	list_reagents = list(/datum/reagent/berrypoison = 5)
+	list_reagents = list(/datum/reagent/poison/berry = 5)
 
 /obj/item/reagent_containers/food/snacks/breadslice/raisin
 	name = "raisinbread slice"
@@ -422,7 +387,7 @@
 	tastes = list("bread" = 1,"dried fruit" = 1)
 
 /obj/item/reagent_containers/food/snacks/breadslice/raisin/poison
-	list_reagents = list(/datum/reagent/berrypoison = 5)
+	list_reagents = list(/datum/reagent/poison/berry = 5)
 
 /*	.................   Bookbread   ................... */
 
@@ -456,30 +421,6 @@
 	foodtype = GRAIN | DAIRY
 	tastes = list("chewy butterdough" = 1)
 	item_weight = 90 GRAMS
-
-/obj/item/reagent_containers/food/snacks/bookbreadslice/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
-	if(modified || !istype(tool, /obj/item/reagent_containers/food/snacks/butterslice))
-		return ..()
-
-	short_cooktime = (50 - ((GET_MOB_SKILL_VALUE_OLD(user, /datum/attribute/skill/craft/cooking)) * 8))
-	playsound(user, 'sound/foley/dropsound/food_drop.ogg', 50, TRUE, -1)
-	if(!do_after(user, short_cooktime, src, display_over_user=TRUE))
-		return ITEM_INTERACT_BLOCKING
-
-	var/obj/item/reagent_containers/food/snacks/S = tool
-
-	modified = TRUE
-	user.mind.add_sleep_experience(/datum/attribute/skill/craft/cooking, (GET_MOB_ATTRIBUTE_VALUE(user, STAT_INTELLIGENCE)*0.2))
-	user.nobles_seen_servant_work()
-	S.reagents?.trans_to(src, S.reagents.total_volume)
-	LAZYADDASSOC(bonus_reagents, /datum/reagent/consumable/nutriment, S.nutrition * 0.75)
-	LAZYADDASSOC(bonus_reagents, /datum/reagent/consumable/nutriment/vitamin, S.nutrition * 0.25)
-	tastes |= S.tastes
-
-	name = "buttered [name]"
-	add_overlay("bookbread_buttered")
-	qdel(tool)
-	return ITEM_INTERACT_SUCCESS
 
 /*	.................   Raspberry Bookbread   ................... */
 /obj/item/reagent_containers/food/snacks/raspberrybutterdough
@@ -557,13 +498,13 @@
 
 /*	.................   Raisin Bookbread (Poison)  ................... */
 /obj/item/reagent_containers/food/snacks/jacksberrybutterdough/poison
-	list_reagents = list(/datum/reagent/berrypoison = 5)
+	list_reagents = list(/datum/reagent/poison/berry = 5)
 
 /obj/item/reagent_containers/food/snacks/bread/bookbread/jacksberry/poison
-	list_reagents = list(/datum/reagent/berrypoison = 5)
+	list_reagents = list(/datum/reagent/poison/berry = 5)
 
 /obj/item/reagent_containers/food/snacks/bookbreadslice/jacksberry/poison
-	list_reagents = list(/datum/reagent/berrypoison = 5)
+	list_reagents = list(/datum/reagent/poison/berry = 5)
 
 /*	.................   Blackberry Bookbread   ................... */
 /obj/item/reagent_containers/food/snacks/blackberrybutterdough
@@ -1072,6 +1013,7 @@
 		return ITEM_INTERACT_BLOCKING
 
 	modified = TRUE
+	merge_ingredient_buffs(list(tool))
 	user.mind.add_sleep_experience(/datum/attribute/skill/craft/cooking, (GET_MOB_ATTRIBUTE_VALUE(user, STAT_INTELLIGENCE)*0.2))
 	user.nobles_seen_servant_work()
 	S.reagents?.trans_to(src, S.reagents.total_volume)
@@ -1164,6 +1106,7 @@
 	var/obj/item/reagent_containers/food/snacks/S = tool
 
 	modified = TRUE
+	merge_ingredient_buffs(list(tool))
 	user.mind.add_sleep_experience(/datum/attribute/skill/craft/cooking, (GET_MOB_ATTRIBUTE_VALUE(user, STAT_INTELLIGENCE)*0.2))
 	user.nobles_seen_servant_work()
 	S.reagents?.trans_to(src, S.reagents.total_volume)
@@ -1427,6 +1370,7 @@
 	var/obj/item/reagent_containers/food/snacks/S = tool
 
 	modified = TRUE
+	merge_ingredient_buffs(list(tool))
 	user.mind.add_sleep_experience(/datum/attribute/skill/craft/cooking, (GET_MOB_ATTRIBUTE_VALUE(user, STAT_INTELLIGENCE) * 0.2))
 	user.nobles_seen_servant_work()
 	S.reagents?.trans_to(src, S.reagents.total_volume)
@@ -1546,7 +1490,7 @@
 	tastes = list("crunchy sunreed dough" = 1, "infernal spice" = 1)
 	faretype = FARE_NEUTRAL
 	stacktype = /obj/item/reagent_containers/food/snacks/chip_drowsbane
-	list_reagents = list(/datum/reagent/drowsbane = 10)
+	list_reagents = list(/datum/reagent/poison/drowsbane = 10)
 
 /obj/item/reagent_containers/food/snacks/chip
 	name = "sun-crackers"
@@ -1579,7 +1523,7 @@
 	tastes = list("crunchy sunreed dough" = 1, "infernal spice" = 1)
 	dropshrink = 0.8
 	faretype = FARE_NEUTRAL
-	list_reagents = list(/datum/reagent/drowsbane = 2)
+	list_reagents = list(/datum/reagent/poison/drowsbane = 2)
 	item_weight = 30 GRAMS
 
 /*-----------\
@@ -1673,7 +1617,7 @@
 	rotprocess = SHELFLIFE_DECENT
 	foodtype = GRAIN | DAIRY | RAW
 	faretype = FARE_IMPOVERISHED
-	list_reagents = list(/datum/reagent/drowsbane = 5)
+	list_reagents = list(/datum/reagent/poison/drowsbane = 5)
 	item_weight = 120 GRAMS
 
 
@@ -1688,7 +1632,7 @@
 	rotprocess = SHELFLIFE_DECENT
 	foodtype = GRAIN | DAIRY
 	faretype = FARE_POOR
-	list_reagents = list(/datum/reagent/drowsbane = 20) //Sublethal levels.
+	list_reagents = list(/datum/reagent/poison/drowsbane = 20) //Sublethal levels.
 	item_weight = 120 GRAMS
 
 /*---------\
@@ -1758,7 +1702,7 @@
 	good_quality_descriptors()
 
 /obj/item/reagent_containers/food/snacks/biscuit/poison
-	list_reagents = list(/datum/reagent/berrypoison = 5)
+	list_reagents = list(/datum/reagent/poison/berry = 5)
 
 /*	.................   Prezzel   ................... */
 /obj/item/reagent_containers/food/snacks/foodbase/prezzel_raw
@@ -1939,7 +1883,7 @@
 	item_weight = 400 GRAMS
 
 /obj/item/reagent_containers/food/snacks/chescake_ready/poison
-	list_reagents = list(/datum/reagent/berrypoison = 6)
+	list_reagents = list(/datum/reagent/poison/berry = 6)
 
 /obj/item/reagent_containers/food/snacks/cheesecake_cooked
 	name = "cheesecake"
@@ -1960,7 +1904,7 @@
 	item_weight = 600 GRAMS
 
 /obj/item/reagent_containers/food/snacks/cheesecake_cooked/poison
-	list_reagents = list(/datum/reagent/berrypoison = 10)
+	list_reagents = list(/datum/reagent/poison/berry = 10)
 
 /obj/item/reagent_containers/food/snacks/cheesecake_slice
 	name = "cheesecake slice"
@@ -1980,7 +1924,7 @@
 	item_weight = 100 GRAMS
 
 /obj/item/reagent_containers/food/snacks/cheesecake_slice/poison
-	list_reagents = list(/datum/reagent/berrypoison = 1.25)
+	list_reagents = list(/datum/reagent/poison/berry = 1.25)
 
 /*	.................   STRAWBERRY CAKE   ................... */
 
@@ -2425,7 +2369,7 @@
 	item_weight = 120 GRAMS
 
 /obj/item/reagent_containers/food/snacks/griddlecake/berry/poison
-	list_reagents = list(/datum/reagent/berrypoison = 5)
+	list_reagents = list(/datum/reagent/poison/berry = 5)
 
 /*	.................   Griddlecake Condiments   ................... */
 
@@ -2444,6 +2388,7 @@
 	var/obj/item/reagent_containers/food/snacks/S = tool
 
 	modified = TRUE
+	merge_ingredient_buffs(list(tool))
 	faretype++
 	user.mind.add_sleep_experience(/datum/attribute/skill/craft/cooking/baking, (GET_MOB_ATTRIBUTE_VALUE(user, STAT_INTELLIGENCE) * 0.2))
 	user.nobles_seen_servant_work()

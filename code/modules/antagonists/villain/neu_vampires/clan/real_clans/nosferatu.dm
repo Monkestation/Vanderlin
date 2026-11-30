@@ -6,7 +6,6 @@
 
 /datum/clan_leader/nosferatu
 	lord_spells = list(
-		/datum/action/cooldown/spell/enslave_mortal,
 		/datum/action/cooldown/spell/undirected/mansion_portal,
 		/datum/action/cooldown/spell/undirected/shapeshift/rat_vampire,
 		/datum/action/cooldown/spell/undirected/conjure_item/vamp_sword,
@@ -46,6 +45,7 @@
 		TRAIT_LIMBATTACHMENT,
 		TRAIT_NASTY_EATER,
 		TRAIT_POISON_RESILIENCE,
+		TRAIT_VAMP_OFFERED
 	)
 
 /datum/clan/nosferatu/get_downside_string()
@@ -59,7 +59,7 @@
 
 	if(is_vampire)
 		var/obj/item/organ/eyes/night_vision/NV = new()
-		NV.Insert(H, TRUE, FALSE)
+		NV.Insert(H, TRUE, movement_flags = DELETE_IF_REPLACED)
 		H.ventcrawler = VENTCRAWLER_ALWAYS //I don't think this does anything because we have no vents
 
 /datum/clan/nosferatu/apply_clan_components(mob/living/carbon/human/H)

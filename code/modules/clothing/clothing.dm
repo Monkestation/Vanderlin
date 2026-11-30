@@ -43,8 +43,6 @@
 
 	var/clothing_flags = NONE
 
-	var/misc_flags = NONE
-
 	var/toggle_icon_state = TRUE //appends _t to our icon state when toggled
 
 	//Var modification - PLEASE be careful with this I know who you are and where you live
@@ -113,13 +111,20 @@
 /obj/item/clothing/get_inspect_entries(list/inspect_list)
 	. = ..()
 
-	if(armor)
+	if(get_armor())
 		. += "\n<u><b>DEFENSE:</b></u>\n"
 		var/list/defense_strings = list()
 		for(var/damage_key in ARMOR_LIST_DAMAGE)
 			var/rating = armor.get_rating(damage_key)
 			defense_strings += "<font color='[armor_to_color(rating)]'>[armor_to_protection_name(damage_key)] [armor_to_protection_class(rating)]</font>"
 		. += defense_strings.Join(" | ")
+
+		. += "\n<u><b>EDGE PROTECTION:</b></u>\n"
+		var/list/edge_strings = list()
+		for(var/damage_key in EDGE_PROTECTABLE_TYPES)
+			var/rating = armor.get_edge_protection(damage_key)
+			edge_strings += "<font color='[armor_to_color(rating)]'>[armor_to_protection_name(damage_key)] [rating]</font>"
+		. += edge_strings.Join(" | ")
 
 	if(length(prevent_crits))
 		. += "\n<u><b>PREVENT CRITS:</b></u>\n"
@@ -431,7 +436,7 @@ BLIND     // can't see anything
 
 /proc/generate_female_clothing(index,t_color,icon,type)
 	var/icon/female_clothing_icon = icon("icon"=icon, "icon_state"=t_color)
-	var/icon/female_s = icon("icon"='icons/mob/clothing/under/masking_helpers.dmi', "icon_state"="[(type == FEMALE_UNIFORM_FULL) ? "female_full" : "female_top"]")
+	var/icon/female_s = icon("icon"='icons/mob/clothing/masking_helpers.dmi', "icon_state"="[(type == FEMALE_UNIFORM_FULL) ? "female_full" : "female_top"]")
 	female_clothing_icon.Blend(female_s, ICON_MULTIPLY)
 	female_clothing_icon = fcopy_rsc(female_clothing_icon)
 	GLOB.female_clothing_icons[index] = female_clothing_icon
