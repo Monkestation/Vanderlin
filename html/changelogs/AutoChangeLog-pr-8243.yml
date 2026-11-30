@@ -1,0 +1,4 @@
+author: "TheDoktorZ"
+delete-after: True
+changes:
+  - rscadd: "Canopies & celebration flags can now be built."
