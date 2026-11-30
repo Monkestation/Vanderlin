@@ -201,7 +201,6 @@
 		return
 
 	if(!skip_sound_and_sparks)
-		if(status == LIGHT_OK || status == LIGHT_BURNED)
 		if(on)
 			do_sparks(3, TRUE, src)
 	status = LIGHT_BROKEN
