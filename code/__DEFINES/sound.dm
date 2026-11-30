@@ -74,22 +74,6 @@
 
 #define SOUND_MINIMUM_PRESSURE 10
 
-#define SFX_SPARKS "sparks"
-#define SFX_CHAIN_STEP	"chain_step"
-#define SFX_PLATE_STEP	"plate_step"
-#define SFX_PLATE_COAT_STEP	"plate_coat_step"
-#define SFX_JINGLE_BELLS	"jingle_bells"
-#define SFX_INQUIS_BOOT_STEP	"inquis_boot_step"
-#define SFX_POWER_ARMOR_STEP	"power_armor_step"
-#define SFX_WATCH_BOOT_STEP	"watch_boot_step"
-#define SFX_EVIL_BOOT_STEP "evil_boot_step"
-#define SFX_CAT_MEOW "cat_meow"
-#define SFX_CAT_PURR "cat_purr"
-#define SFX_EGG_HATCHING "egg_hatching"
-#define SFX_DEFAULT_FISH_SLAP "default_fish_slap"
-#define SFX_ALT_FISH_SLAP "alt_fish_slap"
-#define SFX_REEL "reel"
-
 #define INTERACTION_SOUND_RANGE_MODIFIER 0
 #define EQUIP_SOUND_VOLUME 100
 #define PICKUP_SOUND_VOLUME 100

@@ -45,7 +45,7 @@
 	name = "cut"
 	blade_class = BCLASS_CUT
 	attack_verb = list("slashes", "lacerates")
-	hitsound = list('sound/combat/hits/bladed/genslash (1).ogg', 'sound/combat/hits/bladed/genslash (2).ogg', 'sound/combat/hits/bladed/genslash (3).ogg')
+	hitsound = /datum/sound_effect/genslash
 	swingdelay = 5
 	penfactor = 5
 	misscost = 5

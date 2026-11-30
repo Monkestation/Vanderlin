@@ -15,7 +15,7 @@
 	damage_deflection = 10
 	CanAtmosPass = ATMOS_PASS_DENSITY
 	break_sound = 'sound/combat/hits/onwood/destroywalldoor.ogg'
-	attacked_sound = list('sound/combat/hits/onwood/woodimpact (1).ogg', 'sound/combat/hits/onwood/woodimpact (2).ogg')
+	attacked_sound = /datum/sound_effect/woodimpact
 	lock = /datum/lock/key
 	can_add_lock = TRUE
 	clawable = FALSE
@@ -254,7 +254,7 @@
 				user.visible_message(span_warning("[user] bashes into [src]!"))
 				take_damage(200, BRUTE, BCLASS_BLUNT, TRUE)
 			else
-				playsound(src, 'sound/combat/hits/onwood/woodimpact (1).ogg', 100)
+				playsound(src, /datum/sound_effect/woodimpact, 100)
 				force_open(AM)
 				user.visible_message(span_warning("[user] smashes through [src]!"))
 			return
@@ -263,7 +263,7 @@
 				user.visible_message(span_warning("The deadite bashes into [src]!"))
 				take_damage(50, BRUTE, BCLASS_BLUNT, TRUE)
 			else
-				playsound(src, 'sound/combat/hits/onwood/woodimpact (1).ogg', 90)
+				playsound(src, /datum/sound_effect/woodimpact, 90)
 				force_open(AM)
 				user.visible_message(span_warning("The deadite smashes through [src]!"))
 			return

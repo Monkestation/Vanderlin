@@ -51,7 +51,7 @@
 			var/turf/target_turf = get_turf(target)
 			new /obj/effect/temp_visual/paw_swipe(target_turf)
 			to_chat(target, span_userdanger("You're hit by a powerful swipe!"))
-			playsound(target, 'sound/combat/hits/punch/punch (1).ogg', 100, TRUE)
+			playsound(target, /datum/sound_effect/punch, 100, TRUE)
 	else
 		owner.visible_message(span_alert("[owner] roars in frustration as you distance yourself from its swipe."))
 	return

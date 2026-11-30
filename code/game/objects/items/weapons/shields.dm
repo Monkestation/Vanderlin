@@ -22,8 +22,8 @@
 	associated_skill = /datum/attribute/skill/combat/shields
 	destroy_sound = 'sound/foley/shielddestroy.ogg'
 	var/coverage = 90
-	parrysound = "parrywood"
-	attacked_sound = "parrywood"
+	parrysound = /datum/sound_effect/parrywood
+	attacked_sound = /datum/sound_effect/parrywood
 	max_integrity = INTEGRITY_SHIELD
 	anvilrepair = /datum/attribute/skill/craft/armor_repair
 	smeltresult = /obj/item/fertilizer/ash

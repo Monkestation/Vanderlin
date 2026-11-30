@@ -24,7 +24,7 @@
 	icon = 'icons/effects/ice_wall.dmi'
 	icon_state = "ice_cube"
 	max_integrity = 120
-	break_sound = 'sound/combat/fracture/fracturedry (1).ogg'
+	break_sound = /datum/sound_effect/fracturedry
 
 /obj/structure/forcefield_weak/ice/Initialize(mapload, mob/summoner)
 	. = ..()

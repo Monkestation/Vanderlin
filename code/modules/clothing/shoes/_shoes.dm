@@ -59,7 +59,6 @@
 		user.visible_message("<span class='suicide'>[user] is bashing [user.p_their()] own head in with [src]! Ain't that a kick in the head?</span>")
 		for(var/i = 0, i < 3, i++)
 			sleep(3)
-			playsound(user, 'sound/blank.ogg', 50, TRUE)
 		return(BRUTELOSS)
 
 /obj/item/clothing/shoes/equipped(mob/living/carbon/user, slot)

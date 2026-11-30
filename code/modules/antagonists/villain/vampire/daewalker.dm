@@ -278,7 +278,7 @@
 
 /obj/item/clothing/shoes/boots/leather/daewalker/Initialize()
 	. = ..()
-	AddComponent(/datum/component/squeak, custom_sounds = list(SFX_WATCH_BOOT_STEP))
+	AddComponent(/datum/component/squeak, custom_sounds = /datum/sound_effect/watch_boot_step)
 
 /obj/item/clothing/pants/trou/beltpants/daewalker
 	color = CLOTHING_ROYAL_BLACK

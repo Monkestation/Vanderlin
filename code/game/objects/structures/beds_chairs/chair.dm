@@ -124,7 +124,7 @@
 	force = 15
 	throwforce = 10
 	throw_range = 3
-	hitsound = 'sound/blank.ogg'
+	hitsound = null
 	hit_reaction_chance = 50
 	obj_flags = CAN_BE_HIT
 	max_integrity = 100

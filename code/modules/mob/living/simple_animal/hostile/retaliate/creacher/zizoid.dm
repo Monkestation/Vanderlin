@@ -21,7 +21,7 @@
 					/obj/item/organ)
 
 	base_intents = list(/datum/intent/unarmed/claw)
-	attack_sound = list('sound/combat/wooshes/blunt/wooshhuge (1).ogg','sound/combat/wooshes/blunt/wooshhuge (2).ogg','sound/combat/wooshes/blunt/wooshhuge (3).ogg')
+	attack_sound = /datum/sound_effect/bluntwooshhuge
 	melee_damage_lower = 40
 	melee_damage_upper = 60
 	base_constitution = 15

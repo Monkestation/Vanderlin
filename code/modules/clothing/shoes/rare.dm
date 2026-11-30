@@ -6,7 +6,7 @@
 	sleevetype = null
 	resistance_flags = FIRE_PROOF // All of these are plated
 	prevent_crits = list(BCLASS_LASHING, BCLASS_BITE, BCLASS_TWIST, BCLASS_CUT, BCLASS_CHOP, BCLASS_BLUNT, BCLASS_STAB)
-	pickup_sound = "rustle"
+	pickup_sound = /datum/sound_effect/rummaging
 	equip_sound = 'sound/foley/equip/equip_armor_plate.ogg'
 	drop_sound = 'sound/foley/dropsound/armor_drop.ogg'
 	break_sound = 'sound/foley/breaksound.ogg'

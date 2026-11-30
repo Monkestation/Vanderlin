@@ -22,7 +22,7 @@
 	emote_see = list("blows")
 	attack_verb_continuous = "grips"
 	attack_verb_simple = "grip"
-	attack_sound = 'sound/blank.ogg'
+	attack_sound = null
 	speak_emote = list("wails")
 	deathmessage = "wails, disintegrating into a pile of ectoplasm!"
 	minbodytemp = 0

@@ -374,7 +374,7 @@
 	canparry = TRUE
 	item_damage_type = "blunt"
 	miss_text = "thrusts their head at nothing!"
-	miss_sound = PUNCHWOOSH
+	miss_sound = /datum/sound_effect/punchwoosh
 
 /datum/intent/simple/hind_kick
 	name = "kick"
@@ -390,7 +390,7 @@
 	canparry = TRUE
 	item_damage_type = "blunt"
 	miss_text = "thrusts their legs at nothing!"
-	miss_sound = PUNCHWOOSH
+	miss_sound = /datum/sound_effect/punchwoosh
 
 /datum/intent/simple/claw
 	name = "claw"
@@ -514,7 +514,7 @@
 	canparry = TRUE
 	item_damage_type = "stab"
 	miss_text = "bites the air!"
-	miss_sound = PUNCHWOOSH
+	miss_sound = /datum/sound_effect/punchwoosh
 
 /datum/intent/simple/stab
 	name = "stab"
@@ -572,7 +572,7 @@
 	candodge = TRUE
 	canparry = TRUE
 	miss_text = "slashes the air!"
-	miss_sound = BLADEWOOSH_LARGE
+	miss_sound = /datum/sound_effect/bladewooshlarge
 	item_damage_type = "slash"
 
 /datum/intent/simple/werebite
@@ -588,5 +588,5 @@
 	candodge = TRUE
 	canparry = TRUE
 	miss_text = "bites the air!"
-	miss_sound = PUNCHWOOSH
+	miss_sound = /datum/sound_effect/punchwoosh
 	item_damage_type = "stab"

@@ -78,7 +78,7 @@
 
 /obj/item/clothing/head/jester/Initialize()
 	. = ..()
-	AddComponent(/datum/component/squeak, custom_sounds = list(SFX_JINGLE_BELLS), step_delay_override = 2, falloff_exponent = 20) //die off quickly
+	AddComponent(/datum/component/squeak, custom_sounds = /datum/sound_effect/jingle_bells, step_delay_override = 2, falloff_exponent = 20) //die off quickly
 
 /obj/item/clothing/head/cookhat/chef // only unique thing is the name
 	name = "chef's hat"

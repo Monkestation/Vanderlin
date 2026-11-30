@@ -1,5 +1,5 @@
 /datum/component/squeak
-	var/static/list/default_squeak_sounds = list('sound/blank.ogg'=1)
+	var/static/list/default_squeak_sounds = list(null=1)
 	var/list/override_squeak_sounds
 
 	var/squeak_chance = 100

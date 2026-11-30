@@ -333,7 +333,7 @@
 	name = "decorative wooden arch"
 	desc = "A wooden decorative arch intended to complement a table or worktop while preventing intrusion."
 	icon_state = "wooden_barrier"
-	attacked_sound = list("sound/combat/hits/onwood/woodimpact (1).ogg", "sound/combat/hits/onwood/woodimpact (2).ogg")
+	attacked_sound = /datum/sound_effect/woodimpact
 
 /obj/structure/plank
 	name = "plank"
@@ -392,7 +392,7 @@
 	max_integrity = 100
 	integrity_failure = 0.5
 	dir = SOUTH
-	break_sound = "glassbreak"
+	break_sound = /datum/sound_effect/glassbreak
 	destroy_sound = 'sound/combat/hits/onwood/destroyfurniture.ogg'
 	attacked_sound = 'sound/combat/hits/onglass/glasshit.ogg'
 	var/datum/looping_sound/clockloop/soundloop
@@ -416,7 +416,7 @@
 	icon_state = "b[initial(icon_state)]"
 	if(soundloop)
 		soundloop.stop()
-	attacked_sound = list('sound/combat/hits/onwood/woodimpact (1).ogg','sound/combat/hits/onwood/woodimpact (2).ogg')
+	attacked_sound = /datum/sound_effect/woodimpact
 
 /obj/structure/fluff/clock/atom_fix()
 	. = ..()
@@ -485,7 +485,7 @@
 	max_integrity = 100
 	integrity_failure = 0.5
 	var/datum/looping_sound/clockloop/soundloop
-	break_sound = "glassbreak"
+	break_sound = /datum/sound_effect/glassbreak
 	destroy_sound = 'sound/combat/hits/onwood/destroyfurniture.ogg'
 	attacked_sound = 'sound/combat/hits/onglass/glasshit.ogg'
 	SET_BASE_PIXEL(0, 32)
@@ -528,7 +528,7 @@
 	icon_state = "b[initial(icon_state)]"
 	if(soundloop)
 		soundloop.stop()
-	attacked_sound = list('sound/combat/hits/onwood/woodimpact (1).ogg','sound/combat/hits/onwood/woodimpact (2).ogg')
+	attacked_sound = /datum/sound_effect/woodimpact
 
 /obj/structure/fluff/wallclock/atom_fix()
 	. = ..()
@@ -573,7 +573,7 @@
 	blade_dulling = DULLING_BASHCHOP
 	max_integrity = 500
 	destroy_sound = 'sound/combat/hits/onwood/destroyfurniture.ogg'
-	attacked_sound = list('sound/combat/hits/onwood/woodimpact (1).ogg','sound/combat/hits/onwood/woodimpact (2).ogg')
+	attacked_sound = /datum/sound_effect/woodimpact
 
 /obj/structure/fluff/signage/examine(mob/user)
 	. = ..()
@@ -1261,7 +1261,7 @@
 	icon_state = "psycross"
 	icon = 'icons/roguetown/misc/tallstructure.dmi'
 	break_sound = 'sound/combat/hits/onwood/destroyfurniture.ogg'
-	attacked_sound = list('sound/combat/hits/onwood/woodimpact (1).ogg','sound/combat/hits/onwood/woodimpact (2).ogg')
+	attacked_sound = /datum/sound_effect/woodimpact
 	density = TRUE
 	anchored = TRUE
 	blade_dulling = DULLING_BASHCHOP

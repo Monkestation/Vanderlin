@@ -137,7 +137,7 @@
 	nodamage = FALSE
 	armor_penetration = 0
 	flag = "magic"
-	hitsound = 'sound/blank.ogg'
+	hitsound = null
 
 /obj/projectile/magic/flying
 	name = "bolt of flying"

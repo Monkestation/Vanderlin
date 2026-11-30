@@ -298,7 +298,7 @@
 /obj/item/reagent_containers/glass/cup/glassware/throw_impact(atom/hit_atom, datum/thrownthing/throwingdatum)
 	. = ..()
 	var/turf/location = get_turf(src)
-	playsound(location, "glassbreak", 100, TRUE)
+	playsound(location, /datum/sound_effect/glassbreak, 100, TRUE)
 	new /obj/effect/decal/cleanable/debris/glass (location)
 	var/obj/item/natural/glass/shard/bottleshard = new(location)
 	bottleshard.pixel_x = bottleshard.base_pixel_x + rand(-6,6)
