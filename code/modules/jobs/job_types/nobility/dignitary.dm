@@ -6,14 +6,13 @@
 	department_flag = NOBLEMEN
 	job_flags = (JOB_ANNOUNCE_ARRIVAL | JOB_SHOW_IN_CREDITS | JOB_EQUIP_RANK | JOB_NEW_PLAYER_JOINABLE)
 	factions = list(FACTION_TOWN, SUB_FACTION_KEEP)
-	total_positions = 2
-	spawn_positions = 2
+	total_positions = 1
+	spawn_positions = 1
 	knows_the_town = TRUE
 	known_by_the_town = TRUE
 	jobs_i_always_know = KNOW_COURT_LIST
 	jobs_always_know_me = KNOW_COURT_AGENT_LIST
 	allowed_races = RACES_PLAYER_NONDISCRIMINATED
-	outfit = /datum/outfit/dignitary
 	advclass_cat_rolls = list(CTAG_DIGNITARY = 20)
 	apprentice_name = JOB_SERVANT
 	noble_income = 10
@@ -33,7 +32,6 @@
 		/datum/attribute/skill/combat/axesmaces = 30,
 		/datum/attribute/skill/combat/shields = 20,
 		/datum/attribute/skill/misc/medicine = 20,
-		/datum/attribute/skill/misc/riding = 20,
 		/datum/attribute/skill/misc/climbing = 10,
 		/datum/attribute/skill/misc/swimming = 10,
 		/datum/attribute/skill/educated/reading = 40,
@@ -56,9 +54,7 @@
 	spells = list(/datum/action/cooldown/spell/undirected/call_bird/priest)
 
 	traits = list(
-		TRAIT_MEDIUMARMOR,
-		TRAIT_NOBLE_BLOOD,
-		TRAIT_NOBLE_POWER
+		TRAIT_MEDIUMARMOR
 	)
 
 /datum/job/dignitary/royal_chaplain/after_spawn(mob/living/carbon/human/spawned, client/player_client)
@@ -79,6 +75,7 @@
 	backl = /obj/item/storage/backpack/satchel
 	belt = /obj/item/storage/belt/leather
 	beltl = /obj/item/weapon/mace/gada
+	beltr = /obj/item/storage/keyring/dignitary
 	shoes = /obj/item/clothing/shoes/boots/darkboots
 	backpack_contents = list(
 		/obj/item/storage/belt/pouch = 1,
@@ -146,3 +143,108 @@
 			head = /obj/item/clothing/head/roguehood/colored/random
 			neck = /obj/item/clothing/neck/psycross/silver
 			cloak = /obj/item/clothing/shirt/robe/colored/plain
+
+/datum/attribute_holder/sheet/job/fencing_instructor
+	raw_attribute_list = list(
+		STAT_ENDURANCE = 1,
+		STAT_INTELLIGENCE = 1,
+		STAT_PERCEPTION = 2,
+		STAT_SPEED = 2,
+		/datum/attribute/skill/combat/swords = 40,
+		/datum/attribute/skill/misc/medicine = 20,
+		/datum/attribute/skill/misc/climbing = 20,
+		/datum/attribute/skill/misc/swimming = 20,
+		/datum/attribute/skill/educated/reading = 10,
+		/datum/attribute/skill/misc/athletics = 30,
+		/datum/attribute/skill/misc/sewing = 10,
+		/datum/attribute/skill/craft/tanning = 10,
+		/datum/attribute/skill/craft/weaponsmithing = 10,
+		/datum/attribute/skill/combat/unarmed = 30,
+		/datum/attribute/skill/combat/wrestling = 20,
+	)
+
+/datum/job/advclass/dignitary/fencing_instructor
+	title = "Fencing Instructor"
+	tutorial = "During a visit to the city, your impeccable and exotic swordsmanship caught the attention of the keep's masters. \
+	Now you are an instructor to the heirs, as well as their personal guard. Keep the royal brats alive, and do your part to shape them into respectable lords."
+	outfit = /datum/outfit/dignitary/fencing_instructor
+	category_tags = list(CTAG_DIGNITARY)
+	attribute_sheet = /datum/attribute_holder/sheet/job/fencing_instructor
+
+	traits = list(
+		TRAIT_DODGEEXPERT,
+		TRAIT_EXPERT_PARRY,
+		TRAIT_FLIP_JUMP
+	)
+
+/datum/outfit/dignitary/fencing_instructor
+	name = "Fencing Instructor (Dignitary)"
+	head = /obj/item/clothing/head/fancyhat
+	shirt = /obj/item/clothing/armor/gambeson/arming/fencer
+	pants = /obj/item/clothing/pants/trou/leather/splint
+	armor = /obj/item/clothing/armor/leather/jerkin
+	wrists = /obj/item/clothing/wrists/bracers/leather
+	gloves = /obj/item/clothing/gloves/leather/black
+	backl = /obj/item/storage/backpack/satchel
+	belt = /obj/item/storage/belt/leather
+	beltl = /obj/item/weapon/sword/sabre/dec
+	beltr = /obj/item/weapon/sword/sabre
+	shoes = /obj/item/clothing/shoes/boots/darkboots
+	scabbards = list(/obj/item/weapon/scabbard/sword/noble, /obj/item/weapon/scabbard/sword/noble)
+	backpack_contents = list(
+		/obj/item/storage/belt/pouch = 1,
+		/obj/item/reagent_containers/glass/bottle/redwine = 1,
+		/obj/item/weapon/knife/dagger/steel/jile = 1,
+		/obj/item/storage/keyring/dignitary = 1,
+	)
+
+/datum/attribute_holder/sheet/job/chocolatier
+	raw_attribute_list = list(
+		STAT_ENDURANCE = 2,
+		STAT_INTELLIGENCE = 1,
+		STAT_PERCEPTION = 1,
+		/datum/attribute/skill/combat/knives = 30,
+		/datum/attribute/skill/misc/climbing = 10,
+		/datum/attribute/skill/misc/swimming = 10,
+		/datum/attribute/skill/educated/reading = 20,
+		/datum/attribute/skill/misc/athletics = 10,
+		/datum/attribute/skill/labor/farming = 20,
+		/datum/attribute/skill/craft/crafting = 20,
+		/datum/attribute/skill/craft/cooking = 40,
+		/datum/attribute/skill/combat/unarmed = 10,
+		/datum/attribute/skill/combat/wrestling = 10,
+	)
+
+/datum/job/advclass/dignitary/chocolatier
+	title = "Chocolatier"
+	tutorial = "You have made a career of preparing the most powerful reagent of all: Chocolate. \
+	Your liege hosts you within their manor to share your mastery over this blessed material. Let the servantry prepare food- you are here to create chocolatey art."
+	outfit = /datum/outfit/dignitary/chocolatier
+	category_tags = list(CTAG_DIGNITARY)
+	attribute_sheet = /datum/attribute_holder/sheet/job/chocolatier
+
+	traits = list(
+		TRAIT_INGREDIENT_INSIGHT
+	)
+
+/datum/outfit/dignitary/chocolatier
+	name = "Chocolatier (Dignitary)"
+	head = /obj/item/clothing/head/helmet/skullcap/grenzelhoft
+	shirt = /obj/item/clothing/shirt/grenzelhoft
+	pants = /obj/item/clothing/pants/grenzelpants
+	backl = /obj/item/storage/backpack/satchel
+	backr = /obj/item/storage/backpack/backpack/artibackpack
+	belt = /obj/item/storage/belt/leather
+	beltl = /obj/item/key/servant //So they can get into the kitchen to actually prepare dishes.
+	beltr = /obj/item/storage/keyring/dignitary
+	shoes = /obj/item/clothing/shoes/grenzel
+	backpack_contents = list(
+		/obj/item/storage/belt/pouch = 1,
+		/obj/item/reagent_containers/food/snacks/chocolate = 12,
+		/obj/item/reagent_containers/powder/flour = 12,
+		/obj/item/reagent_containers/food/snacks/sugar = 4,
+		/obj/item/reagent_containers/food/snacks/butter = 2,
+		/obj/item/kitchen/rollingpin = 1,
+		/obj/item/weapon/knife/cleaver = 1,
+		/obj/item/recipe_book/cooking = 1,
+	)
