@@ -4,6 +4,8 @@
 	icon = 'icons/obj/redstone.dmi'
 	anchored = TRUE
 	density = FALSE
+	layer = LOW_OBJ_LAYER
+	max_integrity = 50
 
 	var/power = 0
 	var/max_power = 15
