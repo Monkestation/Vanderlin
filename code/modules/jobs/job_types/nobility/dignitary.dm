@@ -90,11 +90,6 @@
 		if(/datum/patron/divine/astrata)
 			head = /obj/item/clothing/head/roguehood/astrata
 			neck = /obj/item/clothing/neck/psycross/silver/divine/astrata
-			var/static/list/selectablecloak = list(
-				"Astratan Robe" = /obj/item/clothing/shirt/robe/astrata,
-				"Cadwyn Astratan Cloak" = /obj/item/clothing/cloak/cadwyn/astrata,
-			)
-			equipped_human.select_equippable(player_client, selectablecloak, message = "Choose your cloak", title = "ROYAL CHAPLAIN")
 		if(/datum/patron/divine/eora)
 			mask = /obj/item/clothing/face/operavisage
 			neck = /obj/item/clothing/neck/psycross/silver/divine/eora
@@ -106,11 +101,6 @@
 		if(/datum/patron/divine/necra)
 			head = /obj/item/clothing/head/padded/deathshroud
 			neck = /obj/item/clothing/neck/psycross/silver/divine/necra
-			var/static/list/selectablecloak = list(
-				"Necran Robe" = /obj/item/clothing/shirt/robe/necra,
-				"Cadwyn Necran Cloak" = /obj/item/clothing/cloak/cadwyn/necra,
-			)
-			equipped_human.select_equippable(player_client, selectablecloak, message = "Choose your cloak", title = "ROYAL CHAPLAIN")
 		if(/datum/patron/divine/pestra)
 			head = /obj/item/clothing/head/padded/pestra
 			neck = /obj/item/clothing/neck/psycross/silver/divine/pestra
@@ -126,11 +116,6 @@
 		if(/datum/patron/divine/ravox)
 			head = /obj/item/clothing/head/helmet/leather/headscarf
 			neck = /obj/item/clothing/neck/psycross/silver/divine/ravox
-			var/static/list/selectablecloak = list(
-				"Ravoxian Tabard" = /obj/item/clothing/cloak/stabard/templar/ravox,
-				"Cadwyn Ravoxian Cloak" = /obj/item/clothing/cloak/cadwyn/ravox,
-			)
-			equipped_human.select_equippable(player_client, selectablecloak, message = "Choose your cloak", title = "ROYAL CHAPLAIN")
 		if(/datum/patron/divine/xylix)
 			head = /obj/item/clothing/head/roguehood/colored/random
 			neck = /obj/item/clothing/neck/psycross/silver/divine/xylix
@@ -143,6 +128,28 @@
 			head = /obj/item/clothing/head/roguehood/colored/random
 			neck = /obj/item/clothing/neck/psycross/silver
 			cloak = /obj/item/clothing/shirt/robe/colored/plain
+
+/datum/job/dignitary/royal_chaplain/on_roundstart(mob/living/carbon/human/spawned, client/player_client)
+	. = ..()
+	switch(spawned.patron?.type)
+		if(/datum/patron/divine/astrata)
+			var/static/list/selectablecloak = list(
+				"Astratan Robe" = /obj/item/clothing/shirt/robe/astrata,
+				"Cadwyn Astratan Cloak" = /obj/item/clothing/cloak/cadwyn/astrata,
+			)
+			spawned.select_equippable(player_client, selectablecloak, message = "Choose your cloak", title = "ROYAL CHAPLAIN")
+		if(/datum/patron/divine/necra)
+			var/static/list/selectablecloak = list(
+				"Necran Robe" = /obj/item/clothing/shirt/robe/necra,
+				"Cadwyn Necran Cloak" = /obj/item/clothing/cloak/cadwyn/necra,
+			)
+			spawned.select_equippable(player_client, selectablecloak, message = "Choose your cloak", title = "ROYAL CHAPLAIN")
+		if(/datum/patron/divine/ravox)
+			var/static/list/selectablecloak = list(
+				"Ravoxian Tabard" = /obj/item/clothing/cloak/stabard/templar/ravox,
+				"Cadwyn Ravoxian Cloak" = /obj/item/clothing/cloak/cadwyn/ravox,
+			)
+			spawned.select_equippable(player_client, selectablecloak, message = "Choose your cloak", title = "ROYAL CHAPLAIN")
 
 /datum/attribute_holder/sheet/job/fencing_instructor
 	raw_attribute_list = list(
