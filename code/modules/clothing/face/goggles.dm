@@ -50,6 +50,7 @@
 	. = ..()
 	if(loc == user && HAS_TRAIT(user, TRAIT_ENGINEERING_GOGGLES))
 		redstone_scan(user)
+		playsound(src, 'sound/items/night_vision_on.ogg', 30)
 
 
 /obj/item/clothing/face/goggles/proc/redstone_scan(mob/viewer, flick_time = 10 SECONDS, distance = 8)
