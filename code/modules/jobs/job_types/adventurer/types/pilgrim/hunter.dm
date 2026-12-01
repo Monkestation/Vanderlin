@@ -1,6 +1,3 @@
-/datum/job/pilgrim/hunter/after_spawn(mob/living/carbon/human/spawned, client/player_client)
-	. = ..()
-
 /datum/attribute_holder/sheet/job/pilgrim/hunter/crossbowandhatch
 	raw_attribute_list = list(
 		STAT_ENDURANCE = 1,
