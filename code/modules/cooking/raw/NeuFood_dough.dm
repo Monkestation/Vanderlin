@@ -1561,7 +1561,7 @@
 	item_weight = 180 GRAMS
 	culture_description = list("Grenzelhoft" = "Shameless cultural appropriation in the form of a bun. \
 			Any true resident of the Black Empire knows sausages go best with mashed tatoes",
-			"Rockhill" = "Close yet quite far from a propper, tasty pie.")
+			"Rockhill" = "Close yet quite far from a proper, tasty pie.")
 
 
 /obj/item/reagent_containers/food/snacks/grenzelbun_cocaumole
