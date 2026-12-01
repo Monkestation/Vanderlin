@@ -9560,18 +9560,6 @@
 	},
 /turf/open/floor/ruinedwood/spiral,
 /area/indoors/wilderness/forestguard)
-"GG" = (
-/obj/effect/landmark/start/forestenforcer,
-/turf/open/floor/hexstone,
-/area/indoors/wilderness/forestguard)
-"GH" = (
-/obj/effect/landmark/start/forestpreacher,
-/turf/open/floor/hexstone,
-/area/indoors/wilderness/forestguard)
-"GI" = (
-/obj/effect/landmark/start/forestsupport,
-/turf/open/floor/hexstone,
-/area/indoors/wilderness/forestguard)
 "GJ" = (
 /obj/structure/door/stone{
 	name = "Armoury"
@@ -20034,7 +20022,7 @@ qT
 qT
 qT
 AR
-GG
+AM
 AM
 Gt
 Ce
@@ -20236,7 +20224,7 @@ Gd
 Gd
 lD
 AR
-GH
+AM
 AM
 Gs
 EU
@@ -20438,7 +20426,7 @@ Gd
 Gd
 Gd
 AR
-GI
+AM
 AM
 AM
 Bd
