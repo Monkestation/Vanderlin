@@ -1,7 +1,7 @@
 /datum/objective_quest_driver/town_objective
 	abstract_type = /datum/objective_quest_driver/town_objective
 	cooldown_time = 5 MINUTES
-	spawn_amount = 4
+	spawn_amount = 2  // The number of decree copies spawned. BEWARE, the decree can glitch out if its already completed and someone picks it up later, softlocking the entire objective!
 
 	/// Current stage index into stage_list
 	var/current_stage = 1
