@@ -213,6 +213,7 @@ GLOBAL_LIST_EMPTY(redstone_objs)
 	desc = "Be careful. Stepping on this could either mean a bomb exploding or a door closing on you."
 	icon = 'icons/roguetown/misc/structure.dmi'
 	icon_state = "pressureplate"
+	layer = MID_TURF_LAYER
 	max_integrity = 45
 	density = FALSE
 	anchored = TRUE
