@@ -86,6 +86,17 @@
 	supports_directions = TRUE
 	craftdiff = 1
 
+/datum/blueprint_recipe/engineering/bars
+	name = "shutter bars"
+	desc = "A mechanical shutter made of many bars."
+	result_type = /obj/structure/bars/passage/shutter
+	required_materials = list(
+		/obj/item/gear/metal = 1,
+		/obj/item/ingot/iron = 1
+	)
+	supports_directions = TRUE
+	craftdiff = 1
+
 /datum/blueprint_recipe/engineering/distiller
 	name = "copper distiller"
 	desc = "A copper distillation apparatus."
