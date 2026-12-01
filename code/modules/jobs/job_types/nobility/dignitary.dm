@@ -94,7 +94,7 @@
 				"Astratan Robe" = /obj/item/clothing/shirt/robe/astrata,
 				"Cadwyn Astratan Cloak" = /obj/item/clothing/cloak/cadwyn/astrata,
 			)
-			equipped_human.select_equippable(player_client, selectablecloak, message = "Choose your cloak of choice", title = "COURT_CHAPLAIN")
+			equipped_human.select_equippable(player_client, selectablecloak, message = "Choose your cloak", title = "ROYAL CHAPLAIN")
 		if(/datum/patron/divine/eora)
 			mask = /obj/item/clothing/face/operavisage
 			neck = /obj/item/clothing/neck/psycross/silver/divine/eora
@@ -110,7 +110,7 @@
 				"Necran Robe" = /obj/item/clothing/shirt/robe/necra,
 				"Cadwyn Necran Cloak" = /obj/item/clothing/cloak/cadwyn/necra,
 			)
-			equipped_human.select_equippable(player_client, selectablecloak, message = "Choose your cloak of choice", title = "COURT_CHAPLAIN")
+			equipped_human.select_equippable(player_client, selectablecloak, message = "Choose your cloak", title = "ROYAL CHAPLAIN")
 		if(/datum/patron/divine/pestra)
 			head = /obj/item/clothing/head/padded/pestra
 			neck = /obj/item/clothing/neck/psycross/silver/divine/pestra
@@ -130,7 +130,7 @@
 				"Ravoxian Tabard" = /obj/item/clothing/cloak/stabard/templar/ravox,
 				"Cadwyn Ravoxian Cloak" = /obj/item/clothing/cloak/cadwyn/ravox,
 			)
-			equipped_human.select_equippable(player_client, selectablecloak, message = "Choose your cloak of choice", title = "COURT_CHAPLAIN")
+			equipped_human.select_equippable(player_client, selectablecloak, message = "Choose your cloak", title = "ROYAL CHAPLAIN")
 		if(/datum/patron/divine/xylix)
 			head = /obj/item/clothing/head/roguehood/colored/random
 			neck = /obj/item/clothing/neck/psycross/silver/divine/xylix
