@@ -1,6 +1,6 @@
 /obj/structure/fake_machine/mail_dispenser
-	name = "mail node"
-	desc = "A wondrous machine that directly connects other postal networks to the city. One-way only, unfortunately."
+	name = "mail dispenser"
+	desc = "A wondrous machine that connects other postal networks to the city. Most outside mail arrives through it. The machine accepts signed mail slips in exchange for a reward."
 	icon = 'icons/roguetown/misc/machines.dmi'
 	icon_state = "mail"
 	density = FALSE
