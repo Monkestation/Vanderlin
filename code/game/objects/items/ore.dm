@@ -49,7 +49,7 @@
 /obj/item/ore/silver/Initialize(mapload)
 	. = ..()
 	icon_state = "oresilv[rand(1,3)]"
-	enchant(/datum/enchantment/silver)
+	enchant(/datum/enchantment/on_hit/silver)
 
 /obj/item/ore/iron
 	name = "raw iron"
@@ -128,7 +128,7 @@
 /obj/item/ore/bloodstone/Initialize(mapload)
 	. = ..()
 	icon_state = "orecorrupt[rand(1,3)]"
-	enchant(/datum/enchantment/bloodcurse)
+	enchant(/datum/enchantment/on_hit/bloodcurse)
 
 /obj/item/ore/coal/charcoal
 	name = "charcoal"
@@ -309,16 +309,20 @@
 
 /obj/item/ingot/silver/Initialize(mapload)
 	. = ..()
-	enchant(/datum/enchantment/silver)
+	enchant(/datum/enchantment/on_hit/silver)
 
-/obj/item/ingot/silver/truesilver
+/obj/item/ingot/truesilver
 	name = "truesilver bar"
 	desc = "A bar of glistening truesilver. Blessed material of The Moon Prince and the ultimate bane of nite creachers."
 	icon_state = "ingotlunar"
-	smeltresult = /obj/item/ingot/silver/truesilver
+	smeltresult = /obj/item/ingot/truesilver
 	melting_material = /datum/material/truesilver
 	sellprice = 60
 	item_weight = 6.65 KILOGRAMS
+
+/obj/item/ingot/truesilver/Initialize(mapload)
+	. = ..()
+	enchant(/datum/enchantment/on_hit/truesilver)
 
 /obj/item/ingot/steel
 	name = "steel bar"
@@ -368,7 +372,7 @@
 
 /obj/item/ingot/bloodsteel/Initialize(mapload)
 	. = ..()
-	enchant(/datum/enchantment/bloodcurse)
+	enchant(/datum/enchantment/on_hit/bloodcurse)
 
 /obj/item/ingot/steel_slag
 	name = "steel slag"
