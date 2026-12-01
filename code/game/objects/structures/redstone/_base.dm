@@ -21,6 +21,7 @@
 	update_power_color()
 	update_appearance(UPDATE_ICON)
 	mark_network_dirty()
+	ADD_TRAIT(src, TRAIT_REDSTONE, "redstone")
 
 /obj/structure/redstone/Destroy()
 	// neighbor turfs have to be captured BEFORE calling the parent,
