@@ -64,7 +64,7 @@
 	var/holder = spawned.patron?.devotion_holder
 	if(holder)
 		var/datum/devotion/devotion = new holder()
-		devotion.make_priest()
+		devotion.make_cleric()
 		devotion.grant_to(spawned)
 
 /datum/outfit/dignitary/royal_chaplain
@@ -178,6 +178,11 @@
 	outfit = /datum/outfit/dignitary/fencing_instructor
 	category_tags = list(CTAG_DIGNITARY)
 	attribute_sheet = /datum/attribute_holder/sheet/job/fencing_instructor
+	trainable_skills = list(
+		/datum/attribute/skill/combat/swords = 0.3,
+	)
+	apprentice_name = "Fencer"
+	max_apprentices = 2
 
 	traits = list(
 		TRAIT_DODGEEXPERT,
