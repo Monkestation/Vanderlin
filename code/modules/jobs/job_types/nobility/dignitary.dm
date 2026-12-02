@@ -12,7 +12,7 @@
 	known_by_the_town = TRUE
 	jobs_i_always_know = KNOW_COURT_LIST
 	jobs_always_know_me = KNOW_COURT_AGENT_LIST
-	allowed_races = RACES_PLAYER_NONDISCRIMINATED
+	allowed_races = RACES_PLAYER_ALL
 	advclass_cat_rolls = list(CTAG_DIGNITARY = 20)
 	apprentice_name = JOB_SERVANT
 	noble_income = 10
@@ -50,6 +50,7 @@
 	outfit = /datum/outfit/dignitary/royal_chaplain
 	category_tags = list(CTAG_DIGNITARY)
 	allowed_patrons = ALL_ACOLYTE_PATRONS
+	allowed_races = RACES_PLAYER_NONHERETICAL
 	attribute_sheet = /datum/attribute_holder/sheet/job/royal_chaplain
 	spells = list(/datum/action/cooldown/spell/undirected/call_bird/priest)
 
