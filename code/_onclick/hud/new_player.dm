@@ -69,14 +69,15 @@
 /datum/hud/new_player/proc/everybody_shakes(datum/source)
 	SIGNAL_HANDLER
 
+	/*
 	for(var/atom/movable/screen/element in static_inventory)
 		animate(element, transform = element.transform.Translate(x = -2 - rand(2, 4), y = 2 + rand(1, 3)), time = 6, easing = ELASTIC_EASING, flags = ANIMATION_PARALLEL)
 		animate(transform = element.transform.Translate(x = -1 - rand(2, 4), y = 2 + rand(1, 3)), time = 3, easing = ELASTIC_EASING)
 		animate(transform = matrix(), time = 3, easing = ELASTIC_EASING)
-
+	*/
 	shake_camera(mymob, 4, 2)
 
-	playsound(mymob, 'sound/lead_pipe_hit.ogg', 50, TRUE)
+	mymob.playsound_local(, 'sound/lead_pipe_hit.ogg', 50, TRUE)
 
 //copypaste begin
 
@@ -177,11 +178,14 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/lobby)
 	maptext_y = 230
 	click_sound = 'sound/lobby/glass_chink.ogg'
 	var/refresh_timer
+	var/readied_scroll_offset = 0
+	var/next_readied_scroll_time = 0
 
 /atom/movable/screen/lobby/right_chassis/right_chassis_screen/Initialize(mapload, datum/hud/hud_owner)
 	. = ..()
 	RegisterSignal(SSdcs, COMSIG_GLOB_PLAYER_READY_TOGGLE, PROC_REF(update_ready_players))
 	RegisterSignal(SSticker, COMSIG_TICKER_ROUND_STARTING, PROC_REF(show_actors_list))
+	next_readied_scroll_time = world.time + 3 SECONDS
 	update_display()
 	refresh_timer = addtimer(CALLBACK(src, PROC_REF(update_display)), 1 SECONDS, TIMER_LOOP | TIMER_STOPPABLE)
 
@@ -238,27 +242,39 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/lobby)
 
 		readied_names += "[html_encode(player_name)] - [html_encode(readied_job)]"
 
-	var/countdown = SSticker.current_state == GAME_STATE_SETTING_UP ? "Opening the curtains..." : DisplayTimeText(SSticker.GetTimeLeft())
-	var/readied_list = "No puppetmasters."
-	if(length(readied_names))
-		if(length(readied_names) > 12)
-			var/split_index = CEILING(length(readied_names) / 2, 1)
-			var/list/left_column = list()
-			var/list/right_column = list()
-			for(var/index in 1 to length(readied_names))
-				if(index <= split_index)
-					left_column += readied_names[index]
-				else
-					right_column += readied_names[index]
+		for(var/i in 1 to 10)
+			readied_names += "tester[i] - tester_job[i]"
 
-			var/left_column_text = left_column.Join("<br>")
-			var/right_column_text = right_column.Join("<br>")
-			readied_list = "<div style='display: inline-block; vertical-align: top; width: 210px;'>[left_column_text]</div><div style='display: inline-block; vertical-align: top; width: 210px;'>[right_column_text]</div>"
+	var/countdown = SSticker.current_state == GAME_STATE_SETTING_UP ? "Opening the curtains..." : DisplayTimeText(SSticker.GetTimeLeft())
+	var/visible_rows = 10
+	if(length(readied_names) > visible_rows)
+		var/max_scroll_offset = length(readied_names) - visible_rows
+		if(readied_scroll_offset > max_scroll_offset)
+			readied_scroll_offset = 0
+		if(world.time >= next_readied_scroll_time)
+			readied_scroll_offset++
+			if(readied_scroll_offset > max_scroll_offset)
+				readied_scroll_offset = 0
+			next_readied_scroll_time = world.time + 3 SECONDS
+	else
+		readied_scroll_offset = 0
+		next_readied_scroll_time = world.time + 3 SECONDS
+	var/visible_entry_count = length(readied_names) ? min(length(readied_names), visible_rows) : 1
+	maptext_y = 230 - ((visible_entry_count - 1) * 14)
+	var/list/visible_entries = list()
+	for(var/row in 1 to visible_entry_count)
+		var/entry_text
+		if(length(readied_names))
+			var/entry_index = readied_scroll_offset + row
+			entry_text = readied_names[entry_index]
 		else
-			readied_list = readied_names.Join("<br>")
+			entry_text = "No puppetmasters."
+		visible_entries += "<span style='display: inline-block; width: 440px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;'>[entry_text]</span>"
+	var/readied_list = visible_entries.Join("<br>")
 	maptext = MAPTEXT("<span style='font-size: 8pt; color: #b8b4b4; text-shadow: 1px 1px 1px #000000;'><b>Puppetmasters in the theatre:</b> [GLOB.clients.len]<br><b>Scenario:</b> [html_encode(SSmapping.config.map_name)]<br><b>Theatre opens in:</b> [countdown]<br><br><b>Readied puppetmasters ([length(readied_names)]):</b><br>[readied_list]</span>")
 
 /atom/movable/screen/lobby/right_chassis/right_chassis_screen/proc/render_actors_list()
+	maptext_y = 230
 	var/list/actor_entries = list()
 	for(var/actor_id in GLOB.actors_list)
 		actor_entries += GLOB.actors_list[actor_id]
@@ -373,11 +389,11 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/lobby)
 
 /atom/movable/screen/lobby/button/skull/proc/collapse_menu()
 	SEND_SIGNAL(hud, COMSIG_HUD_LOBBY_COLLAPSED)
-	playsound(hud.mymob, 'sound/lobby/metal_chain.ogg', 50, TRUE)
+	hud.mymob.playsound_local(, 'sound/lobby/metal_chain.ogg', 50, TRUE)
 
 /atom/movable/screen/lobby/button/skull/proc/expand_menu()
 	SEND_SIGNAL(hud, COMSIG_HUD_LOBBY_EXPANDED)
-	playsound(hud.mymob, 'sound/lobby/metal_chain.ogg', 50, TRUE)
+	hud.mymob.playsound_local(, 'sound/lobby/metal_chain.ogg', 50, TRUE)
 
 /atom/movable/screen/lobby/button/skull/Click(location, control, params)
 	. = ..()
