@@ -326,16 +326,16 @@
 		to_chat(user, span_notice("No... It doesn't make any sense! I don't have enough INSIGHT."))
 		return
 
-	if(r.special_requiment)
-		var/needed_thing = locate(r.special_requiment) in get_turf(src)
+	if(r.special_requirement)
+		var/needed_thing = locate(r.special_requirement) in get_turf(src)
 		if(!needed_thing)
-			if(ispath(r.special_requiment, /mob/living/carbon/human))
+			if(ispath(r.special_requirement, /mob/living/carbon/human))
 				to_chat(user, span_notice("The ritual lacks a person on top of the sigil!"))
 			if(ispath(needed_thing, /obj/item))
 				to_chat(user, span_notice("The ritual lacks an item on top of the sigil!"))
 			return
 
-	if(!r.invoke_requiments(user, get_turf(src)))
+	if(!r.invoke_requirements(user, get_turf(src)))
 		return
 
 	if(rune_in_use)

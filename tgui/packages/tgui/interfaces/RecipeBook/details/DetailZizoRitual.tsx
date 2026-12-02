@@ -13,9 +13,9 @@ export const DetailZizoRitual = ({
       </Box>
     )}
 
-    {r.descrequiment && (
+    {r.desc_requirement && (
       <Box className="RecipeBook__skill-bar">
-        ⚑ Special Requiment: <strong>{r.descrequiment}</strong>
+        ⚑ Special requirement: <strong>{r.desc_requirement}</strong>
       </Box>
     )}
 
@@ -47,7 +47,7 @@ export const DetailZizoRitual = ({
         Place all ingredients on the rune, then invoke it empty-handed.
       </Box>
       <Box className="RecipeBook__step-row">
-        Any special requiment for the ritual must be in the middle of the sigils during invocation.
+        Any special requirement for the ritual must be in the middle of the sigils during invocation.
       </Box>
     </Box>
 

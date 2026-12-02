@@ -146,7 +146,7 @@
 
 		<div>
 		<h2> How to perform a ritual </h2>
-		1. Look onto other pages to find an intriguing ritual. You will need the required items, alongside a special requiment is it's mentioned.<br>
+		1. Look onto other pages to find an intriguing ritual. You will need the required items, alongside a special requirement is it's mentioned.<br>
 		2. Put them on the sigil, if the ritual does not require a specific object or person, the ingredients shall transmute into an item.<br>
 		3. If it does need it, make sure it's in the middle of the circle before invoking it.<br>
 		<br>

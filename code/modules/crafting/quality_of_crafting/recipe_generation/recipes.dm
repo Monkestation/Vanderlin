@@ -877,7 +877,7 @@
 	data["category"] = is_cultist_ritual ? "Zizo's Chosen" : "Magick Forbidden"
 	data["description"] = description
 	data["is_cultist_ritual"] = is_cultist_ritual
-	data["descrequiment"] = descrequiment
+	data["desc_requirement"] = desc_requirement
 
 	// Ingredients — unordered item typepaths
 	var/list/ing_list = list()

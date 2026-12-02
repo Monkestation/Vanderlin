@@ -289,8 +289,8 @@ export interface Recipe {
   techniques?: FormTechniqueContribution[];
   //cult
   is_cultist_ritual?: boolean;
-  special_requiment?: string;
-  descrequiment?: string;
+  special_requirement?: string;
+  desc_requirement?: string;
   description?: string;
 }
 
