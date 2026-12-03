@@ -5479,7 +5479,7 @@
 /obj/item/clothing/cloak/raincloak/colored/mortus{
 	name = "cloak"
 	},
-/obj/item/clothing/head/sack,
+/obj/item/clothing/head/inqarticles/blackbag/civilian,
 /turf/open/floor/cobble,
 /area/indoors/town/keep/dungeoneer)
 "cCt" = (
@@ -22933,7 +22933,7 @@
 /obj/item/clothing/shoes/boots/leather,
 /obj/item/clothing/pants/tights/colored/black,
 /obj/item/clothing/shirt/undershirt/fancy,
-/obj/item/clothing/shoes/boots/furlinedboots,
+/obj/item/clothing/shoes/boots/furboots,
 /obj/item/clothing/cloak/raincloak/furcloak,
 /turf/open/floor/carpet/royalblack,
 /area/indoors/town/keep)
@@ -32358,7 +32358,7 @@
 /obj/item/clothing/shoes/boots/darkboots,
 /obj/item/clothing/pants/tights/colored/black,
 /obj/item/clothing/shirt/undershirt/fancy,
-/obj/item/clothing/shoes/boots/furlinedboots,
+/obj/item/clothing/shoes/boots/furboots,
 /obj/item/clothing/cloak/raincloak/furcloak,
 /turf/open/floor/carpet/royalblack,
 /area/indoors/town/keep)
@@ -36094,7 +36094,7 @@
 /area/indoors/town/smithy)
 "rsg" = (
 /obj/structure/rack,
-/obj/item/weapon/axe/copper,
+/obj/item/weapon/axe/hatchet/copper,
 /obj/item/grown/log/tree/small{
 	pixel_y = -9;
 	pixel_x = 4

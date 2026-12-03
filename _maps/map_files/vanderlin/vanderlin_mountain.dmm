@@ -3206,7 +3206,7 @@
 /obj/structure/table/wood/counter{
 	dir = 1
 	},
-/obj/item/weapon/axe/copper{
+/obj/item/weapon/axe/hatchet/copper{
 	pixel_y = 1;
 	pixel_x = 1
 	},
@@ -8100,10 +8100,10 @@
 /area/indoors/town/church/inquisition)
 "aNe" = (
 /obj/structure/rack,
-/obj/item/weapon/axe/copper{
+/obj/item/weapon/axe/hatchet/copper{
 	pixel_y = -9
 	},
-/obj/item/weapon/axe/copper{
+/obj/item/weapon/axe/hatchet/copper{
 	pixel_y = 1;
 	pixel_x = 1
 	},
@@ -9543,8 +9543,8 @@
 /area/indoors/mountains/anvil/upperkeep)
 "aTU" = (
 /obj/structure/rack,
-/obj/item/weapon/axe/copper,
-/obj/item/weapon/axe/copper{
+/obj/item/weapon/axe/hatchet/copper,
+/obj/item/weapon/axe/hatchet/copper{
 	pixel_y = -9
 	},
 /turf/open/floor/cobble,
@@ -9637,7 +9637,7 @@
 /area/indoors/mountains/anvil/keep)
 "aUn" = (
 /obj/structure/rack,
-/obj/item/weapon/axe/copper,
+/obj/item/weapon/axe/hatchet/copper,
 /turf/open/floor/cobble,
 /area/indoors/mountains/anvil/keep)
 "aUo" = (
@@ -12092,6 +12092,14 @@
 /obj/item/clothing/ring/gold/gemerald,
 /turf/open/floor/herringbone,
 /area/indoors/mountains/anvil/vault)
+"hqL" = (
+/obj/structure/fluff/traveltile/inquisition{
+	aportalgoesto = "inq_enter2";
+	aportalid = "inq_exit2";
+	name = "To the Vanderlin Grove"
+	},
+/turf/open/floor/cobblerock,
+/area/under/mountains/anvil/lower)
 "hqY" = (
 /obj/structure/chair/bench/church/r,
 /obj/effect/decal/cleanable/dirt/dust,
@@ -88859,9 +88867,9 @@ aYi
 aUj
 aIS
 aZR
-aZR
-aZR
-aZR
+ako
+ako
+aXi
 aZR
 adi
 aZR
@@ -89061,10 +89069,10 @@ aIS
 aIS
 aIS
 aZR
-adi
-adi
-adi
-adi
+ako
+ako
+aXi
+aZR
 adi
 aZR
 "}
@@ -89263,10 +89271,10 @@ aer
 aZR
 aZR
 aZR
-adi
-adi
-adi
-adi
+aZR
+ako
+aXi
+aZR
 adi
 aZR
 "}
@@ -89465,10 +89473,10 @@ aer
 aZR
 adi
 adi
-adi
-adi
-adi
-adi
+aZR
+hqL
+aZR
+aZR
 adi
 aZR
 "}
@@ -89667,9 +89675,9 @@ aZR
 aZR
 adi
 adi
-adi
-adi
-adi
+aZR
+aZR
+aZR
 adi
 adi
 aZR
