@@ -11,7 +11,7 @@
 		/datum/attribute/skill/combat/knives = 20,
 		/datum/attribute/skill/misc/swimming = 30,
 		/datum/attribute/skill/misc/climbing = 40,
-		/datum/attribute/skill/misc/reading = 30,
+		/datum/attribute/skill/educated/reading = 30,
 		/datum/attribute/skill/misc/medicine = 30,
 		/datum/attribute/skill/misc/sewing = 20,
 		/datum/attribute/skill/magic/arcane = 30,
