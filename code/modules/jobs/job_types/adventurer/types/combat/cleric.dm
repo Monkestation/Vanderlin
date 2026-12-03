@@ -82,7 +82,6 @@
 				ADD_TRAIT(spawned, TRAIT_GRAVEROBBER, TRAIT_GENERIC)
 			if(/datum/patron/divine/eora)
 				spawned.cmode_music = 'sound/music/cmode/church/CombatEora.ogg'
-				REMOVE_TRAIT(spawned, TRAIT_VIRGIN, JOB_TRAIT)
 				ADD_TRAIT(spawned, TRAIT_BEAUTIFUL, TRAIT_GENERIC)
 			if(/datum/patron/divine/ravox)
 				spawned.cmode_music = 'sound/music/cmode/church/CombatRavox.ogg'
