@@ -59,7 +59,7 @@
 	if(weapon_choice == "Steel Warhammer & Shield" || weapon_choice == "Steel Sword & Shield" || weapon_choice == "Longsword & Shield")
 		spawned.clamped_adjust_skill_level(/datum/attribute/skill/combat/shields, 33, 33)
 
-	var/armors = list("Rusted Set, Brigandine Set")
+	var/armors = list("Rusted Set", "Brigandine Set")
 	var/armor_choice = browser_input_list(spawned, "CHOOSE YOUR ARMOR.", "EQUIP YOURSELF.", armors)
 
 	switch(armor_choice)
