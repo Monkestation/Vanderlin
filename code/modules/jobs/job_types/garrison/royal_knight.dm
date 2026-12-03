@@ -256,3 +256,16 @@
 		var/obj/item/clothing/cloak/boiler/B = H.backr
 		SEND_SIGNAL(B, COMSIG_ATOM_STEAM_INCREASE, 1000)
 
+/datum/outfit/royalknight/steam/pre_equip(mob/living/carbon/human/H)
+	. = ..()
+	if(H.gender == FEMALE)
+		H.underwear = "Femleotard"
+		H.underwear_color = CLOTHING_SOOT_BLACK
+		H.update_body()
+
+/datum/outfit/royalknight/knight/pre_equip(mob/living/carbon/human/H, visuals_only)
+	. = ..()
+	if(H.gender == FEMALE)
+		H.underwear = "Femleotard"
+		H.underwear_color = CLOTHING_SOOT_BLACK
+		H.update_body()
