@@ -7,6 +7,7 @@
 	blade_dulling = DULLING_BASH
 	var/stored_mail
 	var/next_mail
+	var/muted = FALSE
 	SET_BASE_PIXEL(0, 32)
 
 /obj/structure/fake_machine/mail_dispenser/Initialize(mapload)
@@ -19,7 +20,8 @@
 	if(world.time < next_mail)
 		return
 	next_mail = world.time + rand(4 MINUTES, 7 MINUTES)
-	say("New mail has arrived!")
+	if(!muted)
+		say("New mail has arrived!")
 	stored_mail++
 
 /obj/structure/fake_machine/mail_dispenser/attack_hand(mob/user)
@@ -47,6 +49,15 @@
 			budget2change(rand(4, 8), user)
 			return
 	return ..()
+
+/obj/structure/fake_machine/mail_dispenser/AltClick(mob/user, list/modifiers)
+	. = ..()
+	if(!ishuman(user) || !user.client)
+		return
+	if(!Adjacent(user))
+		return
+	muted = !muted
+	user.balloon_alert(user, muted ? "muted" : "unmuted")
 
 /obj/structure/fake_machine/mail_dispenser/proc/pick_candidate()
 	var/list/candidates = list()
