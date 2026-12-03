@@ -35216,7 +35216,7 @@
 	pixel_x = -2
 	},
 /obj/machinery/anvil,
-/obj/structure/fluff/clutter/tablecloth/moon{
+/obj/item/tablecloth/moon{
 	layer = 2.8;
 	pixel_y = -11;
 	pixel_x = 1
