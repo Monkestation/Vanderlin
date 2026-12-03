@@ -1,0 +1,4 @@
+author: "ModDownloading"
+delete-after: True
+changes:
+  - bugfix: "Former Commander Nobles now properly have 10 Climbing instead of 0."
