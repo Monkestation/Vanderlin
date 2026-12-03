@@ -966,7 +966,7 @@
 		/obj/item/weapon/knife/scissors,
 		/obj/item/weapon/chisel/iron,
 		/obj/item/repair_kit/cloth,
-		/obj/item/clothing/face/cigarette/rollie,
+		/obj/item/clothing/face/cigarette/rollie/nicotine,
 		/obj/item/reagent_containers/food/snacks/hardtack,
 		/obj/item/weapon/knife/villager,
 		/obj/item/paper,
