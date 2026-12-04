@@ -27,7 +27,7 @@
 /datum/species/triton
 	name = "Triton"
 	id = SPEC_ID_TRITON
-	default_accent = ACCENT_TRITON
+	native_language = "Deepspeak"
 	changesource_flags = WABBAJACK
 
 	desc = "The Children of Abyssor, also known as Tritons or their colloquial name, \"Deep Folk,\" \
@@ -158,6 +158,7 @@
 
 /datum/species/triton/on_species_gain(mob/living/carbon/C, datum/species/old_species)
 	. = ..()
+	RegisterSignal(C, COMSIG_MOB_SAY, PROC_REF(handle_speech))
 	C.grant_language(/datum/language/common)
 	C.grant_language(/datum/language/deepspeak)
 
@@ -173,6 +174,7 @@
 
 /datum/species/triton/on_species_loss(mob/living/carbon/C)
 	. = ..()
+	UnregisterSignal(C, COMSIG_MOB_SAY)
 	C.remove_language(/datum/language/deepspeak)
 	var/datum/action/innate/bioluminescence/action = locate() in C.actions
 	if(action)

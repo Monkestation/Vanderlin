@@ -27,10 +27,6 @@
 /// Dust visually links to anything redstone,
 /// not just other dust. Same logic as water and shit.
 /obj/structure/redstone/dust/proc/refresh_connections()
-	if(istype(get_turf(src), /turf/closed)) //hides redstone in walls
-		plane = FLOOR_PLANE
-	else
-		plane = GAME_PLANE
 	for(var/direction in list(SOUTH, NORTH, WEST, EAST))
 		var/turf/T = get_step(src, direction)
 		var/has_link = FALSE

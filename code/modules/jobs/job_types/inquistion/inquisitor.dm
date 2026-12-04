@@ -65,9 +65,12 @@
 	spawned.hud_used?.bloodpool?.desc = "Grace: [spawned.bloodpool]/[spawned.maxbloodpool]"
 	spawned.maxbloodpool = 1000
 	spawned.AddComponent(/datum/component/bloodpool_regen, 0.5)
-	var/datum/language_holder/lh = spawned.get_language_holder()
-	if(lh)
-		lh.accent = ACCENT_GRENZ
+
+	var/datum/species/species = spawned.dna?.species
+	if(!species)
+		return
+	species.native_language = "Old Psydonic"
+	species.accent_language = species.get_accent(species.native_language)
 
 /datum/job/inquisitor/remove_job(mob/living/carbon/human/spawned)
 	. = ..()

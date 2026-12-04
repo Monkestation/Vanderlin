@@ -1,5 +1,0 @@
-author: "ta3754859-max"
-delete-after: True
-changes:
-  - rscadd: "Saving player made painting on canvases in persistent houses"
-  - rscadd: "Adds feathers, paint brushes and palettes and canvases to the persisten house whitelist"

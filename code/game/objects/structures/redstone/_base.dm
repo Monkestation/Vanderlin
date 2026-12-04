@@ -4,8 +4,6 @@
 	icon = 'icons/obj/redstone.dmi'
 	anchored = TRUE
 	density = FALSE
-	layer = LOW_OBJ_LAYER
-	max_integrity = 50
 
 	var/power = 0
 	var/max_power = 15
@@ -21,7 +19,6 @@
 	update_power_color()
 	update_appearance(UPDATE_ICON)
 	mark_network_dirty()
-	ADD_TRAIT(src, TRAIT_REDSTONE, "redstone")
 
 /obj/structure/redstone/Destroy()
 	// neighbor turfs have to be captured BEFORE calling the parent,

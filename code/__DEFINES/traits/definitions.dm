@@ -438,7 +438,6 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_LIGHT_STEP "Light Step" //Can't trigger /obj/structure/trap/'s
 #define TRAIT_THIEVESGUILD "Thieves' Guild Member"
 #define TRAIT_ENGINEERING_GOGGLES "Engineering Goggles"
-#define TRAIT_REDSTONE "Redstone visibility" //used for objects being visible with engineering googles
 #define TRAIT_SEEPRICES "Golden Blood" //See prices
 #define TRAIT_SEE_LEYLINES "Magical Visions"
 #define TRAIT_POISONBITE "Poison Bite"
