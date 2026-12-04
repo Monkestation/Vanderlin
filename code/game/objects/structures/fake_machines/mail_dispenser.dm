@@ -8,27 +8,34 @@
 	var/stored_mail
 	var/next_mail
 	var/muted = FALSE
+	var/mail_timer
 	SET_BASE_PIXEL(0, 32)
 
 /obj/structure/fake_machine/mail_dispenser/Initialize(mapload)
 	. = ..()
-	stored_mail = 0
-	next_mail = world.time + rand(4 MINUTES, 7 MINUTES)
-	START_PROCESSING(SSroguemachine, src)
+	stored_mail = rand(2, 4)
+	mail_timer = addtimer(CALLBACK(src, PROC_REF(mail_arrived)), rand(4 MINUTES, 7 MINUTES), TIMER_STOPPABLE)
 
-/obj/structure/fake_machine/mail_dispenser/process()
-	if(world.time < next_mail)
-		return
-	next_mail = world.time + rand(4 MINUTES, 7 MINUTES)
+/obj/structure/fake_machine/mail_dispenser/proc/mail_arrived()
 	if(!muted)
 		say("New mail has arrived!")
 	stored_mail++
+	mail_timer = addtimer(CALLBACK(src, PROC_REF(mail_arrived)), rand(4 MINUTES, 7 MINUTES), TIMER_STOPPABLE)
+
+/obj/structure/fake_machine/mail_dispenser/proc/add_round_start_mail()
+	if(QDELETED(src))
+		return
+	stored_mail += 3
+
+/obj/structure/fake_machine/mail_dispenser/examine(mob/user)
+	. = ..()
+	. += "There [stored_mail > 1 ? "are" : "is"]] [stored_mail] piece[stored_mail > 1 ? "s" : ""] of mail waiting to be collected. Next delivery is scheduled to be in [round(timeleft(mail_timer)/600)] minutes."
 
 /obj/structure/fake_machine/mail_dispenser/attack_hand(mob/user)
 	if(!ishuman(user))
 		return
 	if(!stored_mail)
-		to_chat(user, "There is no mail to be collected.")
+		to_chat(user, "There is no mail to be collected. Next delivery is scheduled to be in [round(timeleft(mail_timer)/600)] minutes.")
 	else
 		stored_mail--
 		spawn_mail(pick_candidate(), user)
