@@ -274,11 +274,12 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/lobby)
 	maptext = MAPTEXT("<span style='font-size: 8pt; color: #b8b4b4; text-shadow: 1px 1px 1px #000000;'><b>Puppetmasters in the theatre:</b> [GLOB.clients.len]<br><b>Scenario:</b> [html_encode(SSmapping.config.map_name)]<br><b>Theatre opens in:</b> [countdown]<br><br><b>Readied puppetmasters ([length(readied_names)]):</b><br>[readied_list]</span>")
 
 /atom/movable/screen/lobby/right_chassis/right_chassis_screen/proc/render_actors_list()
-	maptext_y = 230
 	var/list/actor_entries = list()
 	for(var/actor_id in GLOB.actors_list)
 		actor_entries += GLOB.actors_list[actor_id]
 
+	var/visible_entry_count = max(length(actor_entries), 1)
+	maptext_y = 230 - ((visible_entry_count - 1) * 14)
 	var/actors = length(actor_entries) ? actor_entries.Join() : "No actors."
 	var/round_duration = DisplayTimeText(world.time - SSticker.round_start_time)
 	maptext = MAPTEXT("<span style='font-size: 8pt; color: #b8b4b4; text-shadow: 1px 1px 1px #000000;'><b>Puppetmasters in the theatre:</b> [GLOB.clients.len]<br><b>Scenario:</b> [html_encode(SSmapping.config.map_name)]<br><b>Play duration:</b> [round_duration]<br><b>Actors([length(actor_entries)]):</b><br>[actors]</span>")
