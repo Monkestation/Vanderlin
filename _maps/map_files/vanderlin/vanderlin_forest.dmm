@@ -4628,11 +4628,6 @@
 	},
 /turf/open/floor/wood,
 /area/indoors/town/noble_manor)
-"rd" = (
-/obj/structure/chair/stool,
-/obj/effect/landmark/start/late/gallowband,
-/turf/open/floor/ruinedwood/spiral,
-/area/indoors/wilderness/forestguard)
 "re" = (
 /obj/structure/table/wood/fancy/purple,
 /obj/structure/fluff/globe{
@@ -7640,6 +7635,12 @@
 /obj/structure/handcart,
 /turf/open/floor/grass,
 /area/outdoors/wilderness/outpost/vanderlin)
+"AJ" = (
+/obj/structure/chair/stool,
+/obj/effect/landmark/start/late/gallowband,
+/obj/effect/landmark/start/late/forestguard,
+/turf/open/floor/ruinedwood/spiral,
+/area/indoors/wilderness/forestguard)
 "AK" = (
 /obj/structure/fluff/walldeco/vinez,
 /turf/closed/wall/mineral/stone/window,
@@ -61229,7 +61230,7 @@ pS
 pS
 pS
 JD
-rd
+AJ
 Bu
 AR
 Bu
@@ -61633,7 +61634,7 @@ pS
 pS
 pS
 JD
-rd
+AJ
 Bu
 AR
 Ir
