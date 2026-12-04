@@ -838,7 +838,7 @@ SUBSYSTEM_DEF(gamemode)
 			return TRUE
 
 	if(ttime >= GLOB.round_timer)
-		if(!SSvote.mode)
+		if(!SSvote.mode && !roundvoteend)
 			SSvote.initiate_vote("endround", "The Gods", TRUE)
 
 	if(SSmapping.retainer.head_rebel_decree)
