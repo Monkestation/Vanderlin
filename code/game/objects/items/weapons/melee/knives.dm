@@ -4,7 +4,7 @@
 /obj/item/weapon/knife
 	name = "knife"
 	icon = 'icons/roguetown/weapons/32/knives.dmi'
-	icon_state = "huntingknife"
+	icon_state = "combatknife"
 	force = DAMAGE_KNIFE
 	throwforce = DAMAGE_KNIFE
 	wdefense = MEDIOCRE_PARRY
@@ -55,8 +55,8 @@
 	desc = "Loyal companion to hunters and poachers. From humble bone to truest steel, disembowel your prey with glee."
 	icon_state = "huntingknife"
 	force = DAMAGE_DAGGER
-	melting_material = /datum/material/steel
-	max_integrity = INTEGRITY_KNIFE * INTEGRITY_MOD_STEEL
+	melting_material = /datum/material/iron
+	max_integrity = INTEGRITY_KNIFE * INTEGRITY_MOD_IRON
 	melt_amount = 75
 	sellprice = 6
 	item_weight = 150 GRAMS
@@ -241,11 +241,9 @@
 	name = "iron kukri"
 	icon_state = "kukri_iron"
 	desc = "A hefty knife that originated in the south-eastern reaches of Faience. Its design makes it great for chopping through vegetation and other obstacles."
-	force = DAMAGE_DAGGER
-	possible_item_intents = list(DAGGER_CUT, DAGGER_CHOP, DAGGER_THRUST)
 	melting_material = /datum/material/iron
 	item_weight = 250 GRAMS
-	max_integrity = INTEGRITY_DAGGER * INTEGRITY_MOD_STEEL
+	max_integrity = INTEGRITY_DAGGER * INTEGRITY_MOD_IRON
 
 /obj/item/weapon/knife/dagger/njora
 	name = "iron seme"
@@ -320,11 +318,12 @@
 	name = "steel kukri"
 	icon_state = "kukri_steel"
 	desc = "A hefty knife that originated in the south-eastern reaches of Faience. Its design makes it great for chopping through vegetation and other obstacles."
+	melting_material = /datum/material/steel
+	possible_item_intents = list(DAGGER_CUT, DAGGER_CHOP, DAGGER_THRUST)
 	force = DAMAGE_DAGGER + 1
 	wdefense = AVERAGE_PARRY
-	melt_amount = 75
-	item_weight = 270 GRAMS
 	max_integrity = INTEGRITY_DAGGER * INTEGRITY_MOD_STEEL
+	item_weight = 270 GRAMS
 
 /obj/item/weapon/knife/dagger/steel/pestrasickle
 	name = "plaguebringer sickle"
@@ -390,12 +389,12 @@
 	examine_highlight_type = /datum/examine_highlight/heresy_alarming/matthios
 
 /obj/item/weapon/knife/dagger/steel/inhumen/zizo
-	name = "darksteel dagger"
-	desc = "A vile dagger made of darksteel."
+	name = "avantyne dagger"
+	desc = "A vile dagger made of avantyne."
 	icon_state = "zizodagger"
 	melting_material = /datum/material/avantyne
-	max_integrity = INTEGRITY_DAGGER * INTEGRITY_MOD_DARKSTEEL
-	examine_highlight_type = /datum/examine_highlight/heresy_alarming/darksteel
+	max_integrity = INTEGRITY_DAGGER * INTEGRITY_MOD_AVANTYNE
+	examine_highlight_type = /datum/examine_highlight/heresy_alarming/avantyne
 
 //................ Silver Dagger ............... //
 /obj/item/weapon/knife/dagger/silver
@@ -411,17 +410,23 @@
 
 /obj/item/weapon/knife/dagger/silver/Initialize(mapload)
 	. = ..()
-	enchant(/datum/enchantment/silver)
+	enchant(/datum/enchantment/on_hit/silver)
 
-/obj/item/weapon/knife/dagger/silver/truesilver
+/obj/item/weapon/knife/dagger/truesilver
 	name = "truesilver dagger"
 	desc = "A dagger made of truesilver, the thin death of nite creachers."
 	icon_state = "lunar_dagger"
+	max_blade_int = 160
 	sellprice = 80
 	melting_material = /datum/material/truesilver
 	max_integrity = INTEGRITY_DAGGER * INTEGRITY_MOD_TRUESILVER
+	item_weight = 210 GRAMS
 
-/obj/item/weapon/knife/dagger/silver/truesilver/misericorde
+/obj/item/weapon/knife/dagger/truesilver/Initialize(mapload)
+	. = ..()
+	enchant(/datum/enchantment/on_hit/truesilver)
+
+/obj/item/weapon/knife/dagger/truesilver/misericorde
 	name = "truesilver misericorde"
 	desc = "An armor-piercing dagger of truesilver. Even the most well protected nite creacher will fear its sting."
 	icon_state = "lunar_misericorde"
@@ -464,7 +469,7 @@
 
 /obj/item/weapon/knife/dagger/bloodsteel/Initialize(mapload)
 	. = ..()
-	enchant(/datum/enchantment/bloodcurse)
+	enchant(/datum/enchantment/on_hit/bloodcurse)
 
 /obj/item/weapon/knife/dagger/bloodsteel/relic
 	name = "orphan's dream"
@@ -822,15 +827,20 @@
 
 /obj/item/weapon/knife/throwingknife/silver/Initialize(mapload)
 	. = ..()
-	enchant(/datum/enchantment/silver)
+	enchant(/datum/enchantment/on_hit/silver)
 
-/obj/item/weapon/knife/throwingknife/silver/truesilver
+/obj/item/weapon/knife/throwingknife/truesilver
 	name = "truesilver tossblade"
 	desc = "A tossblade forged from truesilver. An unconventional method of delivering silver to a heretic but no less effective."
 	icon_state = "throw_knife_truesil"
 	max_integrity = INTEGRITY_TOSSBLADE * INTEGRITY_MOD_TRUESILVER
 	melting_material = /datum/material/truesilver
 	sellprice = 80
+	item_weight = 80 GRAMS
+
+/obj/item/weapon/knife/throwingknife/truesilver/Initialize(mapload)
+	. = ..()
+	enchant(/datum/enchantment/on_hit/truesilver)
 
 /obj/item/weapon/knife/throwingknife/silver/psydon
 	name = "psydonian tossblade"

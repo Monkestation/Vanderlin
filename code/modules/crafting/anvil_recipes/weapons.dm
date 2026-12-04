@@ -36,7 +36,7 @@
 /datum/anvil_recipe/weapons/copper/caxe
 	name = "Copper Hatchet"
 	additional_items = list(/obj/item/ingot/copper = 1)
-	created_item = /obj/item/weapon/axe/copper
+	created_item = /obj/item/weapon/axe/hatchet/copper
 
 /datum/anvil_recipe/weapons/copper/cbludgeon
 	name = "Copper Bludgeon"
@@ -171,17 +171,25 @@
 	appro_skill = /datum/attribute/skill/craft/engineering
 	additional_items = list(/obj/item/natural/wood/plank = 1)
 	created_item = /obj/item/ammo_casing/caseless/arrow
-	output_amount = 5
+	output_amount = 20
 	category = "Ammo"
-	craftdiff = 0
+	craftdiff = 1
+
+/datum/anvil_recipe/weapons/iron/arrows/broadhead
+	name = "Broadhead Arrows"
+	created_item = /obj/item/ammo_casing/caseless/arrow/broadhead
 
 /datum/anvil_recipe/weapons/iron/bolts
 	name = "Crossbow Bolts"
 	appro_skill = /datum/attribute/skill/craft/engineering
 	additional_items = list(/obj/item/natural/wood/plank = 1)
 	created_item = /obj/item/ammo_casing/caseless/bolt
-	output_amount = 5
+	output_amount = 20
 	category = "Ammo"
+
+/datum/anvil_recipe/weapons/iron/bolts/broadhead
+	name = "Broadhead Crossbow Bolts"
+	created_item = /obj/item/ammo_casing/caseless/bolt/broadhead
 
 /datum/anvil_recipe/weapons/iron/javelin
 	name = "Iron Javelins"
@@ -199,6 +207,11 @@
 	name = "Iron Axe"
 	additional_items = list(/obj/item/grown/log/tree/stick = 1)
 	created_item = /obj/item/weapon/axe/iron
+
+/datum/anvil_recipe/weapons/iron/hatchet
+	name = "Iron Hatchet"
+	additional_items = list(/obj/item/grown/log/tree/stick = 1)
+	created_item = /obj/item/weapon/axe/hatchet
 
 /datum/anvil_recipe/weapons/iron/nsapo
 	name = "Iron Kasuyu"
@@ -292,6 +305,10 @@
 	created_item = /obj/item/weapon/knife/villager
 	output_amount = 3
 	craftdiff = 0
+
+/datum/anvil_recipe/weapons/iron/huntknife
+	name = "Hunting Knife"
+	created_item = /obj/item/weapon/knife/hunting
 
 /datum/anvil_recipe/weapons/iron/cleaver
 	name = "Cleaver"
@@ -730,10 +747,6 @@
 	additional_items = list(/obj/item/grown/log/tree/small = 1)
 	created_item = /obj/item/weapon/polearm/halberd/bardiche/glaive
 
-/datum/anvil_recipe/weapons/steel/huntknife
-	name = "Hunting Knife"
-	created_item = /obj/item/weapon/knife/hunting
-
 /datum/anvil_recipe/weapons/steel/kiteshield
 	name = "Kite Shield"
 	appro_skill = /datum/attribute/skill/craft/armorsmithing
@@ -977,62 +990,62 @@
 // --------------- Truesilver --------------------
 /datum/anvil_recipe/weapons/truesilver
 	abstract_type = /datum/anvil_recipe/weapons/truesilver
-	required_material = /obj/item/ingot/silver/truesilver
+	required_material = /obj/item/ingot/truesilver
 	craftdiff = 4
 
 /datum/anvil_recipe/weapons/truesilver/halberd
 	name = "Truesilver Halberd"
-	additional_items = list(/obj/item/ingot/silver/truesilver = 1, /obj/item/grown/log/tree/small = 1)
-	created_item = /obj/item/weapon/polearm/halberd/silver/truesilver
+	additional_items = list(/obj/item/ingot/truesilver = 1, /obj/item/grown/log/tree/small = 1)
+	created_item = /obj/item/weapon/polearm/halberd/truesilver
 
 /datum/anvil_recipe/weapons/truesilver/greataxe
 	name = "Truesilver Greataxe"
-	additional_items = list(/obj/item/ingot/silver/truesilver = 1, /obj/item/grown/log/tree/small = 1)
+	additional_items = list(/obj/item/ingot/truesilver = 1, /obj/item/grown/log/tree/small = 1)
 	created_item = /obj/item/weapon/greataxe/truesilver
 
 /datum/anvil_recipe/weapons/truesilver/grandmace
 	name = "Truesilver Grand Mace"
-	additional_items = list(/obj/item/ingot/silver/truesilver = 1, /obj/item/grown/log/tree/small = 1)
+	additional_items = list(/obj/item/ingot/truesilver = 1, /obj/item/grown/log/tree/small = 1)
 	created_item = /obj/item/weapon/mace/goden/steel/truesilver
 
 /datum/anvil_recipe/weapons/truesilver/dagger
 	name = "Truesilver Daggers"
-	created_item = /obj/item/weapon/knife/dagger/silver/truesilver
+	created_item = /obj/item/weapon/knife/dagger/truesilver
 	output_amount = 2
 	craftdiff = 3
 
 /datum/anvil_recipe/weapons/truesilver/misericorde
 	name = "Truesilver Misericorde"
-	created_item = /obj/item/weapon/knife/dagger/silver/truesilver/misericorde
+	created_item = /obj/item/weapon/knife/dagger/truesilver/misericorde
 	craftdiff = 3
 
 /datum/anvil_recipe/weapons/truesilver/barmace
 	name = "Truesilver Barmace"
-	additional_items = list(/obj/item/ingot/silver/truesilver = 2)
-	created_item = /obj/item/weapon/mace/silver/barmace/lunar
+	additional_items = list(/obj/item/ingot/truesilver = 2)
+	created_item = /obj/item/weapon/mace/truesilver_barmace
 
 /datum/anvil_recipe/weapons/truesilver/hammer
 	name = "Truesilver Warhammer"
-	additional_items = list(/obj/item/ingot/silver/truesilver = 1)
-	created_item = /obj/item/weapon/mace/warhammer/silver/truesilver
+	additional_items = list(/obj/item/ingot/truesilver = 1)
+	created_item = /obj/item/weapon/mace/warhammer/truesilver
 
 /datum/anvil_recipe/weapons/truesilver/sword
 	name = "Truesilver Sword"
-	created_item = /obj/item/weapon/sword/silver/truesilver
+	created_item = /obj/item/weapon/sword/truesilver
 
 /datum/anvil_recipe/weapons/truesilver/longsword
 	name = "Truesilver Longsword"
-	additional_items = list(/obj/item/ingot/silver/truesilver = 1)
-	created_item = /obj/item/weapon/sword/long/silver/truesilver
+	additional_items = list(/obj/item/ingot/truesilver = 1)
+	created_item = /obj/item/weapon/sword/long/truesilver
 
 /datum/anvil_recipe/weapons/truesilver/rapier
 	name = "Truesilver Rapier"
-	created_item = /obj/item/weapon/sword/rapier/silver/truesilver
+	created_item = /obj/item/weapon/sword/rapier/truesilver
 
 /datum/anvil_recipe/weapons/truesilver/whip
 	name = "Truesilver Whip"
 	additional_items = list(/obj/item/natural/hide/cured = 2)
-	created_item = /obj/item/weapon/whip/silver/truesilver
+	created_item = /obj/item/weapon/whip/truesilver
 
 // --------------- Psydonite --------------------
 /datum/anvil_recipe/weapons/psy/axe
