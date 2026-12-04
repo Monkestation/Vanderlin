@@ -15,7 +15,6 @@
 	/obj/item/ore/tin,\
 	/obj/item/ore/silver,\
 	/obj/item/ore/gold,\
-
 )
 
 #define DIET_TURF_KOBOLD list(\
