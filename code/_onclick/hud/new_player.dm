@@ -178,14 +178,11 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/lobby)
 	maptext_y = 230
 	click_sound = 'sound/lobby/glass_chink.ogg'
 	var/refresh_timer
-	var/readied_scroll_offset = 0
-	var/next_readied_scroll_time = 0
 
 /atom/movable/screen/lobby/right_chassis/right_chassis_screen/Initialize(mapload, datum/hud/hud_owner)
 	. = ..()
 	RegisterSignal(SSdcs, COMSIG_GLOB_PLAYER_READY_TOGGLE, PROC_REF(update_ready_players))
 	RegisterSignal(SSticker, COMSIG_TICKER_ROUND_STARTING, PROC_REF(show_actors_list))
-	next_readied_scroll_time = world.time + 3 SECONDS
 	update_display()
 	refresh_timer = addtimer(CALLBACK(src, PROC_REF(update_display)), 1 SECONDS, TIMER_LOOP | TIMER_STOPPABLE)
 
@@ -210,79 +207,78 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/lobby)
 	render_actors_list()
 
 /atom/movable/screen/lobby/right_chassis/right_chassis_screen/proc/render_ready_players()
-	var/list/readied_names = list()
-	for(var/mob/dead/new_player/player as anything in GLOB.new_player_list)
-		if(!player.client || !player.client.prefs || player.ready != PLAYER_READY_TO_PLAY)
-			continue
-
-		var/player_name = player.client.prefs.read_preference(/datum/preference/text/real_name)
-		if(!length(player_name))
-			player_name = player.client.key
-
-		var/readied_job = "No role"
-		for(var/job_title in player.client.prefs.job_preferences)
-			if(player.client.prefs.job_preferences[job_title] != JP_HIGH)
-				continue
-
-			var/datum/job/job
-			if(job_title in SSjob.name_occupations)
-				job = SSjob.name_occupations[job_title]
-			if(job)
-				var/list/selected_titles
-				var/list/alt_job_selections = player.client.prefs.alt_job_selections
-				if(alt_job_selections && (job_title in alt_job_selections))
-					selected_titles = alt_job_selections[job_title]
-				if(selected_titles && ("title" in selected_titles))
-					readied_job = selected_titles["title"]
-				else
-					readied_job = player.client.prefs.get_job_display_name(job)
-			else
-				readied_job = job_title
-			break
-
-		readied_names += "[html_encode(player_name)] - [html_encode(readied_job)]"
-
-		for(var/i in 1 to 10)
-			readied_names += "tester[i] - tester_job[i]"
-
-	var/countdown = SSticker.current_state == GAME_STATE_SETTING_UP ? "Opening the curtains..." : DisplayTimeText(SSticker.GetTimeLeft())
-	var/visible_rows = 10
-	if(length(readied_names) > visible_rows)
-		var/max_scroll_offset = length(readied_names) - visible_rows
-		if(readied_scroll_offset > max_scroll_offset)
-			readied_scroll_offset = 0
-		if(world.time >= next_readied_scroll_time)
-			readied_scroll_offset++
-			if(readied_scroll_offset > max_scroll_offset)
-				readied_scroll_offset = 0
-			next_readied_scroll_time = world.time + 3 SECONDS
-	else
-		readied_scroll_offset = 0
-		next_readied_scroll_time = world.time + 3 SECONDS
-	var/visible_entry_count = length(readied_names) ? min(length(readied_names), visible_rows) : 1
-	maptext_y = 230 - ((visible_entry_count - 1) * 14)
-	var/list/visible_entries = list()
-	for(var/row in 1 to visible_entry_count)
-		var/entry_text
-		if(length(readied_names))
-			var/entry_index = readied_scroll_offset + row
-			entry_text = readied_names[entry_index]
-		else
-			entry_text = "No puppetmasters."
-		visible_entries += "<span style='display: inline-block; width: 440px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;'>[entry_text]</span>"
-	var/readied_list = visible_entries.Join("<br>")
-	maptext = MAPTEXT("<span style='font-size: 8pt; color: #b8b4b4; text-shadow: 1px 1px 1px #000000;'><b>Puppetmasters in the theatre:</b> [GLOB.clients.len]<br><b>Scenario:</b> [html_encode(SSmapping.config.map_name)]<br><b>Theatre opens in:</b> [countdown]<br><br><b>Readied puppetmasters ([length(readied_names)]):</b><br>[readied_list]</span>")
+	if(isnull(SSticker.cached_readied_player_maptext))
+		SSticker.refresh_readied_player_cache()
+	maptext_y = SSticker.cached_readied_player_maptext_y
+	maptext = SSticker.cached_readied_player_maptext
+	var/atom/movable/screen/lobby/button/actors_page/page_button = locate(/atom/movable/screen/lobby/button/actors_page) in hud.static_inventory
+	if(page_button)
+		page_button.update_page_button_visibility()
 
 /atom/movable/screen/lobby/right_chassis/right_chassis_screen/proc/render_actors_list()
-	var/list/actor_entries = list()
-	for(var/actor_id in GLOB.actors_list)
-		actor_entries += GLOB.actors_list[actor_id]
-
-	var/visible_entry_count = max(length(actor_entries), 1)
-	maptext_y = 230 - ((visible_entry_count - 1) * 14)
-	var/actors = length(actor_entries) ? actor_entries.Join() : "No actors."
+	if(isnull(SSticker.cached_actor_list_markup))
+		SSticker.refresh_actor_list_cache()
+	maptext_y = SSticker.cached_actor_list_maptext_y
+	var/atom/movable/screen/lobby/button/actors_page/page_button = locate(/atom/movable/screen/lobby/button/actors_page) in hud.static_inventory
+	if(page_button)
+		page_button.update_page_button_visibility()
 	var/round_duration = DisplayTimeText(world.time - SSticker.round_start_time)
-	maptext = MAPTEXT("<span style='font-size: 8pt; color: #b8b4b4; text-shadow: 1px 1px 1px #000000;'><b>Puppetmasters in the theatre:</b> [GLOB.clients.len]<br><b>Scenario:</b> [html_encode(SSmapping.config.map_name)]<br><b>Play duration:</b> [round_duration]<br><b>Actors([length(actor_entries)]):</b><br>[actors]</span>")
+	maptext = MAPTEXT("<span style='font-size: 8pt; color: #b8b4b4; text-shadow: 1px 1px 1px #000000;'><b>Puppetmasters in the theatre:</b> [GLOB.clients.len]<br><b>Scenario:</b> [html_encode(SSmapping.config.map_name)]<br><b>Play duration:</b> [round_duration]<br><b>Actors([SSticker.cached_actor_list_count]):</b><br>[SSticker.cached_actor_list_markup]</span>")
+
+/atom/movable/screen/lobby/button/actors_page
+	name = "Next readied-player page"
+	icon = 'icons/hud/lobby/meter_arrow.dmi'
+	icon_state = "ticking"
+	base_icon_state = "ticking"
+	screen_loc = "WEST:230,TOP:-312"
+	click_sound = 'sound/lobby/glass_chink.ogg'
+	maptext_width = 72
+	maptext_height = 20
+	maptext_x = 32
+	maptext_y = 6
+	var/collapsed = FALSE
+
+/atom/movable/screen/lobby/button/actors_page/Initialize(mapload, datum/hud/hud_owner)
+	. = ..()
+	alpha = 0
+	set_button_status(FALSE)
+	RegisterSignal(hud, COMSIG_HUD_RIGHT_CHASSIS_TOGGLED, PROC_REF(toggle_right_chassis))
+
+/atom/movable/screen/lobby/button/actors_page/proc/update_page_button_visibility()
+	var/actors_list_active = SSticker.current_state >= GAME_STATE_PLAYING
+	var/page_count = actors_list_active ? SSticker.cached_actor_list_page_count : SSticker.cached_readied_player_page_count
+	var/current_page = actors_list_active ? SSticker.actor_list_page : SSticker.readied_player_page
+	var/show_button = page_count > 1
+	name = actors_list_active ? "Next actors page" : "Next readied-player page"
+	maptext = MAPTEXT("<span style='font-size: 6pt; color: #b8b4b4;'>Next ([current_page]/[page_count])</span>")
+	set_button_status(show_button)
+	alpha = show_button ? 255 : 0
+
+/atom/movable/screen/lobby/button/actors_page/proc/toggle_right_chassis(datum/source)
+	SIGNAL_HANDLER
+	if(collapsed)
+		animate(src, transform = matrix(), time = 0.5 SECONDS, easing = CUBIC_EASING|EASE_IN, flags = ANIMATION_PARALLEL)
+	else
+		animate(src, transform = transform.Translate(x = 450, y = 0), time = 0.4 SECONDS, easing = CUBIC_EASING|EASE_IN, flags = ANIMATION_PARALLEL)
+	collapsed = !collapsed
+
+/atom/movable/screen/lobby/button/actors_page/Click(location, control, params)
+	if(!usr.client || !enabled)
+		return
+	. = ..()
+	if(!.)
+		return
+	var/atom/movable/screen/lobby/right_chassis/right_chassis_screen/actors_screen = locate(/atom/movable/screen/lobby/right_chassis/right_chassis_screen) in hud.static_inventory
+	if(SSticker.current_state >= GAME_STATE_PLAYING)
+		if(!SSticker.advance_actor_list_page())
+			return
+		if(actors_screen)
+			actors_screen.render_actors_list()
+	else
+		if(!SSticker.advance_readied_player_page())
+			return
+		if(actors_screen)
+			actors_screen.render_ready_players()
 
 /atom/movable/screen/lobby/right_chassis/right_chassis_screen/toggle_right_chassis(datum/source) // dogshit
 	if(collapsed)
