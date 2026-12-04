@@ -218,6 +218,13 @@ GLOBAL_LIST_INIT(sfx_datums_by_paths, init_subtypes_w_path_keys(/datum/sound_eff
 		'sound/combat/hits/bladed/genslash (3).ogg',
 	)
 
+/datum/sound_effect/chainslash
+	file_paths = list(
+		'sound/combat/hits/armor/chain_slashed (1).ogg',
+		'sound/combat/hits/armor/chain_slashed (2).ogg',
+		'sound/combat/hits/armor/chain_slashed (3).ogg'
+	)
+
 /datum/sound_effect/bladewooshsmall
 	file_paths = list(
 		'sound/combat/wooshes/bladed/wooshsmall (1).ogg',
@@ -384,4 +391,11 @@ GLOBAL_LIST_INIT(sfx_datums_by_paths, init_subtypes_w_path_keys(/datum/sound_eff
 		'sound/items/reel/reel3.ogg',
 		'sound/items/reel/reel4.ogg',
 		'sound/items/reel/reel5.ogg',
+	)
+
+/datum/sound_effect/stone_wallhit
+	file_paths = list(
+		'sound/combat/hits/onstone/wallhit.ogg',
+		'sound/combat/hits/onstone/wallhit2.ogg',
+		'sound/combat/hits/onstone/wallhit3.ogg'
 	)
