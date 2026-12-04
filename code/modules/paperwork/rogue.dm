@@ -730,7 +730,7 @@
 
 /obj/item/mail_slip
 	name = "mail slip"
-	desc = "A slip of paper with a name on it."
+	desc = "A slip of paper with a name on it. It can be signed and sent back through the mail dispenser for a small reward."
 	icon_state = "slip_mail"
 	icon = 'icons/roguetown/items/misc.dmi'
 	w_class = WEIGHT_CLASS_TINY
