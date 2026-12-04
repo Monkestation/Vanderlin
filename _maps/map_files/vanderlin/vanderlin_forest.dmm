@@ -3806,6 +3806,16 @@
 /obj/structure/flora/ausbushes/brflowers,
 /turf/open/floor/grass,
 /area/outdoors/wilderness/plains)
+"oe" = (
+/obj/structure/rack/shelf/biggest,
+/obj/item/weapon/pitchfork/copper,
+/obj/item/weapon/hoe/copper,
+/obj/item/weapon/thresher,
+/obj/item/reagent_containers/glass/bucket/wooden,
+/obj/item/weapon/shovel,
+/obj/item/weapon/axe/hatchet/copper,
+/turf/open/floor/tile/kitchen,
+/area/indoors/wilderness)
 "of" = (
 /obj/structure/kneestingers,
 /turf/open/water/river{
@@ -6959,16 +6969,6 @@
 "yO" = (
 /obj/structure/bed/shit,
 /turf/open/floor/twig,
-/area/indoors/wilderness)
-"yP" = (
-/obj/structure/rack/shelf/biggest,
-/obj/item/weapon/pitchfork/copper,
-/obj/item/weapon/hoe/copper,
-/obj/item/weapon/axe/copper,
-/obj/item/weapon/thresher,
-/obj/item/reagent_containers/glass/bucket/wooden,
-/obj/item/weapon/shovel,
-/turf/open/floor/tile/kitchen,
 /area/indoors/wilderness)
 "yQ" = (
 /obj/structure/fluff/railing/border{
@@ -26702,7 +26702,7 @@ kY
 Ak
 FB
 zz
-yP
+oe
 yj
 yi
 kY
