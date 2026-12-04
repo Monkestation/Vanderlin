@@ -18,7 +18,7 @@
 #define REFLECTION_LAYER		52
 #define POTENCE_LAYER			51
 #define MUTATIONS_LAYER			50		//mutations. Tk headglows, cold resistance glow, etc
-#define CLOAK_BEHIND_LAYER		48
+#define CLOAK_BEHIND_LAYER		49
 #define HANDS_BEHIND_LAYER		48
 #define BELT_BEHIND_LAYER		47
 #define BACK_BEHIND_LAYER		46
