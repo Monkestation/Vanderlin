@@ -668,7 +668,6 @@
 
 	// screen shake for extra pizzazz
 
-	shake_camera(src, 1, 1)
 #undef TAKE_DAMAGE_PIXEL_DIFF
 #undef TAKE_DAMAGE_ANIMATION_TIME
 /mob/living/attacked_by(obj/item/I, mob/living/user)
