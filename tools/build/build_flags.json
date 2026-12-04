@@ -1,0 +1,125 @@
+{
+    "version": 1,
+    "categories": [
+        "Performance",
+        "Testing",
+        "Debugging"
+    ],
+    "flags": [
+        {
+            "id": "LOWMEMORYMODE",
+            "define": "LOWMEMORYMODE",
+            "label": "Low memory mode",
+            "category": "Performance",
+            "description": "Loads the low-memory map configuration."
+        },
+        {
+            "id": "ABSOLUTE_MINIMUM_MODE",
+            "define": "ABSOLUTE_MINIMUM_MODE",
+            "label": "Absolute minimum mode",
+            "category": "Performance",
+            "description": "Skips resource-intensive initialization for faster testing.",
+            "requires": [
+                "LOWMEMORYMODE"
+            ]
+        },
+        {
+            "id": "NO_DUNGEON",
+            "define": "NO_DUNGEON",
+            "label": "Disable dungeons",
+            "category": "Performance",
+            "description": "Excludes dungeons from the build."
+        },
+        {
+            "id": "TESTING",
+            "define": "TESTING",
+            "label": "Testing",
+            "category": "Testing",
+            "description": "Enables testing() debug messages and testing instrumentation."
+        },
+        {
+            "id": "UNIT_TESTS",
+            "define": "UNIT_TESTS",
+            "label": "Unit tests",
+            "category": "Testing",
+            "description": "Runs the unit tests and shuts down."
+        },
+        {
+            "id": "DATUMVAR_DEBUGGING_MODE",
+            "define": "DATUMVAR_DEBUGGING_MODE",
+            "label": "Datum variable debugging",
+            "category": "Debugging",
+            "description": "Tracks datum variable changes for debugging."
+        },
+        {
+            "id": "TIMER_DEBUG",
+            "define": "TIMER_DEBUG",
+            "label": "Timer debugging",
+            "category": "Debugging",
+            "description": "Enables detailed timer debugging."
+        },
+        {
+            "id": "REFERENCE_DOING_IT_LIVE",
+            "define": "REFERENCE_DOING_IT_LIVE",
+            "label": "Live reference tracking",
+            "category": "Debugging",
+            "description": "Logs hard-deleted references to harddels.log."
+        },
+        {
+            "id": "REFERENCE_TRACKING_STANDARD",
+            "define": "REFERENCE_TRACKING_STANDARD",
+            "label": "Standard reference tracking",
+            "category": "Debugging",
+            "description": "Thoroughly searches for hard-deleted references.",
+            "conflictsWith": [
+                "REFERENCE_DOING_IT_LIVE"
+            ]
+        },
+        {
+            "id": "DO_NOT_DEFER_ASSETS",
+            "define": "DO_NOT_DEFER_ASSETS",
+            "label": "Generate assets during initialization",
+            "category": "Performance",
+            "description": "Generates assets up front instead of deferring them."
+        },
+        {
+            "id": "USE_BYOND_TRACY",
+            "define": "USE_BYOND_TRACY",
+            "label": "BYOND Tracy profiler",
+            "category": "Debugging",
+            "description": "Loads the locally built BYOND Tracy profiler on startup."
+        }
+    ],
+    "presets": [
+        {
+            "id": "LOW_MEMORY",
+            "label": "Low memory",
+            "flags": [
+                "LOWMEMORYMODE"
+            ]
+        },
+        {
+            "id": "ABSOLUTE_MINIMUM",
+            "label": "Absolute minimum",
+            "flags": [
+                "LOWMEMORYMODE",
+                "ABSOLUTE_MINIMUM_MODE"
+            ]
+        },
+        {
+            "id": "TESTING",
+            "label": "Testing",
+            "flags": [
+                "TESTING",
+                "TIMER_DEBUG"
+            ]
+        },
+        {
+            "id": "UNIT_TESTS",
+            "label": "Unit tests",
+            "flags": [
+                "UNIT_TESTS"
+            ]
+        }
+    ]
+}
