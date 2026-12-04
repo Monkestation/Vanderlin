@@ -7,7 +7,9 @@
 
 /datum/hud/new_player
 	///Whether the menu is currently on the client's screen or not
-	var/menu_hud_status = TRUE
+	var/menu_hud_status = FALSE
+	var/menu_collapse_started
+	var/menu_enable_pending = FALSE
 	var/list/shown_station_trait_buttons
 
 /datum/hud/new_player/New(mob/owner)
@@ -22,6 +24,8 @@
 		if (!initial(lobbyscreen.always_available))
 			continue
 		lobbyscreen = new lobbyscreen(null, src)
+		lobbyscreen.alpha = 0
+		lobbyscreen.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 		static_inventory += lobbyscreen
 		if (!lobbyscreen.always_shown)
 			lobbyscreen.RegisterSignal(src, COMSIG_HUD_LOBBY_COLLAPSED, TYPE_PROC_REF(/atom/movable/screen/lobby, collapse_button))
@@ -31,6 +35,42 @@
 			RegisterSignal(lobbyscreen, COMSIG_ATOM_MOUSE_ENTERED, TYPE_PROC_REF(/datum/hud/new_player, skull_look_at_source))
 
 	. = ..()
+	menu_collapse_started = world.time
+	SEND_SIGNAL(src, COMSIG_HUD_LOBBY_COLLAPSED)
+	if(SSatoms.initialized == INITIALIZATION_INNEW_REGULAR)
+		enable_menus()
+
+/datum/hud/new_player/proc/enable_menus()
+	if(menu_hud_status)
+		return
+
+	var/remaining_delay = menu_collapse_started + (1.5 SECONDS) - world.time
+	if(remaining_delay > 0)
+		if(menu_enable_pending)
+			return
+		menu_enable_pending = TRUE
+		spawn(remaining_delay)
+			if(!QDELETED(src))
+				menu_enable_pending = FALSE
+				enable_menus()
+		return
+
+	menu_hud_status = TRUE
+	for(var/atom/movable/screen/lobby/lobbyscreen as anything in static_inventory)
+		lobbyscreen.alpha = initial(lobbyscreen.alpha)
+		lobbyscreen.mouse_opacity = initial(lobbyscreen.mouse_opacity)
+
+	SEND_SIGNAL(src, COMSIG_HUD_LOBBY_EXPANDED)
+	mymob.playsound_local(, 'sound/lobby/metal_chain.ogg', 50, TRUE)
+
+	var/atom/movable/screen/lobby/button/character_setup/setup_button = locate(/atom/movable/screen/lobby/button/character_setup) in static_inventory
+	if(setup_button)
+		flick("[setup_button.base_icon_state]_enabled", setup_button)
+		setup_button.set_button_status(TRUE)
+
+	var/atom/movable/screen/lobby/button/actors_page/page_button = locate(/atom/movable/screen/lobby/button/actors_page) in static_inventory
+	if(page_button)
+		page_button.update_page_button_visibility()
 
 /datum/hud/new_player/proc/skull_look_at_source(datum/source)
 	SIGNAL_HANDLER
@@ -248,7 +288,8 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/lobby)
 	var/actors_list_active = SSticker.current_state >= GAME_STATE_PLAYING
 	var/page_count = actors_list_active ? SSticker.cached_actor_list_page_count : SSticker.cached_readied_player_page_count
 	var/current_page = actors_list_active ? SSticker.actor_list_page : SSticker.readied_player_page
-	var/show_button = page_count > 1
+	var/datum/hud/new_player/our_hud = hud
+	var/show_button = our_hud.menu_hud_status && page_count > 1
 	name = actors_list_active ? "Next actors page" : "Next readied-player page"
 	maptext = MAPTEXT("<span style='font-size: 6pt; color: #b8b4b4;'>Next ([current_page]/[page_count])</span>")
 	set_button_status(show_button)
@@ -440,12 +481,9 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/lobby)
 /atom/movable/screen/lobby/button/character_setup/Initialize(mapload, datum/hud/hud_owner)
 	. = ..()
 
-	if(SSatoms.initialized == INITIALIZATION_INNEW_REGULAR)
-		flick("[base_icon_state]_enabled", src)
-		set_button_status(TRUE)
-	else
-		set_button_status(FALSE)
-		RegisterSignal(SSatoms, COMSIG_SUBSYSTEM_POST_INITIALIZE, PROC_REF(enable_character_setup))
+	set_button_status(FALSE)
+	if(SSatoms.initialized != INITIALIZATION_INNEW_REGULAR)
+		RegisterSignal(SSatoms, COMSIG_SUBSYSTEM_POST_INITIALIZE, PROC_REF(enable_menus))
 
 /atom/movable/screen/lobby/button/character_setup/Click(location, control, params)
 	. = ..()
@@ -454,10 +492,11 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/lobby)
 
 	hud.mymob.client?.setup_character()
 
-/atom/movable/screen/lobby/button/character_setup/proc/enable_character_setup(datum/source)
+/atom/movable/screen/lobby/button/character_setup/proc/enable_menus(datum/source)
 	SIGNAL_HANDLER
-	flick("[base_icon_state]_enabled", src)
-	set_button_status(TRUE)
+	UnregisterSignal(SSatoms, COMSIG_SUBSYSTEM_POST_INITIALIZE)
+	var/datum/hud/new_player/our_hud = hud
+	our_hud.enable_menus()
 
 ///Button that appears before the game has started
 /atom/movable/screen/lobby/button/ready
