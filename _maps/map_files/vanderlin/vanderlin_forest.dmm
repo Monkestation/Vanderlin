@@ -8281,8 +8281,6 @@
 "CQ" = (
 /obj/structure/flora/newtree/scorched,
 /area/outdoors/wilderness)
-"CR" = (
-/area/outdoors/wilderness)
 "CS" = (
 /obj/structure/flora/grass,
 /obj/effect/landmark/quest_spawner/hard,
@@ -87181,7 +87179,7 @@ kC
 kC
 kC
 ko
-CR
+lQ
 Dc
 Xt
 Dc
