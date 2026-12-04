@@ -97,6 +97,20 @@
 		spawned.maxbloodpool = initial(spawned.maxbloodpool)
 		qdel(spawned.GetComponent(/datum/component/bloodpool_regen))
 
+/datum/job/absolver/on_roundstart(mob/living/carbon/human/spawned, client/player_client)
+	. = ..()
+	// Armor/archetype selection
+	var/static/list/armors = list("Psydonic Cuirass", "Absolver Skin")
+	var/armor_choice = browser_input_list(spawned, "CHOOSE YOUR ARMOUR.", "TAKE UP PSYDON'S DUTY.", armors)
+
+	switch(armor_choice)
+		if("Psydonic Cuirass")
+			spawned.equip_to_slot_or_del(new /obj/item/clothing/armor/cuirass/psydon, ITEM_SLOT_ARMOR, TRUE)
+			spawned.equip_to_slot_or_del(new /obj/item/clothing/armor/gambeson/heavy/inq, ITEM_SLOT_SHIRT, TRUE)
+		if("Absolver Skin")
+			spawned.equip_to_slot_or_del(new /obj/item/clothing/armor/gambeson/heavy/inq, ITEM_SLOT_ARMOR, TRUE)
+			spawned.equip_to_slot_or_del(new /obj/item/clothing/armor/regenerating/skin/absolver, ITEM_SLOT_SHIRT, TRUE)
+
 /datum/outfit/absolver
 	name = JOB_ABSOLVER
 	wrists = /obj/item/clothing/wrists/bracers/psythorns
@@ -108,8 +122,6 @@
 	backr = /obj/item/storage/backpack/satchel/grenzel
 	belt = /obj/item/storage/belt/leather
 	pants = /obj/item/clothing/pants/trou/leather/advanced/colored/duelpants
-	armor = /obj/item/clothing/armor/cuirass/psydon
-	shirt = /obj/item/clothing/armor/gambeson/heavy/inq
 	shoes = /obj/item/clothing/shoes/psydonboots
 	mask = /obj/item/clothing/head/helmet/blacksteel/psythorns
 	head = /obj/item/clothing/head/helmet/heavy/absolver
