@@ -55,7 +55,7 @@
 	icon_state = "incut"
 	blade_class = BCLASS_CUT
 	attack_verb = list("cuts", "slashes")
-	hitsound = list('sound/combat/hits/bladed/smallslash (1).ogg', 'sound/combat/hits/bladed/smallslash (2).ogg', 'sound/combat/hits/bladed/smallslash (3).ogg')
+	hitsound = /datum/sound_effect/smallslash
 	animname = "cut"
 	penfactor = AP_AXE_CUT
 	misscost = 5

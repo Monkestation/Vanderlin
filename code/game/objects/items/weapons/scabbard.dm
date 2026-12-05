@@ -3,8 +3,8 @@
 	alternate_worn_layer = UNDER_CLOAK_LAYER
 
 	resistance_flags = FLAMMABLE
-	parrysound = "parrywood"
-	attacked_sound = "parrywood"
+	parrysound = /datum/sound_effect/parrywood
+	attacked_sound = /datum/sound_effect/parrywood
 	sharpness = IS_BLUNT
 	wdefense = BAD_PARRY
 	can_parry = TRUE

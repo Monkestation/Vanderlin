@@ -13,7 +13,7 @@
 	can_parry = TRUE
 	sellprice = 1
 	has_inspect_verb = TRUE
-	pickup_sound = "rustle" // Sound list define strings are in code/game/sound.dm
+	pickup_sound = /datum/sound_effect/rummaging
 	parrysound = list('sound/combat/parry/parrygen.ogg')
 	drop_sound = 'sound/foley/dropsound/mace_drop.ogg'
 	anvilrepair = /datum/attribute/skill/craft/weapon_repair

@@ -231,7 +231,7 @@
 	var/energy = 0
 	var/max_energy = 2
 	var/list/mutations = list()
-	break_sound = "plantcross"
+	break_sound = /datum/sound_effect/plantcross
 	destroy_sound = null
 	attacked_sound = 'sound/misc/woodhit.ogg'
 	var/current_state = "Light"

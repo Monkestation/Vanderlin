@@ -136,7 +136,7 @@ GLOBAL_LIST_EMPTY(redstone_objs)
 		L.changeNext_move(CLICK_CD_MELEE)
 		user.visible_message("<span class='warning'>[user] kicks the lever!</span>")
 		user.log_message("kicked the lever with redstone id \"[redstone_id]\"", LOG_GAME)
-		playsound(src, 'sound/combat/hits/onwood/woodimpact (1).ogg', 100)
+		playsound(src, /datum/sound_effect/woodimpact, 100)
 		if(prob(GET_MOB_ATTRIBUTE_VALUE(L, STAT_STRENGTH) * 4))
 			toggled = !toggled
 			icon_state = "leverfloor[toggled]"
@@ -289,7 +289,7 @@ GLOBAL_LIST_EMPTY(redstone_objs)
 		to_chat(user, span_warning("I have no idea how to use [src]!"))
 		return
 	if(user.used_intent.type == INTENT_HARM)
-		playsound(src, 'sound/combat/hits/punch/punch (1).ogg', 100, FALSE, -1)
+		playsound(src, /datum/sound_effect/punch, 100, FALSE, -1)
 		sleep(1)
 		switch(mode)
 			if(0)

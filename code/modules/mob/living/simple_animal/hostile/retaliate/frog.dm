@@ -23,7 +23,7 @@
 	density = FALSE
 	ventcrawler = VENTCRAWLER_ALWAYS
 	faction = list(FACTION_NEUTRAL)
-	attack_sound = 'sound/blank.ogg'
+	attack_sound = null
 	pass_flags = PASSTABLE | PASSGRILLE | PASSMOB
 	mob_size = MOB_SIZE_TINY
 	gold_core_spawnable = HOSTILE_SPAWN
@@ -32,7 +32,7 @@
 
 
 
-	var/stepped_sound = 'sound/blank.ogg'
+	var/stepped_sound = null
 
 /mob/living/simple_animal/hostile/retaliate/frog/Initialize()
 	. = ..()

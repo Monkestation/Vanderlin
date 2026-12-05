@@ -247,7 +247,7 @@
 /obj/item/clothing/head/helmet/leather/shaman_hood/AdjustClothes(mob/user)
 	if(loc == user)
 		if(adjustable == CAN_CADJUST)
-			playsound(src, 'sound/foley/equip/rummaging-03.ogg', 50, TRUE)
+			playsound(src, /datum/sound_effect/rummaging, 50, TRUE)
 			if(on)
 				toggle_helmet_light(user)
 			if(toggle_icon_state)

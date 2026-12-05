@@ -209,7 +209,7 @@
 
 /obj/item/clothing/head/helmet/heavy/xylixhelm/Initialize()
 	. = ..()
-	AddComponent(/datum/component/item_equipped_movement_rustle, SFX_JINGLE_BELLS, 2)
+	AddComponent(/datum/component/item_equipped_movement_rustle, /datum/sound_effect/jingle_bells, 2)
 
 /obj/item/clothing/head/helmet/heavy/astratahelm
 	name = "astrata helmet"

@@ -3,7 +3,7 @@
 	desc = "A pair of shaped lenses, worn with a bridge over the nose."
 	icon_state = "glasses"
 	w_class = WEIGHT_CLASS_SMALL
-	break_sound = "glassbreak"
+	break_sound = /datum/sound_effect/glassbreak
 	attacked_sound = 'sound/combat/hits/onglass/glasshit.ogg'
 	sellprice = 15
 	max_integrity = 20
@@ -25,7 +25,7 @@
 	name = "golden spectacles"
 	desc = "A pair of shaped lenses, worn with a bridge over the nose. The frame of this one is golden."
 	icon_state = "goggles"
-	break_sound = "glassbreak"
+	break_sound = /datum/sound_effect/glassbreak
 	attacked_sound = 'sound/combat/hits/onglass/glasshit.ogg'
 	sellprice = 40
 	max_integrity = 35

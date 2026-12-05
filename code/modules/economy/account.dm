@@ -74,13 +74,11 @@
 				continue
 			if(HAS_TRAIT(card_holder, TRAIT_DEAF))
 				continue
-			card_holder.playsound_local(get_turf(card_holder), 'sound/blank.ogg', 50, TRUE)
 			to_chat(card_holder, "[icon2html(icon_source, card_holder)] *[message]*")
 		else if(isturf(A.loc)) //If on the ground
 			for(var/mob/M in hearers(1,get_turf(A)))
 				if(M.client && !(M.client.prefs.read_preference(/datum/preference/bitwise/chat_toggles) & CHAT_BANKCARD) && !force)
 					continue
-				playsound(A, 'sound/blank.ogg', 50, TRUE)
 				A.audible_message("[icon2html(icon_source, hearers(A))] *[message]*", null, 1)
 				break
 		else
@@ -89,7 +87,6 @@
 					continue
 				if(HAS_TRAIT(M, TRAIT_DEAF))
 					continue
-				M.playsound_local(get_turf(M), 'sound/blank.ogg', 50, TRUE)
 				to_chat(M, "[icon2html(icon_source, M)] *[message]*")
 
 /datum/bank_account/department

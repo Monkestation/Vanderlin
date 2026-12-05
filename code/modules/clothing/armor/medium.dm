@@ -67,7 +67,7 @@
 
 /obj/item/clothing/armor/medium/scale/inqcoat/Initialize()
 	. = ..()
-	AddComponent(/datum/component/item_equipped_movement_rustle, custom_sounds = SFX_INQUIS_BOOT_STEP)
+	AddComponent(/datum/component/item_equipped_movement_rustle, custom_sounds = /datum/sound_effect/inquis_boot_step)
 
 /obj/item/clothing/armor/medium/scale/inqcoat/attackby(obj/item/W, mob/living/user, list/modifiers)
 	..()

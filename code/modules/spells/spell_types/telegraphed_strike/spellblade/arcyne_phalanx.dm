@@ -107,7 +107,7 @@
 		var/obj/effect/temp_visual/V = new /obj/effect/temp_visual/blade_stab(T)
 		V.dir = pierce_dir
 
-	playsound(origin, pick('sound/combat/wooshes/bladed/wooshsmall (1).ogg', 'sound/combat/wooshes/bladed/wooshsmall (2).ogg'), 70, TRUE)
+	playsound(origin, /datum/sound_effect/bladewooshsmall, 70, TRUE)
 
 	var/hit_count = 0
 	var/list/already_hit = list()

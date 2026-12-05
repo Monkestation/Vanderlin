@@ -68,7 +68,7 @@
 	if(result & COMPONENT_AUGMENT_SUCCESS)
 		contained_augment = null
 		update_augment()
-		playsound(src, 'sound/effects/sparks1.ogg', 75, TRUE)
+		playsound(src, /datum/sound_effect/sparks, 75, TRUE)
 
 /obj/item/augment_kit/interact_with_atom_secondary(atom/interacting_with, mob/living/user, list/modifiers)
 	if(!isliving(interacting_with))
@@ -118,6 +118,6 @@
 	if(result & COMPONENT_AUGMENT_SUCCESS)
 		contained_augment = to_remove
 		update_augment()
-		playsound(src, 'sound/effects/sparks1.ogg', 75, TRUE)
+		playsound(src, /datum/sound_effect/sparks, 75, TRUE)
 
 	return ITEM_INTERACT_SUCCESS

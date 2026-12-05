@@ -79,7 +79,7 @@
 		found_dirt = TRUE
 
 	if(found_dirt)
-		playsound(user, "clothwipe", 100, TRUE)
+		playsound(user, /datum/sound_effect/clothwipe, 100, TRUE)
 		user.nobles_seen_servant_work()
 
 	for(var/obj/effect/decal/cleanable/blood/O in current_item_loc)

@@ -3,7 +3,7 @@
 	desc = ""
 	icon = 'icons/roguetown/weapons/ammo_holders.dmi'
 	w_class = WEIGHT_CLASS_BULKY
-	equip_sound = 'sound/blank.ogg'
+	equip_sound = null
 	bloody_icon_state = "bodyblood"
 	alternate_worn_layer = UNDER_CLOAK_LAYER
 	strip_delay = 20

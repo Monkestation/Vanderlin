@@ -32,7 +32,7 @@
 	max_integrity = 100
 	integrity_failure = 0.33
 	destroy_sound = 'sound/combat/hits/onwood/destroyfurniture.ogg'
-	attacked_sound = list('sound/combat/hits/onwood/woodimpact (1).ogg','sound/combat/hits/onwood/woodimpact (2).ogg')
+	attacked_sound = /datum/sound_effect/woodimpact
 	blade_dulling = DULLING_BASHCHOP
 
 /obj/structure/table/Initialize()
@@ -480,7 +480,7 @@
 	pass_flags_self = LETPASSTHROW|PASSTABLE
 	max_integrity = 40
 	destroy_sound = 'sound/combat/hits/onwood/destroyfurniture.ogg'
-	attacked_sound = list('sound/combat/hits/onwood/woodimpact (1).ogg','sound/combat/hits/onwood/woodimpact (2).ogg')
+	attacked_sound = /datum/sound_effect/woodimpact
 	blade_dulling = DULLING_BASHCHOP
 
 /obj/structure/rack/CanAStarPass(ID, dir, requester)

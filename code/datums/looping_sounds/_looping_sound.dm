@@ -50,7 +50,7 @@ GLOBAL_LIST_EMPTY(created_sound_groups)
 	/// Override for volume of end sound.
 	var/end_volume
 	/// (soundfile) The sound played after the main loop has concluded.
-	var/end_sound = 'sound/blank.ogg'
+	var/end_sound = null
 	/// Chance per loop to play a mid_sound.
 	var/chance
 	/// Sound output volume.

@@ -26,7 +26,7 @@
 	var/datum/effect_system/smoke_spread/chem/fast/smoke = new
 	smoke.set_up(bottle.reagents, 2, T, silent = TRUE)
 	smoke.start()
-	playsound(T, "glassbreak", 50, TRUE)
+	playsound(T, /datum/sound_effect/glassbreak, 50, TRUE)
 	new /obj/effect/decal/cleanable/debris/glass(T)
 
 	qdel(bottle)

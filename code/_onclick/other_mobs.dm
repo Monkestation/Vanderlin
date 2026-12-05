@@ -311,7 +311,7 @@
 				if(src.used_intent)
 
 					do_attack_animation(M, visual_effect_icon = ATTACK_EFFECT_KICK, used_item = FALSE, atom_bounce = TRUE)
-					playsound(src, pick(PUNCHWOOSH), 100, FALSE, -1)
+					playsound(src, /datum/sound_effect/punchwoosh, 100, FALSE, -1)
 
 					sleep(src.used_intent.swingdelay)
 					if(QDELETED(src) || QDELETED(M))

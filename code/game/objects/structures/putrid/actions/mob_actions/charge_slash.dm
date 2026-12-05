@@ -180,7 +180,7 @@
 	)
 	living_target.Knockdown(0.6 SECONDS)
 	living_target.apply_damage(damage_dealt, BRUTE, damage_type = BCLASS_CUT)
-	playsound(living_target,  pick('sound/combat/hits/bladed/genslash (1).ogg','sound/combat/hits/bladed/genslash (2).ogg','sound/combat/hits/bladed/genslash (3).ogg'), 75, TRUE)
+	playsound(living_target,  /datum/sound_effect/genslash, 75, TRUE)
 
 /datum/action/cooldown/meatvine/personal/charge_slash/proc/enter_slash_ready_state()
 	var/mob/living/simple_animal/hostile/retaliate/meatvine/user = owner
@@ -253,7 +253,7 @@
 
 			victim.apply_damage(slash_damage, BRUTE, damage_type = BCLASS_CUT)
 			victim.add_splatter_floor()
-			playsound(victim, pick('sound/combat/hits/bladed/genslash (1).ogg','sound/combat/hits/bladed/genslash (2).ogg','sound/combat/hits/bladed/genslash (3).ogg'), 75, TRUE)
+			playsound(victim, /datum/sound_effect/genslash, 75, TRUE)
 
 			// Small knockback effect
 			var/throw_dir = get_dir(user, victim)

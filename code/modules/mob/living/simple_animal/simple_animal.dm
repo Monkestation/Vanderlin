@@ -79,7 +79,7 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 	var/attack_verb_continuous = "attacks"
 	///Attacking verb in present simple tense.
 	var/attack_verb_simple = "attack"
-	var/attack_sound = PUNCHWOOSH
+	var/attack_sound = /datum/sound_effect/punchwoosh
 	///Attacking, but without damage, verb in present continuous tense.
 	var/friendly_verb_continuous = "nuzzles"
 	///Attacking, but without damage, verb in present simple tense.

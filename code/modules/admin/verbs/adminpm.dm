@@ -315,8 +315,7 @@
 	admin_ticket_log(C, "<font color='purple'>PM From [irc_tagged]: [msg]</font>", "<font color='purple'>PM From [irc_tagged]: [msg]</font>")
 
 	window_flash(C, ignorepref = TRUE)
-	//always play non-admin recipients the adminhelp sound
-	SEND_SOUND(C, 'sound/blank.ogg')
+
 
 	C.ircreplyamount = IRCREPLYCOUNT
 

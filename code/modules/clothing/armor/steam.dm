@@ -28,7 +28,7 @@
 
 /obj/item/clothing/armor/steam/Initialize()
 	. = ..()
-	AddComponent(/datum/component/item_equipped_movement_rustle, custom_sounds = SFX_POWER_ARMOR_STEP)
+	AddComponent(/datum/component/item_equipped_movement_rustle, custom_sounds = /datum/sound_effect/power_armor_step)
 
 /obj/item/clothing/armor/steam/dropped(mob/living/carbon/user)
 	// Locate the boiler in the back slots

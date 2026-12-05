@@ -142,7 +142,7 @@
 		if(levels <= 2)
 			to_chat(src, span_info("My dexterity allowed me to land on my feet unscathed!"))
 			if(m_intent != MOVE_INTENT_SNEAK) // If we're sneaking, don't make a sound
-				playsound(src, 'sound/foley/bodyfall (1).ogg', 100, FALSE)
+				playsound(src, /datum/sound_effect/bodyfall, 100, FALSE)
 			return . | ZIMPACT_CANCEL_DAMAGE
 	playsound(src, 'sound/foley/zfall.ogg', 100, FALSE)
 	if(!iscarbon(src)) // carbons need to do their own damage calculations based on bodyparts

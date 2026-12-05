@@ -39,7 +39,7 @@
 	icon_state = "incut"
 	animname = "cut"
 	damfactor = 0.8
-	hitsound = list('sound/combat/hits/bladed/genslash (1).ogg', 'sound/combat/hits/bladed/genslash (2).ogg', 'sound/combat/hits/bladed/genslash (3).ogg')
+	hitsound = /datum/sound_effect/genslash
 	reach = 2
 	swingdelay = 1
 	misscost = 10
@@ -75,7 +75,7 @@
 	blade_class = BCLASS_CHOP
 	damfactor = 1.2
 	clickcd = 16
-	hitsound = list('sound/combat/hits/bladed/genslash (1).ogg', 'sound/combat/hits/bladed/genslash (2).ogg', 'sound/combat/hits/bladed/genslash (3).ogg')
+	hitsound = /datum/sound_effect/genslash
 	item_damage_type = "slash"
 	misscost = 8
 

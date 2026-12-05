@@ -25,7 +25,7 @@
 	base_intents = list(/datum/intent/simple/claw/skeleton_unarmed)
 	attack_verb_continuous = "hacks"
 	attack_verb_simple = "hack"
-	attack_sound = 'sound/blank.ogg'
+	attack_sound = null
 	canparry = TRUE
 	d_intent = INTENT_PARRY
 	defprob = 50

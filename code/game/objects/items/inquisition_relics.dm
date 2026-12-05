@@ -1197,7 +1197,7 @@
 	throwforce = 15
 	force = 15
 	dropshrink = 0
-	hitsound = 'sound/blank.ogg'
+	hitsound = null
 	sellprice = 0
 	resistance_flags = FIRE_PROOF
 	item_weight = 400 GRAMS

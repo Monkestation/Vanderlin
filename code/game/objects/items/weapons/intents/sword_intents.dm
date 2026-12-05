@@ -123,7 +123,7 @@
 	attack_verb = list("cuts", "slashes")
 	animname = "cut"
 	blade_class = BCLASS_CUT
-	hitsound = list('sound/combat/hits/bladed/genslash (1).ogg', 'sound/combat/hits/bladed/genslash (2).ogg', 'sound/combat/hits/bladed/genslash (3).ogg')
+	hitsound = /datum/sound_effect/genslash
 	misscost = 4
 	item_damage_type = "slash"
 	acc_bonus = 12
@@ -164,7 +164,7 @@
 	attack_verb = list("cuts", "slashes")
 	animname = "cut"
 	blade_class = BCLASS_CUT
-	hitsound = list('sound/combat/hits/bladed/genslash (1).ogg', 'sound/combat/hits/bladed/genslash (2).ogg', 'sound/combat/hits/bladed/genslash (3).ogg')
+	hitsound = /datum/sound_effect/genslash
 	item_damage_type = "slash"
 	misscost = 8
 	swingdelay = 0.5
@@ -199,7 +199,7 @@
 	attack_verb = list("sweeps", "arcs")
 	animname = "cut"
 	blade_class = BCLASS_CHOP
-	hitsound = list('sound/combat/hits/bladed/genslash (1).ogg', 'sound/combat/hits/bladed/genslash (2).ogg', 'sound/combat/hits/bladed/genslash (3).ogg')
+	hitsound = /datum/sound_effect/genslash
 	item_damage_type = "slash"
 	swingdelay = 1.5
 	clickcd = 14
@@ -211,7 +211,7 @@
 	attack_verb = list("precision-cuts", "clean-slashes")
 	animname = "cut"
 	blade_class = BCLASS_CUT
-	hitsound = list('sound/combat/hits/bladed/genslash (1).ogg', 'sound/combat/hits/bladed/genslash (2).ogg', 'sound/combat/hits/bladed/genslash (3).ogg')
+	hitsound = /datum/sound_effect/genslash
 	item_damage_type = "slash"
 	damfactor = 1.2
 	penfactor = AP_SWORD_THRUST+5
