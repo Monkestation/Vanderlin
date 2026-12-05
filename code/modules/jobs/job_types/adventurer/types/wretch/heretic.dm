@@ -90,10 +90,21 @@
 			spawned.clamped_adjust_skill_level(/datum/attribute/skill/combat/whipsflails, 40, 40)
 			spawned.cmode_music = 'sound/music/cmode/antag/CombatBandit1.ogg'
 		if(/datum/patron/inhumen/baotha)
-			spawned.clamped_adjust_skill_level(/datum/attribute/skill/combat/knives, 40, 40)
 			spawned.clamped_adjust_skill_level(/datum/attribute/skill/craft/alchemy, 20, 20)
+			spawned.clamped_adjust_skill_level(/datum/attribute/skill/combat/knives, 25, 25)
+			spawned.clamped_adjust_skill_level(/datum/attribute/skill/combat/polearms, 25, 25)
 			ADD_TRAIT(spawned, TRAIT_DUALWIELDER, TRAIT_GENERIC)
 			spawned.cmode_music = 'sound/music/cmode/antag/CombatBaotha.ogg'
+			var/static/list/weapons = list("Twin Daggers", "Swordstaff")
+			var/weapon_choice = browser_input_list(spawned, "CHOOSE YOUR WEAPON.", "PRAISE BAOTHA! MY SOUL FOR BAOTHA!", weapons)
+			switch(weapon_choice)
+				if("Twin Daggers")
+					spawned.equip_to_slot_or_del(new /obj/item/weapon/knife/dagger/steel/inhumen/baotha, ITEM_SLOT_BELT_L, TRUE)
+					spawned.equip_to_slot_or_del(new /obj/item/weapon/knife/dagger/steel/inhumen/baotha, ITEM_SLOT_BELT_R, TRUE)
+					spawned.clamped_adjust_skill_level(/datum/attribute/skill/combat/knives, 40, 40)
+				if("Swordstaff")
+					spawned.equip_to_slot_or_del(new /obj/item/weapon/polearm/spear/steel/baotha, ITEM_SLOT_BACK_R, TRUE)
+					spawned.clamped_adjust_skill_level(/datum/attribute/skill/combat/polearms, 40, 40)
 		if(/datum/patron/psydon,  /datum/patron/psydon/extremist)
 			spawned.clamped_adjust_skill_level(/datum/attribute/skill/combat/swords, 40, 40)
 			spawned.cmode_music = 'sound/music/cmode/church/CombatInquisitor.ogg'
@@ -225,8 +236,6 @@
 			gloves = /obj/item/clothing/gloves/plate/inhumen/baotha
 			pants = /obj/item/clothing/pants/platelegs/inhumen/baotha
 			shoes = /obj/item/clothing/shoes/boots/armor/inhumen/baotha
-			beltr = /obj/item/weapon/knife/dagger/steel/inhumen/baotha
-			beltl = /obj/item/weapon/knife/dagger/steel/inhumen/baotha
 		if(/datum/patron/psydon,  /datum/patron/psydon/extremist)
 			wrists = /obj/item/clothing/neck/psycross/gold
 			armor = /obj/item/clothing/armor/cuirass/fluted
