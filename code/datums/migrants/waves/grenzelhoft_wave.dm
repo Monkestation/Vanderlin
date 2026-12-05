@@ -262,8 +262,8 @@
 	. = ..()
 
 	if(equipped_human.gender == FEMALE)
-		equipped_human.underwear = "Femleotard"
 		equipped_human.underwear_color = CLOTHING_SOOT_BLACK
+		equipped_human.set_underwear("Femleotard")
 
 /datum/migrant_wave/grenzelhoft_visit
 	name = "The Grenzelhoft visit"

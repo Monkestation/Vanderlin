@@ -45,6 +45,30 @@
 	specuse = RACES_UNDERWEAR_FEMALE
 	roundstart = FALSE
 
+/datum/sprite_accessory/underwear/female_dwarf_leotard
+	name = "FemLeotardD"
+	icon_state = "female_dwarf_leotard"
+	gender = FEMALE
+	specuse = list(SPEC_ID_DWARF, SPEC_ID_HALFLING)
+	roundstart = FALSE
+
+/mob/living/carbon/human/proc/set_underwear(underwear_state)
+	if(gender == MALE)
+		if(dna.species == SPEC_ID_ELF || dna.species == SPEC_ID_DROW || dna.species == SPEC_ID_SNOW_ELF || dna.species == SPEC_ID_HALF_SNOW_ELF)
+			underwear = "Undiese"
+		else if(dna.species == SPEC_ID_DWARF || dna.species == SPEC_ID_DWARF_ORC)
+			underwear = "Undiesd"
+		else if(dna.species == SPEC_ID_HALFLING)
+			underwear = "Undies Half"
+		else
+			underwear = "Undies"
+	else if(gender == FEMALE)
+		if(dna.species == SPEC_ID_DWARF || dna.species == SPEC_ID_HALFLING)
+			underwear = "FemLeotardD"
+		else
+			underwear = "Femleotard"
+	update_body()
+
 //For use on Younglings
 /datum/sprite_accessory/underwear/child
 	name = "Youngling"
