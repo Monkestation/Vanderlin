@@ -56473,6 +56473,10 @@
 /mob/living/simple_animal/pet/giraffe,
 /turf/open/floor/metal/alt,
 /area/indoors/town/dwarfin)
+"vTU" = (
+/obj/effect/landmark/start/dignitary,
+/turf/open/floor/blocks/newstone/alt,
+/area/indoors/town/keep/dignitary)
 "vTZ" = (
 /obj/structure/chair/wood/alt/chair_noble/red,
 /turf/open/floor/churchmarble,
@@ -160548,7 +160552,7 @@ qFx
 qGS
 rhR
 caW
-wEy
+vTU
 baT
 fqX
 qGS
