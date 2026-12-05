@@ -355,7 +355,7 @@
 			human = source
 			var/datum/language_holder/language_holder = human.get_language_holder()
 			var/list/accents_to_apply = list()
-	
+
 			if(language_holder.accent == ACCENT_DEFAULT || language_holder.accent == null)
 				var/default_accent = human.dna.species.default_accent
 				if(default_accent != null)
@@ -367,11 +367,11 @@
 				accents_to_apply |= human.dna.species.forced_native_accent
 
 			for(var/accent in accents_to_apply)
-				var/list/related_languages 
-				if(islist(GLOB.accent_languages_blacklist[accent]))
-					related_languages = GLOB.accent_languages_blacklist[accent]
+				var/list/related_languages
+				if(islist(language_holder.accent_languages_blacklist[accent]))
+					related_languages = language_holder.accent_languages_blacklist[accent]
 				else
-					related_languages = list(GLOB.accent_languages_blacklist[accent])
+					related_languages = list(language_holder.accent_languages_blacklist[accent])
 
 				var/skip_accent = FALSE
 				for(var/language_entry in related_languages)
@@ -379,7 +379,7 @@
 						skip_accent = TRUE
 				if(skip_accent)
 					continue
-				
+
 				var/list/accent_words_list = GLOB.accent_list[accent]
 				for(var/key in accent_words_list)
 					var/value = accent_words_list[key]
