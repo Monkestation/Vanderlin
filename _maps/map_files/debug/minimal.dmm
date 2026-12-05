@@ -2,15 +2,12 @@
 "a" = (
 /turf/closed/basic,
 /area)
-"c" = (
-/obj/structure/stockpile_storage/metal,
+"b" = (
+/obj/machinery/light/fueled/torchholder/hotspring/super,
 /turf/open/floor/cobblerock,
 /area)
-"d" = (
-/obj/machinery/light/fueled/torchholder/hotspring{
-	pixel_y = -12;
-	pixel_x = -16
-	},
+"c" = (
+/obj/structure/stockpile_storage/metal,
 /turf/open/floor/cobblerock,
 /area)
 "e" = (
@@ -512,7 +509,7 @@ u
 u
 u
 u
-d
+b
 u
 u
 u

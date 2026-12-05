@@ -39,35 +39,42 @@
  * * segments: in how many animate calls the rotation is split. Probably unnecessary, but you shouldn't set it lower than 3 anyway.
  * * parallel: whether the animation calls have the ANIMATION_PARALLEL flag, necessary for it to run alongside concurrent animations.
  */
-/atom/proc/SpinAnimation(speed = 1 SECONDS, loops = -1, clockwise = TRUE, segments = 3, parallel = TRUE)
+/atom/proc/SpinAnimation(speed = 1 SECONDS, loops = -1, clockwise = TRUE, segments = 3, parallel = TRUE, randomize = FALSE)
 	if(!segments)
 		return
 	var/segment = 360/segments
 	if(!clockwise)
 		segment = -segment
 	SEND_SIGNAL(src, COMSIG_ATOM_SPIN_ANIMATION, speed, loops, segments, segment)
-	do_spin_animation(speed, loops, segments, segment, parallel)
+	do_spin_animation(speed, loops, segments, segment, parallel, randomize)
 
 /// The duration of the animate call in mob/living/update_transform
 #define UPDATE_TRANSFORM_ANIMATION_TIME (0.2 SECONDS)
 
-///Animates source spinning around itself. For docmentation on the args, check atom/proc/SpinAnimation()
-/atom/proc/do_spin_animation(speed = 1 SECONDS, loops = -1, segments = 3, angle = 120, parallel = TRUE)
+///Animates source spinning around itself. For documentation on the args, check atom/proc/SpinAnimation()
+/atom/proc/do_spin_animation(speed = 1 SECONDS, loops = -1, segments = 3, angle = 120, parallel = TRUE, randomize = FALSE)
 	var/list/matrices = list()
-	for(var/i in 1 to segments-1)
-		var/matrix/segment_matrix = matrix(transform)
-		segment_matrix.Turn(angle*i)
-		matrices += segment_matrix
-	var/matrix/last = matrix(transform)
-	matrices += last
+	if(!randomize)
+		for(var/i in 1 to segments-1)
+			var/matrix/segment_matrix = matrix(transform)
+			segment_matrix.Turn(angle)
+			matrices += segment_matrix
+		var/matrix/last = matrix(transform)
+		matrices += last
+	else
+		var/rand_modifier = rand(10, 50)
+		var/rando = pick(-1,1)
+		for(var/i in 1 to segments)
+			var/matrix/segment_matrix = matrix(transform)
+			segment_matrix.Turn((angle + rand_modifier * rando) * i)
+			matrices += segment_matrix
 
 	speed /= segments
 
 	if(parallel)
-		animate(src, transform = matrices[1], time = speed, loop = loops, flags = ANIMATION_PARALLEL)
+		for(var/i in 1 to segments)
+			animate(src, transform = matrices[i], time = speed, loop = loops, tag = "[REF(src)]throw_spin_anim", flags = ANIMATION_CONTINUE)
 	else
 		animate(src, transform = matrices[1], time = speed, loop = loops)
-	for(var/i in 2 to segments) //2 because 1 is covered above
-		animate(transform = matrices[i], time = speed)
-		//doesn't have an object argument because this is "Stacking" with the animate call above
-		//3 billion% intentional
+		for(var/i in 2 to segments) //2 because 1 is covered above
+			animate(transform = matrices[i], time = speed)
