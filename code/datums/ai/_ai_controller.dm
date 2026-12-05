@@ -462,6 +462,13 @@ have ways of interacting with a specific atom and control it. They posses a blac
 			CancelActions()
 			return
 
+		if(isliving(current_movement_target))
+			var/mob/living/living_pawn = pawn
+			var/mob/living/living_target = current_movement_target
+			if(living_target.m_intent == MOVE_INTENT_SNEAK && !living_pawn.npc_detect_sneak(living_target))
+				ai_movement.stop_moving_towards(src)
+				return
+
 	SEND_SIGNAL(src, COMSIG_AI_CONTROLLER_PICKED_BEHAVIORS, current_behaviors, planned_behaviors)
 
 	for(var/datum/ai_behavior/current_behavior as anything in current_behaviors)
@@ -489,25 +496,12 @@ have ways of interacting with a specific atom and control it. They posses a blac
 			var/mob/living/moving_pawn = pawn
 			var/can_reach = !(current_behavior.behavior_flags & AI_BEHAVIOR_REQUIRE_REACH) || moving_pawn.CanReach(current_movement_target)
 
-			if(isliving(current_movement_target))
-				var/mob/living/living_pawn = pawn
-				var/mob/living/living_target = current_movement_target
-				if(living_target.rogue_sneaking)
-					if(!living_pawn.npc_detect_sneak(living_target, 0))
-						failed_sneak_check++
-				else
-					failed_sneak_check = 0
-
 			if(prob(8))
 				moving_pawn.emote("cidle")
 
-			if(((can_reach && current_behavior.required_distance >= get_dist(moving_pawn, current_movement_target))) || failed_sneak_check > 4) ///Are we close
+			if(((can_reach && current_behavior.required_distance >= get_dist(moving_pawn, current_movement_target)))) ///Are we close
 				if(ai_movement.moving_controllers[src] == current_movement_target) //We are close enough, if we're moving stop.
 					ai_movement.stop_moving_towards(src)
-
-				if(failed_sneak_check > 4)
-					ai_movement.stop_moving_towards(src)
-				failed_sneak_check = 0
 
 				if(behavior_cooldowns[current_behavior] > world.time) //Still on cooldown
 					continue
@@ -606,7 +600,7 @@ have ways of interacting with a specific atom and control it. They posses a blac
 
 
 /datum/ai_controller/proc/modify_cooldown(datum/ai_behavior/behavior, new_cooldown)
-	behavior_cooldowns[behavior.type] = new_cooldown
+	behavior_cooldowns[behavior] = new_cooldown
 
 ///Call this to add a behavior to the stack.
 /datum/ai_controller/proc/queue_behavior(behavior_type, ...)
