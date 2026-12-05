@@ -438,7 +438,6 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_LIGHT_STEP "Light Step" //Can't trigger /obj/structure/trap/'s
 #define TRAIT_THIEVESGUILD "Thieves' Guild Member"
 #define TRAIT_ENGINEERING_GOGGLES "Engineering Goggles"
-#define TRAIT_REDSTONE "Redstone visibility" //used for objects being visible with engineering googles
 #define TRAIT_SEEPRICES "Golden Blood" //See prices
 #define TRAIT_SEE_LEYLINES "Magical Visions"
 #define TRAIT_POISONBITE "Poison Bite"
@@ -687,3 +686,12 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 // genetic traits
 #define TRAIT_ANIMAL_NATURAL_ARMOR "natural_armor"
 #define TRAIT_ANIMAL_PRODUCTIVE "trait_productive"
+
+/// Humans with this trait do not blink
+#define TRAIT_PREVENT_BLINKING "prevent_blinking"
+
+/// Prevents animations for blinking from looping
+#define TRAIT_PREVENT_BLINK_LOOPS "prevent_blink_loops"
+
+/// Mob doesn't get closed eyelids overlay when it gets knocked out cold or dies
+#define TRAIT_NO_EYELIDS "no_eyelids"

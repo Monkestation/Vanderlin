@@ -104,6 +104,10 @@
 	spawned.mind?.current.job = null
 	spawned.set_patron(/datum/patron/inhumen/zizo)
 
+	if(spawned.dna?.species)
+		spawned.dna.species.native_language = "Zizo Chant"
+		spawned.dna.species.accent_language = spawned.dna.species.get_accent(spawned.dna.species.native_language)
+
 
 /* BASIC SKELETON OUTFIT */
 /datum/outfit/skeleton
@@ -155,7 +159,7 @@
 			var/obj/item/weapon/sword/short/iron/P = new()
 			equipped_human.put_in_hands(P, forced = TRUE)
 		if (2)
-			var/obj/item/weapon/axe/hatchet/copper/P = new()
+			var/obj/item/weapon/axe/copper/P = new()
 			equipped_human.put_in_hands(P, forced = TRUE)
 		if (3)
 			var/obj/item/weapon/mace/P = new()
