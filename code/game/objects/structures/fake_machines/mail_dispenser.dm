@@ -9,17 +9,24 @@
 	var/next_mail
 	var/muted = FALSE
 	var/mail_timer
+	// These guys dont get antag datums, so we check it this way
+	var/list/forbidden_jobs = list(
+		"Inhumen Cleric",
+		"Profane Paladin",
+	)
 	SET_BASE_PIXEL(0, 32)
 
 /obj/structure/fake_machine/mail_dispenser/Initialize(mapload)
 	. = ..()
-	stored_mail = rand(2, 4)
+	if(pick_candidate())
+		stored_mail = rand(2, 4)
 	mail_timer = addtimer(CALLBACK(src, PROC_REF(mail_arrived)), rand(4 MINUTES, 7 MINUTES), TIMER_STOPPABLE)
 
 /obj/structure/fake_machine/mail_dispenser/proc/mail_arrived()
-	if(!muted)
-		say("New mail has arrived!")
-	stored_mail++
+	if(pick_candidate())
+		if(!muted)
+			say("New mail has arrived!")
+		stored_mail++
 	mail_timer = addtimer(CALLBACK(src, PROC_REF(mail_arrived)), rand(4 MINUTES, 7 MINUTES), TIMER_STOPPABLE)
 
 /obj/structure/fake_machine/mail_dispenser/proc/add_round_start_mail()
@@ -29,7 +36,14 @@
 
 /obj/structure/fake_machine/mail_dispenser/examine(mob/user)
 	. = ..()
-	. += "There [stored_mail > 1 ? "are" : "is"]] [stored_mail] piece[stored_mail > 1 ? "s" : ""] of mail waiting to be collected. Next delivery is scheduled to be in [round(timeleft(mail_timer)/600)] minutes."
+	if(stored_mail)
+		. += "There [stored_mail > 1 ? "are" : "is"] [stored_mail] piece[stored_mail > 1 ? "s" : ""] of mail waiting to be collected. Next delivery is scheduled to be in [round(timeleft(mail_timer)/600)] minutes."
+	else
+		. += "There is no mail to be collected. Next delivery is scheduled to be in [round(timeleft(mail_timer)/600)] minutes."
+	if(muted)
+		. += "The machine is currently muted. Alt-click to unmute it."
+	else
+		. += "The machine is currently unmuted. Alt-click to mute it."
 
 /obj/structure/fake_machine/mail_dispenser/attack_hand(mob/user)
 	if(!ishuman(user))
@@ -76,9 +90,14 @@
 		// no "mail for Bonelord McZizo" :(
 		if(player.mind.has_antag_datum(/datum/antagonist/lich) \
 			|| player.mind.has_antag_datum(/datum/antagonist/wretch) \
-			|| player.mind.has_antag_datum(/datum/antagonist/vampire/lord))
+			|| player.mind.has_antag_datum(/datum/antagonist/vampire/lord) \
+			|| player.mind.has_antag_datum(/datum/antagonist/blood_mage/herald) \
+			|| player.mind.has_antag_datum(/datum/antagonist/bandit) \
+			|| player.mind.has_antag_datum(/datum/antagonist/harlequinn) \
+			|| player.mind.has_antag_datum(/datum/antagonist/skeleton/knight))
 			continue
-
+		if(player.mind.assigned_role.title in forbidden_jobs)
+			continue
 		if(!(get_job_category(player.mind.assigned_role) == "Wanderers"))
 			candidates += player
 
@@ -120,5 +139,5 @@
 
 	var/obj/item/mail/new_mail = new mail_type(get_turf(src))
 	new_mail.recipient = candidate.real_name
-	new_mail.name = "mail to [new_mail.recipient]"
+	new_mail.name = "mail to [new_mail.recipient], [candidate.mind.assigned_role.title]"
 	user.put_in_hands(new_mail)
