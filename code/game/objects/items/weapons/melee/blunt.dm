@@ -718,8 +718,6 @@
 	melt_amount = 150
 	item_weight = 2.2 KILOGRAMS
 	max_integrity = INTEGRITY_WARHAMMER * INTEGRITY_MOD_STEEL
-	sharpness = IS_SHARP
-	max_blade_int = 300
 
 /obj/item/weapon/mace/warhammer/silver
 	name = "silver warhammer"
@@ -729,8 +727,6 @@
 	wdefense = GOOD_PARRY
 	possible_item_intents = list(MACE_STRIKE, MACE_SMASH, WARHM_IMPALE, WARHM_THRUST)
 	max_integrity = INTEGRITY_WARHAMMER * INTEGRITY_MOD_SILVER
-	sharpness = IS_SHARP
-	max_blade_int = 300
 	melting_material = /datum/material/silver
 	melt_amount = 150
 	sellprice = 90
@@ -747,8 +743,6 @@
 	sellprice = 120
 	melting_material = /datum/material/truesilver
 	max_integrity = INTEGRITY_WARHAMMER * INTEGRITY_MOD_TRUESILVER
-	sharpness = IS_SHARP
-	max_blade_int = 300
 
 /obj/item/weapon/mace/warhammer/truesilver/Initialize(mapload)
 	. = ..()
@@ -760,8 +754,6 @@
 	icon_state = "bs_hammer"
 	force = DAMAGE_MACE_WIELD + 6
 	max_integrity = INTEGRITY_WARHAMMER * INTEGRITY_MOD_BLACKSTEEL
-	sharpness = IS_SHARP
-	max_blade_int = 300
 	melting_material = /datum/material/blacksteel
 	melt_amount = 200
 	item_weight = 1.9 KILOGRAMS
@@ -772,8 +764,6 @@
 	icon_state = "corruptwarhammer"
 	force = DAMAGE_MACE_WIELD + 6
 	max_integrity = INTEGRITY_WARHAMMER * INTEGRITY_MOD_BLOODSTEEL
-	sharpness = IS_SHARP
-	max_blade_int = 300
 	melting_material = /datum/material/bloodsteel
 	melt_amount = 200
 	item_weight = 1.9 KILOGRAMS
