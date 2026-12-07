@@ -1,12 +1,85 @@
 {
     "version": "0.2.0",
      "configurations": [
+
         {
             "type": "byond",
             "request": "launch",
             "name": "Launch DreamSeeker",
             "preLaunchTask": "Build All",
             "dmb": "${workspaceFolder}/${command:CurrentDMB}"
+        },
+        {
+            "type": "auxtools",
+            "request": "launch",
+            "name": "Debug DreamDaemon (auxtools)",
+            "preLaunchTask": "Build All",
+            "dmb": "${workspaceFolder}/vanderlin.dmb",
+            "server": "dreamdaemon"
+        },
+        {
+            "type": "auxtools",
+            "request": "launch",
+            "name": "Debug DreamDaemon (low memory mode, auxtools)",
+            "preLaunchTask": "Build All (low memory mode)",
+            "dmb": "${workspaceFolder}/vanderlin.dmb",
+            "server": "dreamdaemon"
+        },
+        {
+            "type": "auxtools",
+            "request": "launch",
+            "name": "Debug DreamDaemon (low memory mode, no dungeons, auxtools)",
+            "preLaunchTask": "Build All (low memory mode) no dungeons",
+            "dmb": "${workspaceFolder}/vanderlin.dmb",
+            "server": "dreamdaemon"
+        },
+        {
+            "type": "auxtools",
+            "request": "launch",
+            "name": "Debug DreamDaemon (unit tests, auxtools)",
+            "preLaunchTask": "Build All (unit tests)",
+            "dmb": "${workspaceFolder}/vanderlin.dmb",
+            "server": "dreamdaemon"
+        },
+        {
+            "type": "auxtools",
+            "request": "launch",
+            "name": "Debug DreamSeeker (auxtools)",
+            "preLaunchTask": "Build All",
+            "dmb": "${workspaceFolder}/vanderlin.dmb",
+            "server": "dreamseeker"
+        },
+        {
+            "type": "auxtools",
+            "request": "launch",
+            "name": "Debug DreamSeeker (no dungeons, auxtools)",
+            "preLaunchTask": "Build All (no dungeons)",
+            "dmb": "${workspaceFolder}/vanderlin.dmb",
+            "server": "dreamseeker"
+        },
+        {
+            "type": "auxtools",
+            "request": "launch",
+            "name": "Debug DreamSeeker (low memory mode, auxtools)",
+            "preLaunchTask": "Build All (low memory mode)",
+            "dmb": "${workspaceFolder}/vanderlin.dmb",
+            "server": "dreamseeker"
+        },
+        {
+            "type": "auxtools",
+            "request": "launch",
+            "name": "Debug DreamSeeker (low memory mode, no dungeons, auxtools)",
+            "preLaunchTask": "Build All (low memory mode) no dungeons",
+            "dmb": "${workspaceFolder}/vanderlin.dmb",
+            "server": "dreamseeker"
+        },
+        {
+            "type": "auxtools",
+            "request": "launch",
+            "name": "Debug DreamSeeker (absolute minimum, auxtools)",
+            "preLaunchTask": "Build All (ABSOLUTE MINIMUM)",
+            "dmb": "${workspaceFolder}/vanderlin.dmb",
+            "server": "dreamseeker"
         },
         {
             "type": "byond",
