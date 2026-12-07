@@ -20,7 +20,6 @@
 	cmode_music = 'sound/music/cmode/nobility/combat_noble.ogg'
 	allowed_ages = ALL_AGES_LIST
 	exp_types_granted = list(EXP_TYPE_NOBLE)
-	spells = list(/datum/action/cooldown/spell/undirected/call_bird)
 	job_bitflag = BITFLAG_ROYALTY
 
 /datum/attribute_holder/sheet/job/royal_chaplain
@@ -58,7 +57,7 @@
 		TRAIT_MEDIUMARMOR
 	)
 
-/datum/job/dignitary/royal_chaplain/after_spawn(mob/living/carbon/human/spawned, client/player_client)
+/datum/job/advclass/dignitary/royal_chaplain/after_spawn(mob/living/carbon/human/spawned, client/player_client)
 	. = ..()
 
 	var/holder = spawned.patron?.devotion_holder
@@ -130,7 +129,7 @@
 			neck = /obj/item/clothing/neck/psycross/silver
 			cloak = /obj/item/clothing/shirt/robe/colored/plain
 
-/datum/job/dignitary/royal_chaplain/on_roundstart(mob/living/carbon/human/spawned, client/player_client)
+/datum/job/advclass/dignitary/royal_chaplain/on_roundstart(mob/living/carbon/human/spawned, client/player_client)
 	. = ..()
 	switch(spawned.patron?.type)
 		if(/datum/patron/divine/astrata)
