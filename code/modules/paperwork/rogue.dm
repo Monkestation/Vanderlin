@@ -842,7 +842,8 @@
 						coin.set_quantity(rand(2, 3))
 			if(istype(I, /obj/item/paper))
 				var/obj/item/paper/paper = I
-				paper.info = pick(file2list("strings/rt/mail.txt"))
+				paper.info = html_decode(pick(file2list("strings/rt/mail.txt")))
+				paper.update_appearance(UPDATE_ICON_STATE)
 			user.put_in_hands(I)
 		qdel(src)
 
