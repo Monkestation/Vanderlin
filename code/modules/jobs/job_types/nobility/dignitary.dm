@@ -236,6 +236,7 @@
 	category_tags = list(CTAG_DIGNITARY)
 	attribute_sheet = /datum/attribute_holder/sheet/job/chocolatier
 
+	spells = list(/datum/action/cooldown/spell/undirected/call_bird)
 	traits = list(
 		TRAIT_INGREDIENT_INSIGHT
 	)
