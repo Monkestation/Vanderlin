@@ -183,7 +183,7 @@
 	)
 	apprentice_name = "Fencer"
 	max_apprentices = 2
-
+	spells = list(/datum/action/cooldown/spell/undirected/call_bird)
 	traits = list(
 		TRAIT_DODGEEXPERT,
 		TRAIT_EXPERT_PARRY,
