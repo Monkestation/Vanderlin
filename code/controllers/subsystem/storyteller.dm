@@ -14,6 +14,8 @@ SUBSYSTEM_DEF(gamemode)
 	wait = 2 SECONDS
 	lazy_load = FALSE
 
+	theatrical_msg = "Deciding method of torture..."
+
 	///world.time of our last devotion check we add 2 minutes to this to determine if we should switch storytellers
 	var/last_devotion_check = 0
 

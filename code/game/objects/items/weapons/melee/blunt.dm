@@ -320,7 +320,7 @@
 
 /obj/item/weapon/mace/bloodsteel/Initialize(mapload)
 	. = ..()
-	enchant(/datum/enchantment/bloodcurse)
+	enchant(/datum/enchantment/on_hit/bloodcurse)
 
 /obj/item/weapon/mace/bloodsteel/barmace
 	name = "bloodsteel bar mace"
@@ -578,7 +578,7 @@
 
 /obj/item/weapon/mace/goden/steel/truesilver/Initialize(mapload)
 	. = ..()
-	enchant(/datum/enchantment/truesilver)
+	enchant(/datum/enchantment/on_hit/truesilver)
 
 //................ Psydonian Grand Mace ............... //
 /obj/item/weapon/mace/goden/psydon
@@ -598,7 +598,7 @@
 
 /obj/item/weapon/mace/goden/psydon/Initialize(mapload)
 	. = ..()
-	enchant(/datum/enchantment/silver)
+	enchant(/datum/enchantment/on_hit/silver)
 
 /obj/item/weapon/mace/goden/psydon/getonmobprop(tag)
 	. = ..()
@@ -653,7 +653,8 @@
 	swingsound = BLUNTWOOSH_HUGE
 	item_weight = 4 KILOGRAMS
 	max_integrity = INTEGRITY_WARHAMMER * INTEGRITY_MOD_KETRYL
-
+	sharpness = IS_SHARP
+	max_blade_int = 300
 /obj/item/weapon/mace/goden/steel/warhammer/getonmobprop(tag)
 	. = ..()
 	if(tag)
@@ -693,7 +694,8 @@
 	force_wielded = null
 	item_weight = 2 KILOGRAMS
 	max_integrity = INTEGRITY_WARHAMMER * INTEGRITY_MOD_IRON
-
+	sharpness = IS_SHARP
+	max_blade_int = 300
 /obj/item/weapon/mace/warhammer/getonmobprop(tag)
 	if(tag)
 		switch(tag)
@@ -732,7 +734,7 @@
 
 /obj/item/weapon/mace/warhammer/silver/Initialize(mapload)
 	. = ..()
-	enchant(/datum/enchantment/silver)
+	enchant(/datum/enchantment/on_hit/silver)
 
 /obj/item/weapon/mace/warhammer/truesilver
 	name = "truesilver warhammer"
@@ -744,7 +746,7 @@
 
 /obj/item/weapon/mace/warhammer/truesilver/Initialize(mapload)
 	. = ..()
-	enchant(/datum/enchantment/truesilver)
+	enchant(/datum/enchantment/on_hit/truesilver)
 
 /obj/item/weapon/mace/warhammer/blacksteel
 	name = "blacksteel warhammer"
@@ -769,7 +771,7 @@
 
 /obj/item/weapon/mace/warhammer/bloodsteel/Initialize(mapload)
 	. = ..()
-	enchant(/datum/enchantment/bloodcurse)
+	enchant(/datum/enchantment/on_hit/bloodcurse)
 
 //................ Elven Club  ............... //
 
@@ -827,7 +829,7 @@
 
 /obj/item/weapon/mace/elvenclub/silver/Initialize(mapload)
 	. = ..()
-	enchant(/datum/enchantment/silver)
+	enchant(/datum/enchantment/on_hit/silver)
 
 //................ Silver ............... //
 /obj/item/weapon/mace/silver
@@ -846,7 +848,7 @@
 
 /obj/item/weapon/mace/silver/Initialize(mapload)
 	. = ..()
-	enchant(/datum/enchantment/silver)
+	enchant(/datum/enchantment/on_hit/silver)
 
 /obj/item/weapon/mace/silver/barmace
 	name = "silver bar mace"
@@ -869,7 +871,7 @@
 
 /obj/item/weapon/mace/truesilver_barmace/Initialize(mapload)
 	. = ..()
-	enchant(/datum/enchantment/truesilver)
+	enchant(/datum/enchantment/on_hit/truesilver)
 
 /obj/item/weapon/mace/rungu/silver
 	name = "silver rungu"
@@ -886,7 +888,7 @@
 
 /obj/item/weapon/mace/rungu/silver/Initialize(mapload)
 	. = ..()
-	enchant(/datum/enchantment/silver)
+	enchant(/datum/enchantment/on_hit/silver)
 
 /obj/item/weapon/mace/gada
 	name = "regal gada"
@@ -901,7 +903,7 @@
 
 /obj/item/weapon/mace/gada/Initialize(mapload)
 	. = ..()
-	enchant(/datum/enchantment/silver)
+	enchant(/datum/enchantment/on_hit/silver)
 
 //................ BRONZE ............... //
 

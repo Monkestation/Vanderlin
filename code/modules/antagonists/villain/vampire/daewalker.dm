@@ -92,7 +92,9 @@
 	blade.flavortext = null
 	blade.flavortext_display = null
 	blade.culture = GLOB.culture_singletons[/datum/culture/universal/grenzelhoft]
-	blade.accent = ACCENT_NONE
+	var/datum/language_holder/lh = blade.get_language_holder()
+	if(lh)
+		lh.accent = ACCENT_NONE
 
 	. = ..()
 
@@ -205,7 +207,7 @@
 /obj/item/weapon/sword/long/daewalker/Initialize(mapload)
 	. = ..()
 	enchant(/datum/enchantment/on_hit/vampiric)
-	enchant(/datum/enchantment/silver)
+	enchant(/datum/enchantment/on_hit/silver)
 	RegisterSignal(src, COMSIG_ITEM_AFTER_PICKUP, PROC_REF(hands_off))
 
 /obj/item/weapon/sword/long/daewalker/examine(mob/user)
