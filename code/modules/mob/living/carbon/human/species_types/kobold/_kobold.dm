@@ -10,6 +10,11 @@
 	/obj/item/natural/stone,\
 	/obj/item/coin,\
 	/obj/item/gem,\
+	/obj/item/ore/copper,\
+	/obj/item/ore/iron,\
+	/obj/item/ore/tin,\
+	/obj/item/ore/silver,\
+	/obj/item/ore/gold,\
 )
 
 #define DIET_TURF_KOBOLD list(\
@@ -41,7 +46,7 @@
 	Kobolds are a species of stout sea-faring and mountain-dwelling lizardfolk infamous for their skills in trap-making, \
 	their habit of hoarding grandiose amounts of trinkets and artifacts, and their opportunism.\
 	\n\n\
-	They are often in servitude to great beasts such as dragons and giants - trapping their lairs and utilizing pack tactics to dispose of ambitious adventurers and thieves alike. \
+	They are usually found clustered in small isolated tribes, using ambush tactics and traps to ensnare any intruders. \
 	But in their lonesome, Kobolds are generally weak and quick to die, as they noticeably lack the meaningful amount of constitution, strength, and endurance that other species usually have. \
 	\n\n\
 	WARNING: THIS IS A HEAVILY DISCRIMINATED AGAINST CHALLENGE SPECIES WITH ACTIVE SPECIES DETRIMENTS. YOU CAN AND WILL DIE A LOT; PLAY AT YOUR OWN RISK!"

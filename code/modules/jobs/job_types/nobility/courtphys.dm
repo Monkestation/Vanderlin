@@ -79,7 +79,6 @@
 		TRAIT_LEGENDARY_ALCHEMIST,
 		TRAIT_NOBLE_BLOOD,
 		TRAIT_NOBLE_POWER,
-		TRAIT_VIRGIN,
 	)
 	book_type = /obj/item/recipe_book/medical
 

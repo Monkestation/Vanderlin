@@ -6,6 +6,8 @@ SUBSYSTEM_DEF(vote)
 
 	runlevels = RUNLEVEL_LOBBY | RUNLEVELS_DEFAULT
 
+	theatrical_msg = "Pondering democracy..."
+
 	var/initiator = null
 	var/started_time = null
 	var/time_remaining = 0
