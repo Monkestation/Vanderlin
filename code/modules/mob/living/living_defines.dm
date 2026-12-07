@@ -293,3 +293,7 @@
 	var/atom/movable/looking_holder/looking_holder
 	///The NAME (not the reference) of the mob's summoner and probable master.
 	var/summoner = null
+
+	//Used in sneaking against npcs
+	var/detection_meter = 0
+	var/image/detection_indicator

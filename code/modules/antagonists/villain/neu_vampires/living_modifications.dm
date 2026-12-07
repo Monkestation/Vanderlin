@@ -47,9 +47,6 @@
 	var/potence_weapon_buff = 0
 	var/last_telepathy_use = 0
 
-	var/detection_meter = 0
-	var/image/detection_indicator
-
 	/// List of covens this mob possesses
 	var/list/datum/coven/covens
 	var/datum/clan_menu_interface/clan_menu_interface

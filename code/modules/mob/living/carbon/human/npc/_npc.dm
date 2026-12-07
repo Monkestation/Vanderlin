@@ -170,7 +170,6 @@
 		detection_indicator.plane = ABOVE_LIGHTING_PLANE
 		detection_indicator.appearance_flags = RESET_ALPHA
 		detection_indicator.transform = matrix().Scale(0.5, 0.5)
-
 	if(!(detection_indicator in client.images))
 		client.images += detection_indicator
 	var/new_alpha = clamp(round(detection_meter / 1000 * 255), 0, 255)
@@ -181,7 +180,9 @@
 	if(!detection_indicator)
 		return
 	animate(detection_indicator, alpha = 0, time = 1 SECONDS)
-	sleep(1 SECONDS)
+	addtimer(CALLBACK(src, PROC_REF(remove_detection_indicator)), 1 SECONDS, TIMER_UNIQUE | TIMER_OVERRIDE)
+
+/mob/living/proc/remove_detection_indicator()
 	if(client)
 		client.images -= detection_indicator
 
