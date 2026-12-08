@@ -18,3 +18,17 @@
 	ui_category = "Armor"
 
 	triumph_cost_permanent = 150
+
+/datum/loadout_item/noble_undercoat
+	name = "Noble Undercoat"
+	item_path = /obj/item/clothing/armor/gambeson/hand
+	ui_category = "Armor"
+
+	triumph_cost_permanent = 100
+
+/datum/loadout_item/basiceast
+	name = "Simple Dobo Robe"
+	item_path = /obj/item/clothing/armor/basiceast
+	ui_category = "Armor"
+
+	triumph_cost_permanent = 150
