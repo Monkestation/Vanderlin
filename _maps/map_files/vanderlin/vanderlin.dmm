@@ -888,6 +888,17 @@
 	},
 /turf/open/water/river,
 /area/under/cavewet)
+"acr" = (
+/turf/open/lava,
+/area/indoors/wilderness/fumarole)
+"acs" = (
+/obj/structure/fluff/railing/stonehedge,
+/turf/open/floor/volcanic,
+/area/indoors/wilderness/fumarole)
+"act" = (
+/obj/structure/hotspring/border/seven,
+/turf/open/floor/volcanic,
+/area/indoors/wilderness/fumarole)
 "acu" = (
 /obj/effect/landmark/start/servant{
 	dir = 4
@@ -899,12 +910,93 @@
 	},
 /turf/open/floor/wood,
 /area/indoors/town/keep/servant)
+"acv" = (
+/obj/structure/flora/hotspring_rocks/small/three,
+/turf/open/water/hotspring,
+/area/indoors/wilderness/fumarole)
+"acw" = (
+/turf/open/water/hotspring,
+/area/indoors/wilderness/fumarole)
+"acx" = (
+/obj/effect/waterfall{
+	pixel_y = 0;
+	pixel_x = -5;
+	base_pixel_x = 10;
+	base_pixel_y = 0
+	},
+/turf/open/water/hotspring,
+/area/indoors/wilderness/fumarole)
+"acy" = (
+/turf/open/floor/volcanic,
+/area/indoors/wilderness/fumarole)
+"acz" = (
+/turf/open/floor/cracked_earth,
+/area/indoors/wilderness/fumarole)
 "acA" = (
 /obj/structure/water_pipe,
 /turf/open/floor/rooftop{
 	dir = 8
 	},
 /area/outdoors/mountains)
+"acB" = (
+/obj/structure/hotspring/border/thirteen,
+/turf/open/floor/cracked_earth,
+/area/indoors/wilderness/fumarole)
+"acC" = (
+/obj/structure/fluff/steamvent{
+	invisibility = 100;
+	alpha = 0
+	},
+/obj/structure/hotspring/border/twelve,
+/turf/open/floor/cracked_earth,
+/area/indoors/wilderness/fumarole)
+"acD" = (
+/turf/open/floor/metal,
+/area/indoors/wilderness/fumarole)
+"acE" = (
+/obj/structure/fluff/steamvent,
+/turf/open/floor/metal,
+/area/indoors/wilderness/fumarole)
+"acF" = (
+/obj/structure/fluff/railing/stonehedge{
+	dir = 8
+	},
+/turf/open/floor/volcanic,
+/area/indoors/wilderness/fumarole)
+"acG" = (
+/obj/structure/hotspring/border/twelve,
+/turf/open/floor/cracked_earth,
+/area/indoors/wilderness/fumarole)
+"acH" = (
+/turf/closed/wall/mineral/pipe,
+/area/indoors/wilderness/fumarole)
+"acI" = (
+/obj/structure/fluff/steamvent,
+/obj/structure/water_pipe,
+/turf/open/floor/metal,
+/area/indoors/wilderness/fumarole)
+"acJ" = (
+/obj/structure/water_pipe,
+/turf/open/water/hotspring,
+/area/indoors/wilderness/fumarole)
+"acK" = (
+/obj/structure/water_pipe,
+/turf/closed/wall/mineral/pipe,
+/area/under/cave)
+"acL" = (
+/turf/closed/mineral,
+/area/indoors/wilderness/fumarole)
+"acM" = (
+/obj/structure/flora/rock{
+	pixel_x = -10;
+	pixel_y = 11
+	},
+/turf/open/floor/cracked_earth,
+/area/indoors/wilderness/fumarole)
+"acN" = (
+/obj/structure/hotspring/border/seven,
+/turf/open/floor/cracked_earth,
+/area/indoors/wilderness/fumarole)
 "acO" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/decal/cobblerockedge/alt{
@@ -931,23 +1023,102 @@
 /obj/effect/mapping_helpers/access/keyset/manor/servant,
 /turf/open/floor/church,
 /area/indoors/town/keep/basement/wine)
+"acR" = (
+/obj/structure/flora/hotspring_rocks/small/two,
+/turf/open/water/hotspring,
+/area/indoors/wilderness/fumarole)
+"acS" = (
+/obj/structure/hotspring/border/eight,
+/turf/open/floor/cracked_earth,
+/area/indoors/wilderness/fumarole)
 "acT" = (
 /obj/effect/decal/cleanable/blood/gibs/limb,
 /turf/open/floor/blocks,
 /area/indoors/town/keep/basement/thepit)
+"acU" = (
+/obj/structure/fluff/steamvent{
+	invisibility = 100;
+	alpha = 0
+	},
+/turf/open/floor/cracked_earth,
+/area/indoors/wilderness/fumarole)
 "acV" = (
 /obj/structure/fluff/statue/gargoyle/moss,
 /turf/open/floor/cobblerock/alt,
 /area/outdoors/town/keep)
+"acW" = (
+/obj/structure/hotspring/border/five,
+/turf/open/floor/cracked_earth,
+/area/indoors/wilderness/fumarole)
 "acX" = (
 /obj/structure/spider/stickyweb,
 /turf/open/floor/greenstone,
 /area/under/town/sewer)
+"acY" = (
+/obj/structure/hotspring/border/six,
+/turf/open/floor/cracked_earth,
+/area/indoors/wilderness/fumarole)
+"acZ" = (
+/obj/structure/fluff/steamvent{
+	invisibility = 100;
+	alpha = 0
+	},
+/obj/structure/roguerock,
+/turf/open/floor/cracked_earth,
+/area/indoors/wilderness/fumarole)
 "ada" = (
 /obj/item/bin/water,
 /obj/item/natural/cloth,
 /turf/open/floor/twig,
 /area/indoors/soilsons)
+"adb" = (
+/turf/open/floor/naturalstone,
+/area/indoors/wilderness/fumarole)
+"adc" = (
+/obj/structure/roguerock,
+/turf/open/floor/volcanic,
+/area/indoors/wilderness/fumarole)
+"add" = (
+/obj/structure/fluff/steamvent{
+	invisibility = 100;
+	alpha = 0
+	},
+/turf/open/floor/volcanic,
+/area/indoors/wilderness/fumarole)
+"ade" = (
+/turf/open/floor/dirt,
+/area/indoors/wilderness/fumarole)
+"adf" = (
+/obj/structure/water_pipe,
+/turf/open/floor/dirt,
+/area/under/cavewet)
+"adg" = (
+/obj/structure/flora/hotspring_rocks/grassy,
+/turf/closed/mineral,
+/area/indoors/wilderness/fumarole)
+"adh" = (
+/turf/open/floor/dirt/road,
+/area/indoors/wilderness/fumarole)
+"adi" = (
+/obj/structure/water_pipe,
+/turf/open/floor/cobblerock,
+/area/under/cavewet)
+"adj" = (
+/obj/structure/water_pipe,
+/turf/open/floor/dirt/road,
+/area/under/cavewet)
+"adk" = (
+/turf/open/floor/cobblerock,
+/area/indoors/wilderness/fumarole)
+"adl" = (
+/obj/structure/fluff/statue/gargoyle/moss,
+/obj/machinery/light/fueled/torchholder,
+/obj/structure/water_pipe,
+/turf/open/floor/dirt,
+/area/under/cavewet)
+"adm" = (
+/turf/open/water/hotspring,
+/area/under/cave)
 "ado" = (
 /obj/structure/bookcase/random{
 	pixel_y = 18;
@@ -11028,13 +11199,6 @@
 /obj/structure/fermentation_keg,
 /turf/open/floor/blocks,
 /area/under/dungeon)
-"ees" = (
-/obj/machinery/light/fueled/wallfire/candle/lamp{
-	pixel_y = 0;
-	pixel_x = -32
-	},
-/turf/open/floor/cobblerock,
-/area/under/cavewet)
 "eeA" = (
 /obj/structure/table/wood/reinf_long{
 	dir = 4
@@ -18563,10 +18727,6 @@
 /obj/structure/fake_machine/vendor/apothecary,
 /turf/closed/wall/mineral/craftstone,
 /area/indoors/town/clinic_large/apothecary)
-"hfk" = (
-/obj/machinery/light/fueled/firebowl,
-/turf/open/floor/dirt/road,
-/area/under/cavewet)
 "hfo" = (
 /obj/structure/fluff/railing/wood{
 	dir = 1
@@ -22862,10 +23022,6 @@
 /obj/structure/flora/ausbushes/ywflowers,
 /turf/open/floor/dirt,
 /area/outdoors/exposed/church)
-"iPt" = (
-/obj/structure/fluff/statue/gargoyle/moss,
-/turf/open/floor/dirt,
-/area/under/cavewet)
 "iPN" = (
 /obj/structure/flora/newtree/snow,
 /turf/open/floor/snow/patchy,
@@ -30194,13 +30350,6 @@
 	},
 /turf/open/floor/grass,
 /area/indoors/town/clinic_large)
-"lId" = (
-/obj/structure/flora/grass/water,
-/obj/machinery/light/fueled/wallfire/candle/lamp{
-	pixel_y = -32
-	},
-/turf/open/floor/dirt,
-/area/under/cavewet)
 "lIj" = (
 /obj/structure/fluff/railing/wood{
 	dir = 8;
@@ -106916,8 +107065,8 @@ qFx
 qFx
 qFx
 qFx
-qFx
-qFx
+acr
+acr
 qFx
 qFx
 qFx
@@ -107119,8 +107268,8 @@ qFx
 qFx
 qFx
 qFx
-qFx
-qFx
+acr
+acr
 qFx
 qFx
 qFx
@@ -107321,9 +107470,9 @@ qFx
 qFx
 qFx
 qFx
-qFx
-qFx
-qFx
+acr
+acr
+acr
 qFx
 qFx
 qFx
@@ -107523,9 +107672,9 @@ qFx
 qFx
 qFx
 qFx
-qFx
-qFx
-qFx
+acr
+acr
+acr
 qFx
 qFx
 qFx
@@ -107726,8 +107875,8 @@ qFx
 qFx
 qFx
 qFx
-qFx
-qFx
+acr
+acr
 qFx
 qFx
 qFx
@@ -107928,8 +108077,8 @@ qFx
 qFx
 qFx
 qFx
-qFx
-qFx
+acr
+acr
 qFx
 qFx
 qFx
@@ -108130,8 +108279,8 @@ qFx
 qFx
 qFx
 qFx
-qFx
-qFx
+acr
+acr
 qFx
 qFx
 qFx
@@ -108332,10 +108481,10 @@ qFx
 qFx
 qFx
 qFx
-qFx
-qFx
-qFx
-qFx
+acr
+acr
+acr
+acr
 qFx
 qFx
 qFx
@@ -108531,13 +108680,13 @@ qFx
 qFx
 qFx
 qFx
+acr
 qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
+acr
+acr
+acr
+acr
+acr
 qFx
 qFx
 qFx
@@ -108728,18 +108877,18 @@ qFx
 qFx
 qFx
 qFx
+acr
 qFx
 qFx
 qFx
 qFx
+acr
+acr
+acr
 qFx
 qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
+acr
+acr
 qFx
 qFx
 qFx
@@ -108929,20 +109078,20 @@ qFx
 qFx
 qFx
 qFx
+acL
+acr
+acr
+acr
+qFx
+acr
+acr
+acr
 qFx
 qFx
 qFx
 qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
+acr
+acr
 qFx
 qFx
 qFx
@@ -109130,22 +109279,22 @@ qFx
 qFx
 qFx
 qFx
+acL
+acL
+acF
+acr
+acr
+acr
+acr
+acr
+acr
 qFx
 qFx
 qFx
 qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
+acr
+acr
+acr
 qFx
 qFx
 qFx
@@ -109330,24 +109479,24 @@ qFx
 qFx
 qFx
 qFx
-okz
-vob
-okz
+acL
+acL
+acL
+acM
+acy
+acy
+acr
+acr
+acr
 qFx
 qFx
 qFx
 qFx
 qFx
 qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
+acr
+acr
+acr
 qFx
 qFx
 qFx
@@ -109529,26 +109678,26 @@ qFx
 qFx
 qFx
 qFx
-okz
-okz
-okz
-okz
-okz
-okz
-okz
+acL
+acL
+acL
+acy
+acz
+acy
+acy
+acz
+acy
+acr
+acr
+acr
 qFx
 qFx
 qFx
 qFx
 qFx
 qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
+acr
+acr
 qFx
 qFx
 qFx
@@ -109728,29 +109877,29 @@ qFx
 qFx
 qFx
 qFx
-qFx
-tDy
-okz
-okz
-okz
-lHY
-lHY
-lHY
-tDy
-tDy
-okz
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
+acL
+acL
+acL
+adg
+acy
+adc
+acz
+acU
+acy
+acy
+acy
+acy
+acs
+acr
+acr
 qFx
 qFx
 qFx
 qFx
 qFx
 qFx
+acr
+acr
 qFx
 qFx
 qFx
@@ -109930,17 +110079,21 @@ qFx
 qFx
 qFx
 qFx
-iPt
-tDy
-tDy
-lHY
-lHY
-lHY
-tDy
-tDy
-lHY
-lHY
-okz
+acL
+acL
+adb
+acz
+add
+acy
+acz
+acz
+acy
+acy
+acy
+acz
+acs
+acr
+acr
 qFx
 qFx
 qFx
@@ -109948,11 +110101,7 @@ qFx
 qFx
 qFx
 qFx
-qFx
-qFx
-qFx
-qFx
-qFx
+acr
 qFx
 qFx
 qFx
@@ -110131,18 +110280,20 @@ mhM
 rCR
 lHY
 tDy
-okz
-ees
-lHY
-tDy
-tDy
-tDy
-okz
-okz
-okz
-tDy
-lHY
-okz
+acL
+ade
+adb
+adb
+acz
+acz
+acz
+acy
+acy
+acz
+acz
+acz
+acB
+act
 qFx
 qFx
 qFx
@@ -110152,9 +110303,7 @@ qFx
 qFx
 qFx
 qFx
-qFx
-qFx
-qFx
+acr
 qFx
 qFx
 qFx
@@ -110333,20 +110482,20 @@ lHY
 lHY
 lHY
 lHY
-lHY
-lHY
-tDy
-lHY
-lHY
-tDy
-qFx
-qFx
-okz
-lHY
-lHY
-lHY
-iph
-qFx
+ade
+ade
+adb
+adb
+adb
+adb
+acz
+acz
+acz
+acz
+acz
+acB
+acC
+acv
 qFx
 qFx
 qFx
@@ -110535,20 +110684,20 @@ lHY
 lHY
 lHY
 lHY
-tDy
-tDy
-okz
 lHY
-okz
-qFx
-qFx
-qFx
-qFx
-okz
-lHY
-lHY
-qFx
-qFx
+ade
+adb
+adb
+adb
+adb
+adb
+acz
+acz
+acB
+acN
+acG
+acw
+acw
 qFx
 qFx
 qFx
@@ -110736,21 +110885,21 @@ utD
 kUF
 bid
 iRI
-tDy
 lHY
-tDy
-mji
-hfk
-qFx
-qFx
-qFx
-qFx
-qFx
-tDy
 lHY
-okz
-qFx
-qFx
+ade
+adb
+adb
+adb
+adb
+adb
+adb
+acB
+acG
+acw
+acw
+acw
+acx
 qFx
 qFx
 qFx
@@ -110939,20 +111088,20 @@ utD
 utD
 lHY
 lHY
-tDy
-lId
-bid
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-tDy
-okz
-qFx
-qFx
-qFx
+lHY
+ade
+ade
+adb
+adb
+adb
+adb
+adb
+acW
+acw
+acD
+acE
+acD
+acw
 qFx
 qFx
 qFx
@@ -111142,18 +111291,18 @@ utD
 tPw
 lHY
 lHY
-tDy
-mji
-qFx
-qFx
-qFx
-qFx
-qFx
-tDy
-lHY
-okz
-qFx
-qFx
+adk
+ade
+adh
+adb
+adb
+adb
+adb
+acW
+acw
+acE
+acH
+acE
 qFx
 qFx
 qFx
@@ -111343,19 +111492,19 @@ nMv
 sbA
 aRs
 nMv
-tDy
-lHY
-tDy
-qFx
-qFx
-qFx
-qFx
-qFx
 lHY
 lHY
-okz
-qFx
-qFx
+lHY
+adh
+adh
+adb
+adb
+acz
+acW
+acx
+acD
+acI
+acD
 qFx
 qFx
 qFx
@@ -111548,15 +111697,15 @@ sbA
 lHY
 lHY
 lHY
-mji
-qFx
-qFx
-okz
-lHY
-lHY
-okz
-qFx
-qFx
+adh
+adh
+adb
+adb
+acz
+acW
+acw
+acR
+acJ
 qFx
 qFx
 qFx
@@ -111749,16 +111898,16 @@ tDy
 uYu
 tDy
 lHY
-tDy
-okz
-okz
-okz
-tDy
 lHY
-tDy
-okz
-qFx
-qFx
+lHY
+ade
+ade
+acz
+acz
+acY
+acS
+acS
+acK
 qFx
 qFx
 qFx
@@ -111950,17 +112099,17 @@ okz
 irp
 bLP
 okz
-okz
 lHY
-tDy
-tDy
-tDy
 lHY
-tDy
-okz
+lHY
+ade
+ade
+acU
+acz
+acz
 qFx
 qFx
-qFx
+deX
 qFx
 qFx
 qFx
@@ -112152,17 +112301,17 @@ qQB
 pFM
 xso
 okz
-xso
-tDy
-tDy
-eVx
 lHY
-tDy
-tDy
-okz
+lHY
+lHY
+ade
+ade
+acz
+acz
+acZ
 qFx
 qFx
-qFx
+deX
 qFx
 qFx
 qFx
@@ -112353,18 +112502,18 @@ xso
 tDy
 xso
 okz
-xso
-tDy
+okz
 lHY
 lHY
+lHY
 tDy
-tDy
+okz
 tDy
 okz
 qFx
 qFx
 qFx
-qFx
+deX
 qFx
 qFx
 qFx
@@ -112555,7 +112704,7 @@ qFx
 xso
 xso
 xso
-tDy
+okz
 lHY
 lVj
 lHY
@@ -112566,7 +112715,7 @@ qFx
 qFx
 qFx
 qFx
-qFx
+deX
 qFx
 qFx
 qFx
@@ -112768,7 +112917,7 @@ qFx
 qFx
 qFx
 qFx
-qFx
+deX
 qFx
 qFx
 qFx
@@ -112970,7 +113119,7 @@ qFx
 qFx
 qFx
 qFx
-qFx
+deX
 qFx
 qFx
 qFx
@@ -113172,7 +113321,7 @@ qFx
 qFx
 qFx
 qFx
-qFx
+deX
 qFx
 qFx
 qFx
@@ -113356,25 +113505,25 @@ xTT
 aSI
 uLb
 mKG
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-gwA
-tDy
-lHY
-lHY
-okz
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
+deX
+deX
+deX
+deX
+deX
+deX
+deX
+acK
+adl
+adj
+adi
+adi
+adf
+acK
+deX
+deX
+deX
+deX
+deX
 qFx
 qFx
 qFx
@@ -113558,7 +113707,7 @@ xTT
 aSI
 vyF
 tOV
-qFx
+deX
 qFx
 qFx
 qFx
@@ -113760,7 +113909,7 @@ xTT
 xTT
 dhY
 tOV
-qFx
+deX
 qFx
 qFx
 qFx
@@ -113962,7 +114111,7 @@ oUQ
 oUQ
 cgp
 oCz
-qFx
+deX
 qFx
 qFx
 qFx
@@ -114164,7 +114313,7 @@ oUQ
 bPt
 tuU
 oCz
-qFx
+deX
 qFx
 qFx
 qFx
@@ -150341,7 +150490,7 @@ qFx
 qFx
 qFx
 qFx
-qFx
+adm
 qFx
 qFx
 qFx
@@ -150542,9 +150691,9 @@ qFx
 qFx
 qFx
 qFx
-qFx
-qFx
-qFx
+adm
+adm
+adm
 qFx
 qFx
 qFx
@@ -150741,13 +150890,13 @@ qFx
 qFx
 qFx
 qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
+adm
+adm
+adm
+adm
+adm
+adm
+adm
 qFx
 qFx
 qFx
@@ -150941,15 +151090,15 @@ qFx
 qFx
 qFx
 qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
+adm
+adm
+adm
+adm
+adm
+adm
+adm
+adm
+adm
 qFx
 qFx
 qFx
@@ -151143,15 +151292,15 @@ qFx
 qFx
 qFx
 qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
+adm
+adm
+adm
+adm
+adm
+adm
+adm
+adm
+adm
 qFx
 qFx
 qFx
@@ -151345,15 +151494,15 @@ qFx
 qFx
 qFx
 qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
+adm
+adm
+adm
+adm
+adm
+adm
+adm
+adm
+adm
 qFx
 qFx
 qFx
@@ -151546,16 +151695,16 @@ qFx
 qFx
 qFx
 qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
+adm
+adm
+adm
+adm
+adm
+adm
+adm
+adm
+adm
+adm
 qFx
 qFx
 qFx
@@ -151750,14 +151899,14 @@ qFx
 qFx
 qFx
 qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
+adm
+adm
+adm
+adm
+adm
+adm
+adm
+adm
 qFx
 qFx
 qFx
@@ -151953,12 +152102,12 @@ qFx
 qFx
 qFx
 qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
+adm
+adm
+adm
+adm
+adm
+adm
 qFx
 qFx
 qFx
@@ -152155,12 +152304,12 @@ qFx
 qFx
 qFx
 qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
+adm
+adm
+adm
+adm
+adm
+adm
 qFx
 qFx
 qFx
@@ -152356,13 +152505,13 @@ qFx
 qFx
 qFx
 qFx
+adm
+adm
+adm
+adm
 qFx
-qFx
-qFx
-qFx
-qFx
-qFx
-qFx
+adm
+adm
 qFx
 qFx
 qFx
