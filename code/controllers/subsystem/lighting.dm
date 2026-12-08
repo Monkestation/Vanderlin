@@ -2,6 +2,8 @@ SUBSYSTEM_DEF(lighting)
 	name = "Lighting"
 	wait = 0
 
+	theatrical_msg = "Let there be light..."
+
 	init_order = INIT_ORDER_LIGHTING
 	flags = SS_TICKER
 	priority = FIRE_PRIORITY_DEFAULT

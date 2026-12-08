@@ -1376,6 +1376,7 @@
 		var/list/split = list()
 		target.run_armor_check(selzone, damage_type, blade_dulling = user.used_intent.blade_class, damage = damage, split_output = split)
 
+		target.got_attacked_effects(null, user)
 
 		target.lastattacker = user.real_name
 		if(target.mind)
@@ -1803,6 +1804,8 @@
 
 	// Only batons (Unused, will be refactored out at some point)
 	I.funny_attack_effects(H, user)
+
+	H.got_attacked_effects(I, user)
 
 	if(!item_force)
 		SEND_SIGNAL(I, COMSIG_ITEM_SPEC_ATTACKEDBY, H, user, affecting, 0)
