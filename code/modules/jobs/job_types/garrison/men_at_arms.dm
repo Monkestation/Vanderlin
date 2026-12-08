@@ -55,7 +55,7 @@
 	var/cloaks = list("Surcoat", "Tabard", "Jupon")
 	var/cloaks_choice = browser_input_list(spawned, "CHOOSE YOUR CLOAK.", "EQUIP YOURSELF.", cloaks)
 
-	switch(armor_choice)
+	switch(cloaks_choice)
 		if("Surcoat")
 			spawned.equip_to_slot_or_del(new /obj/item/clothing/cloak/stabard/guard, ITEM_SLOT_CLOAK, TRUE)
 		if("Tabard")
