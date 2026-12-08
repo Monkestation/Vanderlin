@@ -8,7 +8,7 @@
 		/datum/attribute/skill/combat/unarmed = 20,
 		/datum/attribute/skill/combat/wrestling = 20,
 		/datum/attribute/skill/combat/knives = 20,
-		/datum/attribute/skill/combat/whipsflails = 30,
+		/datum/attribute/skill/combat/polearms = 20,
 		/datum/attribute/skill/magic/blood = 30,
 		/datum/attribute/skill/misc/athletics = 20,
 		/datum/attribute/skill/misc/swimming = 20,
@@ -24,8 +24,8 @@
 	title = "Occult Librarian"
 	tutorial = "You are one of the Hand's loyal Agents. \
 	Professionally a historian and researcher of the arts of magic and ancient mysteries, you found a forgotten book you were never meant to see. \
-	Studying from this dark grimoire you learnt the forbidden arts of Blood Magick. \
-	Maybe your colleagues know, maybe they don't. Honesty is your own choice, so long as the church don't find out. Open use of this power would surely see you executed."
+	Studying from this dark grimoire you learnt the forbidden arts of Blood Magick. Your colleagues might know, you are all spies after all. \
+	You're safe as long as the church don't find out. Open use of this power would surely see you executed."
 	outfit = /datum/outfit/courtagent/occult
 	category_tags = list(CTAG_COURTAGENT)
 	allowed_patrons = list(/datum/patron/archdevil/mephistopheles, /datum/patron/archdevil/abraxas, /datum/patron/archdevil/abaddon, /datum/patron/archdevil/leviathan)
@@ -35,7 +35,7 @@
 		TRAIT_BLOOD_STUDENT
 	)
 	languages = list(/datum/language/sanguine)
-	total_positions = 1
+	total_positions = 1 // A forced heretic subclass should be limited.
 
 	spells = list(
 		/datum/action/cooldown/spell/status/blood_sight,
@@ -54,17 +54,19 @@
 	spawned.hud_used?.set_bloody_bloodpool()
 
 /datum/outfit/courtagent/occult
-	name = "Occult Librarian (Court Agent)"
-	shirt = /obj/item/clothing/shirt/undershirt/puritan
-	armor = /obj/item/clothing/armor/leather/jacket/tailcoat
-	wrists = /obj/item/weapon/scabbard/knife/hidden/stiletto
+	name = "Occult Librarian (Court Agent)" // Tries to mimic the Mystic Spy appearance.
+	head = /obj/item/clothing/head/roguehood/colored/black
+	gloves = /obj/item/clothing/gloves/fingerless
+	shirt = /obj/item/clothing/shirt/undershirt/colored/black
+	armor = /obj/item/clothing/shirt/robe/colored/black
+	wrists = /obj/item/clothing/wrists/bracers/leather
 	belt = /obj/item/storage/belt/leather/black/courtagent
-	beltr = /obj/item/weapon/whip/steel
-	pants = /obj/item/clothing/pants/tights/colored/black
+	pants = /obj/item/clothing/pants/trou/leather
 	shoes = /obj/item/clothing/shoes/boots/darkboots
-	backl = /obj/item/storage/backpack/satchel
+	backr = /obj/item/storage/backpack/satchel/black
+	backl = /obj/item/weapon/polearm/woodstaff
 	backpack_contents = list(
-		/obj/item/storage/belt/pouch/coins/mid = 1,
+		/obj/item/storage/belt/pouch/coins/poor = 1,
 		/obj/item/reagent_containers/glass/bottle/bloodpot = 1,
 		/obj/item/book/magicaltheory = 1,
 		/obj/item/recipe_book/arcyne = 1,

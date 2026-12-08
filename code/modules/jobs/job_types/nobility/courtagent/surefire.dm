@@ -10,6 +10,7 @@
 		/datum/attribute/skill/combat/unarmed = 20,
 		/datum/attribute/skill/combat/firearms = 33,
 		/datum/attribute/skill/combat/axesmaces = 25,
+		/datum/attribute/skill/combat/swords = 20,
 		/datum/attribute/skill/educated/reading = 10,
 		/datum/attribute/skill/craft/bombs = 10,
 	)
@@ -17,8 +18,9 @@
 /datum/job/advclass/courtagent/grenzsurefire
 	title = "Grenzelhoft Surefire"
 	tutorial = "You are one of the Hand's loyal Agents. \
-	You have a gun. \
-	<i>BACKSTORY TO BE FINISHED LATER</i>."
+	You were once training to be a knight of the Black Empire, but due to some mistakes you were cast aside. \
+	Eventually you settled for less. You serve as a bodyguard and marksman the Hand. \
+	Be careful because your weapon's firing draws a lot of attention!"
 	allowed_races = RACES_PLAYER_GRENZ_MERC
 	outfit = /datum/outfit/courtagent/surefire
 
@@ -39,9 +41,9 @@
 	gloves = /obj/item/clothing/gloves/angle/grenzel
 	shirt = /obj/item/clothing/shirt/grenzelhoft
 	backl = /obj/item/storage/backpack/satchel/black
-	backr = /obj/item/weapon/axe/steel
+	backr = /obj/item/gun/ballistic/powder/musket
 	belt = /obj/item/storage/belt/leather/black/courtagent
-	beltl = /obj/item/gun/ballistic/powder/wheellock/puffer
+	beltl = /obj/item/weapon/axe/steel
 	beltr = /obj/item/ammo_holder/bullet/bullets
 	head = /obj/item/clothing/head/helmet/skullcap/grenzelhoft
 	armor = /obj/item/clothing/armor/cuirass/grenzelhoft
