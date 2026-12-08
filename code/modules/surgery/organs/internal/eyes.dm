@@ -150,6 +150,9 @@
 	if(!eyelid || !parent || HAS_TRAIT(parent, TRAIT_NO_EYELIDS))
 		return
 
+	if(eyelid_overlay)
+		parent.cut_overlay(eyelid_overlay)
+
 	eyelid.pixel_x = 0
 	eyelid.pixel_y = 0
 	eyelid.render_target = "*[REF(src)]_eyelid"
@@ -167,7 +170,6 @@
 	if(eye_accessory)
 		var/obj/item/bodypart/head/head = parent.get_bodypart(BODY_ZONE_HEAD)
 		eye_accessory.adjust_appearance_list(list(eyelid_overlay), src, head, parent)
-	parent.cut_overlay(eyelid_overlay)
 	parent.add_overlay(eyelid_overlay)
 
 /obj/item/organ/eyes/proc/detach_eyelid(mob/living/carbon/human/parent)
