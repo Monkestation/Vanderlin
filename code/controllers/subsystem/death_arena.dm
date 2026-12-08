@@ -5,6 +5,8 @@ SUBSYSTEM_DEF(death_arena)
 	flags = SS_NO_INIT
 	priority = 1
 
+	theatrical_msg = "Waking the dead..."
+
 	var/turf/first_spawn
 	var/turf/second_spawn
 	var/list/waiting_fighters = list()
