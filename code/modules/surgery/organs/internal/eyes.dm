@@ -92,7 +92,7 @@
 
 	. += generated_eye
 
-	. += get_eyelid_overlay(overlay, my_head)
+	get_eyelid_overlay(overlay, my_head)
 
 /obj/item/organ/eyes/proc/generate_eye_overlay(image/overlay, obj/item/bodypart/head/my_head)
 	. = overlay
@@ -149,14 +149,26 @@
 /obj/item/organ/eyes/proc/attach_eyelid(mob/living/carbon/human/parent, eyelid_color)
 	if(!eyelid || !parent || HAS_TRAIT(parent, TRAIT_NO_EYELIDS))
 		return
+
+	eyelid.pixel_x = 0
+	eyelid.pixel_y = 0
 	eyelid.render_target = "*[REF(src)]_eyelid"
 	if(eyelid_color)
 		eyelid.color = get_eyelid_color(eyelid_color)
 	parent.vis_contents |= eyelid
+
 	if(!eyelid_overlay)
 		eyelid_overlay = mutable_appearance(layer = -EYES_LAYER + 0.1)
 		eyelid_overlay.render_source = eyelid.render_target
-		parent.add_overlay(eyelid_overlay)
+	eyelid_overlay.pixel_x = 0
+	eyelid_overlay.pixel_y = 0
+	eyelid_overlay.transform = matrix()
+	var/datum/sprite_accessory/eye_accessory = SPRITE_ACCESSORY(accessory_type)
+	if(eye_accessory)
+		var/obj/item/bodypart/head/head = parent.get_bodypart(BODY_ZONE_HEAD)
+		eye_accessory.adjust_appearance_list(list(eyelid_overlay), src, head, parent)
+	parent.cut_overlay(eyelid_overlay)
+	parent.add_overlay(eyelid_overlay)
 
 /obj/item/organ/eyes/proc/detach_eyelid(mob/living/carbon/human/parent)
 	if(!parent)
