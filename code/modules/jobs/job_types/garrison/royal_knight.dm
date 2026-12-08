@@ -98,12 +98,12 @@
 /datum/job/advclass/royalknight/on_roundstart(mob/living/carbon/human/spawned, client/player_client)
 	. = ..()
 	var/static/list/selectable = list(
-		"Flail" = /obj/item/weapon/flail/sflail,
 		"Halberd" = /obj/item/weapon/polearm/halberd,
 		"Longsword" = /obj/item/weapon/sword/long,
-		"Warhammer" = /obj/item/weapon/mace/warhammer/steel,
 		"Polehammer" = /obj/item/weapon/polearm/eaglebeak,
-		"Sabre" = /obj/item/weapon/sword/sabre/dec,
+		"Flail & Shield" = /obj/item/weapon/flail/sflail,
+		"Warhammer & Shield" = /obj/item/weapon/mace/warhammer/steel,
+		"Sabre & Shield" = /obj/item/weapon/sword/sabre/dec,
 	)
 
 	var/choice = spawned.select_equippable(player_client, selectable, message = "Choose Your Specialisation", title = "KNIGHT")
@@ -121,18 +121,31 @@
 		if("Longsword")
 			spawned.attributes?.add_sheet(/datum/attribute_holder/sheet/job/royalknight/longsword)
 			grant_shield = FALSE
-		if("Warhammer")
-			spawned.attributes?.add_sheet(/datum/attribute_holder/sheet/job/royalknight/mace)
 		if("Polehammer")
 			spawned.attributes?.add_sheet(/datum/attribute_holder/sheet/job/royalknight/polearms)
 			grant_shield = FALSE
-		if("Sabre")
+		if("Flail & Shield")
+			spawned.attributes?.add_sheet(/datum/attribute_holder/sheet/job/royalknight/flail)
+		if("Warhammer & Shield")
+			spawned.attributes?.add_sheet(/datum/attribute_holder/sheet/job/royalknight/mace)
+		if("Sabre & Shield")
 			spawned.attributes?.add_sheet(/datum/attribute_holder/sheet/job/royalknight/sabre)
 
 	if(grant_shield)
 		var/obj/item/weapon/shield/tower/metal/shield = new /obj/item/weapon/shield/tower/metal()
 		if(!spawned.equip_to_appropriate_slot(shield))
 			qdel(shield)
+
+	var/cloaks = list("Surcoat", "Tabard", "Jupon")
+	var/cloaks_choice = browser_input_list(spawned, "CHOOSE YOUR CLOAK.", "EQUIP YOURSELF.", cloaks)
+
+	switch(cloaks_choice)
+		if("Surcoat")
+			spawned.equip_to_slot_or_del(new /obj/item/clothing/cloak/stabard/guard, ITEM_SLOT_CLOAK, TRUE)
+		if("Tabard")
+			spawned.equip_to_slot_or_del(new /obj/item/clothing/cloak/tabard/knight/guard, ITEM_SLOT_CLOAK, TRUE)
+		if("Jupon")
+			spawned.equip_to_slot_or_del(new /obj/item/clothing/cloak/stabard/jupon/guard, ITEM_SLOT_CLOAK, TRUE)
 
 /datum/outfit/royalknight
 	name = "Royal Knight Base"
