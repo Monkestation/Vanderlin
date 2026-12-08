@@ -305,9 +305,10 @@ SUBSYSTEM_DEF(ticker)
 			break
 
 		var/list/player_entries = list("[html_encode(player_name)] - [html_encode(readied_job)]")
-		for(var/i in 1 to 18)
+		/*
+		for(var/i in 1 to 14)
 			player_entries += "tester[i] - tester_job[i]"
-
+		*/
 		if(readied_job_title in picker_job_order)
 			var/list/player_job_entries = readied_names_by_job[readied_job_title]
 			if(!player_job_entries)
@@ -340,12 +341,25 @@ SUBSYSTEM_DEF(ticker)
 	var/countdown = current_state == GAME_STATE_SETTING_UP ? "Opening the curtains..." : DisplayTimeText(GetTimeLeft())
 	cached_readied_player_maptext = MAPTEXT("<span style='font-size: 8pt; color: #b8b4b4; text-shadow: 1px 1px 1px #000000;'><b>Puppetmasters in the theatre:</b> [GLOB.clients.len]<br><b>Scenario:</b> [html_encode(SSmapping.config.map_name)]<br><b>Theatre opens in:</b> [countdown]<br><br><b>Readied puppetmasters ([length(readied_names)]):</b><br>[readied_list]</span>")
 
-/datum/controller/subsystem/ticker/proc/advance_readied_player_page()
+/datum/controller/subsystem/ticker/proc/change_lobby_page(page_direction)
+	if(current_state >= GAME_STATE_PLAYING)
+		if(cached_actor_list_page_count <= 1)
+			return FALSE
+		actor_list_page += page_direction
+		if(actor_list_page > cached_actor_list_page_count)
+			actor_list_page = 1
+		else if(actor_list_page < 1)
+			actor_list_page = cached_actor_list_page_count
+		refresh_actor_list_cache()
+		return TRUE
+
 	if(cached_readied_player_page_count <= 1)
 		return FALSE
-	readied_player_page++
+	readied_player_page += page_direction
 	if(readied_player_page > cached_readied_player_page_count)
 		readied_player_page = 1
+	else if(readied_player_page < 1)
+		readied_player_page = cached_readied_player_page_count
 	refresh_readied_player_cache()
 	return TRUE
 
@@ -369,15 +383,6 @@ SUBSYSTEM_DEF(ticker)
 			var/actor_entry = actor_entries[first_entry_index + row - 1]
 			visible_entries += "<span style='display: inline-block; width: 440px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 5pt; line-height: 10px;'>[actor_entry]</span>"
 	cached_actor_list_markup = visible_entries.Join("<br>")
-
-/datum/controller/subsystem/ticker/proc/advance_actor_list_page()
-	if(cached_actor_list_page_count <= 1)
-		return FALSE
-	actor_list_page++
-	if(actor_list_page > cached_actor_list_page_count)
-		actor_list_page = 1
-	refresh_actor_list_cache()
-	return TRUE
 
 /datum/controller/subsystem/ticker/proc/readying_update_scale_job()
 

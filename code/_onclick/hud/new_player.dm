@@ -10,6 +10,7 @@
 	var/menu_hud_status = FALSE
 	var/menu_collapse_started
 	var/menu_enable_pending = FALSE
+	var/right_chassis_collapsed = FALSE
 	var/list/shown_station_trait_buttons
 
 /datum/hud/new_player/New(mob/owner)
@@ -35,6 +36,7 @@
 			RegisterSignal(lobbyscreen, COMSIG_ATOM_MOUSE_ENTERED, TYPE_PROC_REF(/datum/hud/new_player, skull_look_at_source))
 
 	. = ..()
+	RegisterSignal(src, COMSIG_HUD_RIGHT_CHASSIS_TOGGLED, PROC_REF(toggle_right_chassis))
 	menu_collapse_started = world.time
 	SEND_SIGNAL(src, COMSIG_HUD_LOBBY_COLLAPSED)
 	if(SSatoms.initialized == INITIALIZATION_INNEW_REGULAR)
@@ -68,9 +70,21 @@
 		flick("[setup_button.base_icon_state]_enabled", setup_button)
 		setup_button.set_button_status(TRUE)
 
-	var/atom/movable/screen/lobby/button/actors_page/page_button = locate(/atom/movable/screen/lobby/button/actors_page) in static_inventory
-	if(page_button)
-		page_button.update_page_button_visibility()
+	update_page_arrows()
+
+/datum/hud/new_player/proc/update_page_arrows()
+	for(var/atom/movable/screen/lobby/button/arrows/page_arrow in static_inventory)
+		page_arrow.update_page_button_visibility()
+
+/datum/hud/new_player/proc/toggle_right_chassis(datum/source)
+	SIGNAL_HANDLER
+	right_chassis_collapsed = !right_chassis_collapsed
+	for(var/atom/movable/screen/lobby/right_chassis/panel as anything in static_inventory)
+		panel.animate_right_chassis_panel(right_chassis_collapsed)
+	for(var/atom/movable/screen/lobby/button/arrows/page_arrow as anything in static_inventory)
+		page_arrow.animate_right_chassis_panel(right_chassis_collapsed)
+	if(!right_chassis_collapsed)
+		addtimer(CALLBACK(src, PROC_REF(everybody_shakes)), 0.6 SECONDS)
 
 /datum/hud/new_player/proc/skull_look_at_source(datum/source)
 	SIGNAL_HANDLER
@@ -129,12 +143,16 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/lobby)
 	plane = LOBBY_MENU_PLANE
 	layer = LOBBY_MENU_LAYER
 	screen_loc = "TOP,CENTER"
+	var/panel_scale = 1
 	/// Whether this HUD element can be hidden from the client's "screen" (moved off-screen) or not
 	var/always_shown = FALSE
 	/// If true we will create this button every time the HUD is generated
 	var/always_available = TRUE
 	/// How much to move up on collapse
 	var/collapse_y_move = MOVE_AMOUNT
+	/// Whether this element needs an explicit off-screen start on its first expansion
+	var/initial_expand_animation = FALSE
+	var/initial_expand_y_offset = 0
 	/// Does the skull look at this when the mouse hovers over it?
 	var/can_be_looked_at_by_skull = FALSE
 	/// which chink sound to play when clicking this.
@@ -182,6 +200,12 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/lobby)
 ///Animates moving the button back into place
 /atom/movable/screen/lobby/proc/expand_button(datum/source)
 	SIGNAL_HANDLER
+	if(initial_expand_animation)
+		initial_expand_animation = FALSE
+		transform = matrix().Translate(x = 0, y = collapse_y_move + 10 + initial_expand_y_offset)
+		animate(src, transform = matrix(), time = LOBBY_SCREEN_SLIDE_DURATION, easing = CUBIC_EASING|EASE_IN|EASE_OUT)
+		animate(transform = matrix().Translate(x = 0, y = 10), time = 0.35 SECONDS, easing = CUBIC_EASING|EASE_IN|EASE_OUT)
+		return
 	animate(src, transform = transform.Translate(x = 0, y = -collapse_y_move - 10), time = LOBBY_SCREEN_SLIDE_DURATION, easing = CUBIC_EASING|EASE_IN|EASE_OUT)
 	animate(transform = transform.Translate(x = 0, y = 10), time = 0.35 SECONDS, easing = CUBIC_EASING|EASE_IN|EASE_OUT)
 
@@ -191,6 +215,8 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/lobby)
 	layer = LOBBY_BACKGROUND_LAYER
 	screen_loc = "WEST:10,TOP:145"
 	collapse_y_move = 150
+	initial_expand_animation = TRUE
+	initial_expand_y_offset = 40
 	click_sound = 'sound/lobby/metal_chink_light.ogg'
 
 /atom/movable/screen/lobby/left_chassis
@@ -205,7 +231,6 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/lobby)
 	plane = LOBBY_MENU_PLANE
 	layer = LOBBY_BACKGROUND_LAYER - 0.1
 	screen_loc = "WEST:139,TOP:6"
-	var/collapsed = FALSE
 
 /atom/movable/screen/lobby/right_chassis/right_chassis_screen
 	icon = 'icons/hud/lobby/right_chassis_screen.dmi'
@@ -251,95 +276,25 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/lobby)
 		SSticker.refresh_readied_player_cache()
 	maptext_y = SSticker.cached_readied_player_maptext_y
 	maptext = SSticker.cached_readied_player_maptext
-	var/atom/movable/screen/lobby/button/actors_page/page_button = locate(/atom/movable/screen/lobby/button/actors_page) in hud.static_inventory
-	if(page_button)
-		page_button.update_page_button_visibility()
+	var/datum/hud/new_player/our_hud = hud
+	our_hud.update_page_arrows()
 
 /atom/movable/screen/lobby/right_chassis/right_chassis_screen/proc/render_actors_list()
 	if(isnull(SSticker.cached_actor_list_markup))
 		SSticker.refresh_actor_list_cache()
 	maptext_y = SSticker.cached_actor_list_maptext_y
-	var/atom/movable/screen/lobby/button/actors_page/page_button = locate(/atom/movable/screen/lobby/button/actors_page) in hud.static_inventory
-	if(page_button)
-		page_button.update_page_button_visibility()
+	var/datum/hud/new_player/our_hud = hud
+	our_hud.update_page_arrows()
 	var/round_duration = DisplayTimeText(world.time - SSticker.round_start_time)
 	maptext = MAPTEXT("<span style='font-size: 8pt; color: #b8b4b4; text-shadow: 1px 1px 1px #000000;'><b>Puppetmasters in the theatre:</b> [GLOB.clients.len]<br><b>Scenario:</b> [html_encode(SSmapping.config.map_name)]<br><b>Play duration:</b> [round_duration]<br><b>Actors([SSticker.cached_actor_list_count]):</b><br>[SSticker.cached_actor_list_markup]</span>")
 
-/atom/movable/screen/lobby/button/actors_page
-	name = "Next readied-player page"
-	icon = 'icons/hud/lobby/meter_arrow.dmi'
-	icon_state = "ticking"
-	base_icon_state = "ticking"
-	screen_loc = "WEST:230,TOP:-312"
-	click_sound = 'sound/lobby/glass_chink.ogg'
-	maptext_width = 72
-	maptext_height = 20
-	maptext_x = 32
-	maptext_y = 6
-	var/collapsed = FALSE
-
-/atom/movable/screen/lobby/button/actors_page/Initialize(mapload, datum/hud/hud_owner)
-	. = ..()
-	alpha = 0
-	set_button_status(FALSE)
-	RegisterSignal(hud, COMSIG_HUD_RIGHT_CHASSIS_TOGGLED, PROC_REF(toggle_right_chassis))
-
-/atom/movable/screen/lobby/button/actors_page/proc/update_page_button_visibility()
-	var/actors_list_active = SSticker.current_state >= GAME_STATE_PLAYING
-	var/page_count = actors_list_active ? SSticker.cached_actor_list_page_count : SSticker.cached_readied_player_page_count
-	var/current_page = actors_list_active ? SSticker.actor_list_page : SSticker.readied_player_page
-	var/datum/hud/new_player/our_hud = hud
-	var/show_button = our_hud.menu_hud_status && page_count > 1
-	name = actors_list_active ? "Next actors page" : "Next readied-player page"
-	maptext = MAPTEXT("<span style='font-size: 6pt; color: #b8b4b4;'>Next ([current_page]/[page_count])</span>")
-	set_button_status(show_button)
-	alpha = show_button ? 255 : 0
-
-/atom/movable/screen/lobby/button/actors_page/proc/toggle_right_chassis(datum/source)
-	SIGNAL_HANDLER
+/atom/movable/screen/lobby/proc/animate_right_chassis_panel(collapsed)
+	var/matrix/panel_transform = matrix().Scale(panel_scale, panel_scale)
 	if(collapsed)
-		animate(src, transform = matrix(), time = 0.5 SECONDS, easing = CUBIC_EASING|EASE_IN, flags = ANIMATION_PARALLEL)
+		panel_transform.Translate(450, 0)
+		animate(src, transform = panel_transform, time = 0.4 SECONDS, easing = CUBIC_EASING|EASE_IN, flags = ANIMATION_PARALLEL)
 	else
-		animate(src, transform = transform.Translate(x = 450, y = 0), time = 0.4 SECONDS, easing = CUBIC_EASING|EASE_IN, flags = ANIMATION_PARALLEL)
-	collapsed = !collapsed
-
-/atom/movable/screen/lobby/button/actors_page/Click(location, control, params)
-	if(!usr.client || !enabled)
-		return
-	. = ..()
-	if(!.)
-		return
-	var/atom/movable/screen/lobby/right_chassis/right_chassis_screen/actors_screen = locate(/atom/movable/screen/lobby/right_chassis/right_chassis_screen) in hud.static_inventory
-	if(SSticker.current_state >= GAME_STATE_PLAYING)
-		if(!SSticker.advance_actor_list_page())
-			return
-		if(actors_screen)
-			actors_screen.render_actors_list()
-	else
-		if(!SSticker.advance_readied_player_page())
-			return
-		if(actors_screen)
-			actors_screen.render_ready_players()
-
-/atom/movable/screen/lobby/right_chassis/right_chassis_screen/toggle_right_chassis(datum/source) // dogshit
-	if(collapsed)
-		animate(src, transform = matrix(), time = 0.5 SECONDS, easing = CUBIC_EASING|EASE_IN, flags = ANIMATION_PARALLEL)
-	else
-		animate(src, transform = transform.Translate(x = 450, y = 0), time = 0.4 SECONDS, easing = CUBIC_EASING|EASE_IN, flags = ANIMATION_PARALLEL)
-	collapsed = !collapsed
-
-/atom/movable/screen/lobby/right_chassis/Initialize(mapload, datum/hud/hud_owner)
-	. = ..()
-	RegisterSignal(hud, COMSIG_HUD_RIGHT_CHASSIS_TOGGLED, TYPE_PROC_REF(/atom/movable/screen/lobby/right_chassis, toggle_right_chassis))
-
-/atom/movable/screen/lobby/right_chassis/proc/toggle_right_chassis(datum/source)
-	SIGNAL_HANDLER
-	if(collapsed)
-		animate(src, transform = matrix(), time = 0.5 SECONDS, easing = CUBIC_EASING|EASE_IN, flags = ANIMATION_PARALLEL)
-		addtimer(CALLBACK(hud, TYPE_PROC_REF(/datum/hud/new_player, everybody_shakes)), 0.6 SECONDS)
-	else
-		animate(src, transform = transform.Translate(x = 450, y = 0), time = 0.4 SECONDS, easing = CUBIC_EASING|EASE_IN, flags = ANIMATION_PARALLEL)
-	collapsed = !collapsed
+		animate(src, transform = panel_transform, time = 0.5 SECONDS, easing = CUBIC_EASING|EASE_IN, flags = ANIMATION_PARALLEL)
 
 /atom/movable/screen/lobby/right_chassis/proc/signal_shake(datum/source)
 	SIGNAL_HANDLER
@@ -415,6 +370,8 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/lobby)
 	icon_state = "skull"
 	screen_loc = "WEST:1,TOP:-150"
 	collapse_y_move = 150
+	initial_expand_animation = TRUE
+	initial_expand_y_offset = 40
 	var/blip_enabled = TRUE
 
 /atom/movable/screen/lobby/eyes
@@ -424,6 +381,8 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/lobby)
 	layer = LOBBY_SHUTTER_LAYER
 	screen_loc = "WEST:1,TOP:-151" // FORGIVE ME, I WAS LAZY
 	collapse_y_move = 150
+	initial_expand_animation = TRUE
+	initial_expand_y_offset = 40
 
 /atom/movable/screen/lobby/button/skull/proc/collapse_menu()
 	SEND_SIGNAL(hud, COMSIG_HUD_LOBBY_COLLAPSED)
@@ -699,6 +658,83 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/lobby)
 	var/wikiurl = CONFIG_GET(string/wikiurl)
 
 	usr << link(wikiurl)
+
+/atom/movable/screen/lobby/button/arrows
+	layer = LOBBY_MENU_LAYER
+	alpha = 0
+	always_available = FALSE
+	click_sound = 'sound/lobby/glass_chink.ogg'
+	panel_scale = 0.8
+
+/atom/movable/screen/lobby/button/arrows/Initialize(mapload, datum/hud/hud_owner)
+	. = ..()
+	transform = matrix().Scale(panel_scale, panel_scale)
+	set_button_status(FALSE)
+
+/atom/movable/screen/lobby/button/arrows/proc/update_page_button_visibility()
+	var/actors_list_active = SSticker.current_state >= GAME_STATE_PLAYING
+	var/page_count = actors_list_active ? SSticker.cached_actor_list_page_count : SSticker.cached_readied_player_page_count
+	var/current_page = actors_list_active ? SSticker.actor_list_page : SSticker.readied_player_page
+	var/datum/hud/new_player/our_hud = hud
+	var/show_button = our_hud.menu_hud_status && page_count > 1
+	set_button_status(show_button)
+	alpha = show_button ? 200 : 0
+	name = "[actors_list_active ? "Actors" : "Readied puppetmasters"] page ([current_page]/[page_count])"
+
+/atom/movable/screen/lobby/button/arrows/proc/render_active_page()
+	var/atom/movable/screen/lobby/right_chassis/right_chassis_screen/actors_screen = locate(/atom/movable/screen/lobby/right_chassis/right_chassis_screen) in hud.static_inventory
+	if(SSticker.current_state >= GAME_STATE_PLAYING)
+		if(actors_screen)
+			actors_screen.render_actors_list()
+	else if(actors_screen)
+		actors_screen.render_ready_players()
+
+/atom/movable/screen/lobby/button/arrows/proc/change_page(page_direction)
+	if(!SSticker.change_lobby_page(page_direction))
+		return
+	render_active_page()
+
+/atom/movable/screen/lobby/button/arrows/left_arrow
+	name = "Previous page"
+	icon = 'icons/hud/lobby/left_arrow.dmi'
+	icon_state = "left_arrow"
+	base_icon_state = "left_arrow"
+	screen_loc = "WEST:190,TOP:-305"
+	always_available = TRUE
+
+/atom/movable/screen/lobby/button/arrows/left_arrow/Click(location, control, params)
+	. = ..()
+	if(!.)
+		return
+	change_page(-1)
+
+/atom/movable/screen/lobby/button/arrows/right_arrow
+	name = "Next page"
+	icon = 'icons/hud/lobby/right_arrow.dmi'
+	icon_state = "right_arrow"
+	base_icon_state = "right_arrow"
+	screen_loc = "WEST:225,TOP:-305"
+	maptext_width = 110
+	maptext_height = 26
+	maptext_x = 39
+	maptext_y = 6
+	always_available = TRUE
+
+/atom/movable/screen/lobby/button/arrows/right_arrow/update_page_button_visibility()
+	. = ..()
+	var/actors_list_active = SSticker.current_state >= GAME_STATE_PLAYING
+	var/page_count = actors_list_active ? SSticker.cached_actor_list_page_count : SSticker.cached_readied_player_page_count
+	var/current_page = actors_list_active ? SSticker.actor_list_page : SSticker.readied_player_page
+	if(page_count <= 1)
+		maptext = null
+		return
+	maptext = MAPTEXT("<span style='font-size: 10pt; color: #b8b4b4;'>[current_page]/[page_count]</span>")
+
+/atom/movable/screen/lobby/button/arrows/right_arrow/Click(location, control, params)
+	. = ..()
+	if(!.)
+		return
+	change_page(1)
 
 #undef LOBBY_SCREEN_SLIDE_DURATION
 #undef MOVE_AMOUNT
