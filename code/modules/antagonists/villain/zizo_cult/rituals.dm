@@ -287,24 +287,6 @@
 		return FALSE
 	return TRUE
 
-/datum/ritual/summonneant/alivenoble
-	name = "Summon Neant (Alive noble)"
-	hides_from_books = TRUE
-	ingredients = list(	/obj/item/ingot/steel) //alternative easier craft for when you capture a noble alive, to hopefully see more utilisation of the neant
-
-/datum/ritual/summonneant/alivenoble/invoke_requirements(mob/living/user, turf/center)
-	var/mob/living/carbon/human/noble = locate() in center.contents
-	if(!noble.is_noble())
-		to_chat(user, SPAN_GOD_ZIZO("THERE'S NOT A BIT OF NOBLE BLOOD IN [uppertext(noble.p_them())], WHAT ARE YOU TRYING TO ACHIEVE?"))
-		return FALSE
-	if(noble.stat == DEAD)
-		to_chat(user, SPAN_GOD_ZIZO("[uppertext(noble.p_them())] IS DEAD. NO LUX CAN BE USED AS A CATALYST."))
-		return FALSE
-	if(!noble.handcuffed)
-		to_chat(user, SPAN_GOD_ZIZO("Enchain [noble.p_them()]!"))
-		return FALSE
-	return TRUE
-
 /datum/ritual/summonarmor
 	name = "Summon Avantyne Armor"
 	special_requirement = /mob/living/carbon/human
@@ -338,15 +320,23 @@
 
 /datum/ritual/summonweapon
 	name = "Summon Weapons"
-	description = "Darksteel weaponry, enough to arm three seekers."
+	description = "Darksteel blades, enough to arm five seekers."
 	ingredients = list(/obj/item/ingot/steel)
 
 	is_cultist_ritual = TRUE
+
 
 /datum/ritual/summonweapon/invoke(mob/living/user, turf/center)
 	var/datum/effect_system/spark_spread/S = new(center)
 	S.set_up(1, 1, center)
 	S.start()
+
+	var/mob/living/carbon/human/noble = locate() in center.contents
+	if(noble) //used for summoning the neant due to dulpicate crafting recipe, doesn't use lux since noble is alive
+		if(noble.is_noble())
+			noble.gib(FALSE, FALSE, FALSE)
+			new /obj/item/weapon/polearm/neant(center)
+			return
 
 	new /obj/item/weapon/sword/long/greatsword/zizo_kriegsmesser(center)
 
@@ -354,7 +344,24 @@
 
 	new /obj/item/weapon/sword/long/zizo_longsword(center)
 
+	new /obj/item/weapon/sword/rapier/zizo_rapier(center)
+
+	new /obj/item/weapon/sword/long/greatsword/claymore/zizo_greatsword(center)
+
 	playsound(center, pick('sound/items/bsmith1.ogg','sound/items/bsmith2.ogg','sound/items/bsmith3.ogg','sound/items/bsmith4.ogg'), 100, FALSE)
+
+/datum/ritual/summonweapon/invoke_requirements(mob/living/user, turf/center)
+	var/mob/living/carbon/human/noble = locate() in center.contents
+	if(noble)
+		if(noble.is_noble())
+			if(noble.stat == DEAD)
+				to_chat(user, SPAN_GOD_ZIZO("[uppertext(noble.p_them())] IS DEAD. NO LUX CAN BE USED AS A CATALYST."))
+				return FALSE
+			if(!noble.handcuffed)
+				to_chat(user, SPAN_GOD_ZIZO("Enchain [noble.p_them()]!"))
+				return FALSE
+			return TRUE
+	return TRUE
 
 // FLESH CRAFTING
 
