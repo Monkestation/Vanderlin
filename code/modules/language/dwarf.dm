@@ -18,6 +18,10 @@
 		/datum/language/elvish = 33,
 	)
 
+	accent_blacklists = list(
+		ACCENT_DWARF,
+	)
+
 	syllables = list(
 		"AA",
 		"AL",

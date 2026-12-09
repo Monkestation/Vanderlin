@@ -13,20 +13,6 @@
 	var/list/other_mutual_understanding
 	var/accent = ACCENT_DEFAULT
 
-	/// exists to help with finding out what language should not apply the accent
-	var/static/list/accent_languages_blacklist = list(
-	ACCENT_DWARF = /datum/language/dwarvish,
-	ACCENT_DELF = /datum/language/elvish,
-	ACCENT_ELF = /datum/language/elvish,
-	ACCENT_TIEFLING = /datum/language/hellspeak,
-	ACCENT_HORC = /datum/language/orcish,
-	ACCENT_TRITON = /datum/language/deepspeak,
-	ACCENT_GRENZ = list(/datum/language/newpsydonic, /datum/language/oldpsydonic),
-	ACCENT_ZALAD = /datum/language/zalad,
-	ACCENT_WINTERMARE = /datum/language/elvish,
-	)
-
-
 /datum/language_holder/New(owner)
 	src.owner = owner
 
