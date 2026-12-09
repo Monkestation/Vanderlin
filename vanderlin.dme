@@ -2345,6 +2345,7 @@
 #include "code\game\objects\structures\fake_machines\hailers.dm"
 #include "code\game\objects\structures\fake_machines\headeater.dm"
 #include "code\game\objects\structures\fake_machines\mail.dm"
+#include "code\game\objects\structures\fake_machines\mail_dispenser.dm"
 #include "code\game\objects\structures\fake_machines\merchant.dm"
 #include "code\game\objects\structures\fake_machines\scomm.dm"
 #include "code\game\objects\structures\fake_machines\steward.dm"

@@ -9912,6 +9912,7 @@
 	redstone_id = "merchantStorage";
 	name = "Vault Lockdown"
 	},
+/obj/structure/fake_machine/mail_dispenser,
 /turf/open/floor/ruinedwood/spiral,
 /area/indoors/town/shop)
 "dFo" = (
