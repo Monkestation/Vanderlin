@@ -123,16 +123,10 @@
 /datum/hud/new_player/proc/everybody_shakes(datum/source)
 	SIGNAL_HANDLER
 
-	/*
-	for(var/atom/movable/screen/element in static_inventory)
-		animate(element, transform = element.transform.Translate(x = -2 - rand(2, 4), y = 2 + rand(1, 3)), time = 6, easing = ELASTIC_EASING, flags = ANIMATION_PARALLEL)
-		animate(transform = element.transform.Translate(x = -1 - rand(2, 4), y = 2 + rand(1, 3)), time = 3, easing = ELASTIC_EASING)
-		animate(transform = matrix(), time = 3, easing = ELASTIC_EASING)
-	*/
 	shake_camera(mymob, 4, 2)
-
+	/*
 	mymob.playsound_local(, 'sound/lead_pipe_hit.ogg', 50, TRUE)
-
+	*/
 //copypaste begin
 
 INITIALIZE_IMMEDIATE(/atom/movable/screen/lobby)
