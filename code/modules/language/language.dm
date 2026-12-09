@@ -95,7 +95,7 @@
 	VAR_PRIVATE/list/last_sentence_cache = list()
 
 	/// words spoken in this language will not be affected by these accents.
-	var/static/list/accent_blacklists = list()
+	var/list/accent_blacklists = list()
 
 // Primarily for debugging, allows for easy iteration and testing of languages.
 /datum/language/vv_edit_var(var_name, var_value)

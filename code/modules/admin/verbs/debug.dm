@@ -121,11 +121,12 @@ But you can call procs that are of type /mob/living/carbon/human/proc/ for that 
 		alert("That mob doesn't seem to be a living entity, close the panel and try again.")
 		return
 
-	message_admins(span_adminnotice("[key_name_admin(usr)] changed accent of [key_name(M)] from [living_mob.get_accent()] to [new_accent]."))
-	log_admin("[key_name(usr)] changed accent of [key_name(M)] from [living_mob.get_accent()] to [new_accent].")
-
 	var/new_accent = tgui_input_list(usr, "Set Accent", "Select an accent to apply to [living_mob.real_name]", GLOB.accent_list, living_mob.get_accent())
+
 	if(new_accent)
+		message_admins(span_adminnotice("[key_name_admin(usr)] changed accent of [key_name(M)] from [living_mob.get_accent()] to [new_accent]."))
+		log_admin("[key_name(usr)] changed accent of [key_name(M)] from [living_mob.get_accent()] to [new_accent].")
+
 		living_mob.set_accent(new_accent)
 
 /client/proc/cmd_admin_areatest(on_station)

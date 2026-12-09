@@ -315,7 +315,8 @@
 
 /datum/species/proc/handle_speech(datum/source, list/speech_args)
 	var/message = speech_args[SPEECH_MESSAGE]
-	var/datum/language/language = speech_args[SPEECH_LANGUAGE]
+	var/language = speech_args[SPEECH_LANGUAGE]
+	var/datum/language/language_instance = GLOB.language_datum_instances[language]
 
 	if(message)
 		var/list/accent_words = strings("accents/spellcheck.json", "spellcheck")
@@ -367,7 +368,7 @@
 				accents_to_apply |= human.dna.species.forced_native_accent
 
 			for(var/accent in accents_to_apply)
-				if(accent in language.accent_blacklists)
+				if(accent in language_instance.accent_blacklists)
 					continue
 
 				var/list/accent_words_list = GLOB.accent_list[accent]
