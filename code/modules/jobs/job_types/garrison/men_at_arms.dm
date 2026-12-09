@@ -35,7 +35,6 @@
 
 /datum/outfit/watchman
 	name = "Men-at-arms Base"
-	cloak = /obj/item/clothing/cloak/stabard/guard
 	shoes = /obj/item/clothing/shoes/boots/leather/advanced/watch
 	belt = /obj/item/storage/belt/leather
 	backl = /obj/item/storage/backpack/satchel

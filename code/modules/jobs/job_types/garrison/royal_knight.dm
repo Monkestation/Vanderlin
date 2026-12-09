@@ -113,8 +113,6 @@
 	var/grant_shield = TRUE
 
 	switch(choice)
-		if("Flail")
-			spawned.attributes?.add_sheet(/datum/attribute_holder/sheet/job/royalknight/flail)
 		if("Halberd")
 			spawned.attributes?.add_sheet(/datum/attribute_holder/sheet/job/royalknight/polearms)
 			grant_shield = FALSE
@@ -151,7 +149,6 @@
 	name = "Royal Knight Base"
 	neck = /obj/item/clothing/neck/chaincoif
 	pants = /obj/item/clothing/pants/platelegs
-	cloak = /obj/item/clothing/cloak/tabard/knight/guard
 	shirt = /obj/item/clothing/armor/gambeson/arming
 	wrists = /obj/item/storage/keyring/manorguard
 	backl = /obj/item/storage/backpack/satchel
