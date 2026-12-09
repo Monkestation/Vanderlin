@@ -68,9 +68,9 @@
 
 /datum/ritual/skeletaljaunt
 	name = "Skeletal Jaunt"
-	description = "Abandon your flesh for higher durability. Only cultists might go through this rite"
+	description = "Revives a deceased cultist, sacrificing his rotten flesh for eternal unlife."
 	special_requirement = /mob/living/carbon/human
-	desc_requirement = "Cultist wishing to shed his flesh."
+	desc_requirement = "A follower of Her with a spirit still clinging to life."
 
 	ingredients = list(/obj/item/organ/heart)
 
@@ -78,8 +78,10 @@
 
 /datum/ritual/skeletaljaunt/invoke_requirements(mob/living/user, turf/center)
 	var/mob/living/carbon/human/target = locate() in center.contents
-	if(!target.mind?.has_antag_datum(/datum/antagonist/zizocultist))
-		to_chat(user, SPAN_GOD_ZIZO("ONLY THOSE WHO EMBRACED HER MIGHT SHED THEIR SKIN WILLINGLY."))
+	if(!istype(target.patron, /datum/patron/inhumen/zizo))
+		return FALSE
+	if(target == DEAD || target.blood_volume > BLOOD_VOLUME_SURVIVE)
+		to_chat(user, SPAN_GOD_ZIZO("They still await their demise."))
 		return FALSE
 	return TRUE
 
@@ -88,6 +90,8 @@
 	if(!target)
 		return
 
+	target.revive(HEAL_ALL)
+	target.grab_ghost(force = TRUE, grab_spirit = TRUE)
 	var/datum/job/summon_job = SSjob.GetJobType(/datum/job/skeleton/zizoid)
 	target.mind?.set_assigned_role(summon_job)
 	target.dress_up_as_job(summon_job)
