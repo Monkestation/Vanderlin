@@ -11,6 +11,7 @@
 	clamped_adjustment = list(
 		/datum/attribute/skill/combat/knives = list(40, 40),
 		/datum/attribute/skill/combat/swords = list(40, 40),
+		/datum/attribute/skill/combat/polearms = list(40, 40),
 		/datum/attribute/skill/combat/wrestling = list(40, 40),
 		/datum/attribute/skill/misc/athletics = list(40, 40),
 	)
@@ -20,9 +21,9 @@
 		STAT_INTELLIGENCE = -2,
 	)
 	clamped_adjustment = list(
-		/datum/attribute/skill/combat/knives = list(20, 30),
-		/datum/attribute/skill/combat/swords = list(20, 30),
-		/datum/attribute/skill/combat/polearms = list(20, 30),
+		/datum/attribute/skill/combat/knives = list(30, 30),
+		/datum/attribute/skill/combat/swords = list(30, 30),
+		/datum/attribute/skill/combat/polearms = list(30, 30),
 	)
 
 /datum/attribute_holder/sheet/job/zizocultist/change
@@ -261,11 +262,11 @@
 	if(isliving(user))
 		var/mob/living/living_user = user
 		if(istype(living_user.patron, /datum/patron/inhumen/zizo))
-			to_chat(user, "Through this the path to dominance shall unveil.")
+			. += span_notice("Use any book to reveal notes of possible rituals.")
+			. += SPAN_GOD_ZIZO("Through this the path to dominance shall unveil.")
 
 /obj/effect/decal/cleanable/ritual_rune/arcyne/crafting/sigil/attack_hand(mob/living/user)
 	. = ..()
-
 
 /obj/effect/decal/cleanable/ritual_rune/arcyne/crafting/sigil/find_matching_recipe()
 	var/list/staged_types = list()
