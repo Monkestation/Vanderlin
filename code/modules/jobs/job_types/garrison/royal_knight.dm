@@ -135,7 +135,7 @@
 			qdel(shield)
 
 	var/cloaks = list("Surcoat", "Tabard", "Jupon")
-	var/cloaks_choice = browser_input_list(spawned, "CHOOSE YOUR CLOAK.", "EQUIP YOURSELF.", cloaks)
+	var/cloaks_choice = tgui_input_list(spawned, "CHOOSE YOUR CLOAK.", "EQUIP YOURSELF.", cloaks)
 
 	switch(cloaks_choice)
 		if("Surcoat")

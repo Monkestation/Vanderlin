@@ -52,7 +52,7 @@
 	spawned.select_equippable(player_client, selectablehelmets, message = "Choose Your Helmet", title = JOB_MAN_AT_ARMS)
 
 	var/cloaks = list("Surcoat", "Tabard", "Jupon")
-	var/cloaks_choice = browser_input_list(spawned, "CHOOSE YOUR CLOAK.", "EQUIP YOURSELF.", cloaks)
+	var/cloaks_choice = tgui_input_list(spawned, "CHOOSE YOUR CLOAK.", "EQUIP YOURSELF.", cloaks)
 
 	switch(cloaks_choice)
 		if("Surcoat")
