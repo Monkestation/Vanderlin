@@ -8,7 +8,7 @@
 		/datum/attribute/skill/combat/unarmed = 20,
 		/datum/attribute/skill/combat/wrestling = 20,
 		/datum/attribute/skill/combat/knives = 20,
-		/datum/attribute/skill/combat/polearms = 20,
+		/datum/attribute/skill/combat/whipsflails = 30,
 		/datum/attribute/skill/magic/blood = 30,
 		/datum/attribute/skill/misc/athletics = 20,
 		/datum/attribute/skill/misc/swimming = 20,
@@ -54,17 +54,15 @@
 	spawned.hud_used?.set_bloody_bloodpool()
 
 /datum/outfit/courtagent/occult
-	name = "Occult Librarian (Court Agent)" // Tries to mimic the Mystic Spy appearance.
-	head = /obj/item/clothing/head/roguehood/colored/black
-	gloves = /obj/item/clothing/gloves/fingerless
-	shirt = /obj/item/clothing/shirt/undershirt/colored/black
-	armor = /obj/item/clothing/shirt/robe/colored/black
-	wrists = /obj/item/clothing/wrists/bracers/leather
+	name = "Occult Librarian (Court Agent)" // Comically evil drip for some reason.
+	shirt = /obj/item/clothing/shirt/undershirt/puritan
+	armor = /obj/item/clothing/armor/leather/jacket/tailcoat
+	wrists = /obj/item/weapon/scabbard/knife/hidden/stiletto
 	belt = /obj/item/storage/belt/leather/black/courtagent
-	pants = /obj/item/clothing/pants/trou/leather
+	beltr = /obj/item/weapon/whip/steel
+	pants = /obj/item/clothing/pants/tights/colored/black
 	shoes = /obj/item/clothing/shoes/boots/darkboots
-	backr = /obj/item/storage/backpack/satchel/black
-	backl = /obj/item/weapon/polearm/woodstaff
+	backl = /obj/item/storage/backpack/satchel
 	backpack_contents = list(
 		/obj/item/storage/belt/pouch/coins/poor = 1,
 		/obj/item/reagent_containers/glass/bottle/bloodpot = 1,
