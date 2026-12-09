@@ -681,7 +681,7 @@
 /obj/effect/decal/cleanable/blood,
 /obj/effect/decal/cleanable/blood/footprints,
 /obj/effect/decal/cleanable/blood/drip,
-/obj/item/soap/cult,
+/obj/item/soap/evil,
 /turf/open/floor/abyss_tile/three,
 /area/indoors/shelter/bog/inhumen_camp)
 "Yz" = (
