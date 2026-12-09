@@ -80,7 +80,7 @@
 	var/mob/living/carbon/human/target = locate() in center.contents
 	if(!istype(target.patron, /datum/patron/inhumen/zizo))
 		return FALSE
-	if(target == DEAD || target.blood_volume > BLOOD_VOLUME_SURVIVE)
+	if(!(target == DEAD || target.blood_volume > BLOOD_VOLUME_SURVIVE))
 		to_chat(user, SPAN_GOD_ZIZO("They still await their demise."))
 		return FALSE
 	return TRUE
