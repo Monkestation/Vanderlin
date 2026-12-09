@@ -6,6 +6,8 @@ SUBSYSTEM_DEF(processing)
 	flags = SS_BACKGROUND|SS_POST_FIRE_TIMING|SS_NO_INIT
 	wait = 1 SECONDS
 
+	theatrical_msg = "Shaping timeline cascade..."
+
 	var/stat_tag = "P" //Used for logging
 	var/list/processing = list()
 	var/list/currentrun = list()

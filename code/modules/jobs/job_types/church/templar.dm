@@ -112,7 +112,7 @@
 	department_flag = CHURCHMEN
 	job_flags = (JOB_ANNOUNCE_ARRIVAL | JOB_SHOW_IN_CREDITS | JOB_EQUIP_RANK | JOB_NEW_PLAYER_JOINABLE)
 	display_order = JDO_TEMPLAR
-	factions = list(FACTION_TOWN)
+	factions = list(FACTION_TOWN, SUB_FACTION_CHURCH)
 	total_positions = 2
 	spawn_positions = 2
 
@@ -123,6 +123,8 @@
 	give_bank_account = 10
 	knows_the_town = TRUE
 	known_by_the_town = TRUE
+	jobs_i_always_know = KNOW_CHURCH_COURT_LIST
+	jobs_always_know_me = KNOW_CHURCH_COURT_LIST
 
 	job_bitflag = BITFLAG_CHURCH
 
@@ -139,7 +141,6 @@
 		TRAIT_HEAVYARMOR,
 		TRAIT_STEELHEARTED,
 		TRAIT_MEDIUMARMOR,
-		TRAIT_VIRGIN,
 	)
 	mind_traits = list(TRAIT_KNOWBANDITS)
 
@@ -166,12 +167,14 @@
 			spawned.cmode_music = 'sound/music/cmode/church/CombatAstrata.ogg'
 		if(/datum/patron/divine/noc)
 			spawned.attributes?.add_sheet(/datum/attribute_holder/sheet/job/templar/patron/noc)
+			ADD_TRAIT(spawned, TRAIT_VIRGIN, JOB_TRAIT)
 			ADD_TRAIT(spawned, TRAIT_DUALWIELDER, JOB_TRAIT)
 			ADD_TRAIT(spawned, TRAIT_LUNAR_ORDER, JOB_TRAIT)
+			spawned.grant_language(/datum/language/celestial_moon)
 			spawned.cmode_music = 'sound/music/cmode/church/CombatNoc.ogg'
 			var/static/list/selectable = list(
 				"Moonlight Khopesh" = /obj/item/weapon/sword/sabre/noc,
-				"Lunar Flail" = /obj/item/weapon/flail/silver/noc,
+				"Lunar Flail" = /obj/item/weapon/flail/noc,
 			)
 			var/choice = spawned.select_equippable(player_client, selectable, message = "Choose Your Specialisation", title = "TEMPLAR")
 			if(!choice)
@@ -206,7 +209,6 @@
 			ADD_TRAIT(spawned, TRAIT_DUALWIELDER, JOB_TRAIT)
 			spawned.cmode_music = 'sound/music/cmode/adventurer/CombatMonk.ogg'
 		if(/datum/patron/divine/eora)
-			REMOVE_TRAIT(spawned, TRAIT_VIRGIN, JOB_TRAIT)
 			ADD_TRAIT(spawned, TRAIT_BEAUTIFUL, JOB_TRAIT)
 			spawned.cmode_music = 'sound/music/cmode/church/CombatEora.ogg'
 			var/static/list/selectable = list(
@@ -221,6 +223,7 @@
 					spawned.attributes?.add_sheet(/datum/attribute_holder/sheet/job/templar/patron/eora/rapier)
 				if("Close Caress (Knuckles)")
 					spawned.attributes?.add_sheet(/datum/attribute_holder/sheet/job/templar/patron/eora/knuckles)
+					ADD_TRAIT(spawned, TRAIT_CLOSECOMBAT, JOB_TRAIT)
 		if(/datum/patron/divine/ravox)
 			spawned.attributes?.add_sheet(/datum/attribute_holder/sheet/job/templar/patron/ravox)
 			spawned.cmode_music = 'sound/music/cmode/church/CombatRavox.ogg'
@@ -242,6 +245,7 @@
 					spawned.attributes?.add_sheet(/datum/attribute_holder/sheet/job/templar/patron/abyssor/spear)
 				if("Barotrauma (Katars)")
 					spawned.attributes?.add_sheet(/datum/attribute_holder/sheet/job/templar/patron/abyssor/katars)
+					ADD_TRAIT(spawned, TRAIT_CLOSECOMBAT, JOB_TRAIT)
 		if(/datum/patron/divine/xylix)
 			spawned.attributes?.add_sheet(/datum/attribute_holder/sheet/job/templar/patron/xylix)
 			spawned.cmode_music = 'sound/music/cmode/church/CombatXylix.ogg'

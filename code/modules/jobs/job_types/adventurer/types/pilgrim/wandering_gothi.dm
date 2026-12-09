@@ -16,6 +16,7 @@
 		/datum/attribute/skill/magic/druidic = 40,
 		/datum/attribute/skill/misc/medicine = 30,
 		/datum/attribute/skill/combat/polearms = 30,
+		/datum/attribute/skill/combat/polearms/staves = 30,
 		/datum/attribute/skill/educated/reading = 30,
 		/datum/attribute/skill/misc/sewing = 10,
 		/datum/attribute/skill/labor/butchering = 20,
@@ -59,12 +60,9 @@
 		var/datum/devotion/devotion = new holder()
 		devotion.make_acolyte()
 		devotion.grant_to(spawned)
-
-	var/datum/species/species = spawned.dna?.species
-	if(species)
-		species.native_language = "Osslandic"
-		species.accent_language = species.get_accent(species.native_language)
-
+	var/datum/language_holder/lh = spawned.get_language_holder()
+	if(lh)
+		lh.accent = ACCENT_OSSLAND
 
 /datum/outfit/pilgrim/gothi
 	name = "Wandering Gothi"

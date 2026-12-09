@@ -23,6 +23,7 @@
 	grid_width = 32
 
 	weapon_special = /datum/special_intent/axe_swing
+	melting_material = /datum/material/iron
 	item_weight = 1.5 KILOGRAMS
 
 //................ Stone Axe ............... //
@@ -68,7 +69,7 @@
 
 	parrysound = "sword"
 	drop_sound = 'sound/foley/dropsound/armor_drop.ogg'
-	smeltresult = /obj/item/ingot/steel_slag
+	smeltresult = null
 	melting_material = /datum/material/steel
 	melt_amount = 150
 	sellprice = 60
@@ -106,7 +107,6 @@
 	max_blade_int = 200
 	max_integrity = INTEGRITY_AXE * INTEGRITY_MOD_IRON
 
-	smeltresult = /obj/item/ingot/iron
 	parrysound = "sword"
 	drop_sound = 'sound/foley/dropsound/armor_drop.ogg'
 
@@ -162,7 +162,7 @@
 	max_blade_int = 150
 	max_integrity = INTEGRITY_AXE * INTEGRITY_MOD_BRONZE
 
-	smeltresult = /obj/item/ingot/bronze
+	melting_material = /datum/material/bronze
 	parrysound = "sword"
 	drop_sound = 'sound/foley/dropsound/armor_drop.ogg'
 
@@ -191,6 +191,7 @@
 
 	resistance_flags = FIRE_PROOF //So the blessing doesn't fuck up
 	smeltresult = /obj/item/ingot/silverblessed
+	melting_material = /datum/material/silver
 	parrysound = "sword"
 	drop_sound = 'sound/foley/dropsound/armor_drop.ogg'
 	sellprice = 60
@@ -224,8 +225,8 @@
 	force_wielded = DAMAGE_AXE_WIELD
 	wdefense = AVERAGE_PARRY
 	wlength = WLENGTH_NORMAL
-	possible_item_intents = list(AXE_CUT, PICK_INTENT)
-	gripped_intents = list(AXE_CUT, AXE_CHOP)
+	possible_item_intents = list(PICK_INTENT, AXE_CUT)
+	gripped_intents = list(PICK_INTENT, AXE_CUT, AXE_CHOP)
 	max_blade_int = 300
 	max_integrity = INTEGRITY_BATTLEAXE * INTEGRITY_MOD_STEEL
 
@@ -251,7 +252,7 @@
 	icon_state = "saxe"
 	max_blade_int = 300
 	max_integrity = INTEGRITY_AXE * INTEGRITY_MOD_STEEL
-	smeltresult = /obj/item/ingot/steel_slag
+	melting_material = /datum/material/steel
 	resistance_flags = FIRE_PROOF
 	sellprice = 35
 	axe_cut = 15 // Better than iron
@@ -277,7 +278,6 @@
 	force_wielded = DAMAGE_HEAVYAXE_WIELD + 2
 	max_blade_int = 330
 	max_integrity = INTEGRITY_BATTLEAXE * INTEGRITY_MOD_BLACKSTEEL
-	smeltresult = null
 	melting_material = /datum/material/blacksteel
 	melt_amount = 200
 	sellprice = 90
@@ -304,7 +304,6 @@
 	force_wielded = DAMAGE_HEAVYAXE_WIELD + 2
 	max_blade_int = 330
 	max_integrity = INTEGRITY_BATTLEAXE * INTEGRITY_MOD_BLOODSTEEL
-	smeltresult = null
 	melting_material = /datum/material/bloodsteel
 	melt_amount = 200
 	sellprice = 0
@@ -312,7 +311,7 @@
 
 /obj/item/weapon/axe/battle/bloodsteel/Initialize(mapload)
 	. = ..()
-	enchant(/datum/enchantment/bloodcurse)
+	enchant(/datum/enchantment/on_hit/bloodcurse)
 
 //------------------ Silver Axe ---------------//
 /obj/item/weapon/axe/silver
@@ -321,7 +320,7 @@
 	icon_state = "silveraxe"
 	max_blade_int = 200
 	max_integrity = INTEGRITY_BATTLEAXE * INTEGRITY_MOD_SILVER
-	smeltresult = /obj/item/ingot/silver
+	melting_material = /datum/material/silver
 	resistance_flags = FIRE_PROOF
 	sellprice = 80
 	axe_cut = 13
@@ -329,7 +328,7 @@
 
 /obj/item/weapon/axe/silver/Initialize(mapload)
 	. = ..()
-	enchant(/datum/enchantment/silver)
+	enchant(/datum/enchantment/on_hit/silver)
 
 /obj/item/weapon/axe/silver/getonmobprop(tag)
 	. = ..()
@@ -396,26 +395,60 @@
 				return list("shrink" = 0.3,"sx" = -2,"sy" = -5,"nx" = 4,"ny" = -5,"wx" = 0,"wy" = -5,"ex" = 2,"ey" = -5,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0)
 
 
-//................ Copper Hatchet ............... //
-/obj/item/weapon/axe/copper
+//................ Hatchets ............... //
+
+/obj/item/weapon/axe/hatchet
+	name = "hunting hatchet"
+	desc = "A simple iron handaxe with a hammer bit, a tool often used by hunters and travelers alike."
+	icon_state = "hatchet"
+	force = DAMAGE_AXE + 4
+	force_wielded = 0
+	gripped_intents = null
+	alt_intents = list(MACE_STRIKE, MACE_SMASH)//Has a hammer on the back of it, can be used to smash things
+	throwforce = DAMAGE_AXE_WIELD + 4
+	wbalance = HARD_TO_DODGE
+	wlength = WLENGTH_SHORT
+	wdefense = AVERAGE_PARRY
+	w_class = WEIGHT_CLASS_NORMAL
+	max_blade_int = 200
+	max_integrity = INTEGRITY_AXE * INTEGRITY_MOD_IRON
+	smeltresult = /obj/item/ingot/iron
+	melting_material = /datum/material/iron
+	melt_amount = 150
+	pickup_sound = 'sound/foley/equip/rummaging-03.ogg'
+	sellprice = 25
+	item_weight = 1000 GRAMS
+
+	throw_speed = 3
+	embedding = list("embedded_pain_multiplier" = 5, "embed_chance" = 40, "embedded_fall_chance" = 0, "embedded_ignore_throwspeed_threshold" = 1)
+
+/obj/item/weapon/axe/hatchet/getonmobprop(tag)
+	. = ..()
+	if(tag)
+		switch(tag)
+			if("gen")
+				return list("shrink" = 0.5,"sx" = -10,"sy" = -8,"nx" = 10,"ny" = -8,"wx" = -8,"wy" = -7,"ex" = 3,"ey" = -9,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = 90,"sturn" = -90,"wturn" = -90,"eturn" = 90,"nflip" = 0,"sflip" = 8,"wflip" = 8,"eflip" = 0)
+			if("onbelt")
+				return list("shrink" = 0.3,"sx" = -2,"sy" = -5,"nx" = 4,"ny" = -5,"wx" = 0,"wy" = -5,"ex" = 2,"ey" = -5,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0)
+
+/obj/item/weapon/axe/hatchet/copper
 	name = "copper hatchet"
 	desc = "A simply designed handaxe, an outdated weapon from simpler times."
 	icon_state = "chatchet"
-	force = DAMAGE_BAD_AXE
-	force_wielded = DAMAGE_BAD_AXE_WIELD
-	throwforce = DAMAGE_BAD_AXE_WIELD
-	wlength = WLENGTH_SHORT
-	wdefense = AVERAGE_PARRY
+	force = DAMAGE_BAD_AXE + 4
+	throwforce = DAMAGE_BAD_AXE_WIELD + 4
 	max_blade_int = 100
 	max_integrity = INTEGRITY_AXE * INTEGRITY_MOD_COPPER
 	smeltresult = /obj/item/ingot/copper
 	melting_material = /datum/material/copper
-	melt_amount = 150
-	pickup_sound = 'sound/foley/equip/rummaging-03.ogg'
 	sellprice = 15
 	item_weight = 700 GRAMS
 
-/obj/item/weapon/axe/copper/getonmobprop(tag)
+	throw_speed = 2
+	embedding = list("embedded_pain_multiplier" = 4, "embed_chance" = 40, "embedded_fall_chance" = 0, "embedded_ignore_throwspeed_threshold" = 1)
+
+
+/obj/item/weapon/axe/hatchet/copper/getonmobprop(tag)
 	. = ..()
 	if(tag)
 		switch(tag)
@@ -426,13 +459,15 @@
 			if("onbelt")
 				return list("shrink" = 0.3,"sx" = -2,"sy" = -5,"nx" = 4,"ny" = -5,"wx" = 0,"wy" = -5,"ex" = 2,"ey" = -5,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0)
 
+
+
 //................ Bone Axe ............... //
 /obj/item/weapon/axe/boneaxe
 	name = "bone axe"
 	desc = "A rough axe made of bones."
 	icon_state = "boneaxe"
-	force = DAMAGE_BAD_AXE
-	force_wielded =	DAMAGE_BAD_AXE_WIELD
+	force = DAMAGE_BAD_AXE + 2
+	force_wielded =	DAMAGE_BAD_AXE_WIELD + 2
 	wdefense = MEDIOCRE_PARRY
 	wlength = WLENGTH_SHORT
 	anvilrepair = /datum/attribute/skill/craft/crafting
@@ -455,10 +490,10 @@
 
 /obj/item/weapon/axe/trollboneaxe
 	name = "troll-horn bone axe"
-	desc = "A rough axe made of bones, strengthed with a troll's horn."
+	desc = "A rough axe made of bones, strengthened with a troll's horn."
 	icon_state = "boneaxe"
-	force = DAMAGE_BAD_AXE
-	force_wielded =	DAMAGE_BAD_AXE_WIELD
+	force = DAMAGE_BAD_AXE + 3
+	force_wielded =	DAMAGE_BAD_AXE_WIELD + 3
 	wdefense = MEDIOCRE_PARRY
 	wlength = WLENGTH_SHORT
 	anvilrepair = /datum/attribute/skill/craft/crafting
@@ -506,7 +541,7 @@
 	anvilrepair = /datum/attribute/skill/craft/weapon_repair
 	associated_skill = /datum/attribute/skill/combat/axesmaces
 	slot_flags = ITEM_SLOT_BACK
-	smeltresult = /obj/item/ingot/iron
+	smeltresult = null
 	melting_material = /datum/material/iron
 	melt_amount = 150
 	sellprice = 60
@@ -552,9 +587,7 @@
 	force_wielded = DAMAGE_HEAVYAXE_WIELD
 	max_blade_int = 300
 	max_integrity = INTEGRITY_GREATAXE * INTEGRITY_MOD_STEEL
-	smeltresult = /obj/item/ingot/steel_slag
 	melting_material = /datum/material/steel
-	melt_amount = 150
 	sellprice = 90
 	item_weight = 4.5 KILOGRAMS
 
@@ -594,6 +627,17 @@
 	max_integrity = INTEGRITY_GREATAXE * INTEGRITY_MOD_STEEL * INTEGRITY_SPECIAL_BONUS
 	examine_highlight_type = /datum/examine_highlight/heresy_alarming/graggar
 
+/obj/item/weapon/greataxe/truesilver
+	name = "truesilver greataxe"
+	desc = "A grand display of power and loyalty, this greataxe is forged of truesilver and sends nite creachers of all kinds to Necra's embrace one piece at a time."
+	icon_state = "lunar_greataxe"
+	melting_material = /datum/material/truesilver
+	max_integrity = INTEGRITY_GREATAXE * INTEGRITY_MOD_TRUESILVER
+
+/obj/item/weapon/greataxe/truesilver/Initialize(mapload)
+	. = ..()
+	enchant(/datum/enchantment/on_hit/truesilver)
+
 /obj/item/weapon/greataxe/blacksteel
 	name = "blacksteel greataxe"
 	desc = "A magnificent greataxe of blacksteel, tipped with spikes to keep the horrors at bay. No one's quite sure as to whether it's meant \
@@ -603,7 +647,6 @@
 	max_blade_int = 300
 	max_integrity = INTEGRITY_GREATAXE * INTEGRITY_MOD_BLACKSTEEL
 	melting_material = /datum/material/blacksteel
-	melt_amount = 150
 	sellprice = 120
 	item_weight = 4 KILOGRAMS
 
