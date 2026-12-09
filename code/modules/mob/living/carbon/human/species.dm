@@ -338,20 +338,6 @@
 	if(message && message[1] && message[1] != "*")
 		message = " [message]"
 
-		var/list/accent_words = strings("accents/accent_universal.json", "universal")
-		for(var/key in accent_words)
-			var/value = accent_words[key]
-			if(islist(value))
-				value = pick(value)
-
-			var/key_text = (copytext(key, 1, 2) == " ") ? copytext(key, 2) : key
-			var/value_text = (copytext(value, 1, 2) == " ") ? copytext(value, 2) : value
-			if(uppertext(key_text) != capitalize(key_text))
-				message = replacetextEx(message, " [uppertext(key_text)]", " [uppertext(value_text)]")
-			message = replacetextEx(message, " [capitalize(key_text)]", " [capitalize(value_text)]")
-			message = replacetextEx(message, " [key_text]", " [value_text]")
-
-
 		var/mob/living/carbon/human/human
 
 		if(ismob(source))
@@ -395,6 +381,19 @@
 						message = replacetextEx(message, " [uppertext(key_text)]", " [uppertext(value_text)]")
 					message = replacetextEx(message, " [capitalize(key_text)]", " [capitalize(value_text)]")
 					message = replacetextEx(message, " [key_text]", " [value_text]")
+
+		var/list/accent_words = strings("accents/accent_universal.json", "universal")
+		for(var/key in accent_words)
+			var/value = accent_words[key]
+			if(islist(value))
+				value = pick(value)
+
+			var/key_text = (copytext(key, 1, 2) == " ") ? copytext(key, 2) : key
+			var/value_text = (copytext(value, 1, 2) == " ") ? copytext(value, 2) : value
+			if(uppertext(key_text) != capitalize(key_text))
+				message = replacetextEx(message, " [uppertext(key_text)]", " [uppertext(value_text)]")
+			message = replacetextEx(message, " [capitalize(key_text)]", " [capitalize(value_text)]")
+			message = replacetextEx(message, " [key_text]", " [value_text]")
 
 	speech_args[SPEECH_MESSAGE] = trim(message)
 
