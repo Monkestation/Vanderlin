@@ -3,3 +3,5 @@ PROCESSING_SUBSYSTEM_DEF(fluids)
 	wait = 20
 	stat_tag = "FD" //its actually Fluid Ducts
 	flags = SS_NO_INIT | SS_TICKER
+
+	theatrical_msg = "Disrupting laminar flow..."
