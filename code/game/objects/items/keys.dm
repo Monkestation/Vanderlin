@@ -270,34 +270,22 @@
 /// Gallowband
 
 /obj/item/key/gallowband
-	name = "gallowband key"
-	desc = "This key belongs to the Gallowband."
+	name = "forest guard key"
+	desc = "This key belongs to the Forest Guard, it smells like wet moss."
 	icon_state = "rustkey"
-	lockids = list(ACCESS_GALLOWBAND)
+	lockids = list(ACCESS_FOREST_GUARD)
 
 /obj/item/key/gallowband/secure
-	name = "gallowband garrison key"
-	desc = "This key belongs to the Gallowband Garrison."
+	name = "forest garrison key"
+	desc = "This key belongs to the Forest Garrison."
 	icon_state = "spikekey"
-	lockids = list(ACCESS_GALLOWBAND_SECURE)
-
-/obj/item/key/gallowband/gothi
-	name = "gallowband gothi key"
-	desc = "This key belongs to the Gothi of the Gallowband."
-	icon_state = "birdkey"
-	lockids = list(ACCESS_GALLOWBAND_GOTHI)
-
-/obj/item/key/gallowband/hersir
-	name = "gallowband hersir key"
-	desc = "This key belongs to the Hersir of the Gallowband."
-	icon_state = "toothkey"
-	lockids = list(ACCESS_GALLOWBAND_HERSIR)
+	lockids = list(ACCESS_FOREST_GUARD_SECURE)
 
 /obj/item/key/gallowband/warden
-	name = "gallowband warden key"
-	desc = "This key belongs to the Warden of the Gallowband."
+	name = "forest warden key"
+	desc = "This key belongs to the Warden of the Gallowband, it smells like mold"
 	icon_state = "hornkey"
-	lockids = list(ACCESS_GALLOWBAND_WARDEN)
+	lockids = list(ACCESS_FOREST_GUARD_WARDEN)
 
 /obj/item/key/bogwitch
 	name = "bog witch key"
@@ -903,8 +891,8 @@
 	lockids = list("oldsmith")
 
 /obj/item/key/thatchwood/inn1
-	name = "room I key"
-	desc = "A rusty key. The number I has been engraved on its handle."
+	name = "Old inn key"
+	desc = "A rusty key, There's some flour stuck to the handle"
 	lockids = list("oldinn1")
 
 /obj/item/key/thatchwood/inn2
