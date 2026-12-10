@@ -1,6 +1,6 @@
 /datum/action/cooldown/spell/heat_metal
 	name = "Heat Metal"
-	desc = ""
+	desc = "Heat metal bars.....or armour on people."
 	button_icon_state = "heatmetal"
 	sound = 'sound/items/bsmithfail.ogg'
 
