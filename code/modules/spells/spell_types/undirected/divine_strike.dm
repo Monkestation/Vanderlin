@@ -1,6 +1,6 @@
 /datum/action/cooldown/spell/undirected/divine_strike
 	name = "Divine Strike"
-	desc = ""
+	desc = "Your next attack deals additional damage and slows your target.."
 	button_icon_state = "createlight"
 	sound = 'sound/magic/timestop.ogg'
 
