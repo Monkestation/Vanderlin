@@ -1107,6 +1107,20 @@
 	removeomen(OMEN_NOPRIEST)
 	priority_announce("Astrata has anointed [M.real_name] as the new head of the Church of the Ten!", title = "Astrata Shines!", sound = 'sound/misc/bell.ogg')
 
+/datum/admins/proc/extinguish_flames()
+	set category = "GameMaster"
+	set desc = "Put out fires"
+	set name = "Extinguish Flames"
+	log_admin("[key_name_admin(usr)] extinguished flames around them.")
+	message_admins("[key_name_admin(usr)] extinguished flames around them.")
+
+	for(var/atom/thing in range(7, get_turf(usr)))
+		if(ismob(thing))
+			var/mob/living/carbon/mob_thing = thing
+			mob_thing.ExtinguishMob()
+		else
+			thing.extinguish()
+
 /datum/admins/proc/fix_death_area()
 	set category = "GameMaster"
 	set desc="Toggle dis bitch"
