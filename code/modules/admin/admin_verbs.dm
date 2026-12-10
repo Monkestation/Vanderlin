@@ -501,7 +501,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 	SSblackbox.record_feedback("tally", "admin_verb", 1, "Banning Panel") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
 /client/proc/role_ban_panel()
-	set name = "Role Ban Panel"
+	set name = "Role Ban Panel (Legacy)"
 	set category = "Admin.Bans"
 	if(!check_rights(R_BAN))
 		return
