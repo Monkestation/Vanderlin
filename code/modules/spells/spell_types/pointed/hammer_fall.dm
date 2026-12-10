@@ -1,6 +1,6 @@
 /datum/action/cooldown/spell/hammer_fall
 	name = "Hammerfall"
-	desc = ""
+	desc = "Smash down your hammer with Malum's blessing, destroying objects around you and knocking people down."
 	button_icon_state = "craft_buff"
 	sound = 'sound/items/bsmithfail.ogg'
 	charge_sound = 'sound/magic/holycharging.ogg'

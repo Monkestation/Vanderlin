@@ -1,6 +1,6 @@
 /datum/action/cooldown/spell/undirected/soul_speak
 	name = "Speak with Soul"
-	desc = ""
+	desc = "Speak with the Souls of the Departed, yet to pay the toll to the Ferryman."
 	button_icon_state = "speakwithdead"
 	sound = 'sound/magic/churn.ogg'
 

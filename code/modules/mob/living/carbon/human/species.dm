@@ -338,24 +338,13 @@
 	if(message && message[1] && message[1] != "*")
 		message = " [message]"
 
-		var/list/accent_words = strings("accents/accent_universal.json", "universal")
-		for(var/key in accent_words)
-			var/value = accent_words[key]
-			if(islist(value))
-				value = pick(value)
-
-			message = replacetextEx(message, " [uppertext(key)]", " [uppertext(value)]")
-			message = replacetextEx(message, " [capitalize(key)]", " [capitalize(value)]")
-			message = replacetextEx(message, " [key]", " [value]")
-
-
 		var/mob/living/carbon/human/human
 
 		if(ismob(source))
 			human = source
 			var/datum/language_holder/language_holder = human.get_language_holder()
 			var/list/accents_to_apply = list()
-	
+
 			if(language_holder.accent == ACCENT_DEFAULT || language_holder.accent == null)
 				var/default_accent = human.dna.species.default_accent
 				if(default_accent != null)
@@ -367,7 +356,7 @@
 				accents_to_apply |= human.dna.species.forced_native_accent
 
 			for(var/accent in accents_to_apply)
-				var/list/related_languages 
+				var/list/related_languages
 				if(islist(GLOB.accent_languages_blacklist[accent]))
 					related_languages = GLOB.accent_languages_blacklist[accent]
 				else
@@ -379,16 +368,32 @@
 						skip_accent = TRUE
 				if(skip_accent)
 					continue
-				
+
 				var/list/accent_words_list = GLOB.accent_list[accent]
 				for(var/key in accent_words_list)
 					var/value = accent_words_list[key]
 					if(islist(value))
 						value = pick(value)
 
-					message = replacetextEx(message, " [uppertext(key)]", " [uppertext(value)]")
-					message = replacetextEx(message, " [capitalize(key)]", " [capitalize(value)]")
-					message = replacetextEx(message, " [key]", " [value]")
+					var/key_text = (copytext(key, 1, 2) == " ") ? copytext(key, 2) : key
+					var/value_text = (copytext(value, 1, 2) == " ") ? copytext(value, 2) : value
+					if(uppertext(key_text) != capitalize(key_text))
+						message = replacetextEx(message, " [uppertext(key_text)]", " [uppertext(value_text)]")
+					message = replacetextEx(message, " [capitalize(key_text)]", " [capitalize(value_text)]")
+					message = replacetextEx(message, " [key_text]", " [value_text]")
+
+		var/list/accent_words = strings("accents/accent_universal.json", "universal")
+		for(var/key in accent_words)
+			var/value = accent_words[key]
+			if(islist(value))
+				value = pick(value)
+
+			var/key_text = (copytext(key, 1, 2) == " ") ? copytext(key, 2) : key
+			var/value_text = (copytext(value, 1, 2) == " ") ? copytext(value, 2) : value
+			if(uppertext(key_text) != capitalize(key_text))
+				message = replacetextEx(message, " [uppertext(key_text)]", " [uppertext(value_text)]")
+			message = replacetextEx(message, " [capitalize(key_text)]", " [capitalize(value_text)]")
+			message = replacetextEx(message, " [key_text]", " [value_text]")
 
 	speech_args[SPEECH_MESSAGE] = trim(message)
 
