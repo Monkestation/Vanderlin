@@ -1,6 +1,6 @@
 /datum/action/cooldown/spell/revive
 	name = "Anastasis"
-	desc = "Return a soul from Necra's grasp with the light of Astrata."
+	desc = "Return a soul from Necra's grasp with the light of Astrata near a cross. (This spell will gib the undead)"
 	button_icon_state = "revive"
 	sound = 'sound/magic/revive.ogg'
 	charge_sound = 'sound/magic/holycharging.ogg'
