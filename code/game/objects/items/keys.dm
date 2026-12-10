@@ -364,7 +364,7 @@
 /obj/item/key/dungeon
 	name = "dungeon key"
 	desc = "This key should unlock the rusty bars and doors of the dungeon."
-	icon_state = "rustkey"
+	icon_state = "rustskullkey"
 	lockids = list(ACCESS_DUNGEON)
 
 /obj/item/key/consort
@@ -386,7 +386,7 @@
 /obj/item/key/gatehouse
 	name = "keep gatehouse key"
 	desc = "This is a rusty key for the Keep Gatehouse."
-	icon_state = "rustkey"
+	icon_state = "gatekey"
 	lockids = list(ACCESS_MANOR_GATE)
 
 /obj/item/key/archivist
