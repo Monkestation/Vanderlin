@@ -3213,6 +3213,10 @@
 /obj/structure/rack/shelf/biggest,
 /turf/open/floor/churchrough/pale,
 /area/indoors/town/tavern)
+"jz" = (
+/obj/structure/fake_machine/mail_dispenser,
+/turf/open/floor/churchrough/pale,
+/area/indoors/town/shop)
 "jA" = (
 /obj/structure/rack/shelf/biggest,
 /turf/open/floor/ruinedwood/darker,
@@ -15382,7 +15386,7 @@
 /obj/item/clothing/cloak/raincloak/colored/mortus{
 	name = "cloak"
 	},
-/obj/item/clothing/head/sack,
+/obj/item/clothing/head/inqarticles/blackbag/civilian,
 /obj/structure/closet/crate/crafted_closet/inn/south{
 	density = 0
 	},
@@ -83572,7 +83576,7 @@ ds
 ad
 ad
 cy
-ad
+jz
 cU
 BD
 cy

@@ -90,7 +90,9 @@
 	blade.headshot_link = null
 	blade.flavortext = null
 	blade.flavortext_display = null
-	blade.accent = ACCENT_NONE
+	var/datum/language_holder/lh = blade.get_language_holder()
+	if(lh)
+		lh.accent = ACCENT_NONE
 
 	. = ..()
 
@@ -223,7 +225,7 @@
 	enchant(/datum/enchantment/life_eternal)
 	enchant(/datum/enchantment/leaping)
 	enchant(/datum/enchantment/anti_theft)
-	enchant(/datum/enchantment/truesilver)
+	enchant(/datum/enchantment/on_hit/truesilver)
 
 /obj/item/clothing/wrists/bracers/leather/scabbard/nitewarden
 	armor_type = /datum/armor/wrist/leather/advanced

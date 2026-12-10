@@ -5,6 +5,8 @@ SUBSYSTEM_DEF(objectivequests)
 	runlevels = RUNLEVEL_GAME
 	init_order = INIT_ORDER_OBJECTIVE_QUEST
 
+	theatrical_msg = "Finding purpose in life..."
+
 	///singleton list of all objective_quest_driver subtypes
 	var/list/datum/objective_quest_driver/objectives = list()
 

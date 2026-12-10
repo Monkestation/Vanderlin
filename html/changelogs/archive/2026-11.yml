@@ -188,3 +188,69 @@
   - bugfix: Fixed on_examine signals for Daewalker and Nitewarden.
   - rscadd: Returned bandit triumphs from Matthios Idol, maximum deterimined by Player-count/15
       maxed at 4 per round.
+2026-11-21:
+  Spitegremlin:
+  - rscadd: Added new footwraps
+  - rscadd: Added new leather shorts
+  realforest2001:
+  - bugfix: Fixed vamp special class tags.
+  - bugfix: Fixed Vampire Awe being a piece of shit.
+2026-11-30:
+  LicaPebble:
+  - map: remapped the keep on vanderlin
+  ModDownloading:
+  - rscadd: Added Liez's guide (courtesy of Rarii) to the medical book. This is the
+      Pestran college approved version, by the way.
+  - balance: Steward, Archivist, Consort, Court Physician, and Noble now have basic
+      movement skills on par with everyone else.
+  - balance: Steward, Archivist, Court Physician, and some weaker Consort and Noble
+      subclasses are a bit more competent at fighting.
+  - rscadd: Bandit Hedge Knights now have more weapon options, a second armor option
+      (brigandine instead of rusted), and a jupon.
+  - bugfix: Enforcer scabbards can block now.
+  - rscadd: Daftmarsh's underlevel now has an extra cavern beyond the waterway, where
+      the rumored Fog Gator (or Corpse Gator) lurks!
+  - balance: Scabbards and sheaths can now be used to parry in offhand like shields.
+  - bugfix: Katanas now have their proper intents in two-handed grips.
+  SSensum13:
+  - rscadd: You now can choose "No Accent" on some species.
+  - rscadd: Accent will not be applied to speach in language related to that accent.
+  - rscadd: Now some species can have double accent. For example halflings or kobolds,
+      who have their own "forced native" accent, that will be applied on top of chosen
+      accent via prefs or gamespawn.
+  - bugfix: Fixed a bug, where some species had no accent despite being able to select
+      one.
+  - refactor: Whole accents code was refactored.
+  Spitegremlin:
+  - rscadd: Added new hatchet and crossbow, and new zigars along with new palette
+      for old zigar
+  - rscadd: Added new cloak, called bush cloak
+  - balance: rebalanced something, made zigs and zigars give two on craft, lowered
+      zigar diff to average, made a few axes stronger (copper hatchet, bone axe)
+  - balance: Made it so arrows and bolts are crafted by the 20s, so your not paying
+      a fortune for a full quiver.
+  - bugfix: fixed a few things, leather hood coverage, fat to make it properly edible,
+      fixed iron kukri's int
+  - image: added/modified/removed some icons or images, mainly hatchet, crossbows,
+      and updated my old hunting items
+  - image: switched the huntingknife and combat knife sprites
+  - spellcheck: fixed a few typos in descriptions
+  TheDoktorZ:
+  - rscadd: The Ten now makes new iron and clay Aasimar for service.
+  - balance: Aasimar regeneration is longer, making it more risky, and cannot be done
+      if they're KO.
+  - bugfix: Aasimar not being blind when should be.
+  - map: Fixed the areas near the new river sections of Vanderlin, it's not the Tomb!
+  - rscadd: Shutter bars are buildable.
+  - rscadd: Canopies & celebration flags can now be built.
+  Wyrmtongue336:
+  - bugfix: job-banned players can no longer roll for jobs against other players and
+      steal the slot
+  realforest2001:
+  - rscadd: Added a thing I probably shouldn't.
+  - bugfix: Fixed an issue with class selector.
+  ta3754859-max:
+  - bugfix: Silver, truesilver, bloodcurse only apply when you get succesfully hit
+      (as in the affected bodypart wasn't armored, didn't dodge nor parry the attack,
+      picking up still gives you the stacks)
+  - bugfix: Sewable black bags now give blindless properly
