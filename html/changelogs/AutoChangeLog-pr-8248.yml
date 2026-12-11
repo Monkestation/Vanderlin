@@ -1,0 +1,5 @@
+author: "ta3754859-max"
+delete-after: True
+changes:
+  - rscadd: "Sneaking against NPCs, uses player's sneaking skill, light level and distance to NPC"
+  - rscadd: "NPC's no longer instantly break out of cuffs"
