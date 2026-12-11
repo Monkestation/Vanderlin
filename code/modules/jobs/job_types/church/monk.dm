@@ -6,8 +6,8 @@
 		/datum/attribute/skill/misc/sewing = 20,
 		/datum/attribute/skill/misc/medicine = 30,
 		/datum/attribute/skill/combat/polearms/staves = 20,
-		/datum/attribute/skill/combat/unarmed = 10,
-		/datum/attribute/skill/combat/wrestling = 10,
+		/datum/attribute/skill/combat/unarmed = 20,
+		/datum/attribute/skill/combat/wrestling = 20,
 		/datum/attribute/skill/combat/axesmaces = 10,
 		/datum/attribute/skill/misc/athletics = 20,
 		/datum/attribute/skill/educated/reading = 30,
@@ -44,7 +44,7 @@
 
 /datum/attribute_holder/sheet/job/acolyte/patron/pestra
 	raw_attribute_list = list(
-		/datum/attribute/skill/misc/medicine = 10,
+		/datum/attribute/skill/misc/medicine = 15,
 		/datum/attribute/skill/craft/alchemy = 10
 	)
 
@@ -62,7 +62,7 @@
 
 /datum/attribute_holder/sheet/job/acolyte/patron/ravox
 	raw_attribute_list = list(
-		/datum/attribute/skill/combat/polearms = 10
+		/datum/attribute/skill/combat/polearms = 25
 	)
 	attribute_variance = list(
 		/datum/attribute/skill/combat/swords = list(10, 20),
@@ -216,6 +216,7 @@
 			neck = /obj/item/clothing/neck/psycross/silver/divine/eora
 			shoes = /obj/item/clothing/shoes/sandals
 			armor = /obj/item/clothing/shirt/robe/eora
+			backpack_contents += /obj/item/reagent_containers/food/snacks/produce/fruit/apple
 		if(/datum/patron/divine/noc)
 			head = /obj/item/clothing/head/roguehood/nochood
 			neck = /obj/item/clothing/neck/psycross/silver/divine/noc
@@ -245,11 +246,13 @@
 			shirt = /obj/item/clothing/armor/gambeson/light
 			armor = /obj/item/clothing/armor/leather
 			cloak = /obj/item/clothing/cloak/stabard/templar/ravox
+			pants = /obj/item/clothing/pants/trou/leather
 		if(/datum/patron/divine/xylix)
 			head = /obj/item/clothing/head/roguehood/colored/random
 			neck = /obj/item/clothing/neck/psycross/silver/divine/xylix
 			shoes = /obj/item/clothing/shoes/boots/darkboots
 			armor = /obj/item/clothing/shirt/robe/colored/purple
+			backpack_contents += /obj/item/reagent_containers/food/snacks/produce/fruit/tamto
 		if(/datum/patron/divine/malum)
 			head = /obj/item/clothing/head/padded/malumhood
 			neck = /obj/item/clothing/neck/psycross/silver/divine/malum
