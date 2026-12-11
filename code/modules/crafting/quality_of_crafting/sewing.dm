@@ -90,6 +90,50 @@
 	)
 	output = /obj/item/clothing/shirt/rags
 
+/datum/repeatable_crafting_recipe/sewing/bouquet_rosa
+	name = "rosa bouquet"
+	requirements = list(
+		/obj/item/alch/herb/rosa = 6,
+		/obj/item/natural/cloth = 1,
+		/obj/item/natural/fibers = 1,
+	)
+	output = /obj/item/bouquet/rosa
+	craftdiff = 0
+	category = "Misc Sewing"
+
+/datum/repeatable_crafting_recipe/sewing/bouquet_salvia
+	name = "salvia bouquet"
+	requirements = list(
+		/obj/item/alch/herb/salvia = 6,
+		/obj/item/natural/cloth = 1,
+		/obj/item/natural/fibers = 1,
+	)
+	output = /obj/item/bouquet/salvia
+	craftdiff = 0
+	category = "Misc Sewing"
+
+/datum/repeatable_crafting_recipe/sewing/bouquet_matricaria
+	name = "matricaria bouquet"
+	requirements = list(
+		/obj/item/alch/herb/matricaria = 6,
+		/obj/item/natural/cloth = 1,
+		/obj/item/natural/fibers = 1,
+	)
+	output = /obj/item/bouquet/matricaria
+	craftdiff = 0
+	category = "Misc Sewing"
+
+/datum/repeatable_crafting_recipe/sewing/bouquet_calendula
+	name = "calendula bouquet"
+	requirements = list(
+		/obj/item/alch/herb/calendula = 6,
+		/obj/item/natural/cloth = 1,
+		/obj/item/natural/fibers = 1,
+	)
+	output = /obj/item/bouquet/calendula
+	craftdiff = 0
+	category = "Misc Sewing"
+
 /datum/repeatable_crafting_recipe/sewing/winding_sheet
 	name = "winding sheet"
 	requirements = list(
@@ -149,11 +193,16 @@
 		/obj/item/natural/fibers = 1,
 	)
 	output = /obj/item/clothing/shirt/undershirt
+	category = "Shirt"
 
 /datum/repeatable_crafting_recipe/sewing/tunic
 	name = "tunic"
+	requirements = list(
+		/obj/item/natural/cloth = 2,
+		/obj/item/natural/fibers = 1,
+	)
 	output = /obj/item/clothing/shirt/tunic
-	requirements = list(/obj/item/natural/cloth = 2)
+	category = "Shirt"
 
 /datum/repeatable_crafting_recipe/sewing/lowcut_shirt
 	name = "low cut tunic"
@@ -162,7 +211,7 @@
 		/obj/item/natural/fibers = 1,
 	)
 	output = /obj/item/clothing/shirt/undershirt/lowcut
-	category = "Undershirt"
+	category = "Shirt"
 
 /datum/repeatable_crafting_recipe/sewing/stripedtunic
 	name = "striped tunic"
@@ -232,7 +281,7 @@
 	name = "cloth sash"
 	output = /obj/item/clothing/shirt/undershirt/sash
 	requirements = list(/obj/item/natural/cloth = 2,)
-	category = "Cloak"
+	category = "Shirt"
 
 /datum/repeatable_crafting_recipe/sewing/knitcap
 	name = "knit cap"
@@ -391,6 +440,13 @@
 	name = "cloth hood"
 	requirements = list(/obj/item/natural/cloth = 1, /obj/item/natural/fibers = 1,)
 	output = /obj/item/clothing/head/roguehood
+	craftdiff = 1
+	category = "Hat"
+
+/datum/repeatable_crafting_recipe/sewing/roguehood_monk
+	name = "cloth hood (alt)"
+	requirements = list(/obj/item/natural/cloth = 1, /obj/item/natural/fibers = 1,)
+	output = /obj/item/clothing/head/roguehood/monk
 	craftdiff = 1
 	category = "Hat"
 
@@ -605,6 +661,14 @@
 	craftdiff = 2
 	category = "Cloak"
 
+/datum/repeatable_crafting_recipe/sewing/shortcoat
+	name = "short surcoat"
+	output = /obj/item/clothing/cloak/stabard/shortcoat
+	requirements = list(/obj/item/natural/cloth = 2,
+				/obj/item/natural/fibers = 1)
+	craftdiff = 2
+	category = "Cloak"
+
 /datum/repeatable_crafting_recipe/sewing/jupon_cloak
 	name = "jupon"
 	output = /obj/item/clothing/cloak/stabard/jupon
@@ -629,7 +693,7 @@
 	)
 	output = /obj/item/clothing/shirt/undershirt/priest
 	craftdiff = 2
-	category = "Undershirt"
+	category = "Shirt"
 
 /datum/repeatable_crafting_recipe/sewing/wrappings
 	name = "solar wrappings"
@@ -946,7 +1010,7 @@
 	category = "Cloak"
 
 /datum/repeatable_crafting_recipe/sewing/knight_tabard
-	name = "knight's tabbard"
+	name = "knight's tabard"
 	output = /obj/item/clothing/cloak/tabard/knight
 	requirements = list(/obj/item/natural/cloth = 2,
 				/obj/item/natural/fibers = 1)
@@ -954,7 +1018,7 @@
 	category = "Cloak"
 
 /datum/repeatable_crafting_recipe/sewing/guard_tabard
-	name = "garrison tabbard"
+	name = "guard tabard"
 	output = /obj/item/clothing/cloak/tabard/knight/guard
 	requirements = list(/obj/item/natural/cloth = 2,
 				/obj/item/natural/fibers = 1)
@@ -962,14 +1026,14 @@
 	category = "Cloak"
 
 /datum/repeatable_crafting_recipe/sewing/crusader_tabard_alt
-	name = "crusader tabbard (alt)"
+	name = "crusader tabard (alt)"
 	output = /obj/item/clothing/cloak/tabard/crusader/tief
 	requirements = list(/obj/item/natural/cloth = 2,
 				/obj/item/natural/fibers = 1)
 	craftdiff = 3
 	category = "Cloak"
 
-/datum/repeatable_crafting_recipe/sewing/psydon_tabbard
+/datum/repeatable_crafting_recipe/sewing/psydon_tabard
 	name = "psydonic tababrd"
 	output = /obj/item/clothing/cloak/tabard/adept
 	requirements = list(/obj/item/natural/cloth = 2,
@@ -978,7 +1042,7 @@
 	category = "Cloak"
 
 /datum/repeatable_crafting_recipe/sewing/guard_surcoat
-	name = "garrison surcoat"
+	name = "guard surcoat"
 	output = /obj/item/clothing/cloak/stabard/guard
 	requirements = list(/obj/item/natural/cloth = 2,
 				/obj/item/natural/fibers = 1)
@@ -1231,6 +1295,14 @@
 	craftdiff = 3
 	category = "Belt"
 
+/datum/repeatable_crafting_recipe/sewing/cloth_belt_sash
+	name = "cloth sash belt"
+	output = /obj/item/storage/belt/leather/cloth/lady
+	requirements = list(/obj/item/natural/cloth = 2,
+				/obj/item/natural/fibers = 1)
+	craftdiff = 3
+	category = "Belt"
+
 
 /* .............. recipes requiring skill 4 ..............*/
 
@@ -1321,8 +1393,17 @@
 	craftdiff = 4
 	category = "Hat"
 
+/datum/repeatable_crafting_recipe/sewing/shortcoat_guard
+	name = "guard short surcoat"
+	output = /obj/item/clothing/cloak/stabard/shortcoat/guard
+	requirements = list(/obj/item/natural/cloth = 2,
+				/obj/item/natural/fibers = 1)
+	craftdiff = 4
+	category = "Cloak"
+
+
 /datum/repeatable_crafting_recipe/sewing/jupon_guard
-	name = "guard's jupon"
+	name = "guard jupon"
 	output = /obj/item/clothing/cloak/stabard/jupon/guard
 	requirements = list(/obj/item/natural/cloth = 2,
 				/obj/item/natural/fibers = 1)
@@ -1774,8 +1855,9 @@
 		/obj/item/natural/cloth = 2,
 		/obj/item/natural/fibers = 1
 	)
-	craftdiff = 2
+	craftdiff = 3
 	category = "Cloak"
+	sellprice = 20
 
 /datum/repeatable_crafting_recipe/sewing/grandmaster_vestments
 	name = "holy silver vestments"
@@ -1786,47 +1868,6 @@
 		/obj/item/natural/fibers = 1
 	)
 	craftdiff = 3
-	category = "Cloak"
-
-/datum/repeatable_crafting_recipe/sewing/wardencloak
-	name = "warden cloak"
-	output = /obj/item/clothing/cloak/wardencloak
-	requirements = list(
-		/obj/item/natural/cloth = 2,
-		/obj/item/natural/hide/cured = 1
-	)
-	craftdiff = 1
-	category = "Cloak"
-
-/datum/repeatable_crafting_recipe/sewing/graggar_cloak
-	name = "vicious cloak"
-	output = /obj/item/clothing/cloak/graggar
-	requirements = list(
-		/obj/item/natural/cloth = 2,
-		/obj/item/natural/hide/cured = 1
-	)
-	craftdiff = 2
-	category = "Cloak"
-
-/datum/repeatable_crafting_recipe/sewing/forrestercloak
-	name = "forrester cloak"
-	output = /obj/item/clothing/cloak/forrestercloak
-	requirements = list(
-		/obj/item/natural/cloth = 2,
-		/obj/item/natural/hide/cured = 1
-	)
-	craftdiff = 1
-	category = "Cloak"
-
-/datum/repeatable_crafting_recipe/sewing/snowcloak
-	name = "snow cloak"
-	output = /obj/item/clothing/cloak/forrestercloak/snow
-	requirements = list(
-		/obj/item/natural/cloth = 2,
-		/obj/item/natural/hide/cured = 1,
-		/obj/item/natural/fur = 1
-	)
-	craftdiff = 1
 	category = "Cloak"
 
 /datum/repeatable_crafting_recipe/sewing/psyaltrist
@@ -1953,6 +1994,16 @@
 	craftdiff = 2
 	category = "Gloves"
 
+/datum/repeatable_crafting_recipe/sewing/bandaged_feet
+	name = "Bandage footwraps"
+	output = /obj/item/clothing/shoes/boots/footbandages
+	requirements = list(
+		/obj/item/natural/cloth = 4,
+		/obj/item/natural/fibers = 1
+	)
+	craftdiff = 2
+	category = "Boots"
+
 /datum/repeatable_crafting_recipe/sewing/bandaged_gloves_weighted
 	name = "Weighted Bandaged Gloves"
 	output = /obj/item/clothing/gloves/bandages/weighted
@@ -2022,3 +2073,57 @@
 		/obj/item/natural/hide/cured = 2,
 		)
 	craftdiff = SKILL_RANK_EXPERT
+
+/datum/repeatable_crafting_recipe/sewing/bear
+	name = "bear doll"
+	output = /obj/item/child_toy/soft_toy/bear
+	requirements = list(
+		/obj/item/natural/cloth = 2,
+		/obj/item/natural/fibers = 2
+	)
+	craftdiff = 2
+	category = "Toy"
+
+/datum/repeatable_crafting_recipe/sewing/doll
+	name = "doll"
+	output = /obj/item/child_toy/soft_toy/doll
+	requirements = list(
+		/obj/item/natural/cloth = 2,
+		/obj/item/natural/fibers = 2
+	)
+	craftdiff = 2
+	category = "toy"
+
+/datum/repeatable_crafting_recipe/sewing/kobold
+	abstract_type = /datum/repeatable_crafting_recipe/sewing/kobold
+	requirements = list(
+		/obj/item/natural/cloth = 2,
+		/obj/item/natural/fibers = 2
+	)
+	craftdiff = 2
+	category = "toy"
+
+/datum/repeatable_crafting_recipe/sewing/kobold/amber
+	name = "amberhide kobold doll"
+	output = /obj/item/child_toy/soft_toy/kobold/amber
+
+/datum/repeatable_crafting_recipe/sewing/kobold/moon
+	name = "moonshade kobold doll"
+	output = /obj/item/child_toy/soft_toy/kobold/moon
+
+/datum/repeatable_crafting_recipe/sewing/kobold/stone
+	name = "stonepaw kobold doll"
+	output = /obj/item/child_toy/soft_toy/kobold/stone
+
+/datum/repeatable_crafting_recipe/sewing/kobold/sun
+	name = "sunstreak kobold doll"
+	output = /obj/item/child_toy/soft_toy/kobold/sun
+
+/datum/repeatable_crafting_recipe/sewing/kobold/sand
+	name = "sandswept kobold doll"
+	output = /obj/item/child_toy/soft_toy/kobold/sand
+
+/datum/repeatable_crafting_recipe/sewing/kobold/ice
+	name = "icepack kobold doll"
+	output = /obj/item/child_toy/soft_toy/kobold/ice
+

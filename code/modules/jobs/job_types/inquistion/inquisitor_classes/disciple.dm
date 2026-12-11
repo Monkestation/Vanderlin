@@ -11,7 +11,7 @@
 		/datum/attribute/skill/misc/climbing = 30,
 		/datum/attribute/skill/misc/swimming = 30,
 		/datum/attribute/skill/misc/medicine = 20,
-		/datum/attribute/skill/misc/reading = 20,
+		/datum/attribute/skill/educated/reading = 20,
 		/datum/attribute/skill/craft/cooking = 10,
 	)
 
@@ -50,10 +50,7 @@
 
 	GLOB.inquisition.add_member_to_school(spawned, "Benetarus", 0, "Disciple")
 
-	var/datum/species/species = spawned.dna?.species
-	if(species)
-		species.native_language = "Old Psydonic"
-		species.accent_language = species.get_accent(species.native_language)
+	spawned.set_accent(ACCENT_GRENZ)
 
 /datum/job/advclass/sacrestant/disciple/on_roundstart(mob/living/carbon/human/spawned, client/player_client)
 	. = ..()

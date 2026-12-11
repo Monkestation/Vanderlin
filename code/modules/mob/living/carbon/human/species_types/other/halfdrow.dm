@@ -17,9 +17,9 @@
 /datum/species/human/halfdrow
 	name = "Half-Drow"
 	id = SPEC_ID_HALF_DROW
-	multiple_accents = list(
-		"Humen Accent" = "Imperial",
-		"Dark Elf Accent" = "Elfish"
+	selectable_accents = list(
+		ACCENT_NONE,
+		ACCENT_DELF
 	)
 	desc = "The child of a Dark Elf and Humen. \
 	\n\n\
@@ -27,9 +27,7 @@
 	While similar in physicality and longevity to their non-drow cousins, their origins cause them to face discrimination akin to their elven side. \
 	\n\n\
 	Groups of half-elves and half-drow have been known to congregate together and consider themselves one species. \
-	According to some radical academic scholars, they might be one and the same species indeed- yet the people of Psydonia certainly do not believe the same at large. \
-	\n\
-	THIS IS A DISCRIMINATED SPECIES. EXPECT A MORE DIFFICULT EXPERIENCE. <B>NOBLES EVEN MORE SO.</B> PLAY AT YOUR OWN RISK."
+	According to some radical academic scholars, they might be one and the same species indeed- yet the people of Psydonia certainly do not believe the same at large."
 
 	default_color = "FFFFFF"
 
@@ -128,6 +126,10 @@
 		"Cave-Attuned" = SKIN_COLOR_CAVE_ATTUNED, // - (Deep purple)
 		"Fungus-Stained" = SKIN_COLOR_FUNGUS_STAINED, // - (Pink)
 		"Depth-Departed" = SKIN_COLOR_DEPTH_DEPARTED, // - (Grey-blue)
+		"Shallow-Shadowed" = SKIN_COLOR_SHALLOW_SHADOWED,
+		"Dark-Dweller" = SKIN_COLOR_DARK_DWELLER, // Dark grey
+		"Twilight-Traveled" = SKIN_COLOR_TWILIGHT_TRAVELED, //Mid grey
+		"Starlit-Sojourner" = SKIN_COLOR_STARLIT_SOJOURNER //Light grey
 	))
 
 /datum/species/human/halfdrow/get_hairc_list()
@@ -168,14 +170,6 @@
 
 /datum/species/human/halfdrow/after_creation(mob/living/carbon/human/C)
 	..()
-	//If a donator picks the Dark Elf Accent as a Half Drow, it will work the same as a non donator.
-	if(C.accent == ACCENT_DELF)
-		C.dna.species.native_language = "Elfish"
-		C.dna.species.accent_language = C.dna.species.get_accent(C.dna.species.native_language, 2)
-	if(!(C.accent in GLOB.accent_list))
-		C.dna.species.native_language = C.accent
-	C.dna.species.accent_language = C.dna.species.get_accent(C.dna.species.native_language, 2)
-
 	C.grant_language(/datum/language/elvish)
 	to_chat(C, "<span class='info'>I can speak Elvish with ,e before my speech.</span>")
 

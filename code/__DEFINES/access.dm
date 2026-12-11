@@ -28,6 +28,13 @@
 #define ACCESS_CAPTAIN "captain"
 #define ACCESS_GATE "gate"
 
+// Gallowband
+#define ACCESS_GALLOWBAND "gallowband"
+#define ACCESS_GALLOWBAND_SECURE "gallowband_secure"
+#define ACCESS_GALLOWBAND_HERSIR "gallowband_hersir"
+#define ACCESS_GALLOWBAND_WARDEN "gallowband_warden"
+#define ACCESS_GALLOWBAND_GOTHI "gallowband_gothi"
+
 // Church
 #define ACCESS_CHURCH "church"
 #define ACCESS_PRIEST "priest"
@@ -58,6 +65,7 @@
 #define ACCESS_NOBLE3 "nobles3"
 #define ACCESS_NOBLE2 "nobles2"
 #define ACCESS_NOBLE1 "nobles1"
+#define ACCESS_DIGNITARY "dignitary"
 
 // Shops
 #define ACCESS_SHOP_I "shop1"

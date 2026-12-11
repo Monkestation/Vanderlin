@@ -260,7 +260,7 @@
 			if(HAS_TRAIT(src, TRAIT_SILVER_BLESSED))
 				to_chat(user, span_warning("BLEH! [src] tastes of SILVER! My gift cannot take hold."))
 			else
-				open_wound.werewolf_infect_attempt()
+				affecting.last_injury.werewolf_infect_attempt()
 				if(prob(30))
 					H.werewolf_feed(src)
 		if(IS_DEADITE(user) && !IS_DEADITE(src))
@@ -534,7 +534,7 @@
 	var/obj/item/picked = pick(stealpos)
 	var/final_difficulty = picked.pickpocket_difficulty
 	if(thief.zone_selected == BODY_ZONE_PRECISE_NECK)
-		final_difficulty = max(final_difficulty + 1, SKILL_RANK_LEGENDARY)
+		final_difficulty = min(final_difficulty + 1, SKILL_RANK_LEGENDARY)
 
 	if(HAS_TRAIT(picked, TRAIT_CANT_BE_STOLEN))
 		exp_to_gain /= 2
@@ -652,6 +652,18 @@
 #define FLIP_DIRECTION_CLOCKWISE 1
 #define FLIP_DIRECTION_ANTICLOCKWISE 0
 
+// https://www.youtube.com/watch?v=WQuL95_ckDo
+/mob/living/proc/check_flippability()
+	. = FALSE
+	if(HAS_TRAIT(src, TRAIT_FLIP_JUMP) || GET_MOB_SKILL_VALUE_OLD(src, /datum/attribute/skill/misc/athletics) > 5)
+		if(sprinted_tiles >= 2)
+			. = TRUE
+
+/mob/living/carbon/check_flippability()
+	. = ..()
+	if(encumbrance > ENCUMBRANCE_LIGHT) // being encumbered... encumbers your ability to flip.
+		return FALSE
+
 /**
  * Jump resolve
  * Args
@@ -661,13 +673,15 @@
  * * extra_tile - when the jump has ended, throw another tile
  */
 /mob/living/proc/jump_action_resolve(atom/target, stamina_cost, range, extra_tile)
+	target = get_turf(target)
 	var/do_a_flip = FALSE
 	var/flip_direction = FLIP_DIRECTION_CLOCKWISE
 	var/prev_pixel_z = pixel_z
 	var/prev_transform = transform
 
-	if(HAS_TRAIT(src, TRAIT_FLIP_JUMP) || GET_MOB_SKILL_VALUE_OLD(src, /datum/attribute/skill/misc/athletics) > 4)
+	if(check_flippability())
 		do_a_flip = TRUE
+		pass_flags |= PASSMOB
 		if((dir & SOUTH) || (dir & WEST))
 			flip_direction = FLIP_DIRECTION_ANTICLOCKWISE
 
@@ -692,16 +706,22 @@
 	throw_at(target, range, 1, spin = FALSE, callback = CALLBACK(src, PROC_REF(jump_ended), extra_tile))
 
 /mob/living/proc/jump_ended(extra_tile)
-	if(QDELETED(src) || isopenspace(loc))
+	if(QDELETED(src))
 		return
 
 	if(isopenturf(loc))
 		var/turf/open/open_turf = loc
-		if(open_turf.landsound)
-			playsound(open_turf, open_turf.landsound, 100, FALSE)
+		var/list/landsound = list()
+		var/sigreturn = SEND_SIGNAL(open_turf, COMSIG_TURF_GET_LAND_SOUND, landsound)
+		if(!(sigreturn & LAND_SOUND_RETURNED))
+			landsound += open_turf.landsound
+		if(landsound.len >= 1)
+			playsound(open_turf, landsound[1], 100, FALSE)
 
 	if(extra_tile)
 		addtimer(CALLBACK(src, TYPE_PROC_REF(/atom/movable, throw_at), get_step(src, dir), 1, 1, null, FALSE), 0.1 SECONDS)
+
+	pass_flags &= ~PASSMOB
 
 #undef FLIP_DIRECTION_CLOCKWISE
 #undef FLIP_DIRECTION_ANTICLOCKWISE

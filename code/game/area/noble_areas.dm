@@ -8,10 +8,12 @@
 	background_track_dusk = null
 	background_track_night = null
 	converted_type = /area/outdoors/exposed/manorgarri
+	var/keep_autoname = TRUE
 
 /area/indoors/town/keep/Initialize()
 	. = ..()
-	first_time_text = "THE KEEP OF [uppertext(SSmapping.config.map_name)]"
+	if(keep_autoname)
+		first_time_text = "THE KEEP OF [uppertext(SSmapping.config.map_name)]"
 
 /area/indoors/town/keep/thewall
 	name = "Keep Wall"
@@ -21,10 +23,12 @@
 	name = "Keep Grounds"
 	icon = 'icons/turf/areas/manor.dmi'
 	icon_state = "manor_out"
+	var/keep_autoname = TRUE
 
 /area/outdoors/town/keep/Initialize()
 	. = ..()
-	first_time_text = "[uppertext(SSmapping.config.map_name)] KEEP GROUNDS"
+	if(keep_autoname)
+		first_time_text = "[uppertext(SSmapping.config.map_name)] KEEP GROUNDS"
 
 /area/outdoors/town/keep/roof
 	name = "Keep Roof"
@@ -60,6 +64,11 @@
 	background_track = 'sound/music/area/manorgarri.ogg'
 	background_track_dusk = null
 	background_track_night = null
+
+/area/indoors/town/keep/courtagent/prison
+	name = "Court Agent's Prison"
+	keep_autoname = FALSE
+	first_time_text = "THE PRISON THAT NEVER EXISTED"
 
 /area/indoors/town/keep/passages
 	name = "Keep Passages"
@@ -161,6 +170,10 @@
 /area/indoors/town/keep/jester
 	name = "Jester's Quarters"
 	icon_state = "jester"
+
+/area/indoors/town/keep/dignitary
+	name = "Keep Dignitary's Room"
+	icon_state = "guest"
 
 /area/indoors/town/keep/guest
 	name = "Keep Guest Room"
@@ -287,11 +300,11 @@
 	first_time_text = "Blue Noble Manor"
 	icon_state = "noble1_out"
 
-/area/indoors/town/noble_manor/yellow
-	name = "Yellow Noble Manor"
+/area/indoors/town/noble_manor/green
+	name = "Green Noble Manor"
 	icon_state = "noble2"
 
-/area/outdoors/town/noble_manor/yellow
+/area/outdoors/town/noble_manor/green
 	icon_state = "noble2_out"
 	first_time_text = "Green Noble Manor"
 

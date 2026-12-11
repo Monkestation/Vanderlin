@@ -6,7 +6,7 @@
 		/datum/attribute/skill/misc/athletics = 30,
 		/datum/attribute/skill/misc/climbing = 40,
 		/datum/attribute/skill/misc/sewing = 30,
-		/datum/attribute/skill/misc/reading = 30,
+		/datum/attribute/skill/educated/reading = 30,
 		/datum/attribute/skill/combat/unarmed = 10,
 		/datum/attribute/skill/misc/medicine = 30,
 		/datum/attribute/skill/craft/cooking = 30,
@@ -29,7 +29,6 @@
 	tutorial = "The Oratorium claims you are naught more than a 'cleric', but you know the truth; you are a sacrificial lamb. Your hands, unmarred through prayer and pacifism, have been gifted with the power to manipulate blood - to siphon away the wounds of others, so that you may endure in their stead. Let your censer's light shepherd the Inquisitor's retinue forth, lest they're led astray by wrath and temptation."
 	selection_color = JCOLOR_INQUISITION
 	outfit = /datum/outfit/absolver
-	bypass_lastclass = TRUE
 	display_order = JDO_ABSOLVER
 	give_bank_account = 15
 	knows_the_town = TRUE
@@ -86,15 +85,10 @@
 	spawned.hud_used?.initialize_bloodpool()
 	spawned.hud_used?.bloodpool.set_fill_color("#dcdddb")
 	spawned.hud_used?.bloodpool?.name = "Psydon's Grace: [spawned.bloodpool]"
-	spawned.hud_used?.bloodpool?.desc = "Devotion: [spawned.bloodpool]/[spawned.maxbloodpool]"
+	spawned.hud_used?.bloodpool?.desc = "Grace: [spawned.bloodpool]/[spawned.maxbloodpool]"
 	spawned.maxbloodpool = 1000
 	spawned.AddComponent(/datum/component/bloodpool_regen, 0.5)
-
-	var/datum/species/species = spawned.dna?.species
-	if(!species)
-		return
-	species.native_language = "Old Psydonic"
-	species.accent_language = species.get_accent(species.native_language)
+	spawned.set_accent(ACCENT_GRENZ)
 
 /datum/job/absolver/remove_job(mob/living/carbon/human/spawned)
 	. = ..()
@@ -102,6 +96,20 @@
 		spawned.hud_used?.shutdown_bloodpool()
 		spawned.maxbloodpool = initial(spawned.maxbloodpool)
 		qdel(spawned.GetComponent(/datum/component/bloodpool_regen))
+
+/datum/job/absolver/on_roundstart(mob/living/carbon/human/spawned, client/player_client)
+	. = ..()
+	// Armor/archetype selection
+	var/static/list/armors = list("Psydonic Cuirass", "Absolver Skin")
+	var/armor_choice = browser_input_list(spawned, "CHOOSE YOUR ARMOUR.", "TAKE UP PSYDON'S DUTY.", armors)
+
+	switch(armor_choice)
+		if("Psydonic Cuirass")
+			spawned.equip_to_slot_or_del(new /obj/item/clothing/armor/cuirass/psydon, ITEM_SLOT_ARMOR, TRUE)
+			spawned.equip_to_slot_or_del(new /obj/item/clothing/armor/gambeson/heavy/inq, ITEM_SLOT_SHIRT, TRUE)
+		if("Absolver Skin")
+			spawned.equip_to_slot_or_del(new /obj/item/clothing/armor/gambeson/heavy/inq, ITEM_SLOT_ARMOR, TRUE)
+			spawned.equip_to_slot_or_del(new /obj/item/clothing/armor/regenerating/skin/absolver, ITEM_SLOT_SHIRT, TRUE)
 
 /datum/outfit/absolver
 	name = JOB_ABSOLVER
@@ -114,8 +122,6 @@
 	backr = /obj/item/storage/backpack/satchel/grenzel
 	belt = /obj/item/storage/belt/leather
 	pants = /obj/item/clothing/pants/trou/leather/advanced/colored/duelpants
-	armor = /obj/item/clothing/armor/cuirass/psydon
-	shirt = /obj/item/clothing/armor/gambeson/heavy/inq
 	shoes = /obj/item/clothing/shoes/psydonboots
 	mask = /obj/item/clothing/head/helmet/blacksteel/psythorns
 	head = /obj/item/clothing/head/helmet/heavy/absolver

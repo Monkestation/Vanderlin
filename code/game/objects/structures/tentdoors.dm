@@ -6,7 +6,8 @@
 	icon_state = "tentdoor_blue-closed"
 	var/icon_type = "tentdoor_blue"//used in making the icon state
 	alpha = 255 //Mappers can also just set this to 255 if they want curtains that can't be seen through
-	layer = TABLE_LAYER
+	layer = WALL_OBJ_LAYER
+	plane = GAME_PLANE_UPPER
 	anchored = TRUE
 	opacity = FALSE
 	density = TRUE

@@ -19,10 +19,10 @@
 		/datum/attribute/skill/misc/swimming = 10,
 		/datum/attribute/skill/misc/climbing = 10,
 		/datum/attribute/skill/misc/athletics = 20,
-		/datum/attribute/skill/misc/reading = 40,
+		/datum/attribute/skill/educated/reading = 40,
 		/datum/attribute/skill/misc/riding = 30,
 		/datum/attribute/skill/craft/cooking = 10,
-		/datum/attribute/skill/labor/mathematics = 30,
+		/datum/attribute/skill/educated/mathematics = 30,
 	)
 
 /datum/job/migrant/rockhill/mayor
@@ -81,9 +81,7 @@
 	. = ..()
 	if(!spawned.dna?.species)
 		return
-	var/datum/species/species = spawned.dna.species
-	species.native_language = "Rockhill"
-	species.accent_language = species.get_accent(species.native_language)
+	spawned.set_accent(ACCENT_ROCKHILL)
 
 /datum/migrant_role/rockhill_knight
 	name = "Knight of Rockhill"
@@ -107,9 +105,9 @@
 		/datum/attribute/skill/combat/bows = 30,
 		/datum/attribute/skill/misc/athletics = 30,
 		/datum/attribute/skill/misc/climbing = 10,
-		/datum/attribute/skill/misc/reading = 30,
+		/datum/attribute/skill/educated/reading = 30,
 		/datum/attribute/skill/misc/riding = 40,
-		/datum/attribute/skill/labor/mathematics = 30,
+		/datum/attribute/skill/educated/mathematics = 30,
 	)
 
 /datum/job/migrant/rockhill/knight
@@ -149,9 +147,7 @@
 		S.name = "knight tabard ([index])"
 	if(!spawned.dna?.species)
 		return
-	var/datum/species/species = spawned.dna.species
-	species.native_language = "Rockhill"
-	species.accent_language = species.get_accent(species.native_language)
+	spawned.set_accent(ACCENT_ROCKHILL)
 
 /datum/outfit/rockhill/knight
 	name = "Knight of Rockhill (Migrant Wave)"
@@ -199,7 +195,7 @@
 		/datum/attribute/skill/misc/swimming = 20,
 		/datum/attribute/skill/misc/climbing = 20,
 		/datum/attribute/skill/misc/athletics = 30,
-		/datum/attribute/skill/misc/reading = 10,
+		/datum/attribute/skill/educated/reading = 10,
 		/datum/attribute/skill/misc/riding = 30,
 	)
 
@@ -223,7 +219,7 @@
 		/datum/attribute/skill/misc/swimming = 20,
 		/datum/attribute/skill/misc/climbing = 20,
 		/datum/attribute/skill/misc/athletics = 30,
-		/datum/attribute/skill/misc/reading = 10,
+		/datum/attribute/skill/educated/reading = 10,
 		/datum/attribute/skill/misc/riding = 30,
 	)
 
@@ -267,9 +263,7 @@
 	. = ..()
 	if(!spawned.dna?.species)
 		return
-	var/datum/species/species = spawned.dna.species
-	species.native_language = "Rockhill"
-	species.accent_language = species.get_accent(species.native_language)
+	spawned.set_accent(ACCENT_ROCKHILL)
 
 /datum/migrant_role/footman_guard
 	name = "Guardsmen of Rockhill"
@@ -285,17 +279,13 @@
 	. = ..()
 	if(!spawned.dna?.species)
 		return
-	var/datum/species/species = spawned.dna.species
-	species.native_language = "Rockhill"
-	species.accent_language = species.get_accent(species.native_language)
+	spawned.set_accent(ACCENT_ROCKHILL)
 
 /datum/job/migrant/footman_bannerman/rockhill/after_spawn(mob/living/carbon/human/spawned, client/player_client)
 	. = ..()
 	if(!spawned.dna?.species)
 		return
-	var/datum/species/species = spawned.dna.species
-	species.native_language = "Rockhill"
-	species.accent_language = species.get_accent(species.native_language)
+	spawned.set_accent(ACCENT_ROCKHILL)
 
 /datum/migrant_wave/rockhill_wave
 	name = "The Mayor's Visit"

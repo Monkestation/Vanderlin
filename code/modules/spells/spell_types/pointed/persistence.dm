@@ -1,11 +1,12 @@
 /datum/action/cooldown/spell/persistence
 	name = "Persistence"
-	desc = ""
+	desc = "Lowers pain and bleeding on the selected limb."
 	button_icon_state = "astrata"
 	sound = 'sound/magic/timestop.ogg'
 
 	spell_type = SPELL_DIVINE_MIRACLE
 	antimagic_flags = MAGIC_RESISTANCE_HOLY
+	spell_flags = SPELL_DEVIL_BLOCKED
 	associated_skill = /datum/attribute/skill/magic/holy
 	required_items = list(/obj/item/clothing/neck/psycross/silver/divine/ravox)
 

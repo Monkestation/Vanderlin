@@ -1920,7 +1920,6 @@
 /turf/open/floor/ruinedwood/turned/darker,
 /area/indoors/town/noble_manor/red)
 "aVT" = (
-/obj/effect/decal/cleanable/sigil/SW,
 /turf/open/floor/naturalstone,
 /area/outdoors/open_sky)
 "aVX" = (
@@ -4852,8 +4851,8 @@
 /turf/open/floor/cobble,
 /area/outdoors/town)
 "coR" = (
-/obj/structure/dungeon_entry/center/vanderlin,
-/turf/open/floor/cobble,
+/obj/structure/dungeon_elevator,
+/turf/open/openspace,
 /area/under/cavewet)
 "cpd" = (
 /obj/structure/fluff/walldeco/painting/castle{
@@ -5479,7 +5478,7 @@
 /obj/item/clothing/cloak/raincloak/colored/mortus{
 	name = "cloak"
 	},
-/obj/item/clothing/head/sack,
+/obj/item/clothing/head/inqarticles/blackbag/civilian,
 /turf/open/floor/cobble,
 /area/indoors/town/keep/dungeoneer)
 "cCt" = (
@@ -7734,7 +7733,6 @@
 /area/outdoors/basin)
 "dFl" = (
 /obj/item/weapon/knife/dagger,
-/obj/effect/decal/cleanable/sigil/E,
 /turf/open/floor/churchbrick,
 /area/outdoors/open_sky)
 "dFz" = (
@@ -18088,7 +18086,6 @@
 /turf/open/floor/grass/cold,
 /area/outdoors/town/keep/roof)
 "iKc" = (
-/obj/effect/decal/cleanable/sigil/S,
 /turf/open/floor/churchbrick,
 /area/outdoors/open_sky)
 "iKj" = (
@@ -21058,7 +21055,6 @@
 /turf/open/floor/grass/cold,
 /area/outdoors/town)
 "kfs" = (
-/obj/effect/decal/cleanable/sigil/SE,
 /turf/open/floor/churchbrick,
 /area/outdoors/open_sky)
 "kfA" = (
@@ -22933,7 +22929,7 @@
 /obj/item/clothing/shoes/boots/leather,
 /obj/item/clothing/pants/tights/colored/black,
 /obj/item/clothing/shirt/undershirt/fancy,
-/obj/item/clothing/shoes/boots/furlinedboots,
+/obj/item/clothing/shoes/boots/furboots,
 /obj/item/clothing/cloak/raincloak/furcloak,
 /turf/open/floor/carpet/royalblack,
 /area/indoors/town/keep)
@@ -28668,14 +28664,11 @@
 /turf/open/floor/grass/cold,
 /area/outdoors/town/keep)
 "nMj" = (
-/obj/structure/stairs/stone{
-	dir = 1
-	},
 /obj/structure/fluff/walldeco/stone{
 	pixel_x = -16;
 	pixel_y = 46
 	},
-/turf/open/floor/cobblerock,
+/turf/open/water/clean,
 /area/under/cavewet)
 "nMC" = (
 /obj/structure/fluff/walldeco/church/line{
@@ -29473,22 +29466,6 @@
 /turf/open/floor/ruinedwood/spiral,
 /area/indoors/town/shop)
 "odm" = (
-/obj/structure/fluff/walldeco/stone{
-	pixel_x = 17;
-	pixel_y = 47
-	},
-/obj/structure/fluff/walldeco/vinez/blue{
-	pixel_x = -6;
-	pixel_y = 74
-	},
-/obj/structure/fluff/walldeco/vinez/blue{
-	pixel_x = 18;
-	pixel_y = 55
-	},
-/obj/structure/fluff/walldeco/vinez/blue{
-	pixel_x = 7;
-	pixel_y = 32
-	},
 /obj/structure/stairs/stone{
 	dir = 1
 	},
@@ -32377,7 +32354,7 @@
 /obj/item/clothing/shoes/boots/darkboots,
 /obj/item/clothing/pants/tights/colored/black,
 /obj/item/clothing/shirt/undershirt/fancy,
-/obj/item/clothing/shoes/boots/furlinedboots,
+/obj/item/clothing/shoes/boots/furboots,
 /obj/item/clothing/cloak/raincloak/furcloak,
 /turf/open/floor/carpet/royalblack,
 /area/indoors/town/keep)
@@ -36113,7 +36090,7 @@
 /area/indoors/town/smithy)
 "rsg" = (
 /obj/structure/rack,
-/obj/item/weapon/axe/copper,
+/obj/item/weapon/axe/hatchet/copper,
 /obj/item/grown/log/tree/small{
 	pixel_y = -9;
 	pixel_x = 4
@@ -38137,7 +38114,6 @@
 /turf/open/floor/cobblerock/snow,
 /area/outdoors/town)
 "som" = (
-/obj/effect/decal/cleanable/sigil/N,
 /turf/open/floor/naturalstone,
 /area/outdoors/open_sky)
 "sox" = (
@@ -42565,7 +42541,6 @@
 /turf/open/floor/grass/eora,
 /area/outdoors/town/keep/roof)
 "uxp" = (
-/obj/effect/decal/cleanable/sigil/W,
 /turf/open/floor/churchbrick,
 /area/outdoors/open_sky)
 "uxR" = (
@@ -43848,7 +43823,6 @@
 /turf/open/floor/cobblerock/alt,
 /area/outdoors/town)
 "vcX" = (
-/obj/effect/decal/cleanable/sigil/NW,
 /obj/effect/decal/remains/human,
 /turf/open/floor/churchbrick,
 /area/outdoors/open_sky)
@@ -43988,7 +43962,6 @@
 /turf/open/floor/cobble/snow,
 /area/outdoors/town)
 "vfM" = (
-/obj/effect/decal/cleanable/sigil/NE,
 /mob/living/carbon/human/species/zizombie,
 /turf/open/floor/naturalstone,
 /area/outdoors/open_sky)
@@ -50235,7 +50208,7 @@
 /turf/open/water/swamp,
 /area/indoors/town/keep/servant)
 "yjN" = (
-/obj/effect/decal/cleanable/sigil,
+/obj/effect/decal/cleanable/ritual_rune/arcyne/crafting/sigil,
 /obj/effect/decal/remains/cabbit,
 /turf/open/floor/churchbrick,
 /area/outdoors/open_sky)
@@ -80178,7 +80151,7 @@ qJl
 qJl
 qJl
 qJl
-pAE
+gif
 coR
 bxY
 cPh
@@ -80380,8 +80353,8 @@ qJl
 qJl
 qJl
 qJl
-pAE
-cPh
+gif
+cQh
 odm
 aqn
 jRS

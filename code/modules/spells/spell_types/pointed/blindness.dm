@@ -5,6 +5,7 @@
 	sound = 'sound/magic/churn.ogg'
 
 	required_form = FORM_ARCANE
+	associated_skill = /datum/attribute/skill/magic/arcane
 	required_technique = TECHNIQUE_ILLUSION
 
 	invocation = "darkness envelop them."
@@ -28,6 +29,7 @@
 
 /datum/action/cooldown/spell/blindness/miracle
 	name = "Noc's Blindness"
+	desc = "Point at a target to blind them for few seconds."
 	charge_sound = 'sound/magic/holycharging.ogg'
 	required_form = null
 

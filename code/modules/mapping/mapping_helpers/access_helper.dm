@@ -132,6 +132,26 @@
 /obj/effect/mapping_helpers/access/keyset/garrison/gate
 	accesses = list(ACCESS_GATE)
 
+//Gallowband locks
+/obj/effect/mapping_helpers/access/keyset/gallowband
+	color = "#1b580e"
+	difficulty = LOCK_EXPERT
+
+/obj/effect/mapping_helpers/access/keyset/gallowband/general
+	accesses = list(ACCESS_GALLOWBAND)
+
+/obj/effect/mapping_helpers/access/keyset/gallowband/secure
+	accesses = list(ACCESS_GALLOWBAND_SECURE)
+
+/obj/effect/mapping_helpers/access/keyset/gallowband/warden
+	accesses = list(ACCESS_GALLOWBAND_WARDEN)
+
+/obj/effect/mapping_helpers/access/keyset/gallowband/hersir
+	accesses = list(ACCESS_GALLOWBAND_HERSIR)
+
+/obj/effect/mapping_helpers/access/keyset/gallowband/gothi
+	accesses = list(ACCESS_GALLOWBAND_GOTHI)
+
 // Church locks
 /obj/effect/mapping_helpers/access/keyset/church
 	color = "#eaed3e"
@@ -197,6 +217,23 @@
 
 /obj/effect/mapping_helpers/access/keyset/manor/mage
 	accesses = list(ACCESS_MAGE)
+
+/obj/effect/mapping_helpers/access/keyset/manor/nobility_guards
+	accesses = list(
+		ACCESS_AT_ARMS,
+		ACCESS_BUTLER,
+		ACCESS_HAND,
+		ACCESS_ARCHIVIST,
+		ACCESS_MAGE,
+		ACCESS_CONSORT,
+		ACCESS_HEIR,
+		ACCESS_STEWARD,
+		ACCESS_COURTAGENT
+	)
+
+/obj/effect/mapping_helpers/access/keyset/manor/dignitary
+	accesses = list(ACCESS_DIGNITARY, ACCESS_BUTLER)
+	difficulty = LOCK_LEGENDARY
 
 /obj/effect/mapping_helpers/access/keyset/manor/archive
 	accesses = list(ACCESS_ARCHIVIST)

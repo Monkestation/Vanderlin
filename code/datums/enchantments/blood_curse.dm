@@ -3,15 +3,16 @@
 
 #define BLOOD_CURSE_HARMLESS 0
 #define BLOOD_CURSE_STUDENT 1
-#define BLOOD_CURSE_WEAKENED 2
-#define BLOOD_CURSE_GLOVED 3
-#define BLOOD_CURSE_TOXIC 4
+#define BLOOD_CURSE_RELIGION 2
+#define BLOOD_CURSE_WEAKENED 3
+#define BLOOD_CURSE_GLOVED 4
+#define BLOOD_CURSE_TOXIC 5
 
 #define BLOOD_CURSE_MAX_STACKS 6
 #define BLOOD_CURSE_HIT_COOLDOWN (5 SECONDS)
 
 
-/datum/enchantment/bloodcurse
+/datum/enchantment/on_hit/bloodcurse
 	enchantment_name = "Blood Curse"
 	examine_text = span_bloody("Dark power clings to it, radiating the cloying smell of blood.")
 	essence_recipe = list(
@@ -28,11 +29,12 @@
 	/// Repeat application on curse pulse.
 	var/poison_pulse = 3.5
 	var/active_item = FALSE
+	cooldown_time = BLOOD_CURSE_HIT_COOLDOWN
 
-/datum/enchantment/bloodcurse/register_triggers(atom/item)
+/datum/enchantment/on_hit/bloodcurse/register_triggers(atom/item)
 	. = ..()
-	registered_signals += COMSIG_ITEM_ATTACK
-	RegisterSignal(item, COMSIG_ITEM_ATTACK, PROC_REF(on_hit))
+	// registered_signals += COMSIG_ITEM_ATTACK
+	// RegisterSignal(item, COMSIG_ITEM_ATTACK, PROC_REF(on_hit))
 	//registered_signals += COMSIG_ITEM_PICKUP
 	//RegisterSignal(item, COMSIG_ITEM_PICKUP, PROC_REF(on_pickup))
 	registered_signals += COMSIG_ITEM_EQUIPPED
@@ -40,59 +42,64 @@
 	registered_signals += COMSIG_ITEM_DROPPED
 	RegisterSignal(item, COMSIG_ITEM_DROPPED, PROC_REF(on_drop))
 
-/datum/enchantment/bloodcurse/proc/on_drop(obj/item/i, mob/living/user)
+/datum/enchantment/on_hit/bloodcurse/proc/on_drop(obj/item/i, mob/living/user)
 	if(active_item)
 		active_item = FALSE
 	STOP_PROCESSING(SSenchantment, src)
 
-/datum/enchantment/bloodcurse/proc/get_curse_effect(mob/living/carbon/human/target)
+/datum/enchantment/on_hit/bloodcurse/proc/get_curse_effect(mob/living/carbon/human/target)
 	if(HAS_TRAIT(target, TRAIT_VITAE_USER) || target.has_status_effect(/datum/status_effect/buff/blood_mark/curse_shield))
 		return BLOOD_CURSE_HARMLESS
 	if(HAS_TRAIT(target, TRAIT_BLOOD_STUDENT))
 		return BLOOD_CURSE_STUDENT
+	if(HAS_TRAIT(target, TRAIT_DEVIL_MARKED_MEPHISTOPHELES))
+		return BLOOD_CURSE_RELIGION
 	if(!ishuman(target))
 		return BLOOD_CURSE_WEAKENED
 	return BLOOD_CURSE_TOXIC
 
-/datum/enchantment/bloodcurse/proc/on_hit(obj/item/source, mob/living/carbon/human/target, mob/living/carbon/human/user, proximity_flag, click_parameters)
+/datum/enchantment/on_hit/bloodcurse/apply_attack_effects(obj/item/source, mob/living/carbon/human/target, mob/living/carbon/human/user, proximity_flag, click_parameters)
 	if(!user.CanReach(target))
 		return
 	if(!ishuman(target) || target.stat >= HARD_CRIT)
 		return
-	if(world.time < (src.last_used["ON_HIT"] + BLOOD_CURSE_HIT_COOLDOWN))
-		return
 	if(!istype(source, /obj/item/weapon) || (istype(source, /obj/item/weapon/scabbard)))
 		return
 
-	var/curse_effect = get_curse_effect(source, target)
-	if(!curse_effect || get_curse_effect(source, user) >= BLOOD_CURSE_WEAKENED)
+	var/curse_effect = get_curse_effect(target)
+	if(!curse_effect || (get_curse_effect(user) > BLOOD_CURSE_RELIGION))
 		return
-	var/vitae_gain = 0
+	var/vitae_gain = 1
 
 	switch(curse_effect)
+		if(BLOOD_CURSE_RELIGION)
+			to_chat(target, span_userdanger("My strength is sapped by the blood curse."))
+			to_chat(target, SPAN_GOD_ARCHDEVILS("My patron's mark helps resist some of the curse's effects."))
+			target.apply_status_effect(/datum/status_effect/debuff/blood_curse_lesser, null, curse_effect)
+			vitae_gain += 1
 		if(BLOOD_CURSE_STUDENT)
 			to_chat(target, span_userdanger("My strength is sapped by the blood curse!"))
 			to_chat(target, span_bloody("My training helps resist some of the curse's effects."))
 			target.apply_status_effect(/datum/status_effect/debuff/blood_curse_lesser, null, curse_effect)
 			vitae_gain += 1
-		if(BLOOD_CURSE_WEAKENED, BLOOD_CURSE_TOXIC)
+		if(BLOOD_CURSE_WEAKENED)
 			to_chat(target, span_userdanger("My strength is sapped by the blood curse!"))
 			target.apply_status_effect(/datum/status_effect/debuff/blood_curse, null, curse_effect)
-			vitae_gain += 1
+			vitae_gain += 2
 		if(BLOOD_CURSE_TOXIC)
+			to_chat(target, span_userdanger("My strength is sapped by the blood curse!"))
+			target.apply_status_effect(/datum/status_effect/debuff/blood_curse, null, curse_effect)
 			to_chat(target, span_userdanger("The curse is seeping into my blood! It burns!"))
 			target.reagents.add_reagent(/datum/reagent/poison/hexblood_poison, poison_hit)
-			target.reagents.add_reagent(/datum/reagent/poison/bloodstone_essence, poison_hit)
+			target.reagents.add_reagent(/datum/reagent/poison/bloodstone_essence, poison_hit / 3)
 			to_chat(user, span_bloody("[target] is poisoned by the blood curse."))
-			if(target.mind)
-				vitae_gain += 2
+			vitae_gain += 4
 
 	user.adjust_bloodpool(vitae_gain)
 	last_used["ON_HIT"] = world.time
-	last_used["PULSE"] = (world.time + BLOOD_CURSE_PULSE)
 	return
 
-/datum/enchantment/bloodcurse/proc/on_equip(obj/item/cursed_item, mob/living/carbon/human/user)
+/datum/enchantment/on_hit/bloodcurse/proc/on_equip(obj/item/cursed_item, mob/living/carbon/human/user)
 	active_item = TRUE
 	var/curse_effect = get_curse_effect(user)
 	if(!curse_effect || user.stat >= HARD_CRIT)
@@ -101,8 +108,12 @@
 	if(check_curse_guard(cursed_item, user))
 		curse_effect = BLOOD_CURSE_GLOVED
 
-	last_used["PULSE"] = world.time
+	last_used["PULSE"] = (world.time + BLOOD_CURSE_PULSE)
 	switch(curse_effect)
+		if(BLOOD_CURSE_RELIGION)
+			to_chat(user, span_userdanger("My strength is sapped by the blood curse."))
+			to_chat(user, SPAN_GOD_ARCHDEVILS("My patron's mark helps resist some of the curse's effects."))
+			user.apply_status_effect(/datum/status_effect/debuff/blood_curse_lesser, null, curse_effect)
 		if(BLOOD_CURSE_STUDENT)
 			to_chat(user, span_userdanger("My strength is sapped by the blood curse."))
 			to_chat(user, span_bloody("My training helps resist some of the curse's effects."))
@@ -117,7 +128,7 @@
 	START_PROCESSING(SSenchantment, src)
 
 /*
-/datum/enchantment/bloodcurse/proc/on_pickup(obj/item/cursed_item, mob/living/carbon/human/user)
+/datum/enchantment/on_hit/bloodcurse/proc/on_pickup(obj/item/cursed_item, mob/living/carbon/human/user)
 	active_item = TRUE
 	var/curse_effect = get_curse_effect(user)
 	if(!curse_effect || user.stat >= HARD_CRIT)
@@ -128,6 +139,10 @@
 
 	last_used["PULSE"] = world.time
 	switch(curse_effect)
+		if(BLOOD_CURSE_RELIGION)
+			to_chat(user, span_userdanger("My strength is sapped by the blood curse."))
+			to_chat(user, SPAN_GOD_ARCHDEVILS("My patron's mark helps resist some of the curse's effects."))
+			user.apply_status_effect(/datum/status_effect/debuff/blood_curse_lesser, null, curse_effect)
 		if(BLOOD_CURSE_STUDENT)
 			to_chat(user, span_userdanger("My strength is sapped by the blood curse."))
 			to_chat(user, span_bloody("My training helps resist some of the curse's effects."))
@@ -142,7 +157,7 @@
 	START_PROCESSING(SSenchantment, src)
 */
 
-/datum/enchantment/bloodcurse/proc/curse_pulse(mob/living/carbon/human/victim)
+/datum/enchantment/on_hit/bloodcurse/proc/curse_pulse(mob/living/carbon/human/victim)
 	if(!active_item)
 		return
 	if(world.time < (last_used["PULSE"] + BLOOD_CURSE_PULSE))
@@ -157,17 +172,22 @@
 
 	to_chat(victim, span_userdanger("[enchanted_item] blazes with power. The Blood Curse pulses once more."))
 	switch(curse_effect)
+		if(BLOOD_CURSE_RELIGION)
+			to_chat(victim, SPAN_GOD_ARCHDEVILS("My patron's mark helps resist some of the curse's effects."))
+			victim.apply_status_effect(/datum/status_effect/debuff/blood_curse_lesser, null, curse_effect)
 		if(BLOOD_CURSE_STUDENT)
 			to_chat(victim, span_bloody("My training helps resist some of the curse's effects."))
 			victim.apply_status_effect(/datum/status_effect/debuff/blood_curse_lesser, null, curse_effect)
 		if(BLOOD_CURSE_WEAKENED, BLOOD_CURSE_GLOVED)
 			victim.apply_status_effect(/datum/status_effect/debuff/blood_curse, null, curse_effect)
 		if(BLOOD_CURSE_TOXIC)
+			to_chat(victim, span_bloody("The curse floods my veins with toxins!"))
 			victim.apply_status_effect(/datum/status_effect/debuff/blood_curse, null, curse_effect)
 			victim.reagents.add_reagent(/datum/reagent/poison/bloodstone_essence, poison_pulse)
+			victim.reagents.add_reagent(/datum/reagent/poison/hexblood_poison, poison_pulse)
 	last_used["PULSE"] = world.time
 
-/datum/enchantment/bloodcurse/process(delta_time)
+/datum/enchantment/on_hit/bloodcurse/process(delta_time)
 	if(!enchanted_item)
 		STOP_PROCESSING(SSenchantment, src)
 		return
@@ -263,7 +283,7 @@
 /datum/status_effect/debuff/blood_curse_lesser
 	id = "blood_curse_lesser"
 	alert_type = /atom/movable/screen/alert/status_effect/debuff/blood_curse_lesser
-	duration = 15 SECONDS
+	duration = BLOOD_CURSE_DURATION
 	tick_interval = -1 // No ticking needed
 	effectedstats = list(STAT_STRENGTH = -1, STAT_CONSTITUTION = -1, STAT_ENDURANCE = -1, STAT_SPEED = -1)
 
@@ -275,6 +295,7 @@
 
 #undef BLOOD_CURSE_HARMLESS
 #undef BLOOD_CURSE_STUDENT
+#undef BLOOD_CURSE_RELIGION
 #undef BLOOD_CURSE_WEAKENED
 #undef BLOOD_CURSE_GLOVED
 #undef BLOOD_CURSE_TOXIC

@@ -6,7 +6,7 @@
 	var/last_scale_number = 1
 
 	var/mob/living/walk_to_target
-	var/walk_to_duration = 0
+	COOLDOWN_DECLARE(walk_to_duration)
 	var/walk_to_steps_taken = 0
 
 	var/celerity_visual = FALSE
@@ -104,7 +104,7 @@
 	else
 		hud_used?.bloodpool?.set_value((100 / (maxbloodpool / bloodpool)) / 100, 1 SECONDS)
 
-/mob/proc/affects_masquerade()
+/mob/proc/affects_masquerade(town_only=TRUE)
 	return FALSE
 
 /mob/living/carbon/affects_masquerade(town_only=TRUE)
@@ -164,7 +164,7 @@
 /mob/living/proc/vampire_detected(value, forced = FALSE)
 	if(value <= 0)
 		return
-	if(!clan || istype(clan, /datum/clan/daewalker) || istype(clan, /datum/clan/nitewalker))
+	if(!clan || istype(clan, /datum/clan/daewalker) || istype(clan, /datum/clan/niteguard))
 		return
 	if(CheckZoneCoven(src))
 		return
@@ -343,17 +343,17 @@
 	// Apply thirst effects based on bloodpool levels
 	switch(bloodpool)
 		if(VITAE_LEVEL_HUNGRY to VITAE_LEVEL_FED)
-			apply_status_effect(/datum/status_effect/debuff/thirstyt1)
-			remove_status_effect(/datum/status_effect/debuff/thirstyt2)
-			remove_status_effect(/datum/status_effect/debuff/thirstyt3)
+			apply_status_effect(/datum/status_effect/debuff/thirsty/t1)
+			remove_status_effect(/datum/status_effect/debuff/thirsty/t2)
+			remove_status_effect(/datum/status_effect/debuff/thirsty/t3)
 		if(VITAE_LEVEL_STARVING to VITAE_LEVEL_HUNGRY)
-			apply_status_effect(/datum/status_effect/debuff/thirstyt2)
-			remove_status_effect(/datum/status_effect/debuff/thirstyt1)
-			remove_status_effect(/datum/status_effect/debuff/thirstyt3)
+			apply_status_effect(/datum/status_effect/debuff/thirsty/t2)
+			remove_status_effect(/datum/status_effect/debuff/thirsty/t1)
+			remove_status_effect(/datum/status_effect/debuff/thirsty/t3)
 		if(-INFINITY to VITAE_LEVEL_STARVING)
-			apply_status_effect(/datum/status_effect/debuff/thirstyt3)
-			remove_status_effect(/datum/status_effect/debuff/thirstyt1)
-			remove_status_effect(/datum/status_effect/debuff/thirstyt2)
+			apply_status_effect(/datum/status_effect/debuff/thirsty/t3)
+			remove_status_effect(/datum/status_effect/debuff/thirsty/t1)
+			remove_status_effect(/datum/status_effect/debuff/thirsty/t2)
 			if(prob(3))
 				playsound(src, pick('sound/vo/hungry1.ogg','sound/vo/hungry2.ogg','sound/vo/hungry3.ogg'), 100, TRUE, -1)
 
@@ -392,4 +392,6 @@
 	if(!master.clan)
 		return
 	master.clan.add_non_vampire_member(src)
+	var/datum/clan_hierarchy_node/new_clan_position = master.clan.create_position("Thrall", "A mortal servant to the clan.", master.clan_position, 1)
+	new_clan_position.assign_member(src)
 	add_bodypart_feature(new /datum/bodypart_feature/vamprire_seal)

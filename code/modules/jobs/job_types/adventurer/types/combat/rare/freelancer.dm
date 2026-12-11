@@ -9,7 +9,7 @@
 		/datum/attribute/skill/combat/polearms = 40,
 		/datum/attribute/skill/misc/climbing = 10,
 		/datum/attribute/skill/misc/athletics = 30,
-		/datum/attribute/skill/misc/reading = 20,
+		/datum/attribute/skill/educated/reading = 20,
 	)
 
 /datum/job/advclass/combat/lancer
@@ -35,10 +35,7 @@
 
 /datum/job/advclass/combat/lancer/after_spawn(mob/living/carbon/human/spawned, client/player_client)
 	. = ..()
-	var/datum/species/species = spawned.dna?.species
-	if(species && species.id == SPEC_ID_HUMEN)
-		species.native_language = "Zalad"
-		species.accent_language = species.get_accent(species.native_language)
+	spawned.set_accent(ACCENT_ZALAD)
 
 /datum/outfit/adventurer/lancer
 	name = "Lancer (Adventurer)"

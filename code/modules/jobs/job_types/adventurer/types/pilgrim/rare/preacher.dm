@@ -1,9 +1,16 @@
 /datum/attribute_holder/sheet/job/pilgrim/preacher
 	raw_attribute_list = list(
-		/datum/attribute/skill/misc/reading = 40,
+		STAT_ENDURANCE = 2,
+		STAT_CONSTITUTION = 1,
+		/datum/attribute/skill/educated/reading = 40,
 		/datum/attribute/skill/misc/music = 10,
+		/datum/attribute/skill/misc/swimming = 20,
+		/datum/attribute/skill/misc/climbing = 20,
+		/datum/attribute/skill/misc/athletics = 10,
+		/datum/attribute/skill/craft/crafting = 20,
+		/datum/attribute/skill/misc/medicine = 10,
 		/datum/attribute/skill/combat/wrestling = 20,
-		/datum/attribute/skill/combat/unarmed = 20
+		/datum/attribute/skill/combat/unarmed = 30
 	)
 
 /datum/job/advclass/pilgrim/rare/preacher
@@ -21,6 +28,8 @@
 	attribute_sheet = /datum/attribute_holder/sheet/job/pilgrim/preacher
 
 	traits = list(
+		TRAIT_PSYDONIAN_GRIT,
+		TRAIT_PSYDONITE,
 		TRAIT_FOREIGNER
 	)
 
@@ -28,9 +37,7 @@
 
 /datum/job/advclass/pilgrim/rare/preacher/after_spawn(mob/living/carbon/human/spawned, client/player_client)
 	. = ..()
-	if(spawned.dna?.species.id == SPEC_ID_HUMEN)
-		spawned.dna.species.native_language = "Old Psydonic"
-		spawned.dna.species.accent_language = spawned.dna.species.get_accent(spawned.dna.species.native_language)
+	spawned.set_accent(ACCENT_GRENZ)
 
 /datum/outfit/pilgrim/preacher
 	name = "Preacher (Pilgrim)"

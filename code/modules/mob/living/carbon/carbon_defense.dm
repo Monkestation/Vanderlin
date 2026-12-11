@@ -11,7 +11,7 @@
 		. += wear_mask.flash_protect
 
 /mob/living/carbon/sound_damage(damage, deafen)
-	if(status_flags & GODMODE)
+	if(HAS_TRAIT(src, TRAIT_GODMODE))
 		return
 	var/obj/item/organ/ears/ears = getorganslot(ORGAN_SLOT_EARS)
 	if(QDELETED(ears))
@@ -268,6 +268,8 @@
 	SEND_SIGNAL(I, COMSIG_ITEM_ATTACK_ZONE, src, user, affecting)
 
 	I.funny_attack_effects(src, user)
+
+	got_attacked_effects(I, user)
 
 	var/statforce = get_complex_damage(I, user)
 

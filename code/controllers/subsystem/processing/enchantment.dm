@@ -3,6 +3,9 @@ PROCESSING_SUBSYSTEM_DEF(enchantment)
 	priority = FIRE_PRIORITY_ENCHANTMENT
 	flags = SS_BACKGROUND
 	wait = 2 SECONDS
+
+	theatrical_msg = "Encoding magical instructions..."
+
 	var/list/enchantment_types = list()
 
 /datum/controller/subsystem/processing/enchantment/Initialize()

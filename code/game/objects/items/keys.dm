@@ -120,6 +120,7 @@
 	desc = "The Lord's key."
 	icon_state = "bosskey"
 	lockids = list(ACCESS_LORD)
+	examine_highlight_type = /datum/examine_highlight/royal_court
 
 /obj/item/key/lord/Initialize()
 	. = ..()
@@ -266,6 +267,44 @@
 	icon_state = "cheesekey"
 	lockids = list(ACCESS_CAPTAIN)
 
+/// Gallowband
+
+/obj/item/key/gallowband
+	name = "gallowband key"
+	desc = "This key belongs to the Gallowband."
+	icon_state = "rustkey"
+	lockids = list(ACCESS_GALLOWBAND)
+
+/obj/item/key/gallowband/secure
+	name = "gallowband garrison key"
+	desc = "This key belongs to the Gallowband Garrison."
+	icon_state = "spikekey"
+	lockids = list(ACCESS_GALLOWBAND_SECURE)
+
+/obj/item/key/gallowband/gothi
+	name = "gallowband gothi key"
+	desc = "This key belongs to the Gothi of the Gallowband."
+	icon_state = "birdkey"
+	lockids = list(ACCESS_GALLOWBAND_GOTHI)
+
+/obj/item/key/gallowband/hersir
+	name = "gallowband hersir key"
+	desc = "This key belongs to the Hersir of the Gallowband."
+	icon_state = "toothkey"
+	lockids = list(ACCESS_GALLOWBAND_HERSIR)
+
+/obj/item/key/gallowband/warden
+	name = "gallowband warden key"
+	desc = "This key belongs to the Warden of the Gallowband."
+	icon_state = "hornkey"
+	lockids = list(ACCESS_GALLOWBAND_WARDEN)
+
+/obj/item/key/bogwitch
+	name = "bog witch key"
+	desc = "This key opens the Bog Witch's hut."
+	icon_state = "hornkey"
+	lockids = list(ACCESS_BOGWITCH)
+
 /// Mercs
 
 /obj/item/key/tombwarden
@@ -290,12 +329,6 @@
 	desc = "This key opens the Steward's warehouse."
 	icon_state = "rustkey"
 	lockids = list(ACCESS_WAREHOUSE)
-
-/obj/item/key/bogwitch
-	name = "bogwitch key"
-	desc = "This key opens the Bog Witch's hut."
-	icon_state = "hornkey"
-	lockids = list(ACCESS_BOGWITCH)
 
 ////// MANOR
 
@@ -343,7 +376,7 @@
 /obj/item/key/dungeon
 	name = "dungeon key"
 	desc = "This key should unlock the rusty bars and doors of the dungeon."
-	icon_state = "rustkey"
+	icon_state = "rustskullkey"
 	lockids = list(ACCESS_DUNGEON)
 
 /obj/item/key/consort
@@ -365,7 +398,7 @@
 /obj/item/key/gatehouse
 	name = "keep gatehouse key"
 	desc = "This is a rusty key for the Keep Gatehouse."
-	icon_state = "rustkey"
+	icon_state = "gatekey"
 	lockids = list(ACCESS_MANOR_GATE)
 
 /obj/item/key/archivist
@@ -910,9 +943,9 @@
 	icon_state = "noble1"
 	lockids = list(ACCESS_NOBLE1)
 
-/obj/item/key/mnoble2_yellow
+/obj/item/key/mnoble2_green
 	name = "Key of the noble house 2"
-	desc = "A very detailed steel key, has gold details and a yellow gemstone on it... is for the noble house number two."
+	desc = "A very detailed steel key, has gold details and a green gemstone on it... is for the noble house number two."
 	icon_state = "noble2"
 	lockids = list(ACCESS_NOBLE2)
 

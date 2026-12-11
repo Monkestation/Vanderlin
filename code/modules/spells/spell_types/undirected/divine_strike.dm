@@ -1,11 +1,12 @@
 /datum/action/cooldown/spell/undirected/divine_strike
 	name = "Divine Strike"
-	desc = ""
+	desc = "Your next attack deals additional damage and slows your target.."
 	button_icon_state = "createlight"
 	sound = 'sound/magic/timestop.ogg'
 
 	spell_type = SPELL_DIVINE_MIRACLE
 	antimagic_flags = MAGIC_RESISTANCE_HOLY
+	spell_flags = SPELL_DEVIL_BLOCKED
 	associated_skill = /datum/attribute/skill/magic/holy
 	required_items = list(/obj/item/clothing/neck/psycross/silver/divine/ravox)
 

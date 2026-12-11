@@ -1,16 +1,23 @@
 /datum/attribute_holder/sheet/job/steward
 	raw_attribute_list = list(
-		STAT_STRENGTH = -2,
-		STAT_INTELLIGENCE = 5,
+		STAT_INTELLIGENCE = 4,
+		STAT_PERCEPTION = 2,
+		STAT_SPEED = 1,
 		STAT_CONSTITUTION = -2,
+		STAT_STRENGTH = -1,
 		/datum/attribute/skill/combat/knives = 20,
 		/datum/attribute/skill/combat/swords = 20,
-		/datum/attribute/skill/misc/reading = 60,
+		/datum/attribute/skill/educated/reading = 60,
 		/datum/attribute/skill/misc/riding = 20,
 		/datum/attribute/skill/misc/stealing = 20,
 		/datum/attribute/skill/misc/sneaking = 20,
 		/datum/attribute/skill/misc/lockpicking = 60,
-		/datum/attribute/skill/labor/mathematics = 50
+		/datum/attribute/skill/combat/wrestling = 20,
+		/datum/attribute/skill/combat/unarmed = 10,
+		/datum/attribute/skill/misc/swimming = 20,
+		/datum/attribute/skill/misc/climbing = 20,
+		/datum/attribute/skill/misc/athletics = 10,
+		/datum/attribute/skill/educated/mathematics = 50
 	)
 
 /datum/job/steward
@@ -24,13 +31,12 @@
 	department_flag = NOBLEMEN
 	job_flags = (JOB_ANNOUNCE_ARRIVAL | JOB_SHOW_IN_CREDITS | JOB_EQUIP_RANK | JOB_NEW_PLAYER_JOINABLE)
 	display_order = JDO_STEWARD
-	factions = list(FACTION_TOWN, SUB_FACTION_KEEP)
+	factions = list(FACTION_TOWN, SUB_FACTION_KEEP, SUB_FACTION_COURT)
 	total_positions = 1
 	spawn_positions = 1
-	bypass_lastclass = TRUE
 	is_quest_giver = TRUE
 	allowed_races = RACES_PLAYER_NONDISCRIMINATED
-	blacklisted_species = list(SPEC_ID_HALFLING)
+	blacklisted_species = list(SPEC_ID_HALFLING, SPEC_ID_HALF_SNOW_ELF, SPEC_ID_SNOW_ELF)
 	outfit = /datum/outfit/steward
 	give_bank_account = 100
 	knows_the_town = TRUE
@@ -56,7 +62,6 @@
 		TRAIT_SEEPRICES,
 		TRAIT_NOBLE_BLOOD,
 		TRAIT_NOBLE_POWER,
-		TRAIT_VIRGIN
 	)
 
 /datum/outfit/steward/pre_equip(mob/living/carbon/human/H)
@@ -86,14 +91,17 @@
 		if("Dagger")
 			weapon_choice = new /obj/item/weapon/knife/dagger/steel/royal(spawned)
 			scabbard_choice = new /obj/item/weapon/scabbard/knife/royal(spawned)
+			spawned.clamped_adjust_skill_level(/datum/attribute/skill/combat/knives, 30, 30)
 
 		if("Rapier")
 			weapon_choice = new /obj/item/weapon/sword/rapier/dec(spawned)
 			scabbard_choice = new /obj/item/weapon/scabbard/sword/royal(spawned)
+			spawned.clamped_adjust_skill_level(/datum/attribute/skill/combat/swords, 27, 30)
 
 		if("Cane Blade")
 			weapon_choice = new /obj/item/weapon/sword/rapier/caneblade(spawned)
 			scabbard_choice = new /obj/item/weapon/scabbard/cane(spawned)
+			spawned.clamped_adjust_skill_level(/datum/attribute/skill/combat/swords, 27, 30)
 
 	if(scabbard_choice && weapon_choice)
 		if(SEND_SIGNAL(scabbard_choice, COMSIG_TRY_STORAGE_INSERT, weapon_choice, null, TRUE, FALSE))

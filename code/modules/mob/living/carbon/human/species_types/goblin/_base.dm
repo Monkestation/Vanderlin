@@ -75,21 +75,17 @@
 		OFFSET_ARMOR = list(0,-3),\
 		OFFSET_UNDIES = list(0,0)\
 	)
-	id_override = SPEC_ID_GOBLIN
 
 /datum/species/goblin/on_species_gain(mob/living/carbon/C, datum/species/old_species)
 	..()
-	RegisterSignal(C, COMSIG_MOB_SAY, PROC_REF(handle_speech))
 	C.grant_language(/datum/language/hellspeak)
 
 /datum/species/goblin/after_creation(mob/living/carbon/C)
 	..()
-	C.dna.species.accent_language = C.dna.species.get_accent(native_language, 1)
 	C.grant_language(/datum/language/hellspeak)
 
 /datum/species/goblin/on_species_loss(mob/living/carbon/C)
 	. = ..()
-	UnregisterSignal(C, COMSIG_MOB_SAY)
 	C.remove_language(/datum/language/hellspeak)
 
 /datum/species/goblin/regenerate_icons(mob/living/carbon/human/H)

@@ -1680,6 +1680,9 @@ generate/load female uniform sprites matching all previously decided variables
 	if(oldkey == icon_render_key && !redraw)
 		return
 
+	for(var/obj/item/organ/eyes/eye as anything in eye_organs)
+		eye?.update_eyelid_state()
+
 	remove_overlay(BODYPARTS_LAYER)
 
 	for(var/obj/item/bodypart/BP as anything in bodyparts)

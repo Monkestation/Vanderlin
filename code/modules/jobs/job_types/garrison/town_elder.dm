@@ -10,12 +10,11 @@
 	factions = list(FACTION_TOWN)
 	total_positions = 1
 	spawn_positions = 1
-	bypass_lastclass = TRUE
 	honorary = "Elder"
 
 	allowed_ages = list(AGE_MIDDLEAGED, AGE_OLD, AGE_IMMORTAL)
 	allowed_races = RACES_PLAYER_NONHERETICAL
-	blacklisted_species = list(SPEC_ID_HALFLING)
+	blacklisted_species = list(SPEC_ID_HALFLING, SPEC_ID_HALF_SNOW_ELF, SPEC_ID_SNOW_ELF)
 	cmode_music = "sound/music/cmode/towner/CombatElder.ogg"
 	advclass_cat_rolls = list(CTAG_TOWN_ELDER = 20)
 	give_bank_account = 50
@@ -91,16 +90,17 @@
 		STAT_STRENGTH = -1,
 		STAT_ENDURANCE = 1,
 		STAT_PERCEPTION = 2,
-		STAT_INTELLIGENCE = 2,
+		STAT_INTELLIGENCE = 3,
 		/datum/attribute/skill/craft/crafting = 20,
-		/datum/attribute/skill/misc/reading = 40,
+		/datum/attribute/skill/educated/reading = 40,
 		/datum/attribute/skill/misc/climbing = 20,
 		/datum/attribute/skill/combat/unarmed = 10,
 		/datum/attribute/skill/combat/wrestling = 10,
 		/datum/attribute/skill/misc/athletics = 20,
+		/datum/attribute/skill/misc/swimming = 10,
 		/datum/attribute/skill/misc/riding = 30,
-		/datum/attribute/skill/labor/mathematics = 40,
-		/datum/attribute/skill/combat/polearms = 20,
+		/datum/attribute/skill/educated/mathematics = 40,
+		/datum/attribute/skill/combat/polearms = 30,
 		/datum/attribute/skill/misc/music = 50
 	)
 
@@ -109,15 +109,16 @@
 		STAT_STRENGTH = -2,
 		STAT_ENDURANCE = 1,
 		STAT_PERCEPTION = 3,
-		STAT_INTELLIGENCE = 3,
+		STAT_INTELLIGENCE = 4,
 		/datum/attribute/skill/craft/crafting = 30,
-		/datum/attribute/skill/misc/reading = 50,
+		/datum/attribute/skill/educated/reading = 50,
 		/datum/attribute/skill/misc/climbing = 20,
 		/datum/attribute/skill/combat/unarmed = 10,
 		/datum/attribute/skill/combat/wrestling = 10,
 		/datum/attribute/skill/misc/athletics = 20,
+		/datum/attribute/skill/misc/swimming = 10,
 		/datum/attribute/skill/misc/riding = 40,
-		/datum/attribute/skill/labor/mathematics = 50,
+		/datum/attribute/skill/educated/mathematics = 50,
 		/datum/attribute/skill/combat/polearms = 30,
 		/datum/attribute/skill/misc/music = 50
 	)
@@ -190,10 +191,10 @@
 		STAT_STRENGTH = 1,
 		STAT_ENDURANCE = 2,
 		STAT_INTELLIGENCE = 2,
-		/datum/attribute/skill/misc/reading = 10,
-		/datum/attribute/skill/labor/mathematics = 10,
+		/datum/attribute/skill/educated/reading = 10,
+		/datum/attribute/skill/educated/mathematics = 10,
 		/datum/attribute/skill/misc/athletics = 30,
-		/datum/attribute/skill/combat/axesmaces = 20,
+		/datum/attribute/skill/combat/axesmaces = 30,
 		/datum/attribute/skill/combat/wrestling = 10,
 		/datum/attribute/skill/combat/unarmed = 10,
 		/datum/attribute/skill/misc/swimming = 30,
@@ -226,10 +227,10 @@
 		STAT_STRENGTH = 1,
 		STAT_ENDURANCE = 3,
 		STAT_INTELLIGENCE = 3,
-		/datum/attribute/skill/misc/reading = 10,
-		/datum/attribute/skill/labor/mathematics = 10,
+		/datum/attribute/skill/educated/reading = 10,
+		/datum/attribute/skill/educated/mathematics = 10,
 		/datum/attribute/skill/misc/athletics = 30,
-		/datum/attribute/skill/combat/axesmaces = 20,
+		/datum/attribute/skill/combat/axesmaces = 30,
 		/datum/attribute/skill/combat/wrestling = 10,
 		/datum/attribute/skill/combat/unarmed = 10,
 		/datum/attribute/skill/misc/swimming = 30,
@@ -265,8 +266,8 @@
 	beltr = /obj/item/weapon/pick/paxe
 	beltl = /obj/item/flashlight/flare/torch/lantern
 	backl = /obj/item/storage/backpack/backpack
+	neck = /obj/item/storage/belt/pouch/coins/mid
 	backpack_contents = list(
-		/obj/item/storage/belt/pouch/coins/mid = 1,
 		/obj/item/weapon/knife/hunting = 1,
 		/obj/item/storage/keyring/master_of_crafts_and_labor = 1,
 		/obj/item/weapon/hammer/steel = 1
@@ -282,8 +283,10 @@
 		/datum/attribute/skill/combat/unarmed = 20,
 		/datum/attribute/skill/combat/wrestling = 20,
 		/datum/attribute/skill/misc/athletics = 20,
-		/datum/attribute/skill/misc/reading = 30,
+		/datum/attribute/skill/educated/reading = 30,
 		/datum/attribute/skill/magic/holy = 30,
+		/datum/attribute/skill/misc/swimming = 20,
+		/datum/attribute/skill/misc/climbing = 20,
 		/datum/attribute/skill/misc/music = 40
 	)
 
@@ -297,8 +300,10 @@
 		/datum/attribute/skill/combat/unarmed = 20,
 		/datum/attribute/skill/combat/wrestling = 20,
 		/datum/attribute/skill/misc/athletics = 20,
-		/datum/attribute/skill/misc/reading = 30,
+		/datum/attribute/skill/educated/reading = 30,
 		/datum/attribute/skill/magic/holy = 50,
+		/datum/attribute/skill/misc/swimming = 20,
+		/datum/attribute/skill/misc/climbing = 20,
 		/datum/attribute/skill/misc/music = 40
 	)
 
@@ -309,7 +314,7 @@
 
 /datum/attribute_holder/sheet/job/town_elder/hearth_acolyte/patron/noc
 	raw_attribute_list = list(
-		/datum/attribute/skill/labor/mathematics = 20
+		/datum/attribute/skill/educated/mathematics = 20
 	)
 
 /datum/attribute_holder/sheet/job/town_elder/hearth_acolyte/patron/pestra
@@ -388,11 +393,11 @@
 		if(/datum/patron/divine/eora)
 			ADD_TRAIT(spawned, TRAIT_BEAUTIFUL, TRAIT_GENERIC)
 			ADD_TRAIT(spawned, TRAIT_EMPATH, TRAIT_GENERIC)
-			REMOVE_TRAIT(spawned, TRAIT_VIRGIN, JOB_TRAIT)
 			spawned.attributes?.add_sheet(/datum/attribute_holder/sheet/job/town_elder/hearth_acolyte/patron/eora)
 			spawned.cmode_music = 'sound/music/cmode/church/CombatEora.ogg'
 		if(/datum/patron/divine/noc)
 			var/language = pickweight(list("Dwarvish" = 1, "Elvish" = 1, "Hellspeak" = 1, "Zaladin" = 1, "Orcish" = 1,))
+			ADD_TRAIT(spawned, TRAIT_VIRGIN, JOB_TRAIT)
 			switch(language)
 				if("Dwarvish")
 					spawned.grant_language(/datum/language/dwarvish)
@@ -502,7 +507,7 @@
 		/datum/attribute/skill/misc/climbing = 20,
 		/datum/attribute/skill/misc/riding = 40,
 		/datum/attribute/skill/misc/sewing = 10,
-		/datum/attribute/skill/misc/reading = 40,
+		/datum/attribute/skill/educated/reading = 40,
 		/datum/attribute/skill/craft/cooking = 10,
 		/datum/attribute/skill/misc/music = 60,
 		/datum/attribute/skill/misc/athletics = 20
@@ -522,7 +527,7 @@
 		/datum/attribute/skill/misc/climbing = 20,
 		/datum/attribute/skill/misc/riding = 40,
 		/datum/attribute/skill/misc/sewing = 10,
-		/datum/attribute/skill/misc/reading = 50,
+		/datum/attribute/skill/educated/reading = 50,
 		/datum/attribute/skill/craft/cooking = 10,
 		/datum/attribute/skill/misc/music = 60,
 		/datum/attribute/skill/misc/athletics = 20

@@ -21,3 +21,14 @@
 	var/list/traits = list()
 	///how hard our material is
 	var/hardness
+	///if this is set when this material exists on something this examine type is applied onto it
+	var/material_examine_hint
+
+/proc/initialize_materials()
+	. = list()
+	var/list/materials = init_subtypes(/datum/material)
+	for(var/datum/material/material as anything in materials)
+		if(isnull(material.name))
+			qdel(material)
+			continue
+		.[material.type] = material

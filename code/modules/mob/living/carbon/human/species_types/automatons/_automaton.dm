@@ -18,6 +18,11 @@
 	culture = /datum/culture/universal/heartfelt
 	cmode_music = 'sound/music/cmode/towner/CombatPrisoner.ogg'
 
+/mob/living/carbon/human/species/automaton/Initialize()
+	. = ..()
+	if(CONFIG_GET(flag/allow_automatons))
+		return INITIALIZE_HINT_LATELOAD
+
 /mob/living/carbon/human/species/automaton/vessel/LateInitialize()
 	. = ..()
 	AddComponent(/datum/component/ghost_vessel, /obj/item/riddleofsteel)
@@ -45,10 +50,10 @@
 		/datum/attribute/skill/labor/butchering = 10,
 		/datum/attribute/skill/labor/farming = 10,
 		/datum/attribute/skill/labor/fishing = 10,
-		/datum/attribute/skill/labor/mathematics = 30,
+		/datum/attribute/skill/educated/mathematics = 30,
 		/datum/attribute/skill/labor/mining = 10,
 		/datum/attribute/skill/misc/music = 10,
-		/datum/attribute/skill/misc/reading = 10,
+		/datum/attribute/skill/educated/reading = 10,
 		/datum/attribute/skill/misc/sewing = 10,
 	)
 
@@ -116,8 +121,6 @@
 	possible_ages = list(AGE_IMMORTAL)
 	use_skintones = TRUE
 
-	native_language = "Common"
-
 	limbs_icon_m = 'icons/roguetown/mob/bodies/m/automaton.dmi'
 	limbs_icon_f = 'icons/roguetown/mob/bodies/m/automaton.dmi'
 
@@ -160,7 +163,6 @@
 	C.AddComponent(/datum/component/augmentable)
 	C.AddComponent(/datum/component/damage_shutdown)
 
-	RegisterSignal(C, COMSIG_MOB_SAY, PROC_REF(handle_speech))
 	RegisterSignal(C, COMSIG_MOB_TOGGLE_CMODE, PROC_REF(cmode_changed))
 
 
@@ -176,7 +178,6 @@
 
 	C.remove_movespeed_modifier(MOVESPEED_ID_AUTOMATON)
 
-	UnregisterSignal(C, list(COMSIG_MOB_SAY, COMSIG_MOB_TOGGLE_CMODE))
 	C.remove_language(/datum/language/common)
 
 

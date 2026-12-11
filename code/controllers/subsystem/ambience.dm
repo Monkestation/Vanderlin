@@ -5,6 +5,9 @@ SUBSYSTEM_DEF(ambience)
 	priority = FIRE_PRIORITY_AMBIENCE
 	runlevels = RUNLEVEL_GAME | RUNLEVEL_POSTGAME
 	wait = 1 SECONDS
+
+	theatrical_msg = "Whipping the orchestra..."
+
 	///Assoc list of listening client - next ambience time
 	var/list/ambience_listening_clients = list()
 	var/list/client_old_areas = list()
@@ -131,7 +134,7 @@ SUBSYSTEM_DEF(ambience)
 	if(cmode && cmode_music)
 		used = cmode_music
 		vol *= 1.2
-	else if(music_enabled && HAS_TRAIT(src, TRAIT_SCHIZO_AMBIENCE))
+	else if(music_enabled && (HAS_TRAIT(src, TRAIT_SCHIZO_AMBIENCE) || HAS_TRAIT(src, TRAIT_LEVIATHAN_CURSE)))
 		used = 'sound/music/dreamer_is_still_asleep.ogg'
 	else if(music_enabled && has_stress_type(/datum/stress_event/black_briar2))
 		used = 'sound/music/briar.ogg'
@@ -146,7 +149,9 @@ SUBSYSTEM_DEF(ambience)
 		return
 
 	client.current_ambient_sound = used
-	SEND_SOUND(src, sound(used, repeat = 1, wait = 0, volume = vol, channel = CHANNEL_BUZZ))
+	var/sound/buzz = sound(used, repeat = 1, wait = 0, volume = vol, channel = CHANNEL_BUZZ)
+	buzz.status = SOUND_STREAM
+	SEND_SOUND(src, buzz)
 
 /mob/proc/cancel_looping_ambience()
 	if(!client)

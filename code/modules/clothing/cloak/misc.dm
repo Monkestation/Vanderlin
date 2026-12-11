@@ -96,7 +96,6 @@
 	color = CLOTHING_SOOT_BLACK
 	allowed_sex = list(MALE, FEMALE)
 	allowed_race = SPECIES_BASE_BODY
-	has_storage = TRUE
 
 /obj/item/clothing/cloak/half/guard
 	name = "guard's half cloak"
@@ -160,6 +159,7 @@
 	name = "matron cloak"
 	desc = "A cloak that only the meanest of old crones bother to wear."
 	icon_state = "matroncloak"
+	item_state = "matroncloak"
 	icon = 'icons/roguetown/clothing/cloaks.dmi'
 	mob_overlay_icon ='icons/roguetown/clothing/onmob/cloaks.dmi'
 	body_parts_covered = CHEST|GROIN|VITALS|ARMS
@@ -167,7 +167,6 @@
 	sleevetype = "shirt"
 	slot_flags = ITEM_SLOT_CLOAK
 	nodismemsleeves = TRUE
-	slot_flags = ITEM_SLOT_CLOAK
 	has_storage = TRUE
 
 //............... Battle Nun ........................... (unique kit for the role, tabard for aesthetics)
@@ -280,6 +279,7 @@
 	salvage_result = /obj/item/natural/hide/cured
 	dyeable = TRUE
 	sellprice = 0 // See above comment
+	examine_highlight_type = /datum/examine_highlight/heresy_suspicious/graggar
 
 /obj/item/clothing/cloak/graggar/heavy
 	name = "vicious halfcloak"
@@ -336,7 +336,6 @@
 	allowed_race = SPECIES_BASE_BODY
 
 /obj/item/clothing/cloak/poncho
-
 	name = "cloth poncho"
 	desc = "A loose garment that is usually draped across ones upper body. No one's quite sure of its cultural origin."
 	icon_state = "poncho"
@@ -365,6 +364,7 @@
 	w_class = WEIGHT_CLASS_BULKY
 	slot_flags = ITEM_SLOT_BACK_R|ITEM_SLOT_SHIRT|ITEM_SLOT_ARMOR|ITEM_SLOT_CLOAK //Same slots as the regular tabard, with the added bonus of being slingable on the rightmost backslot.
 	salvage_result = /obj/item/natural/hide/cured
+	has_storage = FALSE
 	grid_width = 64
 	grid_height = 96
 
@@ -420,7 +420,7 @@
 
 /obj/item/clothing/cloak/blackmeadow
 	name = "jinbaori"
-	desc = "A simple kind of Blackmeadow surcoat, worn here in the distant battlefields of Azuria to differentiate friend from foe."
+	desc = "A simple kind of Blackmeadow surcoat."
 	icon_state = "kazenguncoat"
 	item_state = "kazenguncoat"
 	detail_tag = "_detail"
@@ -459,7 +459,6 @@
 	icon = 'icons/roguetown/clothing/special/crusader.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/crusader.dmi'
 	sleeved = 'icons/roguetown/clothing/special/onmob/crusader.dmi'
-	has_storage = TRUE
 
 /obj/item/clothing/cloak/rosa
 	name = "regal cloak"

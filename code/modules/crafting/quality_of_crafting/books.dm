@@ -105,6 +105,10 @@ GLOBAL_LIST_EMPTY(linked_recipe_cache)
 					var/datum/wound/sub2 = sub
 					if(!initial(sub2:show_in_book))
 						continue
+				if(ispath(sub, /datum/ritual))
+					var/datum/ritual/sub2 = sub
+					if(initial(sub2:hides_from_books))
+						continue
 				var/list/entry = get_cached_recipe_data(sub)
 				if(entry) recipes += list(entry)
 		else
@@ -396,8 +400,8 @@ GLOBAL_LIST_EMPTY(linked_recipe_cache)
 	can_spawn = FALSE
 	name = "High Fashion Encyclopedia"
 	desc = "The combined works of famed Elise Heiran and Orym Vayore."
-	icon_state ="book7_0"
-	base_icon_state = "book7"
+	icon_state ="book9_0"
+	base_icon_state = "book9"
 	types = list(
 		/datum/book_entry/sewing_repair,
 		/datum/repeatable_crafting_recipe/sewing,
@@ -601,11 +605,12 @@ GLOBAL_LIST_EMPTY(linked_recipe_cache)
 
 /obj/item/recipe_book/medical
 	name = "The Feldsher's Handbook: Field Medicine and Improvised Care"
-	desc = "Compiled by Grim the fickle."
+	desc = "Compiled, penned, and co-authored by Liezillith a La Lumiere d'Etoiles and Grim the fickle."
 	icon_state ="book4_0"
 	base_icon_state = "book4"
 
 	types = list(
+		/datum/book_entry/liezs_guide,
 		/datum/book_entry/grims_guide,
 		/datum/book_entry/cavity_access,
 		/datum/book_entry/organ_surgery,

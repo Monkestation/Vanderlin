@@ -32,7 +32,7 @@
 
 /obj/item/clothing/head/helmet/heavy/undivided
 	name = "templar silver sallet"
-	desc = "A silver-plated jousting helm, and symbol of hope worn by the Azurian Sect of The Undivided. Those who don it have sworn to lay down their lyves for the greater good, for no cost is too great to preserve Their will."
+	desc = "A silver jousting helm worn by far distant missionaries of the Ten Undivided, a symbol of unity in distant lands imparts a more impactful message."
 	icon_state = "silversallet"
 	item_state = "silversallet"
 
@@ -210,13 +210,13 @@
 	block2add = FOV_BEHIND
 
 /obj/item/clothing/head/helmet/heavy/inhumen/zizo
-	name = "darksteel frog helmet"
-	desc = "A darksteel frog helmet. This one has an adjustable visor. Called forth from the edge of what should be known. In Her name."
+	name = "avantyne frog helmet"
+	desc = "An avantyne frog helmet. This one has an adjustable visor. Called forth from the edge of what should be known. In Her name."
 	adjustable = CAN_CADJUST
 	icon_state = "zizofrogmouth"
 	item_weight = 4.5 KILOGRAMS
 	melting_material = /datum/material/avantyne
-	max_integrity = INTEGRITY_OLD_STRONGEST * INTEGRITY_MOD_DARKSTEEL
+	max_integrity = INTEGRITY_OLD_STRONGEST * INTEGRITY_MOD_AVANTYNE
 
 /obj/item/clothing/head/helmet/heavy/inhumen/zizo/volfhelm
 	name = "avantyne volf-face bascinet"
@@ -233,7 +233,7 @@
 
 /obj/item/clothing/head/helmet/heavy/inhumen/zizo/bascinet
 	name = "avantyne bascinet"
-	desc = "A darksteeled bascinet, perpetually backlit with an eerie crimson haze. Glimpse into the abyss for too long..</br>‎<font color='FF0000'>..and something will look back.</font>"
+	desc = "An avantyne bascinet, perpetually backlit with an eerie crimson haze. Glimpse into the abyss for too long..</br>‎<font color='FF0000'>..and something will look back.</font>"
 	icon_state = "zizobascinet"
 	item_state = "zizobascinet"
 	icon = 'icons/roguetown/clothing/head.dmi'
@@ -254,6 +254,7 @@
 	bloody_icon_state = "helmetblood_big"
 	worn_x_dimension = 64
 	worn_y_dimension = 64
+	examine_highlight_type = /datum/examine_highlight/heresy_alarming/matthios
 
 //............... Graggar Helmet ............... //
 
@@ -263,6 +264,7 @@
 	icon_state = "graggarplatehelm"
 	flags_cover = HEADCOVERSEYES
 	item_weight = 4.5 KILOGRAMS
+	examine_highlight_type = /datum/examine_highlight/heresy_alarming/graggar
 
 /obj/item/clothing/head/helmet/heavy/inhumen/graggar/skull
 	name = "vicious skullhelm"
@@ -289,13 +291,15 @@
 	bloody_icon_state = "helmetblood_big"
 	item_weight = 4.5 KILOGRAMS
 	smeltresult = /obj/item/ingot/component/baotha
+	examine_highlight_type = /datum/examine_highlight/heresy_alarming/baotha
 
 /obj/item/clothing/head/helmet/heavy/inhumen/baotha_alt
 	name = "saccharine sallet"
-	desc = "Behold the spider of addiction..."
+	desc = "Surrender to the Queen of Temptation..."
 	icon_state = "baothahelm"
 	item_weight = 4.5 KILOGRAMS
 	smeltresult = /obj/item/ingot/component/baotha
+	examine_highlight_type = /datum/examine_highlight/heresy_alarming/baotha
 
 //............... Spangenhelm ............... //
 /obj/item/clothing/head/helmet/heavy/viking
@@ -335,7 +339,7 @@
 
 /obj/item/clothing/head/helmet/heavy/necked/noc/Initialize(mapload)
 	. = ..()
-	enchant(/datum/enchantment/silver)
+	enchant(/datum/enchantment/on_hit/silver)
 
 //............... Necra Helmet ............... //
 /obj/item/clothing/head/helmet/heavy/necked/necra
@@ -481,6 +485,8 @@
 	if(!picked)
 		var/list/icons = HELMET_KNIGHT_DECORATIONS
 		var/choice = tgui_input_list(user, "Choose a crest.", "Knightly crests", icons)
+		if(!choice)
+			return
 		var/playerchoice = icons[choice]
 		picked = TRUE
 		icon_state = playerchoice
@@ -509,6 +515,8 @@
 	if(!picked)
 		var/list/icons = HELMET_HOUNSKULL_DECORATIONS
 		var/choice = tgui_input_list(user, "Choose a crest.", "Knightly crests", icons)
+		if(!choice)
+			return
 		var/playerchoice = icons[choice]
 		picked = TRUE
 		icon_state = playerchoice
@@ -534,6 +542,8 @@
 	if(!picked)
 		var/list/icons = HELMET_BUCKET_DECORATIONS
 		var/choice = tgui_input_list(user, "Choose a crest.", "Knightly crests", icons)
+		if(!choice)
+			return
 		var/playerchoice = icons[choice]
 		picked = TRUE
 		icon_state = playerchoice
@@ -559,6 +569,8 @@
 	if(!picked)
 		var/list/icons = HELMET_GOLD_DECORATIONS
 		var/choice = tgui_input_list(user, "Choose a crest.", "Knightly crests", icons)
+		if(!choice)
+			return
 		var/playerchoice = icons[choice]
 		picked = TRUE
 		icon_state = playerchoice
@@ -589,6 +601,8 @@
 	if(!picked)
 		var/list/icons = BASCINET_DECORATIONS
 		var/choice = tgui_input_list(user, "Choose a crest.", "Knightly crests", icons)
+		if(!choice)
+			return
 		var/playerchoice = icons[choice]
 		picked = TRUE
 		icon_state = playerchoice

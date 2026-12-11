@@ -1,12 +1,13 @@
 /datum/action/cooldown/spell/status/vigorous_craft
 	name = "Virgorous Craftsmanship"
-	desc = ""
+	desc = "Malum fills you with inspiration and energy, go forth and craft!"
 	button_icon_state = "craft_buff"
 	sound = 'sound/items/bsmithfail.ogg'
 
 	cast_range = 2
 	spell_type = SPELL_DIVINE_MIRACLE
 	antimagic_flags = MAGIC_RESISTANCE_HOLY
+	spell_flags = SPELL_DEVIL_BLOCKED
 	associated_skill = /datum/attribute/skill/magic/holy
 	required_items = list(/obj/item/clothing/neck/psycross/silver/divine/malum)
 

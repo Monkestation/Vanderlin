@@ -12,7 +12,7 @@
 		/datum/attribute/skill/misc/athletics = 40,
 		/datum/attribute/skill/combat/wrestling = 30,
 		/datum/attribute/skill/combat/unarmed = 30,
-		/datum/attribute/skill/misc/reading = 30,
+		/datum/attribute/skill/educated/reading = 30,
 		/datum/attribute/skill/misc/medicine = 30,
 		/datum/attribute/skill/misc/sewing = 20,
 		/datum/attribute/skill/combat/firearms = 40,
@@ -26,7 +26,7 @@
 	factions = list(FACTION_TOWN)
 	cmode_music = 'sound/music/cmode/church/CombatInquisitor2.ogg'
 	allowed_races = RACES_PLAYER_NONDISCRIMINATED
-	blacklisted_species = list(SPEC_ID_HALFLING)
+	blacklisted_species = list(SPEC_ID_HALFLING, SPEC_ID_HALF_SNOW_ELF, SPEC_ID_SNOW_ELF)
 	allowed_patrons = list(/datum/patron/divine/astrata)
 
 	outfit = /datum/outfit/admin/kingsfield_constable

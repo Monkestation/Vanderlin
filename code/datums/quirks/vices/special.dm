@@ -294,13 +294,10 @@
 	to_chat(new_rat, span_userdanger("You have been reincarnated as a rat. Your adventure ends here."))
 
 	// Make the rat unable to do much
-	ADD_TRAIT(new_rat, TRAIT_PACIFISM, QUIRK_TRAIT)
-	ADD_TRAIT(new_rat, TRAIT_MUTE, QUIRK_TRAIT)
+	add_traits(list(TRAIT_PACIFISM, TRAIT_MUTE, TRAIT_GODMODE, TRAIT_NOFIRE), QUIRK_TRAIT)
 	new_rat.melee_damage_lower = 0
 	new_rat.melee_damage_upper = 0
 	new_rat.obj_damage = 0
-	new_rat.status_flags |= GODMODE
-	ADD_TRAIT(new_rat, TRAIT_NOFIRE, QUIRK_TRAIT)
 
 /datum/quirk/vice/weak_heart
 	name = "Weak Heart"
@@ -464,12 +461,15 @@
 		return
 
 	var/mob/living/carbon/human/H = owner
-
 	GLOB.inquis_suspect_players |= H.real_name
 	to_chat(H, span_boldwarning("For reasons legitimate or not, I am hunted by the inquisition in this land..."))
 
+	return ..()
+
+/datum/quirk/vice/suspicion/on_life(mob/living/user)
+	if(!ishuman(user))
+		return
+	var/mob/living/carbon/human/H = user
 	if(!logged && H.name)
 		log_hunted("[H.ckey] playing as [H.name] has the Inquisitorial Suspicion quirk.")
 		logged = TRUE
-
-	return ..()

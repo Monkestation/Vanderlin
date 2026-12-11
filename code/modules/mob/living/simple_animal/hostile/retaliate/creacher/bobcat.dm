@@ -23,6 +23,9 @@
 		/obj/item/alch/viscera = 1,
 		/obj/item/natural/fur/bobcat = 1,
 	)
+	food_type = list(/obj/item/reagent_containers/food/snacks/meat,
+					/obj/item/bodypart,
+					/obj/item/organ)
 	remains_type = /obj/effect/decal/remains/bobcat
 
 	health = 100

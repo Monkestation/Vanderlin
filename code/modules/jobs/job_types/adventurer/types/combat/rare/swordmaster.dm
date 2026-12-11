@@ -9,7 +9,7 @@
 		/datum/attribute/skill/combat/swords = 40,
 		/datum/attribute/skill/misc/climbing = 10,
 		/datum/attribute/skill/misc/athletics = 30,
-		/datum/attribute/skill/misc/reading = 20,
+		/datum/attribute/skill/educated/reading = 20,
 	)
 
 /datum/job/advclass/combat/swordmaster
@@ -39,9 +39,8 @@
 	. = ..()
 	var/datum/species/species = spawned.dna?.species
 	if(species && species.id == SPEC_ID_HUMEN)
-		species.native_language = "Old Psydonic"
-		species.accent_language = species.get_accent(species.native_language)
 		species.soundpack_m = new /datum/voicepack/male/knight()
+	spawned.set_accent(ACCENT_GRENZ)
 
 /datum/outfit/swordmaster
 	name = "Hedge Knight"

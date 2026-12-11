@@ -10,7 +10,7 @@
 		/datum/attribute/skill/misc/swimming = 20,
 		/datum/attribute/skill/misc/climbing = 20,
 		/datum/attribute/skill/misc/riding = 40,
-		/datum/attribute/skill/misc/reading = 40,
+		/datum/attribute/skill/educated/reading = 40,
 		/datum/attribute/skill/misc/music = 10,
 		/datum/attribute/skill/misc/athletics = 20,
 		/datum/attribute/skill/craft/cooking = 20,
@@ -19,7 +19,7 @@
 		/datum/attribute/skill/combat/unarmed = 20,
 		/datum/attribute/skill/combat/swords = 30,
 		/datum/attribute/skill/combat/knives = 20,
-		/datum/attribute/skill/labor/mathematics = 30,
+		/datum/attribute/skill/educated/mathematics = 30,
 	)
 
 /datum/job/migrant/zalad_migration/emir
@@ -49,14 +49,7 @@
 
 /datum/job/migrant/zalad_migration/emir/after_spawn(mob/living/carbon/human/spawned, client/player_client)
 	. = ..()
-
-	if(spawned.dna?.species)
-		if(spawned.dna.species.id == SPEC_ID_HUMEN)
-			spawned.dna.species.native_language = "Zalad"
-			spawned.dna.species.accent_language = spawned.dna.species.get_accent(spawned.dna.species.native_language)
-		if(spawned.dna.species.id == SPEC_ID_HALF_ELF && spawned.dna.species.native_language == "Imperial")
-			spawned.dna.species.native_language = "Zalad"
-			spawned.dna.species.accent_language = spawned.dna.species.get_accent(spawned.dna.species.native_language)
+	spawned.set_accent(ACCENT_ZALAD)
 
 /datum/outfit/zalad_migration/emir
 	name = "Zalad Emir (Migrant Wave)"
@@ -94,7 +87,7 @@
 		/datum/attribute/skill/misc/swimming = 20,
 		/datum/attribute/skill/misc/climbing = 20,
 		/datum/attribute/skill/misc/riding = 40,
-		/datum/attribute/skill/misc/reading = 40,
+		/datum/attribute/skill/educated/reading = 40,
 		/datum/attribute/skill/misc/music = 10,
 		/datum/attribute/skill/misc/athletics = 20,
 		/datum/attribute/skill/craft/cooking = 20,
@@ -103,7 +96,7 @@
 		/datum/attribute/skill/combat/unarmed = 20,
 		/datum/attribute/skill/combat/swords = 30,
 		/datum/attribute/skill/combat/knives = 20,
-		/datum/attribute/skill/labor/mathematics = 30,
+		/datum/attribute/skill/educated/mathematics = 30,
 	)
 
 /datum/job/migrant/zalad_migration/amirah
@@ -134,13 +127,7 @@
 
 /datum/job/migrant/zalad_migration/amirah/after_spawn(mob/living/carbon/human/spawned, client/player_client)
 	. = ..()
-	if(spawned.dna?.species)
-		if(spawned.dna.species.id == SPEC_ID_HUMEN)
-			spawned.dna.species.native_language = "Zalad"
-			spawned.dna.species.accent_language = spawned.dna.species.get_accent(spawned.dna.species.native_language)
-		if(spawned.dna.species.id == SPEC_ID_HALF_ELF && spawned.dna.species.native_language == "Imperial")
-			spawned.dna.species.native_language = "Zalad"
-			spawned.dna.species.accent_language = spawned.dna.species.get_accent(spawned.dna.species.native_language)
+	spawned.set_accent(ACCENT_ZALAD)
 
 /datum/outfit/zalad_migration/amirah
 	name = "Zalad Amirah (Migrant Wave)"
@@ -185,9 +172,9 @@
 		/datum/attribute/skill/combat/bows = 30,
 		/datum/attribute/skill/misc/athletics = 30,
 		/datum/attribute/skill/misc/climbing = 10,
-		/datum/attribute/skill/misc/reading = 30,
+		/datum/attribute/skill/educated/reading = 30,
 		/datum/attribute/skill/misc/riding = 40,
-		/datum/attribute/skill/labor/mathematics = 30,
+		/datum/attribute/skill/educated/mathematics = 30,
 	)
 
 /datum/job/migrant/zalad_migration/furusiyya
@@ -214,14 +201,7 @@
 
 /datum/job/migrant/zalad_migration/furusiyya/after_spawn(mob/living/carbon/human/spawned, client/player_client)
 	. = ..()
-
-	if(spawned.dna?.species)
-		if(spawned.dna.species.id == SPEC_ID_HUMEN)
-			spawned.dna.species.native_language = "Zalad"
-			spawned.dna.species.accent_language = spawned.dna.species.get_accent(spawned.dna.species.native_language)
-		if(spawned.dna.species.id == SPEC_ID_HALF_ELF && spawned.dna.species.native_language == "Imperial")
-			spawned.dna.species.native_language = "Zalad"
-			spawned.dna.species.accent_language = spawned.dna.species.get_accent(spawned.dna.species.native_language)
+	spawned.set_accent(ACCENT_ZALAD)
 
 /datum/outfit/zalad_migration/furusiyya
 	name = "Furusiyya (Migrant Wave)"
@@ -272,7 +252,7 @@
 		/datum/attribute/skill/combat/swords = 30,
 		/datum/attribute/skill/combat/polearms = 10,
 		/datum/attribute/skill/combat/whipsflails = 10,
-		/datum/attribute/skill/misc/reading = 10,
+		/datum/attribute/skill/educated/reading = 10,
 		/datum/attribute/skill/misc/athletics = 30,
 	)
 
@@ -295,14 +275,7 @@
 
 /datum/job/migrant/zalad_migration/zalad_guard/after_spawn(mob/living/carbon/human/spawned, client/player_client)
 	. = ..()
-
-	if(spawned.dna?.species)
-		if(spawned.dna.species.id == SPEC_ID_HUMEN)
-			spawned.dna.species.native_language = "Zalad"
-			spawned.dna.species.accent_language = spawned.dna.species.get_accent(spawned.dna.species.native_language)
-		if(spawned.dna.species.id == SPEC_ID_HALF_ELF && spawned.dna.species.native_language == "Imperial")
-			spawned.dna.species.native_language = "Zalad"
-			spawned.dna.species.accent_language = spawned.dna.species.get_accent(spawned.dna.species.native_language)
+	spawned.set_accent(ACCENT_ZALAD)
 
 /datum/outfit/zalad_migration/zalad_guard
 	name = "Zalad Soldier (Migrant Wave)"
@@ -338,7 +311,7 @@
 		/datum/attribute/skill/combat/unarmed = 20,
 		/datum/attribute/skill/misc/climbing = 40,
 		/datum/attribute/skill/misc/swimming = 20,
-		/datum/attribute/skill/misc/reading = 10,
+		/datum/attribute/skill/educated/reading = 10,
 		/datum/attribute/skill/misc/sneaking = 40,
 		/datum/attribute/skill/misc/stealing = 20,
 		/datum/attribute/skill/misc/lockpicking = 30,
@@ -371,14 +344,7 @@
 
 /datum/job/migrant/zalad_migration/qatil/after_spawn(mob/living/carbon/human/spawned, client/player_client)
 	. = ..()
-
-	if(spawned.dna?.species)
-		if(spawned.dna.species.id == SPEC_ID_HUMEN)
-			spawned.dna.species.native_language = "Zalad"
-			spawned.dna.species.accent_language = spawned.dna.species.get_accent(spawned.dna.species.native_language)
-		if(spawned.dna.species.id == SPEC_ID_HALF_ELF && spawned.dna.species.native_language == "Imperial")
-			spawned.dna.species.native_language = "Zalad"
-			spawned.dna.species.accent_language = spawned.dna.species.get_accent(spawned.dna.species.native_language)
+	spawned.set_accent(ACCENT_ZALAD)
 
 /datum/outfit/zalad_migration/qatil
 	name = "Qatil (Migrant Wave)"

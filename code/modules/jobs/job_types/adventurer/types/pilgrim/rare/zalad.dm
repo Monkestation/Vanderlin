@@ -5,7 +5,7 @@
 		/datum/attribute/skill/misc/swimming = 20,
 		/datum/attribute/skill/misc/climbing = 30,
 		/datum/attribute/skill/misc/riding = 40,
-		/datum/attribute/skill/misc/reading = 40,
+		/datum/attribute/skill/educated/reading = 40,
 		/datum/attribute/skill/misc/music = 10,
 		/datum/attribute/skill/misc/athletics = 20,
 		/datum/attribute/skill/craft/cooking = 20,
@@ -14,7 +14,7 @@
 		/datum/attribute/skill/combat/unarmed = 20,
 		/datum/attribute/skill/combat/swords = 30,
 		/datum/attribute/skill/combat/knives = 20,
-		/datum/attribute/skill/labor/mathematics = 30
+		/datum/attribute/skill/educated/mathematics = 30
 	)
 
 /datum/job/advclass/pilgrim/rare/zaladin
@@ -42,14 +42,7 @@
 
 /datum/job/advclass/pilgrim/rare/zaladin/after_spawn(mob/living/carbon/human/spawned, client/player_client)
 	. = ..()
-	if(spawned.dna?.species)
-		if(spawned.dna.species.id == SPEC_ID_HUMEN)
-			spawned.dna.species.native_language = "Zalad"
-			spawned.dna.species.accent_language = spawned.dna.species.get_accent(spawned.dna.species.native_language)
-		if(spawned.dna.species.id == SPEC_ID_HALF_ELF)
-			if(spawned.dna.species.native_language == "Imperial")
-				spawned.dna.species.native_language = "Zalad"
-				spawned.dna.species.accent_language = spawned.dna.species.get_accent(spawned.dna.species.native_language)
+	spawned.set_accent(ACCENT_ZALAD)
 
 /datum/outfit/pilgrim/zalad
 	name = "Zaladin Emir (Pilgrim)"

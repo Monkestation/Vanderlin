@@ -292,55 +292,18 @@
 	var/punch_damage = 0
 	var/kick_damage = 0
 
-	/// Native language for accents
-	var/native_language = "Imperial"
-	/// Accent based of the language
-	var/accent_language
-	/// For races that can have more than one Accent such as the Half-Drow and Half-Elf
-	var/multiple_accents
+
+	/// Accent that will allways be applied (even on top of other accent)
+	var/forced_native_accent
+
+	/// Default accent applied, should be present in the selectable_accents list
+	var/default_accent
+	/// List of preference accessible languages for this species
+	var/list/selectable_accents
 
 ///////////
 // PROCS //
 ///////////
-
-/datum/species/proc/get_accent(language, variant = 0)
-	switch(language)
-		if("Old Psydonic", "Psydonic")
-			return strings("accents/grenz_replacement.json", "grenz")
-		if("Zalad")
-			return strings("accents/zalad_replacement.json", "arabic")
-		if("Imperial")
-			return
-		if("Elfish")
-			if(variant == 1)
-				return strings("accents/russian_replacement.json", "russian")
-			else
-				return strings("accents/french_replacement.json", "french")
-		if("Dwarfish")
-			return strings("accents/dwarf_replacement.json", "dwarf")
-		if("Infernal")
-			return strings("accents/spanish_replacement.json", "spanish")
-		if("Celestial", "Lunaris")
-			return
-		if("Orcish")
-			return strings("accents/halforc_replacement.json", "halforc")
-		if("Halfling")
-			return strings("accents/halfling_replacement.json", "halfling")
-		if("Utterances")
-			return strings("accents/kobold_replacement.json", "kobold")
-		if("Rous")
-			return strings("accents/rousman_replacement.json", "rous")
-		if("Deepspeak")
-			return strings("accents/triton_replacement.json", "triton")
-		if("Pirate")
-			return strings("accents/pirate_replacement.json", "pirate")
-		if("Zizo Chant")
-			return
-		if("Osslandic")
-			return strings("accents/ossland_replacement.json", "ossland")
-		if("Rockhill")
-			return strings("accents/rockhill_replacement.json", "rockhill")
-	return
 
 /datum/species/proc/get_pain_emote(power)
 	if(power < PAIN_EMOTE_MINIMUM)
@@ -353,6 +316,7 @@
 /datum/species/proc/handle_speech(datum/source, list/speech_args)
 	var/message = speech_args[SPEECH_MESSAGE]
 	var/language = speech_args[SPEECH_LANGUAGE]
+	var/datum/language/language_instance = GLOB.language_datum_instances[language]
 
 	if(message)
 		var/list/accent_words = strings("accents/spellcheck.json", "spellcheck")
@@ -375,93 +339,53 @@
 	if(message && message[1] && message[1] != "*")
 		message = " [message]"
 
+		var/mob/living/carbon/human/human
+
+		if(ismob(source))
+			human = source
+			var/datum/language_holder/language_holder = human.get_language_holder()
+			var/list/accents_to_apply = list()
+
+			if(language_holder.accent == ACCENT_DEFAULT || language_holder.accent == null)
+				var/default_accent = human.dna.species.default_accent
+				if(default_accent != null)
+					accents_to_apply |= default_accent
+			else if(language_holder.accent != ACCENT_NONE)
+				accents_to_apply |= language_holder.accent
+
+			if(human.dna.species.forced_native_accent != null)
+				accents_to_apply |= human.dna.species.forced_native_accent
+
+			for(var/accent in accents_to_apply)
+				if(accent in language_instance.accent_blacklists)
+					continue
+
+
+				var/list/accent_words_list = GLOB.accent_list[accent]
+				for(var/key in accent_words_list)
+					var/value = accent_words_list[key]
+					if(islist(value))
+						value = pick(value)
+
+					var/key_text = (copytext(key, 1, 2) == " ") ? copytext(key, 2) : key
+					var/value_text = (copytext(value, 1, 2) == " ") ? copytext(value, 2) : value
+					if(uppertext(key_text) != capitalize(key_text))
+						message = replacetextEx(message, " [uppertext(key_text)]", " [uppertext(value_text)]")
+					message = replacetextEx(message, " [capitalize(key_text)]", " [capitalize(value_text)]")
+					message = replacetextEx(message, " [key_text]", " [value_text]")
+
 		var/list/accent_words = strings("accents/accent_universal.json", "universal")
 		for(var/key in accent_words)
 			var/value = accent_words[key]
 			if(islist(value))
 				value = pick(value)
 
-			message = replacetextEx(message, " [uppertext(key)]", " [uppertext(value)]")
-			message = replacetextEx(message, " [capitalize(key)]", " [capitalize(value)]")
-			message = replacetextEx(message, " [key]", " [value]")
-
-
-		var/mob/living/carbon/human/human
-		var/list/species_accent
-		var/special_accent = FALSE
-
-		if(ismob(source))
-			human = source
-			var/nativelang = human.dna.species.native_language
-			species_accent = human.dna.species.accent_language
-
-			var/language_check
-
-
-			var/list/accents_list = list(
-				ACCENT_NONE,
-				ACCENT_DWARF,
-				ACCENT_DELF,
-				ACCENT_ELF,
-				ACCENT_TIEFLING,
-				ACCENT_HORC,
-				ACCENT_TRITON,
-				ACCENT_GRENZ,
-				ACCENT_PIRATE,
-				ACCENT_MIDDLE_SPEAK,
-				ACCENT_ZALAD,
-				ACCENT_HALFLING,
-				ACCENT_KOBOLD,
-				ACCENT_ROUSMAN,
-				ACCENT_WINTERMARE,
-				ACCENT_OSSLAND,
-				ACCENT_ROCKHILL,
-			)
-
-			///This will only trigger for donators
-			if(human.accent in accents_list)
-				/// If the human is using a specie with multiple accents
-				if(length(human.dna.species.multiple_accents))
-					var/normalized_accent = (human.accent in GLOB.accent_list) ? GLOB.accent_list[human.accent] : human.accent
-					/// If the accent they picked is different to their species accent, in this case a Half Elf with an Elf Accent would not get special_accent set to TRUE.
-					if(!(normalized_accent == species_accent))
-						species_accent = human.return_accent_list()
-						special_accent = TRUE
-				else
-					species_accent = human.return_accent_list()
-					special_accent = TRUE
-
-			var/list/language_map = list(
-				/datum/language/common = "Imperial",
-				/datum/language/elvish = "Elfish",
-				/datum/language/dwarvish = "Dwarfish",
-				/datum/language/hellspeak = "Infernal",
-				/datum/language/orcish = "Orcish",
-				/datum/language/celestial = "Celestial",
-				/datum/language/zalad = "Zalad",
-				/datum/language/deepspeak = "Deepspeak",
-				/datum/language/oldpsydonic = "Old Psydonic",
-				/datum/language/newpsydonic = "Psydonic",
-				/datum/language/undead = "Zizo Chant"
-			)
-
-			if (language in language_map)
-				language_check = language_map[language]
-			var/unaccented = FALSE
-			if(((language_check == "Psydonic") && (nativelang == "Old Psydonic")) || ((language_check == "Old Psydonic") && (nativelang == "Psydonic")))
-				unaccented = TRUE
-			else if(nativelang == language_check)
-				unaccented = TRUE
-			if(!unaccented || special_accent)
-				if(species_accent)
-					for(var/key in species_accent)
-						var/value = species_accent[key]
-						if(islist(value))
-							value = pick(value)
-
-						message = replacetextEx(message, " [uppertext(key)]", " [uppertext(value)]")
-						message = replacetextEx(message, " [capitalize(key)]", " [capitalize(value)]")
-						message = replacetextEx(message, " [key]", " [value]")
+			var/key_text = (copytext(key, 1, 2) == " ") ? copytext(key, 2) : key
+			var/value_text = (copytext(value, 1, 2) == " ") ? copytext(value, 2) : value
+			if(uppertext(key_text) != capitalize(key_text))
+				message = replacetextEx(message, " [uppertext(key_text)]", " [uppertext(value_text)]")
+			message = replacetextEx(message, " [capitalize(key_text)]", " [capitalize(value_text)]")
+			message = replacetextEx(message, " [key_text]", " [value_text]")
 
 	speech_args[SPEECH_MESSAGE] = trim(message)
 
@@ -479,8 +403,6 @@
 	..()
 
 /datum/species/proc/after_creation(mob/living/carbon/human/H)
-	if(H.mind)
-		H.dna.species.accent_language = H.dna.species.get_accent(H.dna.species.native_language)
 	return TRUE
 
 /datum/species/proc/check_roundstart_eligible()
@@ -860,6 +782,8 @@
 
 	SEND_SIGNAL(C, COMSIG_SPECIES_GAIN, src, old_species)
 
+	RegisterSignal(C, COMSIG_MOB_SAY, PROC_REF(handle_speech))
+
 /datum/species/proc/on_gender_update(mob/living/carbon/human/C, old_gender)
 	if(old_gender)
 		if(statsheet_male || statsheet_female)
@@ -893,6 +817,8 @@
 		C.remove_faction(inherent_factions)
 
 	SEND_SIGNAL(C, COMSIG_SPECIES_LOSS, src)
+
+	UnregisterSignal(C, COMSIG_MOB_SAY)
 
 /datum/species/proc/handle_body(mob/living/carbon/human/H)
 	H.remove_overlay(BODY_LAYER)
@@ -1087,9 +1013,11 @@
 					return FALSE
 				if(istype(H.wear_shirt, I.type))
 					return FALSE
+				/* // commenting this out possible unveils a bug, but this solution was really stupid anyways, so find a better one. - grungussuss
 				if(I.blocksound)
 					if(I.blocksound == H.wear_shirt.blocksound)
 						return FALSE
+				*/
 			if( !(I.slot_flags & ITEM_SLOT_ARMOR) )
 				return FALSE
 			return equip_delay_self_check(I, H, bypass_equip_delay_self)
@@ -1159,9 +1087,11 @@
 			if(H.wear_armor)
 				if(istype(H.wear_armor, I.type))
 					return FALSE
+				/* // commenting this out possible unveils a bug, but this solution was really stupid anyways, so find a better one. - grungussuss
 				if(I.blocksound)
 					if(I.blocksound == H.wear_armor.blocksound)
 						return FALSE
+				*/
 			if( !(I.slot_flags & ITEM_SLOT_SHIRT) )
 				return FALSE
 			return equip_delay_self_check(I, H, bypass_equip_delay_self)
@@ -1385,7 +1315,7 @@
 		return TRUE
 
 ///This proc handles punching damage. IMPORTANT: Our owner is the TARGET and not the USER in this proc. For whatever reason...
-/datum/species/proc/harm(mob/living/carbon/human/user, mob/living/carbon/human/target, datum/martial_art/attacker_style)
+/datum/species/proc/harm(mob/living/carbon/human/user, mob/living/carbon/human/target, datum/martial_art/attacker_style, damage_type)
 	if(HAS_TRAIT(user, TRAIT_PACIFISM))
 		to_chat(user, "<span class='warning'>I don't want to harm [target]!</span>")
 		return FALSE
@@ -1434,8 +1364,10 @@
 		if(!target.lying_attack_check(user))
 			return 0
 
-		//note we don't really pass in a list for EP because this is pure blunt so its redundant
-		var/armor_block = target.run_armor_check(selzone, "blunt", blade_dulling = user.used_intent.blade_class)
+		var/list/split = list()
+		target.run_armor_check(selzone, damage_type, blade_dulling = user.used_intent.blade_class, damage = damage, split_output = split)
+
+		target.got_attacked_effects(null, user)
 
 		target.lastattacker = user.real_name
 		if(target.mind)
@@ -1448,8 +1380,16 @@
 		target.next_attack_msg.Cut()
 
 		var/nodmg = FALSE
-		var/actual_damage = target.apply_damage(damage, user.dna.species.attack_type, affecting, armor_block, skip_dtype = TRUE)
-		if(!actual_damage)
+		var/typed_actual = 0
+		var/blunt_actual = 0
+
+		if(split[DAMAGE_TYPED] > 0)
+			typed_actual = target.apply_damage(split[DAMAGE_TYPED], damage_type, affecting, 0)
+		if(split[DAMAGE_BLUNT] > 0)
+			blunt_actual = target.apply_damage(split[DAMAGE_BLUNT], BRUTE, affecting, 0, can_crit = FALSE)
+
+		var/real_damage = typed_actual + blunt_actual
+		if(!real_damage)
 			nodmg = TRUE
 			target.next_attack_msg += " <span class='warning'>Armor stops the damage.</span>"
 		else
@@ -1457,7 +1397,7 @@
 			if(affecting.body_zone == BODY_ZONE_HEAD)
 				SEND_SIGNAL(user, COMSIG_HEAD_PUNCHED, target)
 		log_combat(user, target, "punched")
-		knockback(attacker_style, target, user, actual_damage)
+		knockback(attacker_style, target, user, real_damage)
 
 		if(!nodmg)
 			if(user.limb_destroyer)
@@ -1824,7 +1764,7 @@
 			disarm(M, H, attacker_style)
 			return
 	if(istype(M.used_intent, /datum/intent/unarmed))
-		harm(M, H, attacker_style)
+		harm(M, H, attacker_style, M.used_intent.blade_class)
 
 // We need to remove this
 /datum/species/proc/spec_attacked_by(obj/item/I, mob/living/user, obj/item/bodypart/affecting, intent, mob/living/carbon/human/H, selzone, accurate = FALSE, signal)
@@ -1856,13 +1796,18 @@
 	// Only batons (Unused, will be refactored out at some point)
 	I.funny_attack_effects(H, user)
 
+	H.got_attacked_effects(I, user)
+
 	if(!item_force)
 		SEND_SIGNAL(I, COMSIG_ITEM_SPEC_ATTACKEDBY, H, user, affecting, 0)
 		return
 
 	var/pen = I.armor_penetration
 	if(user.used_intent?.penfactor)
-		pen = I.armor_penetration + user.used_intent.penfactor
+		if(user.used_intent.reach > 1 && user.Adjacent(H))
+			pen += user.used_intent.penfactor/2
+		else
+			pen += user.used_intent.penfactor
 
 	var/knockout_modifier = 0
 	if(!H.cmode && !H.stat && H.body_position != LYING_DOWN && user.m_intent == MOVE_INTENT_SNEAK && (H.dir == REVERSE_DIR(get_dir(H, user))))
@@ -2169,7 +2114,7 @@
 /datum/species/proc/handle_temperature_effects(mob/living/carbon/human/H)
 	var/debuff_level = 0
 	// Heat damage and effects
-	if(H.bodytemperature > BODYTEMP_HEAT_DAMAGE_LIMIT && !HAS_TRAIT(H, TRAIT_RESISTHEAT))
+	if(H.bodytemperature > BODYTEMP_HEAT_DAMAGE_LIMIT && !HAS_TRAIT(H, TRAIT_RESISTHEAT) && !HAS_TRAIT(H, TRAIT_DEVIL_MARKED_ABADDON))
 		remove_cold_stress(H)
 
 		var/heat_excess = H.bodytemperature - BODYTEMP_HEAT_DAMAGE_LIMIT
@@ -2434,7 +2379,7 @@
 			H.add_stress(/datum/stress_event/on_fire)
 
 /datum/species/proc/CanIgniteMob(mob/living/carbon/human/H)
-	if(H.status_flags & GODMODE)
+	if(HAS_TRAIT(H, TRAIT_GODMODE))
 		return FALSE
 	if(H.divine_fire_stacks > 0) // tieflings can't say no to astrata
 		return TRUE

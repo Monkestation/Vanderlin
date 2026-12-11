@@ -10,7 +10,7 @@
 		/datum/attribute/skill/combat/unarmed = 20,
 		/datum/attribute/skill/combat/swords = 36,
 		/datum/attribute/skill/combat/axesmaces = 25, // cudgel
-		/datum/attribute/skill/misc/reading = 10,
+		/datum/attribute/skill/educated/reading = 10,
 		/datum/attribute/skill/misc/medicine = 10,
 	)
 /datum/job/advclass/mercenary/grenzelhoftzwei
@@ -55,6 +55,4 @@
 /datum/job/advclass/mercenary/grenzelhoftzwei/after_spawn(mob/living/carbon/human/H)
 	. = ..()
 	H.merctype = 2
-	if(H.dna?.species.id == SPEC_ID_HUMEN)
-		H.dna.species.native_language = "Old Psydonic"
-		H.dna.species.accent_language = H.dna.species.get_accent(H.dna.species.native_language)
+	H.set_accent(ACCENT_GRENZ)

@@ -277,6 +277,19 @@
 /obj/item/natural/head/mole/apply_components()
 	AddComponent(/datum/component/two_handed, require_twohands=TRUE)
 
+/obj/item/natural/head/corpse_gator
+	name = "fog gator head"
+	desc = "A trophy of victory over the corpse gator, plucked from the sinews of its neck. The eyes still seem to flicker ominously."
+	icon_state = "dragonhead"
+	grid_height = 96
+	grid_width = 96
+	sellprice = 112
+	blood_value = BLOOD_VOLUME_SAFE
+	item_weight = 3 KILOGRAMS
+
+/obj/item/natural/head/corpse_gator/apply_components()
+	AddComponent(/datum/component/two_handed, require_twohands=TRUE)
+
 /obj/item/natural/head/gote
 	name = "gote head"
 	desc = "The severed head of a fiery gote."
@@ -336,6 +349,7 @@
 		damage = damage*2
 	user.do_attack_animation(src, ATTACK_EFFECT_BITE)
 	playsound(user, "smallslash", 100, FALSE, -1)
+	got_attacked_effects(null, user)
 	user.next_attack_msg.Cut()
 	if(stat == DEAD && ishuman(user))
 		var/mob/living/carbon/human/H = user
