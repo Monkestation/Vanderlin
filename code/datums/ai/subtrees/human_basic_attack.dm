@@ -96,6 +96,10 @@
 		if(pawn.stamina < pawn.maximum_stamina * 0.7 && istype(pawn.rmb_intent, /datum/rmb_intent/feint))
 			modifiers = list(RIGHT_CLICK = TRUE)
 
+	if(isliving(target))
+		var/mob/living/targeted = target
+		MOBTIMER_SET(targeted, MT_FOUNDSNEAK)
+
 	if(hiding_target)
 		controller.ai_interact(hiding_target, TRUE, TRUE, modifiers)
 	else
