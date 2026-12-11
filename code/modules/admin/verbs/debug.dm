@@ -106,6 +106,29 @@ But you can call procs that are of type /mob/living/carbon/human/proc/ for that 
 		qdel(playermob)
 	SSblackbox.record_feedback("tally", "admin_verb", 1, "Give Control To Player") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
+/client/proc/cmd_set_accent(mob/M in GLOB.mob_list)
+	set category = "Admin.Admin"
+	set name = "Set accent"
+	set desc = ""
+
+	if(!M)
+		alert("That mob doesn't seem to exist, close the panel and try again.")
+		return
+
+	var/mob/living/living_mob = M
+
+	if(!istype(living_mob))
+		alert("That mob doesn't seem to be a living entity, close the panel and try again.")
+		return
+
+	var/new_accent = tgui_input_list(usr, "Set Accent", "Select an accent to apply to [living_mob.real_name]", GLOB.accent_list, living_mob.get_accent())
+
+	if(new_accent)
+		message_admins(span_adminnotice("[key_name_admin(usr)] changed accent of [key_name(M)] from [living_mob.get_accent()] to [new_accent]."))
+		log_admin("[key_name(usr)] changed accent of [key_name(M)] from [living_mob.get_accent()] to [new_accent].")
+
+		living_mob.set_accent(new_accent)
+
 /client/proc/cmd_admin_areatest(on_station)
 	set category = "Debug.Mapping"
 	set name = "Test Areas"
