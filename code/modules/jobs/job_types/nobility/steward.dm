@@ -62,7 +62,6 @@
 		TRAIT_SEEPRICES,
 		TRAIT_NOBLE_BLOOD,
 		TRAIT_NOBLE_POWER,
-		TRAIT_VIRGIN
 	)
 
 /datum/outfit/steward/pre_equip(mob/living/carbon/human/H)

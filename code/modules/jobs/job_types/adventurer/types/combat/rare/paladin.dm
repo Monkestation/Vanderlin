@@ -45,7 +45,6 @@
 		TRAIT_HEAVYARMOR,
 		TRAIT_MEDIUMARMOR,
 		TRAIT_STEELHEARTED,
-		TRAIT_VIRGIN,
 	)
 
 /datum/job/advclass/combat/paladin/after_spawn(mob/living/carbon/human/spawned, client/player_client)
@@ -55,6 +54,7 @@
 			spawned.cmode_music = 'sound/music/cmode/church/CombatAstrata.ogg'
 		if(/datum/patron/divine/noc)
 			spawned.cmode_music = 'sound/music/cmode/church/CombatNoc.ogg'
+			ADD_TRAIT(spawned, TRAIT_VIRGIN, JOB_TRAIT)
 		if(/datum/patron/divine/dendor)
 			spawned.cmode_music = 'sound/music/cmode/garrison/CombatForestGarrison2.ogg'
 		if(/datum/patron/divine/abyssor)
@@ -72,7 +72,6 @@
 			spawned.cmode_music = 'sound/music/cmode/adventurer/CombatOutlander2.ogg'
 		if(/datum/patron/divine/eora)
 			spawned.cmode_music = 'sound/music/cmode/church/CombatEora.ogg'
-			REMOVE_TRAIT(spawned, TRAIT_VIRGIN, JOB_TRAIT)
 			ADD_TRAIT(spawned, TRAIT_BEAUTIFUL, JOB_TRAIT)
 		else
 			spawned.cmode_music = 'sound/music/cmode/church/CombatInquisitor.ogg'

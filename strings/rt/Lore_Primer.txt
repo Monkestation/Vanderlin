@@ -647,7 +647,7 @@ While it's not required reading, leadership roles may find this information usef
 	<details>
 		<summary><strong> Kobolds </strong></summary>
 		<br>
-		Speculated to have originated from the dank depths of Subterra, Kobolds are a species of stout sea-faring and mountain-dwelling lizardfolk infamous for their skills in trap-making, their habit of hoarding grandiose amounts of trinkets and artifacts, and their opportunism. They are often found in servitude to great beasts such as dragons and giants - trapping their lairs and utilizing pack tactics to dispose of ambitious adventurers and thieves alike. But in their lonesome, Kobolds are generally weak and quick to die, as they noticeably lack the meaningful amount of constitution, strength, and endurance that other species usually have.
+		Speculated to have originated from the dank depths of Subterra, Kobolds are a species of stout sea-faring and mountain-dwelling lizardfolk infamous for their skills in trap-making, their habit of hoarding grandiose amounts of trinkets and artifacts, and their opportunism. 	They are usually found clustered in small isolated tribes, using ambush tactics and traps to ensnare any intruders. But in their lonesome, Kobolds are generally weak and quick to die, as they noticeably lack the meaningful amount of constitution, strength, and endurance that other species usually have.
 		<br><br>
 	</details>
 

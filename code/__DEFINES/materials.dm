@@ -4,9 +4,8 @@
 /// Hard materials, such as iron or metal
 #define MAT_CATEGORY_RIGID "rigid material"
 
-
 /// Gets the reference for the material type that was given
-#define getmaterialref(A) (SSmaterials.materials[A] || A)
+#define GET_MATERIAL_DATUM(path) GLOB.all_materials[path]
 
 /// Flag for atoms, this flag ensures it isn't re-colored by materials. Useful for snowflake icons such as default toolboxes.
 #define MATERIAL_COLOR (1<<0)

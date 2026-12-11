@@ -653,7 +653,8 @@
 	swingsound = BLUNTWOOSH_HUGE
 	item_weight = 4 KILOGRAMS
 	max_integrity = INTEGRITY_WARHAMMER * INTEGRITY_MOD_KETRYL
-
+	sharpness = IS_SHARP
+	max_blade_int = 300
 /obj/item/weapon/mace/goden/steel/warhammer/getonmobprop(tag)
 	. = ..()
 	if(tag)
@@ -693,7 +694,8 @@
 	force_wielded = null
 	item_weight = 2 KILOGRAMS
 	max_integrity = INTEGRITY_WARHAMMER * INTEGRITY_MOD_IRON
-
+	sharpness = IS_SHARP
+	max_blade_int = 300
 /obj/item/weapon/mace/warhammer/getonmobprop(tag)
 	if(tag)
 		switch(tag)

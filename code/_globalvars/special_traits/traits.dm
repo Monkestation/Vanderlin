@@ -868,7 +868,6 @@
 		if(/datum/patron/divine/eora)
 			ADD_TRAIT(character, TRAIT_BEAUTIFUL, TRAIT_GENERIC)
 			ADD_TRAIT(character, TRAIT_EMPATH, TRAIT_GENERIC)
-			REMOVE_TRAIT(character, TRAIT_VIRGIN, JOB_TRAIT)
 			character.cmode_music = 'sound/music/cmode/church/CombatEora.ogg'
 			amulet_type = /obj/item/clothing/neck/psycross/silver/divine/eora
 		if(/datum/patron/divine/noc)

@@ -3213,6 +3213,10 @@
 /obj/structure/rack/shelf/biggest,
 /turf/open/floor/churchrough/pale,
 /area/indoors/town/tavern)
+"jz" = (
+/obj/structure/fake_machine/mail_dispenser,
+/turf/open/floor/churchrough/pale,
+/area/indoors/town/shop)
 "jA" = (
 /obj/structure/rack/shelf/biggest,
 /turf/open/floor/ruinedwood/darker,
@@ -83572,7 +83576,7 @@ ds
 ad
 ad
 cy
-ad
+jz
 cU
 BD
 cy

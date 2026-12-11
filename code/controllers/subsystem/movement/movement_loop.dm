@@ -2,6 +2,9 @@ SUBSYSTEM_DEF(movement)
 	name = "Movement Loops"
 	flags = SS_NO_INIT|SS_BACKGROUND|SS_TICKER
 	wait = 1 //Fire each tick
+
+	theatrical_msg = "Creating tendons..."
+
 	///The list of datums we're processing
 	var/list/processing = list()
 	///Used to make pausing possible
