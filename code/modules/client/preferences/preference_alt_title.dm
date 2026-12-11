@@ -200,10 +200,8 @@
 /datum/job_middleware/ui_close(mob/user)
 	qdel(src)
 
-/datum/job_middleware/ui_static_data(mob/user)
-	var/list/data = list()
-
-	var/list/omegalist = list(
+/proc/get_job_preference_picker_categories()
+	return list(
 		list("name" = "Nobles", "jobs" = GLOB.noble_courthand_positions),
 		list("name" = "Garrison", "jobs" = GLOB.garrison_positions),
 		list("name" = "Gallowband", "jobs" = GLOB.gallowband_positions),
@@ -215,8 +213,13 @@
 		list("name" = "Young Folk", "jobs" = GLOB.youngfolk_positions),
 		list("name" = "Outsiders", "jobs" = GLOB.allmig_positions),
 		list("name" = "Inquisition", "jobs" = GLOB.inquisition_positions),
-		list("name" = "SPECIAL", jobs = GLOB.admin_special_positions),
+		list("name" = "SPECIAL", "jobs" = GLOB.admin_special_positions),
 	)
+
+/datum/job_middleware/ui_static_data(mob/user)
+	var/list/data = list()
+
+	var/list/omegalist = get_job_preference_picker_categories()
 
 	var/list/categories = list()
 	for(var/list/cat in omegalist)
