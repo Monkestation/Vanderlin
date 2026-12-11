@@ -195,3 +195,10 @@
 	item_path = /obj/item/clothing/cloak/cape/inquisitorgold
 	ui_category = "Cloaks"
 	triumph_cost_permanent = 3000
+
+/datum/loadout_item/duelcpae
+	name = "Duelist Cape"
+	item_path = /obj/item/clothing/cloak/half/duelcape
+	ui_category = "Cloaks"
+	triumph_cost_permanent = 75
+
