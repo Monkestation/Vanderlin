@@ -188,7 +188,7 @@
 	layer = ABOVE_MOB_LAYER
 	plane = GAME_PLANE_UPPER
 	obj_flags = CAN_BE_HIT | BLOCK_Z_OUT_DOWN
-	attacked_sound = list("sound/combat/hits/onmetal/metalimpact (1).ogg", "sound/combat/hits/onmetal/metalimpact (2).ogg")
+	attacked_sound = /datum/sound_effect/metalimpact
 	var/run_wclass_check = TRUE
 
 /obj/structure/bars/CanAllowThrough(atom/movable/mover, turf/target)
@@ -215,7 +215,7 @@
 	name = "wooden barrier"
 	desc = "Decorative wooden barrier made to keep things in or out."
 	icon = 'icons/roguetown/misc/structure.dmi'
-	attacked_sound = list("sound/combat/hits/onmetal/mwoodimpact (1).ogg", "sound/combat/hits/onmetal/woodimpact (2).ogg")
+	attacked_sound = /datum/sound_effect/woodimpact
 
 /obj/structure/bars/alt
 	icon_state = "bars_alt"
@@ -295,7 +295,7 @@
 	damage_deflection = 5
 	blade_dulling = DULLING_BASHCHOP
 	obj_flags = CAN_BE_HIT | BLOCK_Z_OUT_DOWN | BLOCK_Z_IN_UP
-	attacked_sound = list('sound/combat/hits/onmetal/grille (1).ogg', 'sound/combat/hits/onmetal/grille (2).ogg', 'sound/combat/hits/onmetal/grille (3).ogg')
+	attacked_sound = /datum/sound_effect/grille
 	redstone_structure = TRUE
 	var/togg = FALSE
 	var/static/list/turf_traits = list(TRAIT_IMMERSE_STOPPED, TRAIT_CHASM_STOPPED)
@@ -361,7 +361,7 @@
 	damage_deflection = 5
 	blade_dulling = DULLING_BASHCHOP
 	obj_flags = CAN_BE_HIT | BLOCK_Z_OUT_DOWN | BLOCK_Z_IN_UP
-	attacked_sound = list('sound/combat/hits/onmetal/grille (1).ogg', 'sound/combat/hits/onmetal/grille (2).ogg', 'sound/combat/hits/onmetal/grille (3).ogg')
+	attacked_sound = /datum/sound_effect/grille
 	smeltresult = /obj/item/ingot/bronze
 	var/togg = FALSE
 
@@ -1317,26 +1317,26 @@
 	name = "pantheon cross"
 	icon_state = "psycrosschurch"
 	break_sound = null
-	attacked_sound = list("sound/combat/hits/onmetal/metalimpact (1).ogg", "sound/combat/hits/onmetal/metalimpact (2).ogg")
+	attacked_sound = /datum/sound_effect/metalimpact
 
 /obj/structure/fluff/psycross/astrata
 	name = "astratan cross"
 	icon_state = "astratancross"
 	desc = "A towering monument to Astrata. Those who stand beneath it feel the warmth of her light."
 	break_sound = null
-	attacked_sound = list("sound/combat/hits/onmetal/metalimpact (1).ogg", "sound/combat/hits/onmetal/metalimpact (2).ogg")
+	attacked_sound = /datum/sound_effect/metalimpact
 
 /obj/structure/fluff/psycross/astrata/gold
 	name = "astratan cross"
 	icon_state = "astratancross_g"
 	break_sound = null
-	attacked_sound = list("sound/combat/hits/onmetal/metalimpact (1).ogg", "sound/combat/hits/onmetal/metalimpact (2).ogg")
+	attacked_sound = /datum/sound_effect/metalimpact
 
 /obj/structure/fluff/psycross/zizocross
 	name = "inverted cross"
 	desc = "An unholy symbol. Blasphemy for most, reverence for few."
 	icon_state = "zizoinvertedcross"
-	attacked_sound = list("sound/combat/hits/onmetal/metalimpact (1).ogg", "sound/combat/hits/onmetal/metalimpact (2).ogg")
+	attacked_sound = /datum/sound_effect/metalimpact
 	divine = FALSE
 
 /obj/structure/fluff/psycross/crafted
@@ -1386,7 +1386,7 @@
 	name = "silver psydonic crucifix"
 	icon_state = "psycruci_s"
 	desc = "Constructed of Blessed Silver, this crucifix symbolises absolute faith in the ONE - For PSYDON WEEPS, for all mortal ilk. PSYDON WEEPS, for all who walk upon the soil. PSYDON WEEPS..."
-	attacked_sound = list("sound/combat/hits/onmetal/metalimpact (1).ogg", "sound/combat/hits/onmetal/metalimpact (2).ogg")
+	attacked_sound = /datum/sound_effect/metalimpact
 	max_integrity = 450
 
 /obj/structure/fluff/psycross/attack_hand_secondary(mob/living/carbon/user, list/modifiers)

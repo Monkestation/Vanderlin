@@ -1973,7 +1973,7 @@
 	icon_state = "intake"
 	animname = "strike"
 	blade_class = null	//We don't use a blade class because it has on damage.
-	hitsound = list('sound/combat/hits/blunt/metalblunt (1).ogg', 'sound/combat/hits/blunt/metalblunt (2).ogg', 'sound/combat/hits/blunt/metalblunt (3).ogg')
+	hitsound = /datum/sound_effect/metalblunt
 	penfactor = -100
 	swingdelay = 2	//Small delay to hook
 	damfactor = 0.1	//No real damage

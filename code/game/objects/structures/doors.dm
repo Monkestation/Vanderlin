@@ -469,7 +469,7 @@
 	lock_sound = 'sound/foley/lockmetal.ogg'
 	unlock_sound = 'sound/foley/lockmetal.ogg'
 	rattle_sound = 'sound/foley/lockrattlemetal.ogg'
-	attacked_sound = list("sound/combat/hits/onmetal/metalimpact (1).ogg", "sound/combat/hits/onmetal/metalimpact (2).ogg")
+	attacked_sound = /datum/sound_effect/metalimpact
 	broken_repair = /obj/item/ingot/iron
 	metalizer_result = null
 
@@ -523,7 +523,7 @@
 	lock_sound = 'sound/foley/lockmetal.ogg'
 	unlock_sound = 'sound/foley/lockmetal.ogg'
 	rattle_sound = 'sound/foley/lockrattlemetal.ogg'
-	attacked_sound = list("sound/combat/hits/onmetal/metalimpact (1).ogg", "sound/combat/hits/onmetal/metalimpact (2).ogg")
+	attacked_sound = /datum/sound_effect/metalimpact
 	repair_thresholds = list(/obj/item/ingot/iron = 1)
 	broken_repair = /obj/item/ingot/iron
 	repair_skill = /datum/attribute/skill/craft/blacksmithing

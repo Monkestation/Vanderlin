@@ -5,14 +5,14 @@
 	name = "strike"
 	blade_class = BCLASS_BLUNT
 	attack_verb = list("strikes", "hits")
-	hitsound = list('sound/combat/hits/blunt/metalblunt (1).ogg', 'sound/combat/hits/blunt/metalblunt (2).ogg', 'sound/combat/hits/blunt/metalblunt (3).ogg')
+	hitsound = /datum/sound_effect/metalblunt
 	penfactor = AP_CLUB_STRIKE
 	icon_state = "instrike"
 	misscost = 5
 	item_damage_type = "blunt"
 
 /datum/intent/mace/strike/wood
-	hitsound = list('sound/combat/hits/blunt/woodblunt (1).ogg', 'sound/combat/hits/blunt/woodblunt (2).ogg')
+	hitsound = /datum/sound_effect/woodblunt
 
 /datum/intent/mace/strike/heavy
 	penfactor = AP_CLUB_HEAVY_STRIKE
@@ -21,7 +21,7 @@
 	misscost = 12
 
 /datum/intent/mace/strike/shovel
-	hitsound = list('sound/combat/hits/blunt/shovel_hit.ogg', 'sound/combat/hits/blunt/shovel_hit2.ogg', 'sound/combat/hits/blunt/shovel_hit3.ogg')
+	hitsound = /datum/sound_effect/shovelhit
 	penfactor = 10
 	icon_state = "instrike"
 
@@ -35,7 +35,7 @@
 	name = "smash"
 	blade_class = BCLASS_SMASH
 	attack_verb = list("smashes")
-	hitsound = list('sound/combat/hits/blunt/metalblunt (1).ogg', 'sound/combat/hits/blunt/metalblunt (2).ogg', 'sound/combat/hits/blunt/metalblunt (3).ogg')
+	hitsound = /datum/sound_effect/metalblunt
 	penfactor = AP_CLUB_SMASH
 	damfactor = 1.1
 	clickcd = 14
@@ -46,7 +46,7 @@
 	acc_bonus = 10
 
 /datum/intent/mace/smash/wood
-	hitsound = list('sound/combat/hits/blunt/woodblunt (1).ogg', 'sound/combat/hits/blunt/woodblunt (2).ogg')
+	hitsound = /datum/sound_effect/woodblunt
 
 /datum/intent/mace/smash/heavy
 	penfactor = AP_HEAVY_SMASH
@@ -65,7 +65,7 @@
 	reach = 2
 	clickcd = 16
 	warnie = "mobwarning"
-	hitsound = list('sound/combat/hits/bladed/genstab (1).ogg', 'sound/combat/hits/bladed/genstab (2).ogg', 'sound/combat/hits/bladed/genstab (3).ogg')
+	hitsound = /datum/sound_effect/genstab
 	penfactor = 40
 	swingdelay = 1
 	misscost = 15
@@ -78,7 +78,7 @@
 	blade_class = BCLASS_STAB
 	attack_verb = list("thrusts", "stabs")
 	animname = "stab"
-	hitsound = list('sound/combat/hits/bladed/genstab (1).ogg', 'sound/combat/hits/bladed/genstab (2).ogg', 'sound/combat/hits/bladed/genstab (3).ogg')
+	hitsound = /datum/sound_effect/genstab
 	penfactor = 20
 	damfactor = 0.8
 	misscost = 5
@@ -91,7 +91,7 @@
 	blade_class = BCLASS_PICK
 	attack_verb = list("picks", "impales")
 	animname = "stab"
-	hitsound = list('sound/combat/hits/bladed/genstab (1).ogg', 'sound/combat/hits/bladed/genstab (2).ogg', 'sound/combat/hits/bladed/genstab (3).ogg')
+	hitsound = /datum/sound_effect/genstab
 	clickcd = 20
 	misscost = 8
 	penfactor = 80

@@ -4,7 +4,7 @@
 	name = "strike"
 	icon_state = "instrike"
 	blade_class = BCLASS_BLUNT
-	hitsound = list('sound/combat/hits/blunt/flailhit.ogg')
+	hitsound = /datum/sound_effect/flailhit
 	swingdelay = 5
 	misscost = 5
 	attack_verb = list("strikes", "hits")

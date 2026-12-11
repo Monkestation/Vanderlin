@@ -8,7 +8,7 @@
 	attack_verb = list("chops", "hacks")
 	animname = "chop"
 	blade_class = BCLASS_CHOP
-	hitsound = list('sound/combat/hits/bladed/genchop (1).ogg', 'sound/combat/hits/bladed/genchop (2).ogg', 'sound/combat/hits/bladed/genchop (3).ogg')
+	hitsound = /datum/sound_effect/genchop
 	penfactor = AP_SWORD_CHOP
 	clickcd = 14
 	swingdelay = 1
@@ -40,7 +40,7 @@
 	attack_verb = list("stabs")
 	animname = "stab"
 	blade_class = BCLASS_STAB
-	hitsound = list('sound/combat/hits/bladed/genstab (1).ogg', 'sound/combat/hits/bladed/genstab (2).ogg', 'sound/combat/hits/bladed/genstab (3).ogg')
+	hitsound = /datum/sound_effect/genstab
 	penfactor = AP_SWORD_THRUST
 	misscost = 5
 	item_damage_type = "stab"
@@ -92,7 +92,7 @@
 	attack_verb = list("bashes", "clubs")
 	animname = "strike"
 	blade_class = BCLASS_BLUNT
-	hitsound = list('sound/combat/hits/blunt/metalblunt (1).ogg', 'sound/combat/hits/blunt/metalblunt (2).ogg', 'sound/combat/hits/blunt/metalblunt (3).ogg')
+	hitsound = /datum/sound_effect/metalblunt
 	penfactor = AP_CLUB_STRIKE
 	swingdelay = 1
 	damfactor = 0.8
@@ -107,7 +107,7 @@
 	name = "pommel bash"
 	icon_state = "inbash"
 	attack_verb = list("bashes", "strikes")
-	hitsound = list('sound/combat/hits/blunt/metalblunt (1).ogg', 'sound/combat/hits/blunt/metalblunt (2).ogg', 'sound/combat/hits/blunt/metalblunt (3).ogg')
+	hitsound = /datum/sound_effect/metalblunt
 	blade_class = BCLASS_BLUNT
 	clickcd = 14
 	penfactor = AP_CLUB_STRIKE
@@ -184,7 +184,7 @@
 	attack_verb = list("lunges")
 	animname = "stab"
 	blade_class = BCLASS_STAB
-	hitsound = list('sound/combat/hits/bladed/genstab (1).ogg', 'sound/combat/hits/bladed/genstab (2).ogg', 'sound/combat/hits/bladed/genstab (3).ogg')
+	hitsound = /datum/sound_effect/genstab
 	reach = 2
 	misscost = 10
 	chargetime = 2

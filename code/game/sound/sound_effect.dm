@@ -218,11 +218,128 @@ GLOBAL_LIST_INIT(sfx_datums_by_paths, init_subtypes_w_path_keys(/datum/sound_eff
 		'sound/combat/hits/bladed/genslash (3).ogg',
 	)
 
+/datum/sound_effect/genchop
+	file_paths = list(
+		'sound/combat/hits/bladed/genchop (1).ogg',
+		'sound/combat/hits/bladed/genchop (2).ogg',
+		'sound/combat/hits/bladed/genchop (3).ogg',
+	)
+
+/datum/sound_effect/genstab
+	file_paths = list(
+		'sound/combat/hits/bladed/genstab (1).ogg',
+		'sound/combat/hits/bladed/genstab (2).ogg',
+		'sound/combat/hits/bladed/genstab (3).ogg',
+	)
+
+/datum/sound_effect/genpick
+	file_paths = list(
+		'sound/combat/hits/pick/genpick (1).ogg',
+		'sound/combat/hits/pick/genpick (2).ogg',
+	)
+
+/datum/sound_effect/genchop_genslash
+	file_paths = list(
+		'sound/combat/hits/bladed/genchop (1).ogg',
+		'sound/combat/hits/bladed/genchop (2).ogg',
+		'sound/combat/hits/bladed/genchop (3).ogg',
+		'sound/combat/hits/bladed/genslash (1).ogg',
+		'sound/combat/hits/bladed/genslash (2).ogg',
+		'sound/combat/hits/bladed/genslash (3).ogg',
+	)
+
+/datum/sound_effect/bluntsmall
+	file_paths = list(
+		'sound/combat/hits/blunt/bluntsmall (1).ogg',
+		'sound/combat/hits/blunt/bluntsmall (2).ogg',
+	)
+
+/datum/sound_effect/metalblunt
+	file_paths = list(
+		'sound/combat/hits/blunt/metalblunt (1).ogg',
+		'sound/combat/hits/blunt/metalblunt (2).ogg',
+		'sound/combat/hits/blunt/metalblunt (3).ogg',
+	)
+
+/datum/sound_effect/woodblunt
+	file_paths = list(
+		'sound/combat/hits/blunt/woodblunt (1).ogg',
+		'sound/combat/hits/blunt/woodblunt (2).ogg',
+	)
+
+/datum/sound_effect/shovelhit
+	file_paths = list(
+		'sound/combat/hits/blunt/shovel_hit.ogg',
+		'sound/combat/hits/blunt/shovel_hit2.ogg',
+		'sound/combat/hits/blunt/shovel_hit3.ogg',
+	)
+
+/datum/sound_effect/flailhit
+	file_paths = list(
+		'sound/combat/hits/blunt/flailhit.ogg',
+	)
+
+/datum/sound_effect/daze_hit
+	file_paths = list(
+		'sound/combat/hits/blunt/daze_hit.ogg',
+	)
+
+/datum/sound_effect/brick
+	file_paths = list(
+		'sound/combat/hits/blunt/brick.ogg',
+	)
+
+/datum/sound_effect/swing_hit
+	file_paths = list(
+		"swing_hit",
+	)
+
+/datum/sound_effect/shovel_hit
+	file_paths = list(
+		'sound/combat/hits/blunt/shovel_hit3.ogg',
+	)
+
+/datum/sound_effect/shieldbash_wood
+	file_paths = list(
+		'sound/combat/shieldbash_wood.ogg',
+	)
+
+/datum/sound_effect/shieldbash_metal
+	file_paths = list(
+		'sound/combat/shieldbash_metal.ogg',
+	)
+
+/datum/sound_effect/stunmace_hit
+	file_paths = list(
+		'sound/items/stunmace_hit (1).ogg',
+		'sound/items/stunmace_hit (2).ogg',
+	)
+
+/datum/sound_effect/beartrap
+	file_paths = list(
+		'sound/items/beartrap2.ogg',
+	)
+
 /datum/sound_effect/chainslash
 	file_paths = list(
 		'sound/combat/hits/armor/chain_slashed (1).ogg',
 		'sound/combat/hits/armor/chain_slashed (2).ogg',
-		'sound/combat/hits/armor/chain_slashed (3).ogg'
+		'sound/combat/hits/armor/chain_slashed (3).ogg',
+	)
+
+/datum/sound_effect/metalshield_parry
+	file_paths = list(
+		'sound/combat/parry/shield/metalshield (1).ogg',
+		'sound/combat/parry/shield/metalshield (2).ogg',
+		'sound/combat/parry/shield/metalshield (3).ogg',
+	)
+
+/datum/sound_effect/towershield_parry
+
+	file_paths = list(
+		'sound/combat/parry/shield/towershield (1).ogg',
+		'sound/combat/parry/shield/towershield (2).ogg',
+		'sound/combat/parry/shield/towershield (3).ogg',
 	)
 
 /datum/sound_effect/bladewooshsmall
@@ -398,4 +515,58 @@ GLOBAL_LIST_INIT(sfx_datums_by_paths, init_subtypes_w_path_keys(/datum/sound_eff
 		'sound/combat/hits/onstone/wallhit.ogg',
 		'sound/combat/hits/onstone/wallhit2.ogg',
 		'sound/combat/hits/onstone/wallhit3.ogg'
+	)
+
+/datum/sound_effect/stone_wallhit_short
+	file_paths = list(
+		'sound/combat/hits/onstone/wallhit.ogg',
+		'sound/combat/hits/onstone/wallhit2.ogg'
+	)
+
+/datum/sound_effect/metalimpact
+	file_paths = list(
+		'sound/combat/hits/onmetal/metalimpact (1).ogg',
+		'sound/combat/hits/onmetal/metalimpact (2).ogg'
+	)
+
+/datum/sound_effect/grille
+	file_paths = list(
+		'sound/combat/hits/onmetal/grille (1).ogg',
+		'sound/combat/hits/onmetal/grille (2).ogg',
+		'sound/combat/hits/onmetal/grille (3).ogg'
+	)
+
+/datum/sound_effect/fencehit
+	file_paths = list(
+		'sound/combat/hits/onwood/fence_hit1.ogg',
+		'sound/combat/hits/onwood/fence_hit2.ogg',
+		'sound/combat/hits/onwood/fence_hit3.ogg'
+	)
+
+/datum/sound_effect/rockhit
+	file_paths = list(
+		'sound/combat/hits/onrock/onrock (1).ogg',
+		'sound/combat/hits/onrock/onrock (2).ogg',
+		'sound/combat/hits/onrock/onrock (3).ogg',
+		'sound/combat/hits/onrock/onrock (4).ogg'
+	)
+
+/datum/sound_effect/pipewall
+	file_paths = list(
+		'sound/combat/hits/onmetal/attackpipewall (1).ogg',
+		'sound/combat/hits/onmetal/attackpipewall (2).ogg'
+	)
+
+/datum/sound_effect/plantpain
+	file_paths = list(
+		'sound/vo/mobs/plant/pain (1).ogg',
+		'sound/vo/mobs/plant/pain (2).ogg',
+		'sound/vo/mobs/plant/pain (3).ogg',
+		'sound/vo/mobs/plant/pain (4).ogg'
+	)
+
+/datum/sound_effect/sheet
+	file_paths = list(
+		'sound/combat/hits/onmetal/sheet (1).ogg',
+		'sound/combat/hits/onmetal/sheet (2).ogg'
 	)

@@ -6,7 +6,7 @@
 	blade_class = BCLASS_CHOP
 	attack_verb = list("chops", "hacks")
 	animname = "chop"
-	hitsound = list('sound/combat/hits/bladed/genchop (1).ogg', 'sound/combat/hits/bladed/genchop (2).ogg', 'sound/combat/hits/bladed/genchop (3).ogg')
+	hitsound = /datum/sound_effect/genchop
 	penfactor = AP_AXE_CHOP
 	damfactor = 1.1
 	clickcd = 14
@@ -87,7 +87,7 @@
 	reach = 2
 	clickcd = 14
 	warnie = "mobwarning"
-	hitsound = list('sound/combat/hits/bladed/genstab (1).ogg', 'sound/combat/hits/bladed/genstab (2).ogg', 'sound/combat/hits/bladed/genstab (3).ogg')
+	hitsound = /datum/sound_effect/genstab
 	penfactor = AP_HEAVYAXE_STAB
 	swingdelay = 1
 	misscost = 8

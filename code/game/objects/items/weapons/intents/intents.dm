@@ -12,7 +12,7 @@
 	var/intent_type
 	var/animname = "strike"
 	var/blade_class = BCLASS_BLUNT
-	var/list/hitsound = list('sound/combat/hits/blunt/bluntsmall (1).ogg', 'sound/combat/hits/blunt/bluntsmall (2).ogg')
+	var/hitsound = /datum/sound_effect/bluntsmall
 	/// Whether the target can parry this action.
 	var/canparry = TRUE
 	/// Whether the target can dodge this action.
@@ -156,9 +156,9 @@
 	var/mob/master_mob = get_master_mob()
 	if(master_item)
 		master_item.damage_type = item_damage_type
-		var/list/benis = hitsound
-		if(benis)
-			master_item.hitsound = benis
+		var/sound = hitsound
+		if(sound)
+			master_item.hitsound = sound
 	if(istype(master_mob, /mob/living/simple_animal))
 		var/mob/living/simple_animal/master = master_mob
 		master.damage_type = item_damage_type
@@ -331,7 +331,7 @@
 	name = "stab"
 	icon_state = "instab"
 	attack_verb = list("stab")
-	hitsound = list('sound/combat/hits/bladed/genstab (1).ogg', 'sound/combat/hits/bladed/genstab (2).ogg', 'sound/combat/hits/bladed/genstab (3).ogg')
+	hitsound = /datum/sound_effect/genstab
 	animname = "stab"
 	blade_class = BCLASS_STAB
 	item_damage_type = "stab"
@@ -342,7 +342,7 @@
 	name = "pick"
 	icon_state = "inpick"
 	attack_verb = list("picks","impales")
-	hitsound = list('sound/combat/hits/pick/genpick (1).ogg', 'sound/combat/hits/pick/genpick (2).ogg')
+	hitsound = /datum/sound_effect/genpick
 	item_damage_type = "stab"
 	animname = "strike"
 	blade_class = BCLASS_PICK
@@ -353,7 +353,7 @@
 	name = "drill"
 	icon_state = "inpick"
 	attack_verb = list("drills","augers")
-	hitsound = list('sound/combat/hits/pick/genpick (1).ogg', 'sound/combat/hits/pick/genpick (2).ogg')
+	hitsound = /datum/sound_effect/genpick
 	animname = "strike"
 	item_damage_type = "stab"
 	blade_class = BCLASS_DRILL
@@ -537,7 +537,7 @@
 	attack_verb = list("hacks at", "chops at", "bashes")
 	animname = "chop"
 	blade_class = BCLASS_CUT
-	hitsound = list("genchop", "genslash")
+	hitsound = /datum/sound_effect/genchop_genslash
 	chargetime = 0
 	penfactor = 0
 	swingdelay = 3
@@ -551,7 +551,7 @@
 	attack_verb = list("stabs", "skewers", "bashes")
 	animname = "stab"
 	blade_class = BCLASS_CUT
-	hitsound = list("genthrust", "genstab")
+	hitsound = /datum/sound_effect/genstab
 	chargetime = 0
 	penfactor = 0
 	swingdelay = 3

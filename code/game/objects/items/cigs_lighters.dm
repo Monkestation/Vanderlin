@@ -578,7 +578,7 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 		set_light(1)
 		START_PROCESSING(SSobj, src)
 	else
-		hitsound = list("swing_hit")
+		hitsound = /datum/sound_effect/swing_hit
 		force = 0
 		attack_verb = null //human_defense.dm takes care of it
 		set_light(0)

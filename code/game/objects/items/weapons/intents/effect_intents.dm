@@ -17,7 +17,7 @@
 	attack_verb = list("dazes")
 	animname = "strike"
 	blade_class = BCLASS_BLUNT
-	hitsound = list('sound/combat/hits/blunt/daze_hit.ogg')
+	hitsound = /datum/sound_effect/daze_hit
 	penfactor = 45
 	swingdelay = 6
 	damfactor = 0.5

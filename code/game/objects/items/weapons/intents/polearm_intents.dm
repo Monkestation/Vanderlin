@@ -7,7 +7,7 @@
 	icon_state = "instab"
 	reach = 2
 	warnie = "mobwarning"
-	hitsound = list('sound/combat/hits/bladed/genstab (1).ogg', 'sound/combat/hits/bladed/genstab (2).ogg', 'sound/combat/hits/bladed/genstab (3).ogg')
+	hitsound = /datum/sound_effect/genstab
 	penfactor = AP_POLEARM_THRUST
 	swingdelay = 1
 	clickcd = 14
@@ -24,7 +24,7 @@
 	blade_class = BCLASS_BLUNT
 	icon_state = "inbash"
 	attack_verb = list("bashes", "strikes")
-	hitsound = list('sound/combat/hits/blunt/woodblunt (1).ogg', 'sound/combat/hits/blunt/woodblunt (2).ogg')
+	hitsound = /datum/sound_effect/woodblunt
 	penfactor = AP_POLEARM_BASH
 	damfactor = 0.9
 	swingdelay = 1
@@ -55,7 +55,7 @@
 	attack_verb = list("chops", "hacks")
 	animname = "chop"
 	blade_class = BCLASS_CHOP
-	hitsound = list('sound/combat/hits/bladed/genchop (1).ogg', 'sound/combat/hits/bladed/genchop (2).ogg', 'sound/combat/hits/bladed/genchop (3).ogg')
+	hitsound = /datum/sound_effect/genchop
 	reach = 2
 	penfactor = AP_POLEARM_CHOP
 	clickcd = 18

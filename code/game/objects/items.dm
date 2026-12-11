@@ -50,7 +50,7 @@ GLOBAL_DATUM_INIT(fire_overlay, /mutable_appearance, mutable_appearance('icons/e
 
 	var/misc_flags = NONE
 
-	var/list/hitsound
+	var/hitsound
 	///Played when the item is used, for example tools
 	var/usesound
 	// Sound used when this item, when thrown, hits a mob.
@@ -369,9 +369,9 @@ GLOBAL_DATUM_INIT(fire_overlay, /mutable_appearance, mutable_appearance('icons/e
 
 	if(!hitsound)
 		if(damtype == "fire")
-			hitsound = list(null)
+			hitsound = null
 		if(damtype == "brute")
-			hitsound = list("swing_hit")
+			hitsound = /datum/sound_effect/swing_hit
 
 	if (!embedding)
 		embedding = getEmbeddingBehavior()
@@ -1114,7 +1114,7 @@ GLOBAL_DATUM_INIT(fire_overlay, /mutable_appearance, mutable_appearance('icons/e
 				if (mob_throw_hit_sound)
 					playsound(hit_atom, mob_throw_hit_sound, volume, TRUE, -1)
 				else if(hitsound)
-					playsound(hit_atom, pick(hitsound), volume, TRUE, -1)
+					playsound(hit_atom, hitsound, volume, TRUE, -1)
 
 		else
 			playsound(src, drop_sound, YEET_SOUND_VOLUME, TRUE, ignore_walls = FALSE)

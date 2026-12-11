@@ -330,18 +330,18 @@
 	var/obj/item/weapon/mace/stunmace/I = get_master_item()
 	if(I)
 		if(I.on)
-			hitsound = list('sound/items/stunmace_hit (1).ogg','sound/items/stunmace_hit (2).ogg')
+			hitsound = /datum/sound_effect/stunmace_hit
 		else
-			hitsound = list('sound/combat/hits/blunt/metalblunt (1).ogg', 'sound/combat/hits/blunt/metalblunt (2).ogg', 'sound/combat/hits/blunt/metalblunt (3).ogg')
+			hitsound = /datum/sound_effect/metalblunt
 	. = ..()
 
 /datum/intent/mace/smash/stunner/afterchange()
 	var/obj/item/weapon/mace/stunmace/I = get_master_mob()
 	if(I)
 		if(I.on)
-			hitsound = list('sound/items/stunmace_hit (1).ogg','sound/items/stunmace_hit (2).ogg')
+			hitsound = /datum/sound_effect/stunmace_hit
 		else
-			hitsound = list('sound/combat/hits/blunt/metalblunt (1).ogg', 'sound/combat/hits/blunt/metalblunt (2).ogg', 'sound/combat/hits/blunt/metalblunt (3).ogg')
+			hitsound = /datum/sound_effect/metalblunt
 	. = ..()
 
 /obj/item/weapon/mace/stunmace/Initialize()

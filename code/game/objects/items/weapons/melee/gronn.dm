@@ -128,7 +128,7 @@
 	attack_verb = list("lunges")
 	animname = "stab"
 	blade_class = BCLASS_STAB
-	hitsound = list('sound/combat/hits/bladed/genstab (1).ogg', 'sound/combat/hits/bladed/genstab (2).ogg', 'sound/combat/hits/bladed/genstab (3).ogg')
+	hitsound = /datum/sound_effect/genstab
 	swingdelay = 3
 	penfactor = 20
 	misscost = 4
@@ -200,7 +200,7 @@
 	icon_state = "incrack"//Temp. Just so it's easy to differentiate.
 	attack_verb = list("hobbles")
 	animname = "strike"
-	hitsound = list('sound/combat/hits/blunt/shovel_hit3.ogg')
+	hitsound = /datum/sound_effect/shovel_hit
 	swingdelay = 6
 	damfactor = 0.8
 	penfactor = AP_CLUB_STRIKE

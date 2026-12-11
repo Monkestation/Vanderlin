@@ -398,7 +398,7 @@
 	max_integrity = 300
 	resistance_flags = FIRE_PROOF
 	armor_type = /datum/armor/black_briar
-	attacked_sound = list('sound/combat/hits/armor/chain_slashed (1).ogg', 'sound/combat/hits/armor/chain_slashed (2).ogg', 'sound/combat/hits/armor/chain_slashed (3).ogg')
+	attacked_sound = /datum/sound_effect/chainslash
 
 /obj/structure/vine/black_briar/Initialize()
 	. = ..()
