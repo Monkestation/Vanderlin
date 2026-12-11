@@ -4,3 +4,5 @@ PROCESSING_SUBSYSTEM_DEF(huds)
 	wait = 1
 	priority = FIRE_PRIORITY_HUDS
 	stat_tag = "HUDS"
+
+	theatrical_msg = "Drawing visuals..."

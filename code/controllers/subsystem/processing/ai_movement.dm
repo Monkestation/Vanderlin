@@ -6,6 +6,9 @@ PROCESSING_SUBSYSTEM_DEF(ai_movement)
 	runlevels = RUNLEVEL_GAME | RUNLEVEL_POSTGAME
 	init_order = INIT_ORDER_AI_MOVEMENT
 	wait = 1
+
+	theatrical_msg = "Teaching the babies to walk..."
+
 	///an assoc list of all ai_movement types. Assoc type to instance
 	var/list/movement_types
 

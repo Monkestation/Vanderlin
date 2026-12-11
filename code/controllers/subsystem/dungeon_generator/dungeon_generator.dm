@@ -11,6 +11,8 @@ SUBSYSTEM_DEF(dungeon_generator)
 	runlevels = RUNLEVEL_GAME | RUNLEVEL_INIT | RUNLEVEL_LOBBY
 	lazy_load = FALSE
 
+	theatrical_msg = "Preparing dungeons..."
+
 	var/list/parent_types = list()
 	var/list/created_types = list()
 	var/list/markers = list()

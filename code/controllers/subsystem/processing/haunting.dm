@@ -3,3 +3,5 @@ PROCESSING_SUBSYSTEM_DEF(haunting)
 	wait = 50
 	priority = FIRE_PRIORITY_PING
 	stat_tag = "HAUNT"
+
+	theatrical_msg = "Setting up ghosts..."

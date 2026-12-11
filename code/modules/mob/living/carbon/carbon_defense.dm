@@ -269,6 +269,8 @@
 
 	I.funny_attack_effects(src, user)
 
+	got_attacked_effects(I, user)
+
 	var/statforce = get_complex_damage(I, user)
 
 	if(user == src || pulledby == user)

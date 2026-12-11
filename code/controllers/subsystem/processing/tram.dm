@@ -4,6 +4,8 @@ PROCESSING_SUBSYSTEM_DEF(tramprocess)
 	/// only used on maps with trams, so only enabled by such.
 	can_fire = FALSE
 
+	theatrical_msg = "Teaching boats to swim..."
+
 	///how much time a tram can take per movement before we notify admins and slow down the tram. in milliseconds
 	var/max_time = 15
 

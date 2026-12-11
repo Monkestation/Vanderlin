@@ -8,6 +8,8 @@ PROCESSING_SUBSYSTEM_DEF(projectiles)
 	var/global_iterations_per_move = 16
 	processing_flag = PROCESSING_PROJECTILE
 
+	theatrical_msg = "Establishing mass movement..."
+
 /datum/controller/subsystem/processing/projectiles/proc/set_pixel_speed(new_speed)
 	global_pixel_speed = new_speed
 	for(var/obj/projectile/P as anything in processing)

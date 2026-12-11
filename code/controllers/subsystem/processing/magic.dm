@@ -4,6 +4,8 @@ PROCESSING_SUBSYSTEM_DEF(magic)
 
 	wait = 1 SECONDS
 
+	theatrical_msg = "Imbuing Noc with knowledge..."
+
 /datum/controller/subsystem/processing/magic/Initialize()
 	generate_initial_leylines()
 	return ..()

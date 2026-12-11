@@ -35054,6 +35054,10 @@
 "vPa" = (
 /turf/closed/wall/mineral/stonebrick/reddish,
 /area/outdoors/basin)
+"vPg" = (
+/obj/structure/fake_machine/mail_dispenser,
+/turf/open/floor/carpet/royalblack,
+/area/indoors/town/shop)
 "vPm" = (
 /obj/machinery/light/fueled/firebowl,
 /turf/open/floor/cobblerock,
@@ -104424,7 +104428,7 @@ lyv
 lyv
 lyv
 kUY
-glq
+vPg
 glq
 cpV
 kUY

@@ -1,6 +1,6 @@
 /datum/action/cooldown/spell/status/vigorous_craft
 	name = "Virgorous Craftsmanship"
-	desc = ""
+	desc = "Malum fills you with inspiration and energy, go forth and craft!"
 	button_icon_state = "craft_buff"
 	sound = 'sound/items/bsmithfail.ogg'
 

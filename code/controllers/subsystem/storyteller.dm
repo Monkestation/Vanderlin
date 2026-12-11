@@ -14,6 +14,8 @@ SUBSYSTEM_DEF(gamemode)
 	wait = 2 SECONDS
 	lazy_load = FALSE
 
+	theatrical_msg = "Deciding method of torture..."
+
 	///world.time of our last devotion check we add 2 minutes to this to determine if we should switch storytellers
 	var/last_devotion_check = 0
 
@@ -832,11 +834,13 @@ SUBSYSTEM_DEF(gamemode)
 		return TRUE
 
 	var/ttime = world.time - SSticker.round_start_time
+
+	if(roundvoteend)
+		if(ttime >= round_ends_at)
+			return TRUE
+
 	if(ttime >= GLOB.round_timer)
-		if(roundvoteend)
-			if(ttime >= round_ends_at)
-				return TRUE
-		else if(!SSvote.mode)
+		if(!SSvote.mode && !roundvoteend)
 			SSvote.initiate_vote("endround", "The Gods", TRUE)
 
 	if(SSmapping.retainer.head_rebel_decree)

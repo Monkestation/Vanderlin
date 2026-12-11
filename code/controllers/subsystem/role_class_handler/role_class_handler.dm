@@ -13,6 +13,8 @@ SUBSYSTEM_DEF(role_class_handler)
 	runlevels = RUNLEVEL_LOBBY|RUNLEVEL_GAME|RUNLEVEL_SETUP
 	flags = SS_NO_FIRE
 
+	theatrical_msg = "Deciding what to wear..."
+
 	/**
 	 *	a list of datums dedicated to helping handle a class selection session
 	 *	ex: class_select_handlers[ckey] = /datum/class_select_handler

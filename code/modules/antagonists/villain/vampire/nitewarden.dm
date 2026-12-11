@@ -90,9 +90,7 @@
 	blade.headshot_link = null
 	blade.flavortext = null
 	blade.flavortext_display = null
-	var/datum/language_holder/lh = blade.get_language_holder()
-	if(lh)
-		lh.accent = ACCENT_NONE
+	blade.set_accent(ACCENT_NONE)
 
 	. = ..()
 
