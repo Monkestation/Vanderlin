@@ -133,10 +133,7 @@
 	switch(damage_type)
 		if(BRUTE)
 			if(damage_amount)
-				if(islist(attacked_sound))
-					playsound(src, pick(attacked_sound), 100, FALSE, -1)
-				else
-					playsound(src, attacked_sound, 100, FALSE, -1)
+				playsound(src, attacked_sound, 100, FALSE, -1)
 			else
 				playsound(src, "nodmg", 100, FALSE, -1)
 		if(BURN)

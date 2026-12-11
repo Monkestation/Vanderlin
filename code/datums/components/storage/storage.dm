@@ -29,7 +29,7 @@
 
 	var/silent = FALSE								//whether this makes a message when things are put in.
 	var/click_gather = FALSE						//whether this can be clicked on items to pick it up rather than the other way around.
-	var/rustle_sound = "rustle"							//play rustle sound on interact. empty string or null to silence
+	var/rustle_sound = /datum/sound_effect/rummaging						//play rustle sound on interact. empty string or null to silence
 	var/allow_quick_empty = FALSE					//allow empty verb which allows dumping on the floor of everything inside quickly.
 	var/allow_quick_gather = FALSE					//allow toggle mob verb which toggles collecting all items from a tile.
 
@@ -701,7 +701,7 @@
 			return
 	if(A.loc != M)
 		return
-//	playsound(A, "rustle", 50, TRUE, -5)
+//	playsound(A, /datum/sound_effect/rummaging, 50, TRUE, -5)
 	if(istype(over_object, /atom/movable/screen/inventory/hand))
 		var/atom/movable/screen/inventory/hand/H = over_object
 		M.putItemFromInventoryInHandIfPossible(A, H.held_index)

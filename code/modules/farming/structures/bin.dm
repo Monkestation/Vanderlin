@@ -6,7 +6,7 @@
 	icon = 'icons/roguetown/misc/structure.dmi'
 	icon_state = "washbin"
 	var/base_state
-	attacked_sound = list('sound/combat/hits/onwood/woodimpact (1).ogg','sound/combat/hits/onwood/woodimpact (2).ogg')
+	attacked_sound = /datum/sound_effect/woodimpact
 	density = TRUE
 	opacity = FALSE
 	anchored = FALSE
@@ -54,12 +54,12 @@
 	if(isliving(user))
 		var/mob/living/L = user
 		if(kover)
-			playsound(src, 'sound/combat/hits/onwood/woodimpact (1).ogg', 100)
+			playsound(src, /datum/sound_effect/woodimpact, 100)
 			user.visible_message("<span class='warning'>[user] kicks [src]!</span>", \
 				"<span class='warning'>I kick [src]!</span>")
 			return
 		if(prob(GET_MOB_ATTRIBUTE_VALUE(L, STAT_STRENGTH) * 8))
-			playsound(src, 'sound/combat/hits/onwood/woodimpact (1).ogg', 100)
+			playsound(src, /datum/sound_effect/woodimpact, 100)
 			user.visible_message("<span class='warning'>[user] kicks over [src]!</span>", \
 				"<span class='warning'>I kick over [src]!</span>")
 			kover = TRUE
@@ -72,7 +72,7 @@
 					STR.remove_from_storage(I, get_turf(src))
 			update_appearance(UPDATE_ICON_STATE)
 		else
-			playsound(src, 'sound/combat/hits/onwood/woodimpact (1).ogg', 100)
+			playsound(src, /datum/sound_effect/woodimpact, 100)
 			user.visible_message("<span class='warning'>[user] kicks [src]!</span>", \
 				"<span class='warning'>I kick [src]!</span>")
 

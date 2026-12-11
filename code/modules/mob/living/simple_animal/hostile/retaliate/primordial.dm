@@ -286,7 +286,7 @@
 	see_in_dark = 10
 	move_to_delay = 3
 
-	attack_sound = list('sound/combat/wooshes/bladed/wooshmed (1).ogg','sound/combat/wooshes/bladed/wooshmed (2).ogg','sound/combat/wooshes/bladed/wooshmed (3).ogg')
+	attack_sound = /datum/sound_effect/bladewooshmed
 
 	base_intents = list(/datum/intent/simple/claw/primordial)
 

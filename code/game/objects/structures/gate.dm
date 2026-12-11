@@ -17,7 +17,7 @@ GLOBAL_LIST_EMPTY(biggates)
 	var/list/turfsy = list()
 	var/list/blockers = list()
 	var/gid
-	attacked_sound = list('sound/combat/hits/onmetal/sheet (1).ogg', 'sound/combat/hits/onmetal/sheet (2).ogg')
+	attacked_sound = /datum/sound_effect/sheet
 	var/obj/structure/attached_to
 	/// this is dumb but I'm not refactoring this right meow.
 	var/is_big_gate = TRUE

@@ -18,7 +18,7 @@
 
 	equip_sound = 'sound/foley/equip/equip_armor.ogg'
 	drop_sound = 'sound/foley/dropsound/armor_drop.ogg'
-	pickup_sound =  'sound/blank.ogg'
+	pickup_sound =  null
 	break_sound = 'sound/foley/breaksound.ogg'
 
 	slot_flags = ITEM_SLOT_ARMOR

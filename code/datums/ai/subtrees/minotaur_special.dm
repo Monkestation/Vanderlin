@@ -139,7 +139,7 @@
 				M.Knockdown(2 SECONDS)
 				M.adjustBruteLoss(20, damage_type = BCLASS_BLUNT)
 				M.throw_at(get_edge_target_turf(boss, direction), 4, 1)
-				playsound(M, pick('sound/combat/hits/punch/punch_hard (1).ogg','sound/combat/hits/punch/punch_hard (2).ogg','sound/combat/hits/punch/punch_hard (3).ogg'), 50, TRUE)
+				playsound(M, /datum/sound_effect/punch, 50, TRUE)
 
 			else if(isstructure(A) && !A.density)
 				var/obj/structure/S = A

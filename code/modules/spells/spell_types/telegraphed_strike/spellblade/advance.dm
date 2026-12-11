@@ -5,7 +5,7 @@
 		Strikes your aimed bodypart."
 	button_icon = 'icons/mob/actions/spells/spellblade.dmi'
 	button_icon_state = "advance"
-	sound = 'sound/combat/wooshes/bladed/wooshsmall (1).ogg'
+	sound = /datum/sound_effect/bladewooshsmall
 
 	cast_range = 15
 
@@ -71,7 +71,7 @@
 	H.visible_message(
 		span_warning("[H] lowers [H.p_their()] [held_weapon.name] and leaps forward!"),
 		span_notice("I advance!"))
-	playsound(start, pick('sound/combat/wooshes/bladed/wooshsmall (1).ogg', 'sound/combat/wooshes/bladed/wooshsmall (2).ogg'), 60, TRUE)
+	playsound(start, /datum/sound_effect/bladewooshsmall, 60, TRUE)
 
 	// Leap phase - pass through mobs with jump arc animation
 	var/old_pass = H.pass_flags

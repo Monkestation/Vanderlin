@@ -31,7 +31,7 @@
 	base_speed = 15
 	base_fortune = 14
 	projectiletype = /obj/projectile/bullet/reusable/deepone
-	projectilesound = 'sound/combat/wooshes/punch/punchwoosh (1).ogg'
+	projectilesound = /datum/sound_effect/punchwoosh
 	patron = /datum/patron/divine/abyssor
 
 	animal_type = /datum/blood_type/human/triton

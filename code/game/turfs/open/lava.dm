@@ -11,7 +11,7 @@
 	light_outer_range =  4
 	light_power = 0.75
 	light_color = LIGHT_COLOR_LAVA
-	bullet_bounce_sound = 'sound/blank.ogg'
+	bullet_bounce_sound = null
 
 	footstep = FOOTSTEP_LAVA
 	barefootstep = FOOTSTEP_LAVA

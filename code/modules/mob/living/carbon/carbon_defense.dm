@@ -427,7 +427,6 @@
 	AdjustImmobilized(-60)
 	set_resting(FALSE)
 
-	playsound(src, 'sound/blank.ogg', 50, TRUE, -1)
 
 	if(!getorganslot(ORGAN_SLOT_BRAIN) || HAS_TRAIT(src, TRAIT_CRITICAL_CONDITION) || (HAS_TRAIT(src, TRAIT_FAKEDEATH)))
 		return

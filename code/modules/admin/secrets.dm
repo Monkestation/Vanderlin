@@ -214,7 +214,6 @@
 			SSblackbox.record_feedback("nested tally", "admin_secrets_fun_used", 1, list("Pawsitively Purrfect"))
 			message_admins("[key_name_admin(usr)] made everyone purrfect.")
 			for(var/mob/living/carbon/human/H as anything in GLOB.human_list)
-				SEND_SOUND(H, sound('sound/blank.ogg'))
 
 				if(H.dna.species.id == SPEC_ID_HUMEN)
 					if(H.dna.features["tail_human"] == "None" || H.dna.features["ears"] == "None")
@@ -255,9 +254,9 @@
 			SSeconomy.full_ancap = !SSeconomy.full_ancap
 			message_admins("[key_name_admin(usr)] toggled Anarcho-capitalist mode")
 			if(SSeconomy.full_ancap)
-				priority_announce("The NAP is now in full effect.", null, 'sound/blank.ogg')
+				priority_announce("The NAP is now in full effect.", null, null)
 			else
-				priority_announce("The NAP has been revoked.", null, 'sound/blank.ogg')
+				priority_announce("The NAP has been revoked.", null, null)
 
 	if(E)
 		E.processing = FALSE
@@ -279,12 +278,10 @@
 /proc/portalAnnounce(announcement, playlightning)
 	set waitfor = 0
 	if (playlightning)
-		sound_to_playing_players('sound/blank.ogg')
 		sleep(80)
 	priority_announce(replacetext(announcement, "%STATION%", station_name()))
 	if (playlightning)
 		sleep(20)
-		sound_to_playing_players('sound/blank.ogg')
 
 /proc/doPortalSpawn(turf/loc, mobtype, numtospawn, portal_appearance, players, humanoutfit)
 	for (var/i in 1 to numtospawn)
@@ -300,4 +297,3 @@
 			H.equipOutfit(humanoutfit)
 	var/turf/T = get_step(loc, SOUTHWEST)
 	flick_overlay_static(portal_appearance, T, 15)
-	playsound(T, 'sound/blank.ogg', rand(80, 100), TRUE)

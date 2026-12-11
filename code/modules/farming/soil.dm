@@ -341,11 +341,11 @@
 		adjust_plant_health(-1)
 	else if(stepper.m_intent == MOVE_INTENT_RUN)
 		adjust_plant_health(-2)
-	playsound(src, "plantcross", 90, FALSE)
+	playsound(src, /datum/sound_effect/plantcross, 90, FALSE)
 
 /obj/structure/soil/proc/deweed()
 	if(weeds >= MAX_PLANT_WEEDS * 0.3)
-		playsound(src, "plantcross", 90, FALSE)
+		playsound(src, /datum/sound_effect/plantcross, 90, FALSE)
 	adjust_weeds(-100)
 
 /obj/structure/soil/proc/user_till_soil(mob/user)
@@ -357,7 +357,7 @@
 	adjust_plant_health(-20, FALSE)
 	adjust_weeds(-30, FALSE)
 	if(plant)
-		playsound(src, "plantcross", 90, FALSE)
+		playsound(src, /datum/sound_effect/plantcross, 90, FALSE)
 	update_appearance(UPDATE_OVERLAYS)
 
 /obj/structure/soil/proc/bless_soil()
@@ -1252,7 +1252,7 @@
 	max_integrity = 100
 	resistance_flags = NONE
 	debris = list(/obj/item/natural/poo = 1)
-	attacked_sound = "plantcross"
+	attacked_sound = /datum/sound_effect/plantcross
 	tilled_overlay = "mushmound-tilled"
 	water_overlay = "mushmound-overlay"
 

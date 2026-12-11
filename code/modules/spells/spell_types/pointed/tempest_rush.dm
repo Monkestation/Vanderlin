@@ -8,7 +8,7 @@
 		Overcharged at 10 Momentum: 9 punches + 1 kick (20 damage each). \
 		Cannot be parried or dodged. \
 		Consumes all momentum only on a successful hit."
-	sound = list('sound/combat/wooshes/punch/punchwoosh (1).ogg','sound/combat/wooshes/punch/punchwoosh (2).ogg','sound/combat/wooshes/punch/punchwoosh (3).ogg')
+	sound = /datum/sound_effect/punchwoosh
 
 	cast_range = 7
 
@@ -273,7 +273,7 @@
 				break
 			hit_num++
 			arcyne_strike(user, target, null, punch_damage, target_zone, BCLASS_BLUNT, spell_name = "Tempest Rush (Punch [hit_num])", exact_zone = TRUE)
-			playsound(get_turf(target), pick('sound/combat/hits/punch/punch_hard (1).ogg','sound/combat/hits/punch/punch_hard (2).ogg','sound/combat/hits/punch/punch_hard (3).ogg'), 80, TRUE)
+			playsound(get_turf(target), /datum/sound_effect/punch_hard, 80, TRUE)
 			animate(shadow_left, pixel_x = -10 + lunge_px, pixel_y = 4 + lunge_py, time = 0.5, easing = EASE_OUT)
 			animate(pixel_x = -10, pixel_y = 4, time = 0.5, easing = EASE_IN)
 			animate(shadow_right, pixel_x = 10 + lunge_px, pixel_y = 4 + lunge_py, time = 0.5, easing = EASE_OUT)
@@ -284,7 +284,7 @@
 	if(!combo_broken && cling(user, target) && combo_valid(user, target))
 		user.emote("attack", forced = TRUE)
 		arcyne_strike(user, target, null, kick_damage, target_zone, BCLASS_BLUNT, spell_name = "Tempest Rush (Kick)", exact_zone = TRUE)
-		playsound(get_turf(target), pick('sound/combat/hits/blunt/genblunt (1).ogg','sound/combat/hits/blunt/genblunt (2).ogg','sound/combat/hits/blunt/genblunt (3).ogg'), 100, TRUE)
+		playsound(get_turf(target), /datum/sound_effect/genblunt, 100, TRUE)
 		var/atom/throw_target = get_edge_target_turf(user, get_dir(user, target))
 		target.throw_at(throw_target, 3, 4)
 
@@ -304,13 +304,13 @@
 			combo_broken = TRUE
 			break
 		arcyne_strike(user, target, null, punch_damage, target_zone, BCLASS_BLUNT, spell_name = "Tempest Rush (Punch [i])", exact_zone = TRUE)
-		playsound(get_turf(target), pick('sound/combat/hits/punch/punch_hard (1).ogg','sound/combat/hits/punch/punch_hard (2).ogg','sound/combat/hits/punch/punch_hard (3).ogg'), 80, TRUE)
+		playsound(get_turf(target), /datum/sound_effect/punch_hard, 80, TRUE)
 
 	sleep(1)
 	if(!combo_broken && cling(user, target) && combo_valid(user, target))
 		user.emote("attack", forced = TRUE)
 		arcyne_strike(user, target, null, kick_damage, target_zone, BCLASS_BLUNT, spell_name = "Tempest Rush (Kick)", exact_zone = TRUE)
-		playsound(get_turf(target), pick('sound/combat/hits/blunt/genblunt (1).ogg','sound/combat/hits/blunt/genblunt (2).ogg','sound/combat/hits/blunt/genblunt (3).ogg'), 100, TRUE)
+		playsound(get_turf(target), /datum/sound_effect/genblunt, 100, TRUE)
 		var/atom/throw_target = get_edge_target_turf(user, get_dir(user, target))
 		target.throw_at(throw_target, 3, 4)
 

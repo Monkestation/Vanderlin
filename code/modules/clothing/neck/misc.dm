@@ -216,10 +216,10 @@
 	desc = "A leather collar with a small bell attached, popular among Hollow-Kin."
 	icon_state = "bell_collar"
 	blocksound = SOFTHIT
-	equip_sound = SFX_JINGLE_BELLS
-	pickup_sound = SFX_JINGLE_BELLS
+	equip_sound = /datum/sound_effect/jingle_bells
+	pickup_sound = /datum/sound_effect/jingle_bells
 	break_sound = 'sound/foley/cloth_rip.ogg'
-	drop_sound = SFX_JINGLE_BELLS
+	drop_sound = /datum/sound_effect/jingle_bells
 	sewrepair = /datum/attribute/skill/craft/tanning/patching
 	salvage_amount = 0
 	salvage_result = /obj/item/natural/hide/cured
@@ -234,7 +234,7 @@
 
 /obj/item/clothing/neck/bellcollar/Initialize()
 	. = ..()
-	AddComponent(/datum/component/item_equipped_movement_rustle, custom_sounds = list(SFX_JINGLE_BELLS))
+	AddComponent(/datum/component/item_equipped_movement_rustle, custom_sounds = /datum/sound_effect/jingle_bells)
 
 /obj/item/clothing/neck/woolen
 	name = "woolen collar"

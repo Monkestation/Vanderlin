@@ -40,7 +40,7 @@
 					/obj/item/organ)
 
 	base_intents = list(/datum/intent/unarmed/claw, /datum/intent/simple/bigbite)
-	attack_sound = list('sound/combat/wooshes/blunt/wooshhuge (1).ogg','sound/combat/wooshes/blunt/wooshhuge (2).ogg','sound/combat/wooshes/blunt/wooshhuge (3).ogg')
+	attack_sound = /datum/sound_effect/bluntwooshhuge
 	melee_damage_lower = 40
 	melee_damage_upper = 60
 	environment_smash = ENVIRONMENT_SMASH_STRUCTURES
@@ -331,7 +331,7 @@
 	head_butcher = /obj/item/natural/head/troll/axe
 	dendor_taming_chance = DENDOR_TAME_PROB_LOW
 	base_intents = list(/datum/intent/simple/troll_axe)
-	attack_sound = list('sound/combat/wooshes/blunt/wooshhuge (1).ogg','sound/combat/wooshes/blunt/wooshhuge (2).ogg','sound/combat/wooshes/blunt/wooshhuge (3).ogg')
+	attack_sound = /datum/sound_effect/bluntwooshhuge
 	loot = list(/obj/item/weapon/axe/iron/troll)
 	deathmessage = "As the creacher tumbles, it falls upon its axe, snapping the handle."
 	ai_controller = /datum/ai_controller/troll/axe

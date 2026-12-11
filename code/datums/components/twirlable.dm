@@ -5,7 +5,7 @@
 /datum/component/twirlable
 	var/twirling = FALSE
 	var/twirl_time = 3
-	var/twirl_sound = 'sound/combat/parry/wood/parrywood (1).ogg'
+	var/twirl_sound = /datum/sound_effect/parrywood
 	var/pivot_x = -8
 	var/pivot_y = -2
 

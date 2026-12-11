@@ -949,3 +949,39 @@ GLOBAL_LIST_EMPTY(string_lists)
 	for(var/cached_path in .)
 		if (isnull(.[cached_path]))
 			. -= cached_path
+
+/**
+ * Picks a random element from a list based on a weighting system.
+ * For example, given the following list:
+ * A = 6, B = 3, C = 1, D = 0
+ * A would have a 60% chance of being picked,
+ * B would have a 30% chance of being picked,
+ * C would have a 10% chance of being picked,
+ * and D would have a 0% chance of being picked.
+ * You should only pass integers in.
+ */
+/proc/pick_weight(list/list_to_pick)
+	if(length(list_to_pick) == 0)
+		return null
+
+	var/total = 0
+	for(var/item in list_to_pick)
+		if(!list_to_pick[item])
+			list_to_pick[item] = 0
+		TEST_ONLY_ASSERT( \
+			IS_FINITE(list_to_pick[item]) && list_to_pick[item] >= 0 && list_to_pick[item] == round(list_to_pick[item]), \
+			"pick_weight received invalid weight [list_to_pick[item]] for [item]; expected a non-negative integer." \
+		)
+		total += list_to_pick[item]
+
+	total = rand(1, total)
+	for(var/item in list_to_pick)
+		var/item_weight = list_to_pick[item]
+		if(item_weight == 0)
+			continue
+
+		total -= item_weight
+		if(total <= 0)
+			return item
+
+	return null

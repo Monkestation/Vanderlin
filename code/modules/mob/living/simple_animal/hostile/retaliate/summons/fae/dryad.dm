@@ -61,7 +61,7 @@
 	del_on_deaggro = 44 SECONDS
 	retreat_health = 0.3
 
-	attack_sound = list('sound/foley/plantcross1.ogg','sound/foley/plantcross2.ogg','sound/foley/plantcross3.ogg','sound/foley/plantcross4.ogg')
+	attack_sound = /datum/sound_effect/plantcross
 	dodgetime = 30
 //	stat_attack = UNCONSCIOUS
 	ranged = FALSE

@@ -26,7 +26,7 @@
 		return FALSE
 	return TRUE
 
-/datum/action/setup_shop/New(Target, shop_spot_type = /obj/structure/chair/stool, sign_type, sell_sound = 'sound/blank.ogg', opening_lines = list("Welcome to my shop, friend!"))
+/datum/action/setup_shop/New(Target, shop_spot_type = /obj/structure/chair/stool, sign_type, sell_sound = null, opening_lines = list("Welcome to my shop, friend!"))
 	. = ..()
 
 	src.shop_spot_type = shop_spot_type

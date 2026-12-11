@@ -4,7 +4,7 @@
 	name = "Rending Grasp"
 	desc = "Slam your open palm forward, sending forth tendrils of lightning to a target area up to 4 paces away on the same level. After a brief telegraph, all targets in the area are yanked toward you. \
 		At 3+ momentum: consumes 3 to deal 40 blunt damage to the aimed bodypart on each yanked target."
-	sound = list('sound/combat/wooshes/punch/punchwoosh (1).ogg','sound/combat/wooshes/punch/punchwoosh (2).ogg','sound/combat/wooshes/punch/punchwoosh (3).ogg')
+	sound = /datum/sound_effect/punchwoosh
 
 	cast_range = 5
 

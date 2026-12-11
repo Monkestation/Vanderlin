@@ -22,8 +22,8 @@
 	associated_skill = /datum/attribute/skill/combat/shields
 	destroy_sound = 'sound/foley/shielddestroy.ogg'
 	var/coverage = 90
-	parrysound = "parrywood"
-	attacked_sound = "parrywood"
+	parrysound = /datum/sound_effect/parrywood
+	attacked_sound = /datum/sound_effect/parrywood
 	max_integrity = INTEGRITY_SHIELD
 	anvilrepair = /datum/attribute/skill/craft/armor_repair
 	smeltresult = /obj/item/fertilizer/ash
@@ -76,12 +76,12 @@
 /datum/intent/shield/bash
 	name = "bash"
 	icon_state = "inbash"
-	hitsound = list('sound/combat/shieldbash_wood.ogg')
+	hitsound = /datum/sound_effect/shieldbash_wood
 	chargetime = 0
 	item_damage_type = "blunt"
 
 /datum/intent/shield/bash/metal
-	hitsound = list('sound/combat/shieldbash_metal.ogg')
+	hitsound = /datum/sound_effect/shieldbash_metal
 
 /datum/intent/shield/block
 	name = "block"
@@ -89,14 +89,14 @@
 	tranged = 1 //we can't attack directly with this intent, but we can charge it
 	tshield = 1
 	chargetime = 5
-	hitsound = list('sound/combat/shieldbash_wood.ogg')
+	hitsound = /datum/sound_effect/shieldbash_wood
 	warnie = "shieldwarn"
 	item_damage_type = "blunt"
 	charge_pointer = 'icons/effects/mousemice/charge/shield_charging.dmi'
 	charged_pointer = 'icons/effects/mousemice/charge/shield_charged.dmi'
 
 /datum/intent/shield/block/metal
-	hitsound = list('sound/combat/shieldbash_metal.ogg')
+	hitsound = /datum/sound_effect/shieldbash_metal
 
 /obj/item/weapon/shield/wood
 	name = "wooden shield"
@@ -195,8 +195,8 @@
 	possible_item_intents = list(METAL_BASH, METAL_BLOCK)
 	resistance_flags = FIRE_PROOF
 	flags_1 = CONDUCT_1
-	attacked_sound = list('sound/combat/parry/shield/metalshield (1).ogg','sound/combat/parry/shield/metalshield (2).ogg','sound/combat/parry/shield/metalshield (3).ogg')
-	parrysound = list('sound/combat/parry/shield/metalshield (1).ogg','sound/combat/parry/shield/metalshield (2).ogg','sound/combat/parry/shield/metalshield (3).ogg')
+	attacked_sound = /datum/sound_effect/metalshield_parry
+	parrysound = /datum/sound_effect/metalshield_parry
 	max_integrity = INTEGRITY_SHIELD * INTEGRITY_MOD_BRONZE
 	melting_material = /datum/material/bronze
 	sellprice = 150 // A noble collector would love to get their hands on one of these
@@ -221,8 +221,8 @@
 	possible_item_intents = list(METAL_BASH, METAL_BLOCK)
 	resistance_flags = FIRE_PROOF
 	flags_1 = CONDUCT_1
-	attacked_sound = list('sound/combat/parry/shield/metalshield (1).ogg','sound/combat/parry/shield/metalshield (2).ogg','sound/combat/parry/shield/metalshield (3).ogg')
-	parrysound = list('sound/combat/parry/shield/metalshield (1).ogg','sound/combat/parry/shield/metalshield (2).ogg','sound/combat/parry/shield/metalshield (3).ogg')
+	attacked_sound = /datum/sound_effect/metalshield_parry
+	parrysound = /datum/sound_effect/metalshield_parry
 	max_integrity = INTEGRITY_SHIELD * INTEGRITY_MOD_STEEL
 	sellprice = 30
 	melting_material = /datum/material/steel
@@ -334,8 +334,8 @@
 	max_integrity = INTEGRITY_SHIELD * INTEGRITY_MOD_IRON
 
 	resistance_flags = FIRE_PROOF
-	attacked_sound = list('sound/combat/parry/shield/metalshield (1).ogg','sound/combat/parry/shield/metalshield (2).ogg','sound/combat/parry/shield/metalshield (3).ogg')
-	parrysound = list('sound/combat/parry/shield/metalshield (1).ogg','sound/combat/parry/shield/metalshield (2).ogg','sound/combat/parry/shield/metalshield (3).ogg')
+	attacked_sound = /datum/sound_effect/metalshield_parry
+	parrysound = /datum/sound_effect/metalshield_parry
 	item_weight = 0.7 KILOGRAMS
 
 /obj/item/weapon/shield/tower/buckleriron/getonmobprop(tag)
@@ -366,8 +366,8 @@
 	force = DAMAGE_SHIELD + 5
 	throwforce = DAMAGE_SHIELD
 	coverage = 60
-	attacked_sound = list('sound/combat/parry/shield/towershield (1).ogg','sound/combat/parry/shield/towershield (2).ogg','sound/combat/parry/shield/towershield (3).ogg')
-	parrysound = list('sound/combat/parry/shield/towershield (1).ogg','sound/combat/parry/shield/towershield (2).ogg','sound/combat/parry/shield/towershield (3).ogg')
+	attacked_sound = /datum/sound_effect/towershield_parry
+	parrysound = /datum/sound_effect/towershield_parry
 	max_integrity = INTEGRITY_STATIC_300
 	item_weight = 1.4 KILOGRAMS
 

@@ -451,7 +451,7 @@ GLOBAL_LIST_EMPTY(rousman_ambush_objects)
 	anchored = TRUE
 	max_integrity = 500
 	destroy_sound = 'sound/combat/hits/onstone/stonedeath.ogg'
-	attacked_sound = list('sound/combat/hits/onstone/wallhit.ogg','sound/combat/hits/onstone/wallhit2.ogg','sound/combat/hits/onstone/wallhit3.ogg')
+	attacked_sound = /datum/sound_effect/stone_wallhit
 	var/activate_range = 5 //The view range needed to activate rousman jumping out
 	var/skulking_vermin = 3 //Number of potential mobs in the hole
 	var/already_ambushed = FALSE

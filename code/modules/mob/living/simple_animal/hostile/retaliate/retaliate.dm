@@ -30,7 +30,7 @@
 	lose_patience_timeout = 150
 	vision_range = 5
 	aggro_vision_range = 18
-	attack_sound = PUNCHWOOSH
+	attack_sound = /datum/sound_effect/punchwoosh
 	harm_intent_damage = 5
 	environment_smash = ENVIRONMENT_SMASH_NONE
 

@@ -26,7 +26,7 @@
 	desc = "It is said that with this axe alone, Graggar slew a thousand men. With you, it will slay a thousand more."
 	icon = 'icons/roguetown/weapons/64/godweapons.dmi'
 	icon_state = "gorefeast"
-	parrysound = "sword"
+	parrysound = /datum/sound_effect/sword
 	drop_sound = 'sound/foley/dropsound/armor_drop.ogg'
 	force = DAMAGE_HEAVYAXE_WIELD
 	force_wielded = DAMAGE_HEAVYAXE_WIELD + 5

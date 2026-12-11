@@ -7,7 +7,7 @@
 	max_integrity = 1200
 	sheet_type = /obj/item/natural/stone
 	break_sound = 'sound/combat/hits/onstone/stonedeath.ogg'
-	attacked_sound = list('sound/combat/hits/onstone/wallhit.ogg', 'sound/combat/hits/onstone/wallhit2.ogg', 'sound/combat/hits/onstone/wallhit3.ogg')
+	attacked_sound = /datum/sound_effect/stone_wallhit
 	smoothing_flags = SMOOTH_BITMASK
 	smoothing_groups = SMOOTH_GROUP_CLOSED_WALL + SMOOTH_GROUP_WALLS_STONE
 	smoothing_list = SMOOTH_GROUP_DOOR_SECRET + SMOOTH_GROUP_WALLS_STONE
@@ -65,7 +65,7 @@
 	max_integrity = 2200
 	sheet_type = /obj/item/natural/stone
 	break_sound = 'sound/combat/hits/onstone/stonedeath.ogg'
-	attacked_sound = list('sound/combat/hits/onstone/wallhit.ogg', 'sound/combat/hits/onstone/wallhit2.ogg', 'sound/combat/hits/onstone/wallhit3.ogg')
+	attacked_sound = /datum/sound_effect/stone_wallhit
 	smoothing_flags = SMOOTH_BITMASK_CARDINALS
 	smoothing_groups = SMOOTH_GROUP_CLOSED_WALL + SMOOTH_GROUP_WALLS_STONE_DECO
 	smoothing_list = SMOOTH_GROUP_DOOR_SECRET + SMOOTH_GROUP_WALLS_STONE_DECO
@@ -109,7 +109,7 @@
 	max_integrity = 2200
 	sheet_type = /obj/item/natural/stone
 	break_sound = 'sound/combat/hits/onstone/stonedeath.ogg'
-	attacked_sound = list('sound/combat/hits/onstone/wallhit.ogg', 'sound/combat/hits/onstone/wallhit2.ogg', 'sound/combat/hits/onstone/wallhit3.ogg')
+	attacked_sound = /datum/sound_effect/stone_wallhit
 	smoothing_flags = SMOOTH_BITMASK
 	smoothing_groups = SMOOTH_GROUP_CLOSED_WALL + SMOOTH_GROUP_WALLS_STONE_CRAFT
 	smoothing_list = SMOOTH_GROUP_DOOR_SECRET + SMOOTH_GROUP_WALLS_STONE_CRAFT
@@ -129,7 +129,7 @@
 	max_integrity = 1500
 	sheet_type = /obj/item/natural/stone
 	break_sound = 'sound/combat/hits/onstone/stonedeath.ogg'
-	attacked_sound = list('sound/combat/hits/onstone/wallhit.ogg', 'sound/combat/hits/onstone/wallhit2.ogg', 'sound/combat/hits/onstone/wallhit3.ogg')
+	attacked_sound = /datum/sound_effect/stone_wallhit
 	smoothing_flags = SMOOTH_BITMASK
 	smoothing_groups = SMOOTH_GROUP_CLOSED_WALL + SMOOTH_GROUP_WALLS_STONE_BRICK
 	smoothing_list = SMOOTH_GROUP_DOOR_SECRET + SMOOTH_GROUP_WALLS_STONE_BRICK
@@ -161,7 +161,7 @@
 	blade_dulling = DULLING_BASHCHOP
 	max_integrity = 1100
 	break_sound = 'sound/combat/hits/onwood/destroywalldoor.ogg'
-	attacked_sound = list('sound/combat/hits/onwood/woodimpact (1).ogg','sound/combat/hits/onwood/woodimpact (2).ogg')
+	attacked_sound = /datum/sound_effect/woodimpact
 	smoothing_flags = SMOOTH_BITMASK
 	smoothing_groups = SMOOTH_GROUP_CLOSED_WALL + SMOOTH_GROUP_WALLS_WOOD
 	smoothing_list = SMOOTH_GROUP_DOOR_SECRET + SMOOTH_GROUP_WALLS_WOOD
@@ -197,7 +197,7 @@
 	blade_dulling = DULLING_BASHCHOP
 	max_integrity = 300
 	break_sound = 'sound/combat/hits/onwood/destroywalldoor.ogg'
-	attacked_sound = list('sound/combat/hits/onwood/woodimpact (1).ogg','sound/combat/hits/onwood/woodimpact (2).ogg')
+	attacked_sound = /datum/sound_effect/woodimpact
 	above_floor = /turf/open/floor/twig
 	baseturfs = /turf/open/floor/twig
 	neighborlay = "dirtedge"
@@ -286,7 +286,7 @@
 	blade_dulling = DULLING_BASHCHOP
 	max_integrity = 1500
 	break_sound = 'sound/combat/hits/onwood/destroywalldoor.ogg'
-	attacked_sound = list('sound/combat/hits/onwood/woodimpact (1).ogg','sound/combat/hits/onwood/woodimpact (2).ogg')
+	attacked_sound = /datum/sound_effect/woodimpact
 	above_floor = /turf/open/floor/ruinedwood
 	baseturfs = /turf/open/floor/ruinedwood
 	neighborlay = "dirtedge"
@@ -337,7 +337,7 @@
 	blade_dulling = DULLING_BASHCHOP
 	max_integrity = 1100
 	break_sound = 'sound/combat/hits/onwood/destroywalldoor.ogg'
-	attacked_sound = list('sound/combat/hits/onwood/woodimpact (1).ogg','sound/combat/hits/onwood/woodimpact (2).ogg')
+	attacked_sound = /datum/sound_effect/woodimpact
 	above_floor = /turf/open/floor/rooftop
 	baseturfs = /turf/open/floor/ruinedwood
 	neighborlay = "dirtedge"
@@ -368,7 +368,7 @@
 	blade_dulling = DULLING_BASHCHOP
 	max_integrity = 900
 	break_sound = 'sound/combat/hits/onwood/destroywalldoor.ogg'
-	attacked_sound = list('sound/combat/hits/onwood/woodimpact (1).ogg','sound/combat/hits/onwood/woodimpact (2).ogg')
+	attacked_sound = /datum/sound_effect/woodimpact
 //	sheet_type = /obj/item/grown/log/tree/lumber
 	above_floor = /turf/open/floor/ruinedwood
 	baseturfs = /turf/open/floor/ruinedwood
@@ -397,7 +397,7 @@
 	max_integrity = 2200
 	sheet_type = /obj/item/natural/stone
 	break_sound = 'sound/combat/hits/onstone/stonedeath.ogg'
-	attacked_sound = list('sound/combat/hits/onstone/wallhit.ogg', 'sound/combat/hits/onstone/wallhit2.ogg', 'sound/combat/hits/onstone/wallhit3.ogg')
+	attacked_sound = /datum/sound_effect/stone_wallhit
 	above_floor = /turf/open/floor/blocks
 	baseturfs = /turf/open/floor/blocks
 	neighborlay = "dirtedge"
@@ -486,7 +486,7 @@
 	max_integrity = 10000
 	sheet_type = null
 	break_sound = 'sound/combat/hits/onmetal/sheet (1).ogg'
-	attacked_sound = list('sound/combat/hits/onmetal/attackpipewall (1).ogg','sound/combat/hits/onmetal/attackpipewall (2).ogg')
+	attacked_sound = /datum/sound_effect/pipewall
 	smoothing_flags = SMOOTH_BITMASK_CARDINALS
 	smoothing_groups = SMOOTH_GROUP_CLOSED_WALL + SMOOTH_GROUP_WALLS_PIPE
 	smoothing_list = SMOOTH_GROUP_DOOR_SECRET + SMOOTH_GROUP_WALLS_PIPE
@@ -506,7 +506,7 @@
 	max_integrity = 99999
 	sheet_type = null
 	break_sound = 'sound/combat/hits/onstone/stonedeath.ogg'
-	attacked_sound = list('sound/combat/hits/onstone/wallhit.ogg', 'sound/combat/hits/onstone/wallhit2.ogg', 'sound/combat/hits/onstone/wallhit3.ogg')
+	attacked_sound = /datum/sound_effect/stone_wallhit
 	smoothing_flags = SMOOTH_BITMASK_CARDINALS
 	smoothing_groups = SMOOTH_GROUP_CLOSED_WALL + SMOOTH_GROUP_WALLS_EREBUS
 	smoothing_list = SMOOTH_GROUP_DOOR_SECRET + SMOOTH_GROUP_WALLS_EREBUS
@@ -538,7 +538,7 @@
 	max_integrity = 99999
 	sheet_type = null
 	break_sound = 'sound/combat/hits/onmetal/sheet (1).ogg'
-	attacked_sound = list('sound/combat/hits/onmetal/attackpipewall (1).ogg','sound/combat/hits/onmetal/attackpipewall (2).ogg')
+	attacked_sound = /datum/sound_effect/pipewall
 	above_floor = /turf/open/floor/concrete
 	baseturfs = /turf/open/floor/concrete
 	climbdiff = 1
@@ -553,7 +553,7 @@
 	max_integrity = 99999
 	sheet_type = null
 	break_sound = 'sound/combat/hits/onmetal/sheet (1).ogg'
-	attacked_sound = list('sound/combat/hits/onmetal/attackpipewall (1).ogg','sound/combat/hits/onmetal/attackpipewall (2).ogg')
+	attacked_sound = /datum/sound_effect/pipewall
 	above_floor = /turf/open/floor/sandstone
 	baseturfs = /turf/open/floor/sandstone
 	climbdiff = 1
@@ -580,7 +580,7 @@
 	max_integrity = 99999
 	sheet_type = null
 	break_sound = 'sound/combat/hits/onmetal/sheet (1).ogg'
-	attacked_sound = list('sound/combat/hits/onmetal/attackpipewall (1).ogg','sound/combat/hits/onmetal/attackpipewall (2).ogg')
+	attacked_sound = /datum/sound_effect/pipewall
 	above_floor = /turf/open/floor/sandstone
 	baseturfs = /turf/open/floor/sandstone
 	climbdiff = 1
@@ -595,7 +595,7 @@
 	blade_dulling = DULLING_BASHCHOP
 	max_integrity = 700
 	break_sound = 'sound/combat/hits/onwood/destroywalldoor.ogg'
-	attacked_sound = list('sound/combat/hits/onwood/woodimpact (1).ogg','sound/combat/hits/onwood/woodimpact (2).ogg')
+	attacked_sound = /datum/sound_effect/woodimpact
 //	sheet_type = /obj/item/grown/log/tree/lumber
 	above_floor = /turf/open/floor/ruinedwood
 	baseturfs = /turf/open/floor/ruinedwood

@@ -552,8 +552,8 @@ GLOBAL_LIST_INIT(fish_compatible_fluid_types, list(
 
 ///Reset weapon-related variables of this items and recalculates those values based on the fish weight and size.
 /obj/item/reagent_containers/food/snacks/fish/proc/update_fish_force()
-	if(force >= 15 && hitsound == SFX_ALT_FISH_SLAP)
-		hitsound = SFX_DEFAULT_FISH_SLAP
+	if(force >= 15 && hitsound == /datum/sound_effect/alt_fish_slap)
+		hitsound = /datum/sound_effect/default_fish_slap
 	force = initial(force)
 	throwforce = initial(throwforce)
 	throw_range = initial(throw_range)
@@ -586,8 +586,8 @@ GLOBAL_LIST_INIT(fish_compatible_fluid_types, list(
 
 	throwforce = force
 
-	if(force >=15 && hitsound == SFX_DEFAULT_FISH_SLAP) // don't override special attack sounds
-		hitsound = SFX_ALT_FISH_SLAP // do more damage - do heavier slap sound
+	if(force >=15 && hitsound == /datum/sound_effect/default_fish_slap) // don't override special attack sounds
+		hitsound = /datum/sound_effect/alt_fish_slap // do more damage - do heavier slap sound
 
 /obj/item/reagent_containers/food/snacks/fish/proc/apply_traits()
 	var/list/potential_spontaneous_traits = GLOB.spontaneous_fish_traits[type]

@@ -11,7 +11,7 @@
 	throwforce = 15
 	damtype = BURN
 	force = 15
-	hitsound = 'sound/blank.ogg'
+	hitsound = null
 	sellprice = 30
 	dropshrink = 0.6
 

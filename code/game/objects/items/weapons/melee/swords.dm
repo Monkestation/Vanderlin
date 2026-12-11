@@ -7,7 +7,7 @@
 	desc = "A trustworthy blade design, the first dedicated tool of war since before the age of history."
 	icon = 'icons/roguetown/weapons/32/swords.dmi'
 	icon_state = "sword1"
-	parrysound = "sword"
+	parrysound = /datum/sound_effect/sword
 	force = DAMAGE_SWORD
 	force_wielded = DAMAGE_SWORD_WIELD
 	throwforce = DAMAGE_SWORD - 10
@@ -21,9 +21,9 @@
 
 	w_class = WEIGHT_CLASS_BULKY
 	slot_flags = ITEM_SLOT_HIP
-	swingsound = BLADEWOOSH_MED
+	swingsound = /datum/sound_effect/bladewooshmed
 	associated_skill = /datum/attribute/skill/combat/swords
-	pickup_sound = "unsheathe_sword"
+	pickup_sound = /datum/sound_effect/unsheathe_sword
 	equip_sound = 'sound/foley/dropsound/holster_sword.ogg'
 	drop_sound = 'sound/foley/dropsound/blade_drop.ogg'
 	flags_1 = CONDUCT_1
@@ -313,8 +313,8 @@
 	gripped_intents = null
 	alt_intents = null
 	melting_material = /datum/material/steel
-	parrysound = list('sound/combat/parry/bladed/bladedthin (1).ogg', 'sound/combat/parry/bladed/bladedthin (2).ogg', 'sound/combat/parry/bladed/bladedthin (3).ogg')
-	swingsound = BLADEWOOSH_SMALL
+	parrysound = /datum/sound_effect/rapier
+	swingsound = /datum/sound_effect/bladewooshsmall
 	item_weight = 900 GRAMS
 	max_integrity = INTEGRITY_SWORD * INTEGRITY_MOD_STEEL
 
@@ -401,7 +401,7 @@
 	icon_state = "marlin"
 	lefthand_file = 'icons/mob/inhands/weapons/roguebig_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/roguebig_righthand.dmi'
-	parrysound = "rapier"
+	parrysound = /datum/sound_effect/rapier
 	force_wielded = DAMAGE_SWORD
 	wdefense = GREAT_PARRY
 	wlength = WLENGTH_LONG
@@ -448,7 +448,7 @@
 	icon_state = "scimitar"
 	wdefense = GOOD_PARRY
 	possible_item_intents = list(SWORD_CUT, SWORD_CHOP)
-	swingsound = BLADEWOOSH_LARGE
+	swingsound = /datum/sound_effect/bladewooshlarge
 	item_weight = 1.1 KILOGRAMS
 	melting_material = /datum/material/steel
 	max_integrity = INTEGRITY_SWORD * INTEGRITY_MOD_STEEL
@@ -460,7 +460,7 @@
 	wbalance = EASY_TO_DODGE
 	possible_item_intents = list(SWORD_CUT, AXE_CHOP)
 	gripped_intents = list(SWORD_CUT, AXE_CHOP)
-	swingsound = BLADEWOOSH_HUGE
+	swingsound = /datum/sound_effect/bladewooshhuge
 	item_weight = 1.3 KILOGRAMS
 
 /obj/item/weapon/sword/scimitar/messer
@@ -516,7 +516,7 @@
 	wdefense = GREAT_PARRY
 	gripped_intents = list(SWORD_CUT, CURVED_THRUST)
 	alt_intents = null
-	swingsound = BLADEWOOSH_SMALL
+	swingsound = /datum/sound_effect/bladewooshsmall
 	sellprice = 45
 	item_weight = 1.1 KILOGRAMS
 
@@ -550,7 +550,7 @@
 	icon_state = "wodao_steel"
 	wbalance = VERY_HARD_TO_DODGE
 	possible_item_intents = list(RAPIER_THRUST,RAPIER_CUT)
-	swingsound =  BLADEWOOSH_SMALL
+	swingsound =  /datum/sound_effect/bladewooshsmall
 	max_blade_int = 240
 	max_integrity = INTEGRITY_SWORD * INTEGRITY_MOD_STEEL * INTEGRITY_SPECIAL_MALUS
 	item_weight = 900 GRAMS
@@ -581,9 +581,9 @@
 	alt_intents = null
 	melting_material = /datum/material/steel
 	bigboy = TRUE
-	parrysound = list('sound/combat/parry/bladed/bladedthin (1).ogg', 'sound/combat/parry/bladed/bladedthin (2).ogg', 'sound/combat/parry/bladed/bladedthin (3).ogg')
-	parrysound = "rapier"
-	swingsound = BLADEWOOSH_SMALL
+	parrysound = /datum/sound_effect/rapier
+	parrysound = /datum/sound_effect/rapier
+	swingsound = /datum/sound_effect/bladewooshsmall
 	SET_BASE_PIXEL(-16, -16)
 
 	weapon_special = /datum/special_intent/piercing_lunge
@@ -846,9 +846,9 @@
 	gripped_intents = list(SWORD_CUT, SWORD_THRUST, SWORD_STRIKE, SWDLONG_CHOP)
 	melt_amount = 200
 	melting_material = /datum/material/steel
-	swingsound = BLADEWOOSH_LARGE
-	parrysound = "largeblade"
-	pickup_sound = "brandish_blade"
+	swingsound = /datum/sound_effect/bladewooshlarge
+	parrysound = /datum/sound_effect/largeblade
+	pickup_sound = /datum/sound_effect/brandish_blade
 	bigboy = TRUE
 	gripsprite = TRUE
 	SET_BASE_PIXEL(-16, -16)
@@ -1250,7 +1250,7 @@
 	wlength = WLENGTH_GREAT
 	possible_item_intents = list(SWORD_CUT, SWORD_STRIKE)
 
-	swingsound = BLADEWOOSH_HUGE
+	swingsound = /datum/sound_effect/bladewooshhuge
 	slot_flags = ITEM_SLOT_BACK
 	sellprice = 90
 
@@ -1687,7 +1687,7 @@
 	// if(. == SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN)
 	// 	return
 	user.changeNext_move(CLICK_CD_MELEE)
-	playsound(user, "clothwipe", 100, TRUE)
+	playsound(user, /datum/sound_effect/clothwipe, 100, TRUE)
 	SEND_SIGNAL(src, COMSIG_COMPONENT_CLEAN_ACT, CLEAN_SCRUB)
 	user.visible_message("<span class='warning'>[user] wipes [src] down with its cloth.</span>", "<span class='notice'>I wipe [src] down with its cloth.</span>")
 	return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN
@@ -1711,8 +1711,11 @@
 
 	lefthand_file = 'icons/mob/inhands/weapons/roguebig_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/roguebig_righthand.dmi'
-	swingsound = BLADEWOOSH_LARGE
-	pickup_sound = 'sound/foley/equip/swordlarge2.ogg'
+	swingsound = /datum/sound_effect/bladewooshlarge
+	pickup_sound = /datum/sound_effect/brandish_blade
+
+
+
 	inhand_x_dimension = 64
 	inhand_y_dimension = 64
 	slot_flags = ITEM_SLOT_BACK|ITEM_SLOT_HIP
@@ -1748,8 +1751,8 @@
 	max_blade_int = 100 // Shitty Weapon
 	max_integrity = INTEGRITY_SWORD * INTEGRITY_MOD_COPPER
 
-	parrysound = "sword"
-	pickup_sound = 'sound/foley/equip/swordlarge2.ogg'
+	parrysound = /datum/sound_effect/sword
+	pickup_sound = /datum/sound_effect/brandish_blade
 	slot_flags = ITEM_SLOT_BACK//how the fuck you could put this thing on your hip?
 	sellprice = 25//lets make the two bars worth it
 	item_weight = 1.6 KILOGRAMS
@@ -1856,8 +1859,8 @@
 	gripped_intents = list(KATANA_CUT, KATANA_ARC, SWORD_STRIKE, PRECISION_CUT)
 	alt_intents = null
 
-	parrysound = "bladedmedium"
-	pickup_sound = "brandish_blade"
+	parrysound = /datum/sound_effect/sword
+	pickup_sound = /datum/sound_effect/brandish_blade
 	slot_flags = ITEM_SLOT_BACK|ITEM_SLOT_HIP
 	melt_amount = 75
 	melting_material = /datum/material/steel
@@ -1970,7 +1973,7 @@
 	icon_state = "intake"
 	animname = "strike"
 	blade_class = null	//We don't use a blade class because it has on damage.
-	hitsound = list('sound/combat/hits/blunt/metalblunt (1).ogg', 'sound/combat/hits/blunt/metalblunt (2).ogg', 'sound/combat/hits/blunt/metalblunt (3).ogg')
+	hitsound = /datum/sound_effect/metalblunt
 	penfactor = -100
 	swingdelay = 2	//Small delay to hook
 	damfactor = 0.1	//No real damage
@@ -2048,8 +2051,8 @@
 	possible_item_intents = list(SWORD_CUT, SWORD_THRUST, SWORD_STRIKE)
 	gripped_intents = list(/datum/intent/sword/cut/martyr, /datum/intent/sword/thrust/martyr, /datum/intent/sword/strike/martyr,/datum/intent/sword/chop/martyr)
 
-	parrysound = "bladedmedium"
-	pickup_sound = 'sound/foley/equip/swordlarge2.ogg'
+	parrysound = /datum/sound_effect/sword
+	pickup_sound = /datum/sound_effect/brandish_blade
 	melting_material = /datum/material/gold
 	item_weight = 2.2 KILOGRAMS
 

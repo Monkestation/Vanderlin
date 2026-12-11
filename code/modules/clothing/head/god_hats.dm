@@ -113,7 +113,7 @@
 
 /obj/item/clothing/head/roguehood/priest/AdjustClothes(mob/user)
 	if(loc == user)
-		playsound(user, "rustle", 70, TRUE, -5)
+		playsound(user, /datum/sound_effect/rummaging, 70, TRUE, -5)
 		if(adjustable == CAN_CADJUST)
 			adjustable = CADJUSTED
 			if(toggle_icon_state)

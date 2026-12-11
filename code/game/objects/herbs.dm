@@ -35,7 +35,7 @@
 	if(isliving(user))
 		var/mob/living/L = user
 		user.changeNext_move(CLICK_CD_MELEE)
-		playsound(src, "plantcross", 80, FALSE, -1)
+		playsound(src, /datum/sound_effect/plantcross, 80, FALSE, -1)
 		if(do_after(L, rand(3,5) DECISECONDS ,src))
 			if(!LAZYLEN(looty))
 				return
@@ -200,7 +200,7 @@
 	max_integrity = 300
 	resistance_flags = FIRE_PROOF
 	armor_type = /datum/armor/cursedrosa
-	attacked_sound = list('sound/combat/hits/armor/chain_slashed (1).ogg', 'sound/combat/hits/armor/chain_slashed (2).ogg', 'sound/combat/hits/armor/chain_slashed (3).ogg')
+	attacked_sound = /datum/sound_effect/chainslash
 
 
 /obj/structure/flora/grass/herb/cursedrosa/Initialize()

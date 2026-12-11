@@ -48,7 +48,7 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 		damtype = "fire"
 		force = 3
 		set_light(3)
-		hitsound = list('sound/blank.ogg')
+		hitsound = null
 		name = "lit [initial(name)]"
 		desc = ""
 		attack_verb = list("burnt","singed")
@@ -197,7 +197,7 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 
 	lit = TRUE
 	attack_verb = list("burnt", "singed")
-	hitsound = list('sound/blank.ogg')
+	hitsound = null
 	damtype = "fire"
 	force = 4
 	if(reagents.get_reagent_amount(/datum/reagent/toxin/plasma)) // the plasma explodes when exposed to fire
@@ -553,7 +553,6 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 /obj/item/lighter/suicide_act(mob/living/carbon/user)
 	if (lit)
 		user.visible_message(span_suicide("[user] begins holding \the [src]'s flame up to [user.p_their()] face! It looks like [user.p_theyre()] trying to commit suicide!"))
-		playsound(src, 'sound/blank.ogg', 50, TRUE)
 		return FIRELOSS
 	else
 		user.visible_message(span_suicide("[user] begins whacking [user.p_them()]self with \the [src]! It looks like [user.p_theyre()] trying to commit suicide!"))
@@ -574,12 +573,12 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 	if(lit)
 		force = 5
 		damtype = "fire"
-		hitsound = list('sound/blank.ogg')
+		hitsound = null
 		attack_verb = list("burnt", "singed")
 		set_light(1)
 		START_PROCESSING(SSobj, src)
 	else
-		hitsound = list("swing_hit")
+		hitsound = /datum/sound_effect/swing_hit
 		force = 0
 		attack_verb = null //human_defense.dm takes care of it
 		set_light(0)

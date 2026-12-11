@@ -55,16 +55,12 @@
 
 /obj/structure/stone_tile/proc/start_collapse()
 	falling = TRUE
-	playsound(src, 'sound/blank.ogg', 50, TRUE)
 	Shake(-1, -1, 25)
 	addtimer(CALLBACK(src, PROC_REF(collapse)), 0.5 SECONDS)
 
 /obj/structure/stone_tile/proc/collapse()
 	var/break_that_sucker = fall_on_cross == DESTROY_ON_CROSS
-	if(break_that_sucker)
-		playsound(src, 'sound/blank.ogg', 50, TRUE)
-	else
-		playsound(src, 'sound/blank.ogg', 50, TRUE)
+
 
 	animate(src, alpha = 0, pixel_y = pixel_y - 3, time = 5)
 	fallen = TRUE

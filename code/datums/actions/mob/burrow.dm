@@ -73,7 +73,7 @@
 	if(is_burrow_interrupted(caster))
 		return
 
-	playsound(caster, PUNCHWOOSH, 70)
+	playsound(caster, /datum/sound_effect/punchwoosh, 70)
 	var/turf/queued_turf = path[1]
 	path.Cut(1, 2)
 

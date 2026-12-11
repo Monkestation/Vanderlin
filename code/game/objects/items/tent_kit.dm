@@ -435,7 +435,7 @@
 	opacity = TRUE
 	max_integrity = 300
 	blade_dulling = DULLING_BASHCHOP
-	attacked_sound = list('sound/combat/hits/onwood/woodimpact (1).ogg','sound/combat/hits/onwood/woodimpact (2).ogg')
+	attacked_sound = /datum/sound_effect/woodimpact
 	destroy_sound = 'sound/combat/hits/onwood/destroywalldoor.ogg'
 	weatherproof = TRUE
 	var/damaged = FALSE

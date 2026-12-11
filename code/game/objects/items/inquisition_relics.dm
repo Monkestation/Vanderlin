@@ -246,7 +246,7 @@
 	timer = 15 MINUTES
 
 /datum/intent/flail/strike/smash/golgotha
-	hitsound = list('sound/items/beartrap2.ogg')
+	hitsound = /datum/sound_effect/beartrap
 
 /obj/effect/temp_visual/censer_dust
 	icon = 'icons/effects/effects.dmi'
@@ -268,7 +268,7 @@
 	canparry = FALSE
 
 /datum/intent/flail/strike/smash/golgotha
-	hitsound = list('sound/items/beartrap2.ogg')
+	hitsound = /datum/sound_effect/beartrap
 
 /obj/item/flashlight/flare/torch/lantern/psycenser
 	name = "Censer of Penitence"
@@ -1197,7 +1197,7 @@
 	throwforce = 15
 	force = 15
 	dropshrink = 0
-	hitsound = 'sound/blank.ogg'
+	hitsound = null
 	sellprice = 0
 	resistance_flags = FIRE_PROOF
 	item_weight = 400 GRAMS

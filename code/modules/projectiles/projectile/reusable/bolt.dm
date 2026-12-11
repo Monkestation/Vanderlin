@@ -86,7 +86,7 @@
 	range = 15
 	ammo_type = null
 	can_inject = FALSE
-	hitsound = 'sound/blank.ogg'
+	hitsound = null
 	embedchance = 0
 	woundclass = BCLASS_BLUNT
 	damage = BOLT_DAMAGE-20
@@ -126,7 +126,7 @@
 		var/obj/item/bodypart/BP = C.get_bodypart(def_zone)
 		BP.add_embedded_object(new /obj/item/natural/glass/shard())
 	new /obj/effect/decal/cleanable/debris/glass(target_loc)
-	playsound(target_loc, "glassbreak", 30, TRUE, -3)
+	playsound(target_loc, /datum/sound_effect/glassbreak, 30, TRUE, -3)
 	chem_splash(target_loc, 2, list(reagents))
 	return ..()
 

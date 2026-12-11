@@ -146,7 +146,7 @@
 	blade_dulling = DULLING_BASHCHOP
 	slot_flags = ITEM_SLOT_HIP|ITEM_SLOT_WRISTS
 	parrysound = list('sound/combat/parry/parrygen.ogg')
-	swingsound = WHIPWOOSH
+	swingsound = /datum/sound_effect/whipwhoosh
 	w_class = WEIGHT_CLASS_SMALL
 	associated_skill = /datum/attribute/skill/combat/whipsflails
 	throw_speed = 1
@@ -191,7 +191,7 @@
 		C.visible_message(span_danger("[src] ensnares [C]!"), span_userdanger("[src] entraps you!!"))
 		SSblackbox.record_feedback("tally", "handcuffs", 1, type)
 		C.apply_status_effect(/datum/status_effect/debuff/netted)
-		playsound(src, 'sound/combat/hits/nodmg (2).ogg', 100, TRUE)
+		playsound(src, /datum/sound_effect/nodmg, 100, TRUE)
 		if((C.m_intent = MOVE_INTENT_RUN || HAS_TRAIT(C, TRAIT_STUMBLE)) && C.body_position == STANDING_UP && C.sprinted_tiles > 0)
 			C.Knockdown(knockdown)
 

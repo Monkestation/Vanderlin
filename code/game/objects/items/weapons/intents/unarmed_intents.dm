@@ -8,7 +8,7 @@
 	attack_verb = list("punches", "jabs", "clocks")
 	chargetime = 0
 	animname = "punch"
-	hitsound = list('sound/combat/hits/punch/punch (1).ogg', 'sound/combat/hits/punch/punch (2).ogg', 'sound/combat/hits/punch/punch (3).ogg')
+	hitsound = /datum/sound_effect/punch
 	misscost = 5
 	releasedrain = 1
 	swingdelay = 0

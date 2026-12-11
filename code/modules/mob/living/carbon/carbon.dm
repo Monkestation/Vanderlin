@@ -255,7 +255,7 @@
 				var/obj/item/mob_holder/old = thrown_thing
 				thrown_thing = thrown_thing:held_mob
 				old.release()
-				used_sound = pick(I.swingsound)
+				used_sound = I.swingsound
 			else
 				dropItemToGround(I, silent = TRUE)
 
@@ -274,7 +274,7 @@
 		log_message("has thrown [thrown_thing]", LOG_ATTACK)
 		thrown_thing.safe_throw_at(end_T, thrown_range, thrown_speed, src, null, null, null, move_force)
 		if(!used_sound)
-			used_sound = pick(PUNCHWOOSH)
+			used_sound = /datum/sound_effect/punchwoosh
 		playsound(src, used_sound, 60, FALSE)
 
 /mob/living/carbon/proc/canBeHandcuffed()

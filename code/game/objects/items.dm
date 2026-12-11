@@ -50,7 +50,7 @@ GLOBAL_DATUM_INIT(fire_overlay, /mutable_appearance, mutable_appearance('icons/e
 
 	var/misc_flags = NONE
 
-	var/list/hitsound
+	var/hitsound
 	///Played when the item is used, for example tools
 	var/usesound
 	// Sound used when this item, when thrown, hits a mob.
@@ -58,7 +58,7 @@ GLOBAL_DATUM_INIT(fire_overlay, /mutable_appearance, mutable_appearance('icons/e
 	///Sound used when equipping the item into a valid slot
 	var/equip_sound = null
 	///Sound used when picking the item up (putting it on your hands)
-	var/pickup_sound = "rustle"
+	var/pickup_sound = /datum/sound_effect/rummaging
 	///Sound used when dropping the item, or when it's thrown.
 	var/drop_sound = 'sound/foley/dropsound/gen_drop.ogg'
 	///Whether or not we use stealthy audio levels for this item's attack sounds
@@ -66,8 +66,8 @@ GLOBAL_DATUM_INIT(fire_overlay, /mutable_appearance, mutable_appearance('icons/e
 
 	// Sound used when being placed on a table
 	var/place_sound = 'sound/foley/dropsound/gen_drop.ogg'
-	var/list/swingsound = PUNCHWOOSH
-	var/list/parrysound = "parrywood"
+	var/swingsound = /datum/sound_effect/punchwoosh
+	var/parrysound = /datum/sound_effect/parrywood
 	var/w_class = WEIGHT_CLASS_NORMAL
 	var/slot_flags = 0		//This is used to determine on which slots an item can fit.
 	var/obj/item/master = null
@@ -369,9 +369,9 @@ GLOBAL_DATUM_INIT(fire_overlay, /mutable_appearance, mutable_appearance('icons/e
 
 	if(!hitsound)
 		if(damtype == "fire")
-			hitsound = list('sound/blank.ogg')
+			hitsound = null
 		if(damtype == "brute")
-			hitsound = list("swing_hit")
+			hitsound = /datum/sound_effect/swing_hit
 
 	if (!embedding)
 		embedding = getEmbeddingBehavior()
@@ -1114,11 +1114,7 @@ GLOBAL_DATUM_INIT(fire_overlay, /mutable_appearance, mutable_appearance('icons/e
 				if (mob_throw_hit_sound)
 					playsound(hit_atom, mob_throw_hit_sound, volume, TRUE, -1)
 				else if(hitsound)
-					playsound(hit_atom, pick(hitsound), volume, TRUE, -1)
-				else
-					playsound(hit_atom, 'sound/blank.ogg',volume, TRUE, -1)
-			else
-				playsound(hit_atom, 'sound/blank.ogg', 1, volume, -1)
+					playsound(hit_atom, hitsound, volume, TRUE, -1)
 
 		else
 			playsound(src, drop_sound, YEET_SOUND_VOLUME, TRUE, ignore_walls = FALSE)

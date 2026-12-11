@@ -105,7 +105,7 @@ without going through the click pipeline, so spells can deliver weapon-style str
 			hit_sound = pick('sound/combat/hits/bladed/largeslash (1).ogg', 'sound/combat/hits/bladed/largeslash (2).ogg', 'sound/combat/hits/bladed/largeslash (3).ogg')
 		if(BCLASS_BLUNT)
 			attack_verb = "smashes"
-			hit_sound = pick('sound/combat/hits/blunt/genblunt (1).ogg', 'sound/combat/hits/blunt/genblunt (2).ogg', 'sound/combat/hits/blunt/genblunt (3).ogg')
+			hit_sound = /datum/sound_effect/genblunt
 		if(BCLASS_STAB)
 			attack_verb = "stabs"
 			hit_sound = pick('sound/combat/hits/bladed/genthrust (1).ogg', 'sound/combat/hits/bladed/genthrust (2).ogg')

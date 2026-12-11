@@ -806,7 +806,7 @@
 								if(!MOBTIMER_EXISTS(user, MT_ZOMBIETRIUMPH))
 									user.adjust_triumphs(1)
 									MOBTIMER_SET(user, MT_ZOMBIETRIUMPH)
-								playsound(C, 'sound/combat/fracture/headcrush (2).ogg', 100, FALSE, -1)
+								playsound(C, /datum/sound_effect/headcrush, 100, FALSE, -1)
 								if(C.client)
 									record_round_statistic(STATS_LIMBS_BITTEN)
 								return

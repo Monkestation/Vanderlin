@@ -397,7 +397,7 @@
 
 /obj/item/clothing/head/helmet/heavy/necked/xylix/Initialize()
 	. = ..()
-	AddComponent(/datum/component/item_equipped_movement_rustle, custom_sounds = list(SFX_JINGLE_BELLS))
+	AddComponent(/datum/component/item_equipped_movement_rustle, custom_sounds = /datum/sound_effect/jingle_bells)
 
 //................ Abyssor Helmet ............. //
 /obj/item/clothing/head/helmet/heavy/necked/abyssor

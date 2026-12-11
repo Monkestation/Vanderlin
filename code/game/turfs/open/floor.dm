@@ -31,9 +31,9 @@
 	else
 		broken_states = typelist("broken_states", broken_states)
 	if (!attacked_sound)
-		attacked_sound = typelist("attacked_sound", list('sound/combat/hits/onwood/woodimpact (1).ogg','sound/combat/hits/onwood/woodimpact (2).ogg'))
+		attacked_sound = typelist("attacked_sound", list(/datum/sound_effect/woodimpact))
 	else
-		attacked_sound = typelist("attacked_sound", attacked_sound)
+		attacked_sound = typelist("attacked_sound", list(attacked_sound))
 	if(length(burnt_states))
 		burnt_states = typelist("burnt_states", burnt_states)
 	if(!broken && broken_states && (icon_state in broken_states))

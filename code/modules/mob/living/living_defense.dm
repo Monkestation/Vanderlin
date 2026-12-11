@@ -178,8 +178,6 @@
 				log_combat(thrown_by, src, "threw and hit", I)
 		else
 			return 1
-	else
-		playsound(src, 'sound/blank.ogg', 50, TRUE, -1) //Item sounds are handled in the item itself
 	..()
 
 /mob/living/fire_act(added, maxstacks)
@@ -323,7 +321,7 @@
 
 	M.do_attack_animation(src, visual_effect_icon = M.a_intent.animname)
 	if(M.attack_sound)
-		playsound(M, pick(M.attack_sound), 100, FALSE)
+		playsound(M, M.attack_sound, 100, FALSE)
 
 	var/cached_intent = M.used_intent
 
@@ -370,7 +368,6 @@
 		M.do_attack_animation(src, ATTACK_EFFECT_BITE)
 		if (prob(75))
 			log_combat(M, src, "attacked")
-			playsound(src, 'sound/blank.ogg', 50, TRUE, -1)
 			visible_message("<span class='danger'>[M.name] bites [src]!</span>", \
 							"<span class='danger'>[M.name] bites you!</span>", "<span class='hear'>I hear a chomp!</span>", COMBAT_MESSAGE_RANGE, M)
 			to_chat(M, "<span class='danger'>I bite [src]!</span>")

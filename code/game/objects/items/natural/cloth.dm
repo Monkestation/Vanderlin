@@ -73,7 +73,7 @@
 
 	cleaner_component.cleaning_effectiveness = (effectiveness * 100) % 100
 	cleaner_component.cleaning_strength = CLEAN_WASH
-	playsound(cleaner, pick('sound/foley/cloth_wipe (1).ogg','sound/foley/cloth_wipe (2).ogg', 'sound/foley/cloth_wipe (3).ogg'), 25, FALSE)
+	playsound(cleaner, /datum/sound_effect/clothwipe, 25, FALSE)
 	cleaner.nobles_seen_servant_work()
 	return TRUE
 

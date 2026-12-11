@@ -23,10 +23,7 @@
 	base_strength = 1
 	base_speed = 10
 	faction = list(FACTION_FAE, FACTION_PLANTS)
-	attack_sound = list(
-		'sound/foley/plantcross1.ogg',
-		'sound/foley/plantcross2.ogg'
-	)
+	attack_sound = /datum/sound_effect/plantcross
 
 	ai_controller = /datum/ai_controller/agriopylon
 	dendor_taming_chance = DENDOR_TAME_PROB_NONE
