@@ -74,6 +74,11 @@
 	if(!ismob(attacker))
 		return
 
+	var/mob/living/living_attacker = attacker
+	if(living_attacker.m_intent == MOVE_INTENT_SNEAK)
+		var/mob/living/living_mob = victim
+		living_mob.npc_detect_sneak(living_attacker, 250)
+
 	// Base threat from being attacked
 	var/threat_to_add = 5
 

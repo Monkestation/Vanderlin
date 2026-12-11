@@ -150,3 +150,10 @@
 	background_track_dusk = null
 	background_track_night = null
 	converted_type = /area/outdoors/exposed/cell
+
+/area/indoors/wilderness/fumarole
+	name = "fumarole"
+	icon_state = "cavelava"
+	ambient_index = AMBIENCE_DUNGEON
+	ambient_index_night = AMBIENCE_DUNGEON
+	first_time_text = "FUMAROLE"

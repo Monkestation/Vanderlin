@@ -1,8 +1,0 @@
-author: "ta3754859-max"
-delete-after: True
-changes:
-  - rscadd: "See-through vision for redstone objects if you middle click on engineering goggles"
-  - rscadd: "Wall lever recipe"
-  - qol: "Changes layers and planes for redstone items to hide under objects (while dust can hide under walls)"
-  - qol: "Lowers redstone durability for easier deconstruction"
-  - qol: "Pressure plates can be covered by carpets"

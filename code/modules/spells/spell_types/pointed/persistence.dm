@@ -1,6 +1,6 @@
 /datum/action/cooldown/spell/persistence
 	name = "Persistence"
-	desc = ""
+	desc = "Lowers pain and bleeding on the selected limb."
 	button_icon_state = "astrata"
 	sound = 'sound/magic/timestop.ogg'
 

@@ -16,6 +16,10 @@
 	default_priority = 80
 	default_priority = 80
 
+	accent_blacklists = list(
+		ACCENT_TRITON,
+	)
+
 	syllables = list(
 		"AA",
 		"AE",

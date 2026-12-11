@@ -1,0 +1,5 @@
+author: "TheDoktorZ"
+delete-after: True
+changes:
+  - qol: "You can pick your cloak as MAA & RK."
+  - bugfix: "RK loadout now tells you the truth about what you get."

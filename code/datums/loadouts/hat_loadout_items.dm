@@ -178,3 +178,9 @@
 	item_path = /obj/item/clothing/head/peel_pin
 	ui_category = "Hats"
 	loadout_flags = LOADOUT_FLAG_GIVEAWAY_ONLY
+
+/datum/loadout_item/easthat
+	name = "Bamboo Hat"
+	item_path = /obj/item/clothing/head/mentorhat
+	ui_category = "Hats"
+	triumph_cost_permanent = 75
