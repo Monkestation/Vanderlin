@@ -17099,6 +17099,7 @@
 /area/indoors/town/noble_manor/red)
 "gvE" = (
 /obj/structure/closet/crate/crafted_closet,
+/obj/item/reagent_containers/food/snacks/tallow/red,
 /obj/item/burial_shroud,
 /obj/item/burial_shroud,
 /obj/item/burial_shroud,
@@ -22896,6 +22897,7 @@
 /area/under/town/sewer)
 "iNm" = (
 /obj/structure/closet/crate/crafted_closet,
+/obj/item/reagent_containers/food/snacks/tallow/red,
 /obj/item/burial_shroud,
 /obj/item/burial_shroud,
 /obj/item/burial_shroud,
@@ -62393,6 +62395,7 @@
 /obj/structure/table/wood{
 	icon_state = "tablewood1"
 	},
+/obj/item/inqarticles/tallowpot,
 /obj/item/natural/cloth{
 	pixel_x = -5;
 	pixel_y = 8
