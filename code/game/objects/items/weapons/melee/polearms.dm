@@ -1041,7 +1041,7 @@
 	force_wielded = DAMAGE_SPEAR_WIELD + 3
 	throwforce = DAMAGE_SPEAR - 3
 	possible_item_intents = list(NAGI_CUT, POLEARM_BASH) // no stab for you little chuddy, it's a slashing weapon
-	gripped_intents = list(NAGI_REND, NAGI_CUT, POLEARM_BASH)
+	gripped_intents = list(POLEARM_CHOP, NAGI_CUT, POLEARM_BASH)
 	max_blade_int = 100 //Nippon suteeru (dogshit)
 	item_weight = 2 KILOGRAMS
 

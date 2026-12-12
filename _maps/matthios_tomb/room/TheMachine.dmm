@@ -646,9 +646,6 @@
 /turf/closed/wall/mineral/craftstone,
 /area/under/tomb/indoors)
 "CB" = (
-/obj/structure/stairs{
-	dir = 1
-	},
 /turf/open/openspace,
 /area/under/tomb/indoors)
 "CR" = (
