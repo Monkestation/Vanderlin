@@ -30,7 +30,6 @@
 	category_tags = list(CTAG_COURTAGENT)
 	cmode_music = 'sound/music/cmode/adventurer/combat_vaquero.ogg'
 	total_positions = 1
-	roll_chance = 100
 
 	attribute_sheet = /datum/attribute_holder/sheet/job/courtagent/crimson_blade
 
@@ -54,5 +53,5 @@
 	belt = /obj/item/storage/belt/leather/black/courtagent
 	beltl = /obj/item/weapon/sword/rapier
 	backl = /obj/item/storage/backpack/satchel
-	beltr = /obj/item/storage/belt/pouch/coins/mid
+	beltr = /obj/item/storage/belt/pouch/coins/poor
 	scabbards = list(/obj/item/weapon/scabbard/sword)
