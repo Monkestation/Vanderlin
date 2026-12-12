@@ -174,7 +174,7 @@
 	legcuff_multiplicative_slowdown = 2
 	item_weight = 500 GRAMS
 
-/obj/item/rope/net/throw_at(atom/target, range, speed, mob/thrower, spin=1, diagonals_first = 0, datum/callback/callback, force, gentle = FALSE)
+/obj/item/rope/net/throw_at(atom/target, range, speed, mob/thrower, spin=1, diagonals_first = 0, datum/callback/callback, force, gentle = FALSE, spinny = FALSE)
 	. = ..()
 	if(.)
 		playsound(src,'sound/combat/wooshes/flail_swing.ogg', 75, TRUE)

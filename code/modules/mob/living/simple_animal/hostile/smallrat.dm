@@ -84,6 +84,8 @@
 		icon_state = "srat1"
 		rotprocess = SHELFLIFE_SHORT
 
+	flags_1 |= NO_SPIN_ON_THROW_1
+
 /obj/item/reagent_containers/food/snacks/smallrat/attack_hand(mob/user)
 	if(isliving(user))
 		var/mob/living/L = user

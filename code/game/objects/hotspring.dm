@@ -157,6 +157,9 @@
 	base_state = "stonelantern"
 	shows_empty = FALSE
 
+/obj/machinery/light/fueled/torchholder/hotspring/super
+	brightness = 16
+
 /obj/machinery/light/fueled/torchholder/hotspring/standing
 	name = "standing stone lantern"
 	icon_state = "stonelantern_standing1"
