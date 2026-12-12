@@ -332,6 +332,10 @@ INITIALIZE_IMMEDIATE(/obj/effect/landmark)
 	name = JOB_BUTLER
 	jobs_to_spawn = list(JOB_BUTLER)
 
+/obj/effect/landmark/start/dignitary
+	name = JOB_DIGNITARY
+	jobs_to_spawn = list(JOB_DIGNITARY)
+
 /obj/effect/landmark/start/adventurer
 	name = JOB_ADVENTURER
 	jobs_to_spawn = list(JOB_ADVENTURER)

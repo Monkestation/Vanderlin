@@ -455,6 +455,12 @@
 	icon_state = "ankhkey"
 	lockids = list(ACCESS_PHYSICIAN)
 
+/obj/item/key/dignitary
+	name = "dignitary's key"
+	desc = "A gilded key given to dignitaries lodging in the Keep."
+	icon_state = "cheesekey"
+	lockids = list(ACCESS_DIGNITARY)
+
 ////// CHURCH
 
 /obj/item/key/church

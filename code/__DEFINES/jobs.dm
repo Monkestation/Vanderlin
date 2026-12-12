@@ -123,6 +123,7 @@
 #define JDO_STEWARD 3
 #define JDO_MINOR_NOBLE 3.5
 #define JDO_PHYSICIAN 3.7
+#define JDO_DIGNITARY 3.8
 
 #define JDO_MAGICIAN 4
 #define JDO_WAPP 5
@@ -233,6 +234,7 @@
 #define JOB_COURT_PHYSICIAN "Court Physician"
 #define JOB_MINOR_NOBLE "Noble"
 #define JOB_COURT_AGENT "Court Agent"
+#define JOB_DIGNITARY "Dignitary"
 
 
 #define JOB_ROYAL_KNIGHT "Royal Knight"
