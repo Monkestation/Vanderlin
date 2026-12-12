@@ -28,9 +28,8 @@
 	..()
 
 	if(H.gender == FEMALE)
-		H.underwear = "Femleotard"
 		H.underwear_color = CLOTHING_SOOT_BLACK
-		H.update_body()
+		H.set_underwear("Femleotard")
 	shoes = /obj/item/clothing/shoes/boots/darkboots
 	gloves = /obj/item/clothing/gloves/leather
 	wrists = /obj/item/clothing/wrists/bracers/leather
