@@ -9,6 +9,7 @@
 		/datum/attribute/skill/combat/wrestling = 30,
 		/datum/attribute/skill/combat/unarmed = 30,
 		/datum/attribute/skill/misc/climbing = 40,
+		/datum/attribute/skill/misc/stealing = 15,
 		/datum/attribute/skill/educated/reading = 30,
 		/datum/attribute/skill/craft/crafting = 20,
 		/datum/attribute/skill/misc/sewing = 40,
@@ -91,11 +92,11 @@
 	armor = /obj/item/clothing/armor/leather/jacket/leathercoat/renegade
 	backr = /obj/item/storage/backpack/satchel
 	belt = /obj/item/storage/belt/leather/knifebelt/black/iron
-	gloves = /obj/item/clothing/gloves/leather/advanced
-	shoes = /obj/item/clothing/shoes/nobleboot
+	gloves = /obj/item/clothing/gloves/leather/grenzel
+	shoes = /obj/item/clothing/shoes/grenzel
 	wrists = /obj/item/clothing/wrists/bracers/leather/advanced
 	backpack_contents = list(
-		/obj/item/weapon/knife/hunting = 1,
+		/obj/item/weapon/knife/dagger = 1,
 		/obj/item/storage/belt/pouch/coins/poor = 1,
 		/obj/item/storage/fancy/cigarettes/zig = 1,
 		/obj/item/flint = 1,
@@ -105,3 +106,4 @@
 /datum/job/advclass/wretch/vigilante/after_spawn(mob/living/carbon/human/spawned, client/player_client)
 	. = ..()
 	spawned.set_patron(/datum/patron/inhumen/matthios)
+	spawned.set_accent(ACCENT_GRENZ)
