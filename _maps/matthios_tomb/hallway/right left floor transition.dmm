@@ -25,6 +25,12 @@
 	},
 /turf/open/floor/dirt,
 /area/under/tomb/cave)
+"G" = (
+/obj/structure/stairs/stone{
+	dir = 4
+	},
+/turf/open/floor/naturalstone,
+/area/under/tomb/cave)
 "H" = (
 /turf/open/floor/naturalstone,
 /area/under/tomb/cave)
@@ -147,7 +153,7 @@ a
 "}
 (7,1,2) = {"
 a
-Z
+G
 H
 H
 a
