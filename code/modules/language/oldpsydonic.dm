@@ -19,6 +19,10 @@
 		/datum/language/newpsydonic = 35,
 	)
 
+	accent_blacklists = list(
+		ACCENT_GRENZ,
+	)
+
 	syllables = list(
 		"ja",
 		"ne",

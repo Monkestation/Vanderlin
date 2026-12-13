@@ -15,6 +15,10 @@
 	additional_syllable_high = -1
 	default_priority = 80
 
+	accent_blacklists = list(
+		ACCENT_ZALAD,
+	)
+
 	syllables = list(
 		"bā",
 		"alif",
