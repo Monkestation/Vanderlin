@@ -459,3 +459,15 @@
 /obj/item/clothing/head/rosa/six
 	name = "maroon cap"
 	icon_state = "rosahat6"
+
+/obj/item/clothing/head/wizhat/winter
+    name = "winter wizard hat"
+    desc = "Wintermare is famous for its breakthroughs in the arcayne arts and its weather, this hat is a herald to both fames."
+    icon_state = "winter_wizard_hat"
+    item_state = "winter_wizard_hat"
+    detail_tag = "_detail"
+    detail_color = "#FFFFFF"
+    salvage_result = /obj/item/natural/fur
+    salvage_result = /obj/item/natural/cloth
+    salvage_result = /obj/item/natural/fibers
+    salvage_amount = 1
