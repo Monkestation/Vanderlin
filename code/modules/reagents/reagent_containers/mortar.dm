@@ -81,8 +81,9 @@
 	if(!do_after(user, (grind_load() / 2) SECONDS, src))
 		return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN
 
-	for(var/obj/item/I as anything in contents)
-		I.forceMove(get_turf(user))
+	var/turf/target_turf = get_turf(src)
+
+	SEND_SIGNAL(src, COMSIG_TRY_STORAGE_QUICK_EMPTY, target_turf)
 
 	balloon_alert(user, "items removed.")
 
