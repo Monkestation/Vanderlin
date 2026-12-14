@@ -55,7 +55,7 @@
 	triumph_cost_permanent = 200
 
 /datum/loadout_item/skirt
-	name = "Winter kirt"
+	name = "Winter Skirt"
 	item_path = /obj/item/clothing/pants/skirt/winter
 	ui_category = "Pants"
 
