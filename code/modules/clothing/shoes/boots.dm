@@ -441,15 +441,15 @@
 	icon_state = "rosashoes10"
 
 /obj/item/clothing/shoes/boots/winter
-    name = "winter boots"
-    desc = "A warm, fur covered pair of boots to keep out the cold and keep all your toes."
-    gender = PLURAL
-    dyeable = TRUE
-    icon_state = "winter_boots"
-    item_state = "winter_boots"
-    detail_tag = "_detail"
-    detail_color = "#FFFFFF"
-    armor_type = /datum/armor/weak
-    salvage_result = /obj/item/natural/fur
-    salvage_amount = 1
-    wetable = TRUE
+	name = "winter boots"
+	desc = "A warm, fur covered pair of boots to keep out the cold and keep all your toes."
+	gender = PLURAL
+	dyeable = TRUE
+	icon_state = "winter_boots"
+	item_state = "winter_boots"
+	detail_tag = "_detail"
+	detail_color = "#FFFFFF"
+	armor_type = /datum/armor/weak
+	salvage_result = /obj/item/natural/fur
+	salvage_amount = 1
+	wetable = TRUE

@@ -250,17 +250,17 @@
 	sewrepair = TRUE
 
 /obj/item/clothing/neck/scarf
-    name = "woolen scarf"
-    desc = "A comfortable and warm scarf made of wools and cloth, not protective but it sure keeps your neck warm."
-    icon_state = "scarf"
-    item_state = "scarf"
-    slot_flags = ITEM_SLOT_NECK|ITEM_SLOT_MOUTH
-    salvage_result = /obj/item/natural/cloth
-    salvage_amount = 1
-    muteinmouth = FALSE
-    spitoutmouth = FALSE
-    sewrepair = TRUE
-    dyeable = TRUE
+	name = "woolen scarf"
+	desc = "A comfortable and warm scarf made of wools and cloth, not protective but it sure keeps your neck warm."
+	icon_state = "scarf"
+	item_state = "scarf"
+	slot_flags = ITEM_SLOT_NECK|ITEM_SLOT_MOUTH
+	salvage_result = /obj/item/natural/cloth
+	salvage_amount = 1
+	muteinmouth = FALSE
+	spitoutmouth = FALSE
+	sewrepair = TRUE
+	dyeable = TRUE
 //..................................................................................................................................
 /*---------------\
 |			 	 |

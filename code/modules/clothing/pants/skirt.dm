@@ -66,15 +66,15 @@
 	alternate_worn_layer = SHIRT_LAYER
 
 /obj/item/clothing/pants/skirt/winter
-    name = "winter skirt"
-    desc = "A long, fur-lined, skirt common amongst the people of Wintermare."
-    icon_state = "winter_skirt"
-    item_state = "winter_skirt"
-    detail_tag = "_detail"
-    detail_color = "#FFFFFF"
-    mob_overlay_icon = 'icons/roguetown/clothing/onmob/pants.dmi'
-    sleeved = 'icons/roguetown/clothing/onmob/helpers/sleeves_pants.dmi'
-    salvage_result = /obj/item/natural/fur
-    salvage_result = /obj/item/natural/cloth
-    salvage_result = /obj/item/natural/fibers
-    salvage_amount = 1
+	name = "winter skirt"
+	desc = "A long, fur-lined, skirt common amongst the people of Wintermare."
+	icon_state = "winter_skirt"
+	item_state = "winter_skirt"
+	detail_tag = "_detail"
+	detail_color = "#FFFFFF"
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/pants.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/helpers/sleeves_pants.dmi'
+	salvage_result = /obj/item/natural/fur
+	salvage_result = /obj/item/natural/cloth
+	salvage_result = /obj/item/natural/fibers
+	salvage_amount = 1
