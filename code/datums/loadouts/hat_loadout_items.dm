@@ -184,16 +184,3 @@
 	item_path = /obj/item/clothing/head/mentorhat
 	ui_category = "Hats"
 	triumph_cost_permanent = 75
-
-
-/datum/loadout_item/head/winter
-	name = "Winter Hood"
-	item_path = /obj/item/clothing/head/winter
-	ui_category = "Hats"
-	triumph_cost_permanent = 200
-
-/datum/loadout_item/head/wizhat/winter
-	name = "Winter Wizard Hat"
-	item_path = /obj/item/clothing/head/wizhat/winter
-	ui_category = "Hats"
-	triumph_cost_permanent = 200

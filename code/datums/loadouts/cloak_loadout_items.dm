@@ -202,9 +202,3 @@
 	ui_category = "Cloaks"
 	triumph_cost_permanent = 75
 
-/datum/loadout_item/poncho/winter
-	name = "Winter Poncho"
-	item_path = /obj/item/clothing/cloak/poncho/winter
-	ui_category = "Cloaks"
-
-	triumph_cost_permanent = 200

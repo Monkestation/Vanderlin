@@ -246,14 +246,3 @@
 	sleeved = 'icons/roguetown/clothing/onmob/helpers/sleeves_shirts.dmi'
 	detail_tag = "_detail"
 	detail_color = CLOTHING_WHITE
-
-/obj/item/clothing/shirt/sweater
-	name = "rockhill sweater"
-	desc = "Warm but breathable, a common garment for the Rockhill worker."
-	icon_state = "sweater"
-	item_state = "sweater"
-	sleeved = 'icons/roguetown/clothing/onmob/helpers/sleeves_shirts.dmi'
-	r_sleeve_status = SLEEVE_NORMAL
-	l_sleeve_status = SLEEVE_NORMAL
-	body_parts_covered = CHEST|VITALS
-	slot_flags = ITEM_SLOT_SHIRT|ITEM_SLOT_ARMOR

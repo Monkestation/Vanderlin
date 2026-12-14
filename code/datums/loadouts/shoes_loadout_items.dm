@@ -46,10 +46,3 @@
 	ui_category = "Shoes"
 
 	triumph_cost_permanent = 75
-
-/datum/loadout_item/boots/winter
-	name = "Winter Boots"
-	item_path = /obj/item/clothing/shoes/boots/winter
-	ui_category = "Shoes"
-
-	triumph_cost_permanent = 50
