@@ -1634,6 +1634,23 @@
 	H.selected_default_language = .
 	. = chosen_langtype
 
+/atom/movable/proc/get_accent(accent)
+	var/datum/language_holder/LH = get_language_holder()
+
+	return LH?.accent
+
+
+/atom/movable/proc/set_accent(accent)
+	var/datum/language_holder/LH = get_language_holder()
+
+	if(!LH)
+		return FALSE
+
+	if(!(accent in GLOB.accent_list))
+		CRASH("Invalid accent [accent] passed to set_accent()")
+
+	LH.accent = accent
+
 //Returns an atom's power cell, if it has one. Overload for individual items.
 /atom/movable/proc/get_cell()
 	return
