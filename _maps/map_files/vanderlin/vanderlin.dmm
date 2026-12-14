@@ -3382,7 +3382,7 @@
 "bcr" = (
 /obj/machinery/light/fueled/wallfire/candle/l,
 /obj/structure/chair/wood/alt/chair_noble/purple,
- /obj/structure/fluff/walldeco/church/line{
+/obj/structure/fluff/walldeco/church/line{
 	dir = 4
 	},
 /turf/open/floor/ruinedwood/darker,
@@ -47120,12 +47120,15 @@
 /turf/open/floor/blocks,
 /area/indoors/town/keep/dungeoneer)
 "snZ" = (
+/obj/structure/fluff/walldeco/church/line{
+	pixel_y = -3
+	},
 /obj/structure/bookcase/random/myths{
 	pixel_y = 22;
 	density = 0;
 	opacity = 0
 	},
-/turf/open/floor/ruinedwood/two,
+/turf/open/floor/tile/diamond/purple,
 /area/indoors/town)
 "soj" = (
 /obj/structure/fluff/walldeco/church/line,
@@ -126096,7 +126099,7 @@ czz
 uTS
 rBV
 qOq
-pim
+snZ
 lgl
 lgl
 lgl
@@ -126300,7 +126303,7 @@ jFi
 qOq
 cyC
 lgl
-snZ
+lgl
 lgl
 unc
 pxK
@@ -126502,7 +126505,7 @@ fXE
 qOq
 lSJ
 lgl
-snZ
+lgl
 lgl
 imz
 qOq
