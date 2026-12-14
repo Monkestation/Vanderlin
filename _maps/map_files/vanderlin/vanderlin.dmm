@@ -3382,6 +3382,9 @@
 "bcr" = (
 /obj/machinery/light/fueled/wallfire/candle/l,
 /obj/structure/chair/wood/alt/chair_noble/purple,
+ /obj/structure/fluff/walldeco/church/line{
+	dir = 4
+	},
 /turf/open/floor/ruinedwood/darker,
 /area/indoors/town)
 "bcK" = (
@@ -5892,6 +5895,19 @@
 /obj/structure/flora/newtree,
 /turf/open/floor/grass/red,
 /area/outdoors/town/roofs)
+"bWT" = (
+/obj/structure/fluff/walldeco/bath/wallpipes/innie{
+	dir = 4;
+	pixel_x = -16;
+	pixel_y = -16
+	},
+/obj/structure/fluff/walldeco/bath/wallpipes/innie{
+	dir = 9;
+	pixel_x = 16;
+	pixel_y = -16
+	},
+/turf/open/floor/cobblerock,
+/area/outdoors/town)
 "bXd" = (
 /obj/structure/fluff/railing/border{
 	dir = 10
@@ -6633,11 +6649,11 @@
 /turf/open/floor/dirt/road,
 /area/indoors/soilsons)
 "cmr" = (
-/obj/structure/bookcase/random/myths{
-	pixel_y = 22;
-	density = 0;
-	opacity = 0
+/obj/structure/door/window{
+	name = "Tailor Shop"
 	},
+/obj/effect/mapping_helpers/access/keyset/town/tailor,
+/obj/effect/mapping_helpers/access/locker,
 /turf/open/floor/tile/diamond/purple,
 /area/indoors/town)
 "cmu" = (
@@ -8981,20 +8997,14 @@
 /turf/open/floor/ruinedwood/turned/darker,
 /area/outdoors/town)
 "djZ" = (
-/obj/structure/table/wood/reinforced_alt{
-	dir = 8
+/obj/structure/fluff/walldeco/bath/wallpipes/innie{
+	dir = 1;
+	pixel_x = -16;
+	pixel_y = -16
 	},
-/obj/item/natural/feather{
-	pixel_x = 5;
-	pixel_y = 4
-	},
-/obj/item/weapon/knife/scissors/steel,
-/obj/item/needle{
-	pixel_x = -2;
-	pixel_y = 1
-	},
-/turf/open/floor/tile/diamond/purple,
-/area/indoors/town)
+/obj/effect/landmark/quest_spawner/objective,
+/turf/open/floor/cobblerock,
+/area/outdoors/town)
 "dkc" = (
 /obj/structure/rack/shelf,
 /obj/item/soap{
@@ -10239,7 +10249,7 @@
 /area/indoors/town/smithy)
 "dIr" = (
 /obj/structure/fluff/walldeco/sign/tailorsign/left,
-/turf/open/floor/cobble,
+/turf/open/openspace,
 /area/outdoors/town)
 "dID" = (
 /turf/closed/mineral/bedrock,
@@ -11351,6 +11361,13 @@
 "egJ" = (
 /turf/closed/wall/mineral/wooddark,
 /area/indoors/town/keep/archivist)
+"egX" = (
+/obj/structure/fluff/walldeco/bath/wallpipes/innie{
+	dir = 8;
+	pixel_x = 16
+	},
+/turf/closed/wall/mineral/roofwall/center,
+/area/indoors/town)
 "ehd" = (
 /obj/structure/chair/stool,
 /turf/open/floor/carpet/green,
@@ -13920,15 +13937,25 @@
 /turf/open/floor/churchrough,
 /area/indoors/town/church/chapel)
 "fgv" = (
-/obj/machinery/light/fueled/torchholder{
+/obj/structure/fluff/walldeco/church/line{
+	dir = 4
+	},
+/obj/structure/closet/crate/crafted_closet,
+/obj/item/natural/feather{
+	pixel_x = 5;
+	pixel_y = 4
+	},
+/obj/item/paper,
+/obj/item/paper,
+/obj/item/paper,
+/obj/item/paper,
+/obj/item/paper,
+/obj/item/paper,
+/obj/structure/fluff/walldeco/church/line{
 	dir = 1
 	},
-/obj/structure/fluff/walldeco/bath/wallpipes/innie{
-	dir = 1;
-	pixel_y = -16
-	},
-/turf/open/floor/cobblerock,
-/area/outdoors/town)
+/turf/open/floor/ruinedwood/darker,
+/area/indoors/town)
 "fgR" = (
 /turf/closed/wall/mineral/stone,
 /area/indoors/town/merc_guild)
@@ -14644,13 +14671,17 @@
 /turf/open/floor/dirt/road,
 /area/outdoors/basin/safe)
 "fsH" = (
-/obj/structure/door/green{
-	name = "Tailor Shop"
+/obj/structure/fluff/walldeco/bath/wallpipes/innie{
+	dir = 4;
+	pixel_x = -16
 	},
-/obj/effect/mapping_helpers/access/locker,
-/obj/effect/mapping_helpers/access/keyset/town/tailor,
-/turf/open/floor/tile/kitchen,
-/area/indoors/town)
+/obj/structure/fluff/walldeco/bath/wallpipes/innie{
+	dir = 8;
+	pixel_x = 16;
+	pixel_y = -16
+	},
+/turf/open/floor/cobblerock,
+/area/outdoors/town)
 "fsK" = (
 /turf/open/floor/dirt/road,
 /area/outdoors/exposed/church/graveyard)
@@ -16582,18 +16613,12 @@
 /turf/open/floor/carpet/stellar,
 /area/indoors/town/keep/magician)
 "gkT" = (
-/obj/machinery/light/fueled/wallfire/candle,
-/obj/structure/dye_bin/luxury{
-	pixel_x = -7;
-	pixel_y = 12
+/obj/structure/door/window{
+	name = "Tailor Shop"
 	},
-/obj/structure/fluff/walldeco/church/line{
-	dir = 4
-	},
-/obj/structure/dye_bin{
-	pixel_x = 6
-	},
-/turf/open/floor/ruinedwood/darker,
+/obj/effect/mapping_helpers/access/keyset/town/tailor,
+/obj/effect/mapping_helpers/access/locker,
+/turf/closed/basic,
 /area/indoors/town)
 "glg" = (
 /obj/effect/landmark/start/wapprentice{
@@ -17849,6 +17874,15 @@
 	dir = 8
 	},
 /area/indoors/town/keep/halls/n)
+"gLn" = (
+/obj/structure/table/wood/reinforced,
+/obj/item/bouquet/rosa,
+/obj/item/bouquet/matricaria{
+	pixel_y = -7;
+	pixel_x = 12
+	},
+/turf/open/floor/tile/diamond/purple,
+/area/indoors/town)
 "gLq" = (
 /obj/structure/flora/newtree,
 /turf/open/floor/dirt/road,
@@ -20012,35 +20046,15 @@
 /turf/open/floor/hexstone,
 /area/indoors/town/orphanage)
 "hGb" = (
-/obj/structure/table/wood/reinforced_alt{
-	dir = 4
+/obj/structure/table/wood/reinforced,
+/obj/item/natural/feather{
+	pixel_x = 5;
+	pixel_y = 4
 	},
-/obj/structure/fake_machine/mail{
-	mailtag = "Tailor"
-	},
+/obj/item/weapon/knife/scissors/steel,
 /obj/item/needle{
-	pixel_x = 7
-	},
-/obj/item/natural/fur/cabbit,
-/obj/item/natural/fur/cabbit,
-/obj/item/natural/fur,
-/obj/item/natural/bundle/fibers/full{
-	pixel_x = 7;
-	pixel_y = -6
-	},
-/obj/item/natural/fur,
-/obj/item/natural/bundle/silk{
-	amount = 6;
-	pixel_x = 7;
-	pixel_y = 9
-	},
-/obj/item/natural/bundle/fibers/full{
-	pixel_x = -9;
-	pixel_y = 8
-	},
-/obj/item/natural/bundle/fibers/full{
-	pixel_x = -9;
-	pixel_y = -7
+	pixel_x = -2;
+	pixel_y = 1
 	},
 /turf/open/floor/tile/diamond/purple,
 /area/indoors/town)
@@ -25074,12 +25088,11 @@
 /turf/closed/wall/mineral/pipe,
 /area/indoors/town/shop)
 "jFi" = (
-/obj/structure/grindwheel{
-	pixel_y = 21;
-	density = 0
+/obj/structure/mannequin/male{
+	dir = 8
 	},
-/turf/open/floor/blocks,
-/area/indoors/town/smithy)
+/turf/open/floor/tile/diamond/purple,
+/area/indoors/town)
 "jFm" = (
 /turf/open/floor/dirt/road,
 /area/indoors/town)
@@ -25487,13 +25500,12 @@
 /area/outdoors/town/roofs)
 "jMu" = (
 /obj/structure/fluff/walldeco/bath/wallpipes/innie{
-	dir = 9;
-	pixel_x = 16;
-	pixel_y = -16
-	},
-/obj/structure/fluff/walldeco/bath/wallpipes/innie{
 	dir = 4;
 	pixel_x = -16
+	},
+/obj/structure/fluff/walldeco/bath/wallpipes/innie{
+	dir = 8;
+	pixel_x = 16
 	},
 /turf/open/floor/cobble,
 /area/outdoors/town)
@@ -28573,6 +28585,9 @@
 	},
 /turf/open/floor/cobblerock,
 /area/outdoors/town)
+"kYU" = (
+/turf/closed/basic,
+/area/indoors/town)
 "kZd" = (
 /obj/machinery/light/fueled/torchholder{
 	pixel_y = -10
@@ -39480,12 +39495,11 @@
 /turf/closed/wall/mineral/wood,
 /area/indoors/town/keep/jester)
 "pmC" = (
-/obj/machinery/light/fueled/wallfire/candle{
-	pixel_x = -32;
-	pixel_y = 0
+/obj/structure/fluff/walldeco/church/line{
+	dir = 1
 	},
-/turf/closed/wall/mineral/stone,
-/area/indoors/town/smithy)
+/turf/open/floor/ruinedwood/darker,
+/area/indoors/town)
 "pmN" = (
 /turf/open/floor/metal/alt,
 /area/indoors/town/shop)
@@ -43671,13 +43685,13 @@
 /turf/open/floor/carpet/royalblack,
 /area/indoors/town/church)
 "qUo" = (
-/obj/structure/rack,
 /obj/item/key/tailor{
 	pixel_x = 6;
 	pixel_y = 1
 	},
 /obj/item/key/tailor,
 /obj/item/recipe_book/sewing,
+/obj/structure/rack,
 /turf/open/floor/tile/diamond/purple,
 /area/indoors/town)
 "qUs" = (
@@ -43714,10 +43728,10 @@
 /obj/structure/chair/wood/alt/chair_noble/purple{
 	dir = 4
 	},
-/obj/structure/carpet/purple,
 /obj/effect/landmark/start/tailor{
 	dir = 4
 	},
+/obj/structure/carpet/purple,
 /turf/open/floor/tile/diamond/purple,
 /area/indoors/town)
 "qUC" = (
@@ -44219,18 +44233,20 @@
 /turf/open/floor/ruinedwood/spiralfade,
 /area/indoors/town/adv_guild)
 "rfJ" = (
-/obj/structure/closet/crate/crafted_closet/inn/chest,
-/obj/item/ore/coal,
-/obj/item/ore/coal,
-/obj/item/ore/coal,
-/obj/item/ore/iron,
-/obj/item/ore/iron,
-/obj/item/ore/tin,
-/obj/item/ore/tin,
-/obj/item/ore/copper,
-/obj/item/ore/copper,
-/turf/open/floor/blocks,
-/area/indoors/town/smithy)
+/obj/structure/closet/crate/chest/wicker,
+/obj/item/alch/herb/rosa,
+/obj/item/alch/herb/rosa,
+/obj/item/alch/herb/rosa,
+/obj/item/alch/herb/rosa,
+/obj/item/alch/herb/rosa,
+/obj/item/alch/herb/salvia,
+/obj/item/alch/herb/salvia,
+/obj/item/alch/herb/matricaria,
+/obj/item/alch/herb/matricaria,
+/obj/item/alch/herb/calendula,
+/obj/item/alch/herb/calendula,
+/turf/open/floor/tile/diamond/purple,
+/area/indoors/town)
 "rga" = (
 /obj/structure/bookcase/random_recipes,
 /turf/open/floor/ruinedwood/turned/darker,
@@ -45318,12 +45334,8 @@
 	},
 /area/outdoors/mountains)
 "rBV" = (
-/obj/structure/door/green{
-	name = "Tailor Shop"
-	},
-/obj/effect/mapping_helpers/access/locker,
-/obj/effect/mapping_helpers/access/keyset/town/tailor,
-/turf/open/floor/herringbone,
+/obj/machinery/light/fueled/wallfire/candle,
+/turf/open/floor/tile/diamond/purple,
 /area/indoors/town)
 "rCb" = (
 /obj/structure/fluff/railing/border{
@@ -45842,6 +45854,11 @@
 /obj/item/key/soilson,
 /turf/open/floor/twig,
 /area/indoors/soilsons)
+"rMS" = (
+/obj/structure/window/solid,
+/obj/structure/curtain/purplecurtain/dir,
+/turf/closed/basic,
+/area/indoors/town)
 "rNb" = (
 /obj/structure/bars/grille,
 /obj/structure/fluff/railing/border{
@@ -47103,9 +47120,13 @@
 /turf/open/floor/blocks,
 /area/indoors/town/keep/dungeoneer)
 "snZ" = (
-/obj/effect/landmark/quest_spawner/objective,
-/turf/open/floor/cobble,
-/area/outdoors/town)
+/obj/structure/bookcase/random/myths{
+	pixel_y = 22;
+	density = 0;
+	opacity = 0
+	},
+/turf/open/floor/ruinedwood/two,
+/area/indoors/town)
 "soj" = (
 /obj/structure/fluff/walldeco/church/line,
 /turf/open/floor/tile/bath,
@@ -53494,6 +53515,17 @@
 	},
 /turf/open/floor/cobble,
 /area/under/town/basement)
+"uNb" = (
+/obj/structure/fluff/walldeco/bath/wallpipes/innie{
+	dir = 4;
+	pixel_x = -16
+	},
+/obj/structure/fluff/walldeco/bath/wallpipes/innie{
+	dir = 8;
+	pixel_x = 16
+	},
+/turf/open/floor/metal/barograte,
+/area/outdoors/town)
 "uNj" = (
 /turf/open/floor/rooftop/green{
 	dir = 1
@@ -53864,6 +53896,13 @@
 /obj/structure/table/wood/plain_alt,
 /turf/open/floor/cobblerock,
 /area/indoors/town/keep/courtagent/prison)
+"uTS" = (
+/obj/structure/mirror{
+	pixel_x = -32;
+	pixel_y = 0
+	},
+/turf/closed/wall/mineral/craftstone,
+/area/indoors/town)
 "uUd" = (
 /obj/structure/bed/wool,
 /obj/item/bedsheet/wool,
@@ -57534,8 +57573,6 @@
 /area/indoors/town/keep/courtagent)
 "wnt" = (
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/structure/bed/mediocre,
-/obj/item/bedsheet/cloth,
 /obj/structure/carpet/purple,
 /obj/structure/rack/shelf,
 /obj/item/clothing/head/crown/circlet/goldheaddress{
@@ -57546,6 +57583,8 @@
 	pixel_y = 32
 	},
 /obj/effect/landmark/start/tailor,
+/obj/structure/bed/inn/double,
+/obj/item/bedsheet/double_pelt,
 /turf/open/floor/wood,
 /area/indoors/town)
 "wnu" = (
@@ -59774,6 +59813,10 @@
 	dir = 4;
 	pixel_x = -16
 	},
+/obj/structure/fluff/walldeco/bath/wallpipes/innie{
+	dir = 8;
+	pixel_x = 16
+	},
 /turf/open/floor/cobblerock,
 /area/outdoors/town)
 "xaF" = (
@@ -60852,7 +60895,28 @@
 /turf/open/floor/grass,
 /area/outdoors/town/noble_manor/blue)
 "xwj" = (
-/obj/structure/fake_machine/scomm,
+/obj/structure/fake_machine/mail{
+	mailtag = "Tailor"
+	},
+/obj/structure/table/wood/reinforced,
+/obj/item/natural/fur,
+/obj/item/natural/bundle/silk{
+	amount = 6;
+	pixel_x = 7;
+	pixel_y = 9
+	},
+/obj/item/natural/bundle/fibers/full{
+	pixel_x = 7;
+	pixel_y = -6
+	},
+/obj/item/natural/bundle/fibers/full{
+	pixel_x = -9;
+	pixel_y = 8
+	},
+/obj/item/natural/bundle/fibers/full{
+	pixel_x = -9;
+	pixel_y = -7
+	},
 /turf/open/floor/tile/diamond/purple,
 /area/indoors/town)
 "xwr" = (
@@ -61975,16 +62039,12 @@
 /turf/open/floor/ruinedwood/darker,
 /area/indoors/town/theatre)
 "xUW" = (
-/obj/structure/closet/crate/crafted_closet,
-/obj/item/paper,
-/obj/item/paper,
-/obj/item/paper,
-/obj/item/paper,
-/obj/item/paper,
-/obj/item/paper,
-/obj/item/natural/feather{
-	pixel_x = 5;
-	pixel_y = 4
+/obj/structure/dye_bin{
+	pixel_x = 6
+	},
+/obj/structure/dye_bin/luxury{
+	pixel_x = -7;
+	pixel_y = 12
 	},
 /turf/open/floor/tile/diamond/purple,
 /area/indoors/town)
@@ -124011,7 +124071,7 @@ vDf
 nce
 ujt
 hZn
-pbM
+djZ
 qOq
 fXE
 fXE
@@ -124214,12 +124274,12 @@ nce
 ujt
 hZn
 jIp
-xpV
-bCB
+bWT
+fsH
 jMu
 xan
 xeB
-vdr
+uNb
 wUB
 wWp
 mCb
@@ -124416,12 +124476,12 @@ nce
 ujt
 mFi
 mFi
-hZn
-snZ
 eYb
 qOq
 fXE
-fsH
+fXE
+fXE
+fXE
 fXE
 fXE
 qOq
@@ -124618,17 +124678,17 @@ ujt
 ujt
 ujt
 kZd
-mFi
-mFi
-rft
+gfg
 fXE
-gkT
-utX
+rfJ
+uZv
+uZv
+fgv
 bcr
 dQa
 fXE
 fXE
-rBV
+fXE
 fXE
 fXE
 qOq
@@ -124821,13 +124881,13 @@ jbm
 xys
 lCk
 mFi
-hZn
-rft
-fXE
-djZ
+cmr
 uZv
-sdr
-pqB
+uZv
+uZv
+uZv
+uZv
+pmC
 pqB
 qsq
 pqB
@@ -125023,9 +125083,9 @@ kmk
 mIV
 dCX
 hZn
-hZn
-fgv
-fXE
+rMS
+uZv
+gLn
 hGb
 uZv
 uZv
@@ -125224,9 +125284,9 @@ kmk
 kmk
 gQw
 dCX
-mFi
-hZn
-rft
+gfg
+qOq
+gkT
 fXE
 xwj
 cWl
@@ -125426,9 +125486,9 @@ kmk
 kmk
 ouY
 dCX
-mFi
-mFi
 gfg
+fXE
+uZv
 fXE
 qUC
 cWl
@@ -125629,8 +125689,8 @@ kmk
 slp
 dCX
 czz
-mFi
-qOq
+fXE
+rBV
 qOq
 fXE
 kbb
@@ -125831,8 +125891,8 @@ kmk
 ouY
 dCX
 czz
-mFi
 qOq
+uZv
 cmr
 pim
 lgl
@@ -126033,9 +126093,9 @@ ujJ
 ujt
 kZd
 czz
-czz
+uTS
+rBV
 qOq
-cmr
 pim
 lgl
 lgl
@@ -126235,12 +126295,12 @@ czz
 czz
 rrl
 czz
-hZn
-qOq
+fXE
+jFi
 qOq
 cyC
 lgl
-lgl
+snZ
 lgl
 unc
 pxK
@@ -126437,12 +126497,12 @@ hZn
 hZn
 hZn
 hZn
-hZn
-oLP
+qOq
+fXE
 qOq
 lSJ
 lgl
-lgl
+snZ
 lgl
 imz
 qOq
@@ -126640,7 +126700,7 @@ nTt
 mFi
 vkG
 czz
-hZn
+oLP
 qOq
 gUO
 ltW
@@ -163810,7 +163870,7 @@ mkM
 qXw
 qXw
 qXw
-qXw
+kYU
 qXw
 qXw
 qXw
@@ -209274,7 +209334,7 @@ pMe
 pMe
 pMe
 pMe
-pMe
+egX
 pMe
 pMe
 sCu
