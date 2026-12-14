@@ -249,7 +249,7 @@
 
 /obj/item/clothing/shirt/sweater
     name = "rockhill sweater"
-    desc = "Warm but breatheable, a common garment for the Rockhill worker."
+    desc = "Warm but breathable, a common garment for the Rockhill worker."
     icon_state = "sweater"
     item_state = "sweater"
     sleeved = 'icons/roguetown/clothing/onmob/helpers/sleeves_shirts.dmi'
