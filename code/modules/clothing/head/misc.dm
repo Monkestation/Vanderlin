@@ -462,7 +462,7 @@
 
 /obj/item/clothing/head/wizhat/winter
     name = "winter wizard hat"
-    desc = "Wintermare is famous for its breakthroughs in the arcayne arts and its weather, this hat is a herald to both fames."
+    desc = "Wintermare is famous for its breakthroughs in the arcyne arts and its weather, this hat is a testament to both fames."
     icon_state = "winter_wizard_hat"
     item_state = "winter_wizard_hat"
     detail_tag = "_detail"
