@@ -449,7 +449,6 @@
 	item_state = "winter_boots"
 	detail_tag = "_detail"
 	detail_color = "#FFFFFF"
-	armor_type = /datum/armor/weak
 	salvage_result = /obj/item/natural/fur
 	salvage_amount = 1
 	wetable = TRUE

@@ -3,6 +3,7 @@
 	desc = "Long, flowing, and modest."
 	icon_state = "skirt"
 	item_state = "skirt"
+	alternate_worn_layer = SHIRT_LAYER
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/pants.dmi'
 	sleeved = 'icons/roguetown/clothing/onmob/helpers/sleeves_pants.dmi'
 	item_weight = 75 GRAMS
@@ -74,6 +75,7 @@
 	detail_color = "#FFFFFF"
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/pants.dmi'
 	sleeved = 'icons/roguetown/clothing/onmob/helpers/sleeves_pants.dmi'
+	alternate_worn_layer = SHIRT_LAYER
 	salvage_result = /obj/item/natural/fur
 	salvage_result = /obj/item/natural/cloth
 	salvage_result = /obj/item/natural/fibers
