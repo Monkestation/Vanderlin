@@ -178,7 +178,7 @@
 	<label class='inputlabel checkbox'>Applies to Admins
 	<input type='checkbox' id='applyadmins' name='applyadmins' value='1'[applies_to_admins ? " checked": ""]>
 	<div class='inputbox'></div></label>
-	<input type='submit' value='Submit'>
+	<input type='submit' value='Submit' style='font-size: 16px;'>
 	<br>
 	<div class='row'>
 		<div class='column left'>

@@ -2071,9 +2071,7 @@
 /obj/structure/stairs/stone/d{
 	dir = 8
 	},
-/obj/structure/fluff/railing/border{
-	dir = 2
-	},
+/obj/structure/fluff/railing/border,
 /turf/open/floor/blocks/newstone/alt,
 /area/outdoors/wilderness/central)
 "hH" = (
@@ -2195,10 +2193,7 @@
 	pixel_x = -6
 	},
 /obj/effect/decal/cleanable/debris/stone,
-/turf/open/floor/blocks/newstone/alt{
-	pixel_x = 0;
-	pixel_y = 0
-	},
+/turf/open/floor/blocks/newstone/alt,
 /area/outdoors/wilderness/central)
 "hW" = (
 /obj/item/natural/stoneblock{
@@ -2294,9 +2289,7 @@
 /area/under/cave)
 "il" = (
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/structure/table/church/m{
-	dir = 2
-	},
+/obj/structure/table/church/m,
 /obj/item/plate/shell{
 	pixel_y = 9
 	},
@@ -2687,12 +2680,6 @@
 	},
 /turf/open/floor/sandstone_tile,
 /area/indoors/dungeon)
-"jJ" = (
-/obj/effect/decal/cobbleedge{
-	dir = 2
-	},
-/turf/open/floor/cobblerock,
-/area/outdoors/wilderness/south)
 "jK" = (
 /mob/living/simple_animal/hostile/retaliate/troll,
 /turf/open/floor/dirt,
@@ -3131,12 +3118,6 @@
 /obj/structure/fluff/statue/pillar,
 /turf/open/floor/dirt,
 /area/outdoors/wilderness/central)
-"ls" = (
-/obj/effect/decal/cobbleedge{
-	dir = 2
-	},
-/turf/open/floor/cobblerock,
-/area/outdoors/wilderness/central)
 "lt" = (
 /obj/structure/flora/grass/bush_meagre,
 /turf/open/floor/grass,
@@ -3164,12 +3145,6 @@
 "ly" = (
 /obj/effect/decal/cobbleedge{
 	dir = 1
-	},
-/turf/open/floor/cobblerock,
-/area/outdoors/wilderness/plains)
-"lz" = (
-/obj/effect/decal/cobbleedge{
-	dir = 2
 	},
 /turf/open/floor/cobblerock,
 /area/outdoors/wilderness/plains)
@@ -3839,12 +3814,6 @@
 /obj/structure/table/wood/treestump,
 /turf/open/floor/dirt,
 /area/outdoors/wilderness/central)
-"ol" = (
-/obj/effect/decal/cobbleedge{
-	dir = 2
-	},
-/turf/open/floor/cobblerock,
-/area/outdoors/wilderness)
 "om" = (
 /obj/effect/decal/cobbleedge,
 /turf/open/floor/cobblerock,
@@ -4650,7 +4619,6 @@
 	dir = 1
 	},
 /obj/machinery/light/fueled/firebowl{
-	pixel_y = 0;
 	pixel_x = 16
 	},
 /turf/open/floor/ruinedwood,
@@ -5320,9 +5288,7 @@
 /turf/open/floor/wood/nosmooth,
 /area/indoors/town/noble_manor)
 "tm" = (
-/obj/structure/chair/wood/alt{
-	dir = 2
-	},
+/obj/structure/chair/wood/alt,
 /turf/open/floor/tile/diamond/purple,
 /area/indoors/town/noble_manor)
 "tn" = (
@@ -5337,9 +5303,7 @@
 /turf/closed/wall/mineral/craftstone,
 /area/indoors/town/noble_manor)
 "tq" = (
-/obj/structure/window/openclose/reinforced{
-	dir = 2
-	},
+/obj/structure/window/openclose/reinforced,
 /obj/structure/bars/alt,
 /obj/structure/curtain/purplecurtainold,
 /turf/open/floor/herringbone,
@@ -5501,8 +5465,7 @@
 "tX" = (
 /obj/structure/flora/ausbushes/lavendergrass,
 /obj/structure/flora/grass/herb/salvia{
-	pixel_x = -4;
-	pixel_y = 0
+	pixel_x = -4
 	},
 /turf/open/floor/grass/eora,
 /area/indoors/town/noble_manor)
@@ -5857,21 +5820,15 @@
 /obj/item/natural/cloth,
 /obj/item/key/thatchwood/inn1{
 	pixel_x = 9;
-	pixel_y = 4;
-	desc = "A rusty key, There's some flour stuck to the handle";
-	name = "Old inn key"
+	pixel_y = 4
 	},
 /obj/item/key/thatchwood/inn1{
 	pixel_x = -3;
-	pixel_y = -4;
-	desc = "A rusty key, There's some flour stuck to the handle";
-	name = "Old inn key"
+	pixel_y = -4
 	},
 /obj/item/key/thatchwood/inn1{
 	pixel_x = -10;
-	pixel_y = 7;
-	desc = "A rusty key, There's some flour stuck to the handle";
-	name = "Old inn key"
+	pixel_y = 7
 	},
 /turf/open/floor/tile/kitchen,
 /area/indoors/wilderness)
@@ -5886,8 +5843,7 @@
 "vg" = (
 /obj/effect/decal/cleanable/debris/stone,
 /obj/machinery/light/fueled/hearth{
-	pixel_y = 11;
-	pixel_x = 0
+	pixel_y = 11
 	},
 /turf/open/floor/blocks/newstone/alt,
 /area/outdoors/wilderness/central)
@@ -5994,12 +5950,8 @@
 /turf/open/floor/tile/kitchen,
 /area/indoors/wilderness)
 "vy" = (
-/obj/structure/fluff/customsign{
-	pixel_x = 0
-	},
-/obj/structure/fluff/walldeco/goblet{
-	pixel_x = 0
-	},
+/obj/structure/fluff/customsign,
+/obj/structure/fluff/walldeco/goblet,
 /turf/open/floor/dirt/road,
 /area/outdoors/wilderness/outpost/vanderlin)
 "vz" = (
@@ -6076,7 +6028,6 @@
 "vN" = (
 /obj/structure/flora/ausbushes/lavendergrass,
 /obj/structure/flora/grass/herb/salvia{
-	pixel_x = 0;
 	pixel_y = -1
 	},
 /turf/open/floor/grass/eora,
@@ -6124,9 +6075,7 @@
 /area/indoors/town/noble_manor)
 "vV" = (
 /obj/structure/carpet/purple,
-/obj/structure/fluff/railing/border{
-	dir = 2
-	},
+/obj/structure/fluff/railing/border,
 /turf/open/floor/wood,
 /area/indoors/town/noble_manor)
 "vW" = (
@@ -6134,9 +6083,7 @@
 /area/outdoors/wilderness/east)
 "vX" = (
 /obj/structure/carpet/purple,
-/obj/structure/fluff/railing/border{
-	dir = 2
-	},
+/obj/structure/fluff/railing/border,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/indoors/town/noble_manor)
@@ -6424,9 +6371,7 @@
 /turf/closed/wall/mineral/wooddark/slitted,
 /area/outdoors/wilderness/central)
 "wT" = (
-/obj/structure/window/openclose/reinforced{
-	dir = 2
-	},
+/obj/structure/window/openclose/reinforced,
 /obj/structure/bars/alt,
 /obj/structure/curtain/purplecurtainold,
 /obj/structure/barricade/wooden/crude,
@@ -6753,9 +6698,7 @@
 /turf/open/floor/wood/nosmooth,
 /area/indoors/town/noble_manor)
 "xW" = (
-/obj/structure/window/openclose/reinforced{
-	dir = 2
-	},
+/obj/structure/window/openclose/reinforced,
 /obj/structure/curtain/purplecurtainold,
 /obj/structure/barricade/wooden/crude,
 /turf/open/floor/herringbone,
@@ -7460,8 +7403,7 @@
 "Ae" = (
 /obj/structure/table/wood/fancy/purple,
 /obj/item/book/bibble{
-	pixel_x = 18;
-	pixel_y = 0
+	pixel_x = 18
 	},
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/herringbone,
@@ -8472,10 +8414,6 @@
 /obj/structure/rousman_hole,
 /turf/open/floor/naturalstone,
 /area/under/cave)
-"Dj" = (
-/obj/effect/decal/cleanable/sigil/SW,
-/turf/open/floor/naturalstone,
-/area/under/cave)
 "Dk" = (
 /obj/structure/stairs/stone{
 	dir = 1
@@ -8487,14 +8425,6 @@
 /obj/structure/stone_tile/center/burnt,
 /turf/open/floor/herringbone,
 /area/indoors/dungeon)
-"Dm" = (
-/obj/effect/decal/cleanable/sigil/S,
-/turf/open/floor/twig,
-/area/under/cave)
-"Dn" = (
-/obj/effect/decal/cleanable/sigil/SE,
-/turf/open/floor/twig,
-/area/under/cave)
 "Do" = (
 /obj/structure/fluff/walldeco/vinez,
 /obj/structure/door/stone,
@@ -8517,10 +8447,6 @@
 "Dq" = (
 /obj/structure/lootable_structure/grain_barrel,
 /turf/open/floor/naturalstone,
-/area/under/cave)
-"Dr" = (
-/obj/effect/decal/cleanable/sigil/W,
-/turf/open/floor/twig,
 /area/under/cave)
 "Ds" = (
 /obj/structure/fluff/nest{
@@ -8571,7 +8497,6 @@
 /turf/open/floor/twig,
 /area/under/cave)
 "Dy" = (
-/obj/effect/decal/cleanable/sigil/NW,
 /obj/structure/fluff/walldeco/chains,
 /turf/open/floor/twig,
 /area/under/cave)
@@ -8914,9 +8839,9 @@
 	},
 /area/outdoors/wilderness/east)
 "Ey" = (
-/obj/effect/decal/cleanable/sigil,
 /obj/effect/mob_spawn/corpse/human/damaged/hollow_kin,
 /obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/decal/cleanable/ritual_rune/arcyne/crafting/sigil,
 /turf/open/floor/twig,
 /area/under/cave)
 "Ez" = (
@@ -8924,7 +8849,6 @@
 /turf/open/floor/ruinedwood/turned/darker,
 /area/indoors/wilderness)
 "EA" = (
-/obj/effect/decal/cleanable/sigil/E,
 /obj/item/child_toy/stick_doll,
 /turf/open/floor/twig,
 /area/under/cave)
@@ -8938,16 +8862,6 @@
 /area/under/cave)
 "EC" = (
 /obj/effect/decal/cleanable/blood/splatter,
-/turf/open/floor/twig,
-/area/under/cave)
-"ED" = (
-/obj/effect/decal/cleanable/sigil/N,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/twig,
-/area/under/cave)
-"EE" = (
-/obj/effect/decal/cleanable/sigil/NE,
-/obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/twig,
 /area/under/cave)
 "EF" = (
@@ -8988,10 +8902,7 @@
 	pixel_x = -7;
 	pixel_y = -7
 	},
-/turf/open/floor/hay{
-	pixel_x = 0;
-	pixel_y = 0
-	},
+/turf/open/floor/hay,
 /area/under/cave)
 "EL" = (
 /obj/structure/fluff/fibermat/square,
@@ -9288,8 +9199,7 @@
 	pixel_y = 3
 	},
 /obj/item/kitchen/fork{
-	pixel_x = 11;
-	pixel_y = 0
+	pixel_x = 11
 	},
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
@@ -9540,12 +9450,8 @@
 /turf/open/floor/carpet/red,
 /area/indoors/wilderness/forestguard)
 "Gt" = (
-/obj/structure/chair/wood/alt/chair3{
-	dir = 2
-	},
-/obj/effect/landmark/start/forestwarden{
-	dir = 2
-	},
+/obj/structure/chair/wood/alt/chair3,
+/obj/effect/landmark/start/forestwarden,
 /turf/open/floor/carpet/red,
 /area/indoors/wilderness/forestguard)
 "Gu" = (
@@ -10255,9 +10161,7 @@
 /turf/open/floor/herringbone,
 /area/indoors/dungeon)
 "IM" = (
-/obj/machinery/light/fueled/hearth/big_fireplace{
-	pixel_x = -16
-	},
+/obj/machinery/light/fueled/hearth/big_fireplace,
 /turf/closed/wall/mineral/stone,
 /area/indoors/wilderness/forestguard)
 "IN" = (
@@ -10305,7 +10209,6 @@
 "IV" = (
 /obj/structure/rack/shelf/biggest,
 /obj/item/reagent_containers/glass/bottle/waterskin{
-	pixel_x = 0;
 	pixel_y = 8
 	},
 /obj/item/reagent_containers/glass/bottle/waterskin{
@@ -10380,9 +10283,7 @@
 /turf/open/openspace,
 /area/indoors/wilderness/forestguard)
 "Ji" = (
-/obj/structure/fluff/walldeco/church/line{
-	dir = 2
-	},
+/obj/structure/fluff/walldeco/church/line,
 /turf/open/floor/ruinedwood/spiral,
 /area/indoors/wilderness/forestguard)
 "Jj" = (
@@ -10395,7 +10296,6 @@
 "Jm" = (
 /obj/structure/table/wood/plain,
 /obj/item/candle/yellow{
-	pixel_x = 0;
 	pixel_y = 16
 	},
 /obj/item/carvedgem/jade/duck{
@@ -10893,6 +10793,8 @@
 /obj/structure/flora/grass/bush_meagre,
 /turf/open/floor/grass,
 /area/indoors/dungeon)
+<<<<<<<<< Temporary merge branch 1
+=========
 "NP" = (
 /turf/open/floor/dirt,
 /area/outdoors/wilderness/north)
@@ -10905,6 +10807,7 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/ruinedwood/darker,
 /area/indoors/wilderness/shop)
+>>>>>>>>> Temporary merge branch 2
 "NS" = (
 /turf/open/water/clean/dirt,
 /area/outdoors/wilderness/south)
@@ -11070,7 +10973,15 @@
 /obj/structure/chair/bench/church/smallbench,
 /turf/open/floor/herringbone,
 /area/indoors/dungeon)
+<<<<<<<<< Temporary merge branch 1
+"Pr" = (
+/obj/machinery/light/fueled/torchholder/c{
+	pixel_y = 0;
+	dir = 1
+	},
+=========
 "Pq" = (
+>>>>>>>>> Temporary merge branch 2
 /turf/open/floor/dirt,
 /area/outdoors/wilderness/outpost/vanderlin/outskirts)
 "Ps" = (
@@ -11203,8 +11114,7 @@
 "PS" = (
 /obj/structure/roguerock{
 	pixel_y = -6;
-	pixel_x = -8;
-	dir = 2
+	pixel_x = -8
 	},
 /turf/open/water/ocean,
 /area/outdoors/wilderness/outpost/vanderlin/outskirts)
@@ -11322,9 +11232,7 @@
 /area/outdoors/wilderness/outpost/vanderlin)
 "Qo" = (
 /obj/structure/fluff/railing/stonehedge,
-/obj/machinery/light/fueled/firebowl{
-	pixel_y = 0
-	},
+/obj/machinery/light/fueled/firebowl,
 /turf/open/floor/cobble,
 /area/outdoors/wilderness/outpost/vanderlin)
 "Qp" = (
@@ -11419,10 +11327,19 @@
 /turf/open/floor/naturalstone,
 /area/under/cave)
 "QM" = (
+<<<<<<<<< Temporary merge branch 1
+/obj/machinery/light/fueled/wallfire/candle{
+	pixel_y = -32
+	},
+/obj/structure/fluff/clutter/shrub/red,
+/turf/open/floor/woodturned,
+/area/indoors/wilderness)
+=========
 /obj/structure/fluff/statue/gargoyle/candles,
 /obj/effect/decal/cleanable/ritual_rune/arcyne/crafting/sigil,
 /turf/open/floor/grass,
 /area/outdoors/wilderness/north)
+>>>>>>>>> Temporary merge branch 2
 "QN" = (
 /turf/closed/mineral/random,
 /area/outdoors/wilderness/central)
@@ -11479,8 +11396,13 @@
 /obj/structure/window/openclose{
 	dir = 8
 	},
+<<<<<<<<< Temporary merge branch 1
+/turf/open/floor/ruinedwood,
+/area/indoors/wilderness)
+=========
 /turf/open/floor/grass,
 /area/outdoors/wilderness/north)
+>>>>>>>>> Temporary merge branch 2
 "QX" = (
 /obj/structure/trap/wall_projectile{
 	dir = 1
@@ -11617,18 +11539,14 @@
 /area/under/cave)
 "Rt" = (
 /obj/structure/curtain/beigecurtainold/dir,
-/obj/structure/window/openclose{
-	dir = 2
-	},
+/obj/structure/window/openclose,
 /turf/open/floor/ruinedwood,
 /area/indoors/wilderness)
 "Ru" = (
 /obj/structure/curtain/beigecurtainold/dir{
 	dir = 1
 	},
-/obj/structure/window/openclose{
-	dir = 2
-	},
+/obj/structure/window/openclose,
 /turf/open/floor/ruinedwood,
 /area/indoors/wilderness)
 "Rv" = (
@@ -11868,7 +11786,6 @@
 /obj/item/key/thatchwood/inn2{
 	name = "Chapel key";
 	desc = "An old key, seemingly meant for the Thatchwood Chapel";
-	pixel_y = 0;
 	pixel_x = -7
 	},
 /obj/item/key/thatchwood/inn2{
@@ -12089,7 +12006,6 @@
 	dir = 1
 	},
 /obj/machinery/light/fueled/firebowl{
-	pixel_y = 0;
 	pixel_x = 16
 	},
 /turf/open/floor/cobble,
@@ -23123,7 +23039,7 @@ lU
 lU
 lP
 lN
-lz
+ke
 kk
 lP
 lP
@@ -25560,7 +25476,7 @@ lN
 ki
 lN
 kk
-ls
+kZ
 sh
 uy
 Pc
@@ -25653,7 +25569,7 @@ fg
 zQ
 RV
 zQ
-jJ
+jP
 zQ
 yX
 zQ
@@ -26056,7 +25972,7 @@ zQ
 fc
 zQ
 zQ
-jJ
+jP
 zQ
 fc
 zQ
@@ -26168,13 +26084,13 @@ lP
 lP
 OJ
 Er
-ls
+kZ
 Er
 Er
-ls
+kZ
 sh
 Er
-ls
+kZ
 sh
 sh
 OJ
@@ -50427,8 +50343,8 @@ YM
 YM
 EG
 Dy
-Dr
-Dj
+cZ
+ID
 cZ
 ID
 cZ
@@ -50628,9 +50544,9 @@ YM
 YM
 YM
 EI
-ED
+DH
 Ey
-Dm
+cZ
 ID
 El
 DH
@@ -50830,9 +50746,9 @@ YM
 YM
 YM
 EG
-EE
+DH
 EA
-Dn
+cZ
 ID
 ID
 cZ
@@ -73711,7 +73627,7 @@ dq
 dq
 dq
 zQ
-jJ
+jP
 sp
 dq
 dq
@@ -86436,7 +86352,7 @@ RV
 jM
 lJ
 zQ
-jJ
+jP
 RV
 iu
 it
@@ -86637,7 +86553,7 @@ it
 RV
 zQ
 zQ
-jJ
+jP
 RV
 lE
 iu
@@ -91055,7 +90971,7 @@ kn
 lQ
 cR
 cR
-ol
+om
 lQ
 lQ
 nN

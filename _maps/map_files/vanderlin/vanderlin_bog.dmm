@@ -1,23 +1,4 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
-"aaa" = (
-/obj/effect/landmark/start/late/bogwitch{
-	dir = 1
-	},
-/turf/open/floor/dirt,
-/area/outdoors/bog/witch)
-"aab" = (
-/obj/effect/landmark/start/late/bogwitch,
-/turf/open/floor/dirt,
-/area/outdoors/bog/witch)
-"aac" = (
-/obj/structure/flora/grass/water,
-/obj/structure/flora/grass/water/reeds,
-/turf/open/water/swamp/deep,
-/area/outdoors/bog/witch)
-"aad" = (
-/obj/structure/flora/grass/water/reeds,
-/turf/open/floor/grass,
-/area/outdoors/bog/witch)
 "aak" = (
 /obj/structure/fluff/walldeco/church/line{
 	dir = 4
@@ -4683,6 +4664,13 @@
 	color = "#29404E"
 	},
 /area/under/cavewet)
+"dmh" = (
+/obj/effect/decal/cleanable/ritual_rune/arcyne/crafting/sigil{
+	icon_state = "zizocircle";
+	icon = 'icons/roguetown/misc/96x96.dmi'
+	},
+/turf/open/floor/tile/diamond/purple,
+/area/indoors/shelter/bog/lich)
 "dmo" = (
 /obj/effect/decal/cleanable/blood,
 /obj/structure/fluff/walldeco/bath/wallpipes/innie{
@@ -6102,6 +6090,10 @@
 	color = "#547285"
 	},
 /area/under/cavewet)
+"eDa" = (
+/obj/effect/landmark/start/late/bogwitch,
+/turf/open/floor/dirt,
+/area/outdoors/bog/witch)
 "eDb" = (
 /obj/structure/fluff/railing/stonehedge{
 	dir = 1
@@ -14110,6 +14102,11 @@
 /obj/structure/fluff/walldeco/vinez/red,
 /turf/closed/wall/mineral/craftstone,
 /area/indoors/shelter/bog/lich)
+"mCL" = (
+/obj/structure/flora/grass/water,
+/obj/structure/flora/grass/water/reeds,
+/turf/open/water/swamp/deep,
+/area/outdoors/bog/witch)
 "mDz" = (
 /obj/structure/flora/tree/burnt,
 /obj/structure/flora/grass/water/reeds,
@@ -14845,13 +14842,6 @@
 "nrr" = (
 /obj/effect/decal/cleanable/food/flour,
 /turf/open/floor/tile,
-/area/indoors/shelter/bog/lich)
-"nsb" = (
-/obj/effect/decal/cleanable/ritual_rune/arcyne/crafting/sigil{
-	icon_state = "zizocircle";
-	icon = 'icons/roguetown/misc/96x96.dmi'
-	},
-/turf/open/floor/tile/diamond/purple,
 /area/indoors/shelter/bog/lich)
 "nsi" = (
 /turf/open/floor/ruinedwood/darker,
@@ -16331,6 +16321,10 @@
 	color = "#7D9BAE"
 	},
 /area/under/tomb/indoors/magic)
+"paY" = (
+/obj/structure/flora/grass/water/reeds,
+/turf/open/floor/grass,
+/area/outdoors/bog/witch)
 "pbg" = (
 /obj/effect/decal/cobbleedge/alt{
 	dir = 5
@@ -19668,9 +19662,6 @@
 /turf/open/floor/abyss_tile/three{
 	color = "#29404E"
 	},
-/area/under/cavewet)
-"sZe" = (
-/turf/open/water/bath,
 /area/under/cavewet)
 "sZN" = (
 /obj/structure/flora/pillar,
@@ -23988,6 +23979,12 @@
 /obj/item/reagent_containers/food/snacks/cooked/coppiette,
 /turf/open/floor/dirt/road,
 /area/indoors/shelter/bog/inhumen_camp)
+"xjU" = (
+/obj/effect/landmark/start/late/bogwitch{
+	dir = 1
+	},
+/turf/open/floor/dirt,
+/area/outdoors/bog/witch)
 "xjZ" = (
 /obj/structure/table/map/vanderlin,
 /obj/structure/carpet/blue,
@@ -41904,7 +41901,7 @@ neZ
 neZ
 neZ
 nuG
-aac
+mCL
 nuG
 jsZ
 rLh
@@ -42709,7 +42706,7 @@ yfu
 vSz
 neZ
 ePU
-aad
+paY
 cwA
 ePU
 bdk
@@ -45342,11 +45339,11 @@ scN
 scN
 eqe
 kEk
-aab
+eDa
 daQ
 cwA
 dYs
-aaa
+xjU
 kUw
 rAi
 neZ
@@ -70501,7 +70498,7 @@ vxa
 ayr
 ajJ
 vxa
-sZe
+vxa
 vxa
 aoB
 aQU
@@ -70699,7 +70696,7 @@ aWL
 aWL
 aeQ
 lvO
-sZe
+vxa
 muV
 kqh
 vxa
@@ -71306,7 +71303,7 @@ aWL
 aqR
 cYF
 vxa
-sZe
+vxa
 vPX
 aKr
 vxa
@@ -142462,7 +142459,7 @@ xCL
 fOo
 xCL
 xCL
-nsb
+dmh
 whe
 enE
 kMD

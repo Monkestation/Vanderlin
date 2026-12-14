@@ -54,9 +54,7 @@
 	if(!species)
 		return
 
-	var/datum/language_holder/lh = spawned.get_language_holder()
-	if(lh)
-		lh.accent = ACCENT_ZALAD
+	spawned.set_accent(ACCENT_ZALAD)
 
 /datum/outfit/courtagent/dunewalker
 	name = "Zalad Dunewalker (Court Agent)"
