@@ -1,7 +1,7 @@
 /datum/book_entry/liezs_guide
 	name = "Liezillith a La Lumiere d'Etoiles' Guide to Healing and Reviving"
 
-/datum/book_entry/liez_guide/inner_book_html(mob/user)
+/datum/book_entry/liezs_guide/inner_book_html(mob/user)
 	return {"
 		<div>
 		<h2>"There are none who cannot be saved, as long as the soul is earthbound, they can be brought back."</h2>
