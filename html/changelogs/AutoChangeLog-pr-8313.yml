@@ -1,0 +1,4 @@
+author: "Savemanul"
+delete-after: True
+changes:
+  - rscadd: "Added ''Blindness'' quirk."
