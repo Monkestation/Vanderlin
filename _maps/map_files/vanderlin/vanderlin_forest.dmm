@@ -8293,9 +8293,6 @@
 "CP" = (
 /turf/open/floor/sandstone_tile/six,
 /area/indoors/dungeon)
-"CQ" = (
-/obj/structure/flora/newtree/scorched,
-/area/outdoors/wilderness)
 "CS" = (
 /obj/structure/flora/grass,
 /obj/effect/landmark/quest_spawner/hard,
@@ -86668,7 +86665,7 @@ kn
 bO
 jh
 kC
-CQ
+Dc
 kn
 CE
 Ch
