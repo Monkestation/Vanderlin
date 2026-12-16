@@ -72,6 +72,8 @@
 /obj/item/reagent_containers/glass/mortar/get_mechanics_examine(mob/user)
 	. = ..()
 	. += span_notice("Right clicking with an empty hand will remove all items inside the mortar.")
+	. += span_notice("Right clicking with a pestle will grind the contents of the mortar, if possible.")
+	. += span_notice("Left clicking with a pestle will try to grind into alchemical recipes, if possible.")
 
 /obj/item/reagent_containers/glass/mortar/attack_hand_secondary(mob/user, list/modifiers)
 	if(!length(contents))
