@@ -183,6 +183,11 @@
 	var/dirty = FALSE
 	var/cleaned = FALSE
 
+/obj/item/reagent_containers/glass/bowl/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/storage/concrete/grid/food/cooking/bowl)
+	AddComponent(/datum/component/container_craft, subtypesof(/datum/container_craft/cooking/egg_wash), TRUE)
+
 /obj/item/reagent_containers/glass/bowl/examine(mob/user)
 	. = ..()
 	if(dirty)
