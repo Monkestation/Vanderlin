@@ -42,7 +42,7 @@
 
 	conjured_mobs += minion
 	RegisterSignal(minion, COMSIG_QDELETING, PROC_REF(remove_conjure))
-	minion.AddComponent(/datum/component/conjured_minion, user, recoil_energy_floor, recoil_severity, recoil_stamina_only)
+	minion.AddComponent(/datum/component/conjured_minion, user, recoil_energy_floor, recoil_severity, recoil_stamina_only, z_leash = 2)
 
 /datum/action/cooldown/spell/raise_undead/is_valid_target(atom/cast_on)
 	. = ..()
@@ -170,3 +170,17 @@
 	master.minions += src
 
 	return TRUE
+
+
+
+/datum/action/cooldown/spell/raise_undead/lich
+	name = "Greater Raise Undead"
+
+/datum/action/cooldown/spell/raise_undead/lich/register_minion(mob/living/minion, mob/living/user)
+	. = ..()
+	var/datum/component/conjured_minion/minion_component = minion.GetComponent(/datum/component/conjured_minion)
+	if(minion_component)
+		if(minion.ckey)
+			minion_component.tethered = FALSE
+		else
+			minion_component.tethered = TRUE
