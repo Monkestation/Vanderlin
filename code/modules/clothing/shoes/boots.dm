@@ -439,3 +439,16 @@
 /obj/item/clothing/shoes/boots/rosa/ten
 	name = "stately shoes"
 	icon_state = "rosashoes10"
+
+/obj/item/clothing/shoes/boots/winter
+	name = "winter boots"
+	desc = "A warm, fur covered pair of boots to keep out the cold and keep all your toes."
+	gender = PLURAL
+	dyeable = TRUE
+	icon_state = "winter_boots"
+	item_state = "winter_boots"
+	detail_tag = "_detail"
+	detail_color = "#FFFFFF"
+	salvage_result = /obj/item/natural/fur
+	salvage_amount = 1
+	wetable = TRUE

@@ -1,5 +1,6 @@
 /datum/action/cooldown/spell/painkiller
 	name = "Numbing Pleasure"
+	desc = "Halves all pain the target feels."
 	button_icon_state = "astrata"
 	sound = 'sound/magic/timestop.ogg'
 

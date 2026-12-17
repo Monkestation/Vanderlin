@@ -1,0 +1,7 @@
+author: "realforest2001"
+delete-after: True
+changes:
+  - admin: "Added a button to put out fires in an AOE around the admin."
+  - admin: "Made the submit button in ban panel bigger."
+  - admin: "Admins can now jump to explosion messages."
+  - admin: "Trialmins can now delay rounds."

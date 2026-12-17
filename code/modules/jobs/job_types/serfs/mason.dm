@@ -60,6 +60,7 @@
 	beltl = /obj/item/weapon/hammer
 	beltr = /obj/item/weapon/chisel
 	backl = /obj/item/storage/backpack/backpack
+	ring = /obj/item/clothing/ring/silver/makers_guild
 
 /datum/outfit/mason/pre_equip(mob/living/carbon/human/H)
 	..()

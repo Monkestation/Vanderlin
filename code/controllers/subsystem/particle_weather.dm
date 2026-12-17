@@ -4,6 +4,9 @@ SUBSYSTEM_DEF(ParticleWeather)
 	flags = SS_BACKGROUND
 	wait = 10
 	runlevels = RUNLEVEL_GAME
+
+	theatrical_msg = "Pouring a bucket..."
+
 	var/list/elligble_weather = list()
 	var/datum/particle_weather/runningWeather
 	var/datum/weather_effect/weather_special_effect

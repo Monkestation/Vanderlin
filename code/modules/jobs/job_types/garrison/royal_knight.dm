@@ -98,12 +98,12 @@
 /datum/job/advclass/royalknight/on_roundstart(mob/living/carbon/human/spawned, client/player_client)
 	. = ..()
 	var/static/list/selectable = list(
-		"Flail" = /obj/item/weapon/flail/sflail,
 		"Halberd" = /obj/item/weapon/polearm/halberd,
 		"Longsword" = /obj/item/weapon/sword/long,
-		"Warhammer" = /obj/item/weapon/mace/warhammer/steel,
 		"Polehammer" = /obj/item/weapon/polearm/eaglebeak,
-		"Sabre" = /obj/item/weapon/sword/sabre/dec,
+		"Flail & Shield" = /obj/item/weapon/flail/sflail,
+		"Warhammer & Shield" = /obj/item/weapon/mace/warhammer/steel,
+		"Sabre & Shield" = /obj/item/weapon/sword/sabre/dec,
 	)
 
 	var/choice = spawned.select_equippable(player_client, selectable, message = "Choose Your Specialisation", title = "KNIGHT")
@@ -113,20 +113,20 @@
 	var/grant_shield = TRUE
 
 	switch(choice)
-		if("Flail")
-			spawned.attributes?.add_sheet(/datum/attribute_holder/sheet/job/royalknight/flail)
 		if("Halberd")
 			spawned.attributes?.add_sheet(/datum/attribute_holder/sheet/job/royalknight/polearms)
 			grant_shield = FALSE
 		if("Longsword")
 			spawned.attributes?.add_sheet(/datum/attribute_holder/sheet/job/royalknight/longsword)
 			grant_shield = FALSE
-		if("Warhammer")
-			spawned.attributes?.add_sheet(/datum/attribute_holder/sheet/job/royalknight/mace)
 		if("Polehammer")
 			spawned.attributes?.add_sheet(/datum/attribute_holder/sheet/job/royalknight/polearms)
 			grant_shield = FALSE
-		if("Sabre")
+		if("Flail & Shield")
+			spawned.attributes?.add_sheet(/datum/attribute_holder/sheet/job/royalknight/flail)
+		if("Warhammer & Shield")
+			spawned.attributes?.add_sheet(/datum/attribute_holder/sheet/job/royalknight/mace)
+		if("Sabre & Shield")
 			spawned.attributes?.add_sheet(/datum/attribute_holder/sheet/job/royalknight/sabre)
 
 	if(grant_shield)
@@ -134,11 +134,21 @@
 		if(!spawned.equip_to_appropriate_slot(shield))
 			qdel(shield)
 
+	var/cloaks = list("Surcoat", "Tabard", "Jupon")
+	var/cloaks_choice = tgui_input_list(spawned, "CHOOSE YOUR CLOAK.", "EQUIP YOURSELF.", cloaks)
+
+	switch(cloaks_choice)
+		if("Surcoat")
+			spawned.equip_to_slot_or_del(new /obj/item/clothing/cloak/stabard/guard, ITEM_SLOT_CLOAK, TRUE)
+		if("Tabard")
+			spawned.equip_to_slot_or_del(new /obj/item/clothing/cloak/tabard/knight/guard, ITEM_SLOT_CLOAK, TRUE)
+		if("Jupon")
+			spawned.equip_to_slot_or_del(new /obj/item/clothing/cloak/stabard/jupon/guard, ITEM_SLOT_CLOAK, TRUE)
+
 /datum/outfit/royalknight
 	name = "Royal Knight Base"
 	neck = /obj/item/clothing/neck/chaincoif
 	pants = /obj/item/clothing/pants/platelegs
-	cloak = /obj/item/clothing/cloak/tabard/knight/guard
 	shirt = /obj/item/clothing/armor/gambeson/arming
 	wrists = /obj/item/storage/keyring/manorguard
 	backl = /obj/item/storage/backpack/satchel
@@ -256,3 +266,16 @@
 		var/obj/item/clothing/cloak/boiler/B = H.backr
 		SEND_SIGNAL(B, COMSIG_ATOM_STEAM_INCREASE, 1000)
 
+/datum/outfit/royalknight/steam/pre_equip(mob/living/carbon/human/H)
+	. = ..()
+	if(H.gender == FEMALE)
+		H.underwear = "Femleotard"
+		H.underwear_color = CLOTHING_SOOT_BLACK
+		H.update_body()
+
+/datum/outfit/royalknight/knight/pre_equip(mob/living/carbon/human/H, visuals_only)
+	. = ..()
+	if(H.gender == FEMALE)
+		H.underwear = "Femleotard"
+		H.underwear_color = CLOTHING_SOOT_BLACK
+		H.update_body()

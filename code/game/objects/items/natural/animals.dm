@@ -349,6 +349,7 @@
 		damage = damage*2
 	user.do_attack_animation(src, ATTACK_EFFECT_BITE)
 	playsound(user, "smallslash", 100, FALSE, -1)
+	got_attacked_effects(null, user)
 	user.next_attack_msg.Cut()
 	if(stat == DEAD && ishuman(user))
 		var/mob/living/carbon/human/H = user

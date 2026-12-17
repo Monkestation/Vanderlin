@@ -347,6 +347,8 @@
 	if(M.attack_sound)
 		playsound(src, M.a_intent.hitsound, 100, FALSE)
 
+	got_attacked_effects(null, M)
+
 	log_combat(M, src, "attacked")
 	SEND_SIGNAL(src, COMSIG_ATOM_ATTACK_ANIMAL, M)
 	return TRUE
@@ -372,6 +374,9 @@
 			visible_message("<span class='danger'>[M.name] bites [src]!</span>", \
 							"<span class='danger'>[M.name] bites you!</span>", "<span class='hear'>I hear a chomp!</span>", COMBAT_MESSAGE_RANGE, M)
 			to_chat(M, "<span class='danger'>I bite [src]!</span>")
+
+			M.got_attacked_effects(null, src)
+
 			return TRUE
 		else
 			visible_message("<span class='danger'>[M.name]'s bite misses [src]!</span>", \

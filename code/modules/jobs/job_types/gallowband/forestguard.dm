@@ -39,9 +39,7 @@
 	add_verb(spawned, /mob/proc/haltyell)
 	spawned.set_patron(/datum/patron/alternate/great_hunt/proven)
 
-	var/datum/language_holder/lh = spawned.get_language_holder()
-	if(lh)
-		lh.accent = ACCENT_OSSLAND
+	spawned.set_accent(ACCENT_OSSLAND)
 
 /datum/job/forestguard/set_spawn_and_total_positions(count)
 	// Calculate the new spawn positions

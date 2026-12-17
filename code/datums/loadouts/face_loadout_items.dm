@@ -32,3 +32,9 @@
 	ui_category = "Face"
 
 	triumph_cost_permanent = 100
+
+/datum/loadout_item/spectacles
+	name = "Spectacles"
+	item_path = /obj/item/clothing/face/spectacles
+	ui_category = "Face"
+	triumph_cost_permanent = 10

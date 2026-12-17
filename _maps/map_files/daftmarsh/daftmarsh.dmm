@@ -23409,6 +23409,10 @@
 	},
 /turf/open/floor/wood,
 /area/indoors/town/keep/halls/w)
+"skO" = (
+/obj/structure/fake_machine/mail_dispenser,
+/turf/open/floor/woodturned,
+/area/indoors/town/shop)
 "slb" = (
 /turf/open/openspace,
 /area/indoors/town/clinic_large)
@@ -84461,7 +84465,7 @@ aoe
 uSD
 xyK
 eLs
-ifS
+skO
 ifS
 igL
 ifS
