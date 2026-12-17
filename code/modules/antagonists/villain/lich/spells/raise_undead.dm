@@ -175,6 +175,7 @@
 
 /datum/action/cooldown/spell/raise_undead/lich
 	name = "Greater Raise Undead"
+	learnable = FALSE
 
 /datum/action/cooldown/spell/raise_undead/lich/register_minion(mob/living/minion, mob/living/user)
 	. = ..()
