@@ -1,7 +1,6 @@
 /datum/container_craft/cooking/tea
 	category = "Teas"
 	abstract_type = /datum/container_craft/cooking/tea
-	required_container = /obj/item/reagent_containers/glass/carafe/teapot
 	pollute_amount = 100
 	finished_smell = /datum/pollutant/food/teas
 	max_optionals = 2
