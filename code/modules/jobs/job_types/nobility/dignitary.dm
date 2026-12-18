@@ -51,6 +51,7 @@
 	category_tags = list(CTAG_DIGNITARY)
 	allowed_patrons = ALL_ACOLYTE_PATRONS
 	allowed_races = RACES_PLAYER_NONHERETICAL
+	exp_types_granted = list(EXP_TYPE_CLERIC)
 	attribute_sheet = /datum/attribute_holder/sheet/job/royal_chaplain
 	spells = list(/datum/action/cooldown/spell/undirected/call_bird/priest)
 
@@ -177,6 +178,7 @@
 	Now you are an instructor to the heirs, as well as their personal guard. Keep the royal brats alive, and do your part to shape them into respectable lords."
 	outfit = /datum/outfit/dignitary/fencing_instructor
 	category_tags = list(CTAG_DIGNITARY)
+	exp_types_granted = list(EXP_TYPE_COMBAT)
 	attribute_sheet = /datum/attribute_holder/sheet/job/fencing_instructor
 	trainable_skills = list(
 		/datum/attribute/skill/combat/swords = 0.3,

@@ -24,6 +24,7 @@ GLOBAL_LIST_INIT(noble_courthand_positions, list(
 	/datum/job/archivist::title,
 	/datum/job/courtphys::title,
 	/datum/job/minor_noble::title,
+	/datum/job/dignitary::title,
 	/datum/job/courtagent::title,
 	/datum/job/sunlord::title,
 ))
