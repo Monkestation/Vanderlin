@@ -1246,8 +1246,8 @@
 /mob
 	no_bump_effect = FALSE
 
-#define ATTACK_ANIMATION_PIXEL_DIFF 12
-#define ATTACK_ANIMATION_TIME 1
+#define ATTACK_ANIMATION_PIXEL_DIFF 6
+#define ATTACK_ANIMATION_TIME 0.75
 
 /**
  * Does an attack animation on the target that either uses the used_item icon or an effect from 'icons/effects/effects.dmi'
@@ -1260,7 +1260,7 @@
  * @param {datum} used_intent - Intent used to determine animation_type of swing animation
  * @param {bool} atom_bounce - Whether the src bounces when doing an attack animation
  */
-/atom/movable/proc/do_attack_animation(atom/attacked_atom, visual_effect_icon, obj/item/used_item, no_effect, item_animation_override = null, datum/intent/used_intent, atom_bounce, fov_effect = TRUE)
+/atom/movable/proc/do_attack_animation(atom/attacked_atom, visual_effect_icon, obj/item/used_item, no_effect, item_animation_override = null, datum/intent/used_intent, atom_bounce = TRUE, fov_effect = TRUE)
 	if(!no_effect && (visual_effect_icon || used_item))
 		var/animation_type = item_animation_override || used_intent?.get_attack_animation_type()
 		do_item_attack_animation(attacked_atom, visual_effect_icon, used_item, animation_type = animation_type)
@@ -1274,23 +1274,23 @@
 
 	var/direction = get_dir(src, attacked_atom)
 	if(direction & NORTH)
-		pixel_y_diff = ATTACK_ANIMATION_PIXEL_DIFF
+		pixel_y_diff = ATTACK_ANIMATION_PIXEL_DIFF + rand(1, 3)
 		turn_dir = prob(50) ? -1 : 1
 	else if(direction & SOUTH)
-		pixel_y_diff = -ATTACK_ANIMATION_PIXEL_DIFF
+		pixel_y_diff = -ATTACK_ANIMATION_PIXEL_DIFF + rand(1, 3)
 		turn_dir = prob(50) ? -1 : 1
 
 	if(direction & EAST)
-		pixel_x_diff = 12
+		pixel_x_diff = ATTACK_ANIMATION_PIXEL_DIFF + rand(1, 3)
 	else if(direction & WEST)
-		pixel_x_diff = -ATTACK_ANIMATION_PIXEL_DIFF
+		pixel_x_diff = -ATTACK_ANIMATION_PIXEL_DIFF + rand(1, 3)
 		turn_dir = -1
 
 	if(fov_effect)
 		play_fov_effect(attacked_atom, 5, "attack")
 
 	var/matrix/initial_transform = matrix(transform)
-	var/matrix/rotated_transform = transform.Turn(15 * turn_dir)
+	var/matrix/rotated_transform = transform.Turn(rand(3, 7) * turn_dir)
 	animate(
 		src,
 		pixel_x = pixel_x + pixel_x_diff,
@@ -1306,7 +1306,6 @@
 		transform = initial_transform,
 		time = ATTACK_ANIMATION_TIME  * 2,
 		easing = SINE_EASING,
-		flags = ANIMATION_PARALLEL
 		)
 
 
@@ -1339,7 +1338,11 @@
 	if (!used_item)
 		return
 
-	var/mutable_appearance/attack_appearance = mutable_appearance(used_item.icon, used_item.icon_state)
+	var/icon_state_to_use = used_item.icon_state
+	if(HAS_TRAIT(used_item, TRAIT_WIELDED))
+		icon_state_to_use = copytext(icon_state_to_use, 1, -1)
+
+	var/mutable_appearance/attack_appearance = mutable_appearance(used_item.icon, icon_state_to_use)
 	attack_appearance.plane = GAME_PLANE
 	attack_appearance.pixel_w = used_item.pixel_x + used_item.pixel_w
 	attack_appearance.pixel_z = used_item.pixel_y + used_item.pixel_z
@@ -1630,6 +1633,23 @@
 
 	H.selected_default_language = .
 	. = chosen_langtype
+
+/atom/movable/proc/get_accent(accent)
+	var/datum/language_holder/LH = get_language_holder()
+
+	return LH?.accent
+
+
+/atom/movable/proc/set_accent(accent)
+	var/datum/language_holder/LH = get_language_holder()
+
+	if(!LH)
+		return FALSE
+
+	if(!(accent in GLOB.accent_list))
+		CRASH("Invalid accent [accent] passed to set_accent()")
+
+	LH.accent = accent
 
 //Returns an atom's power cell, if it has one. Overload for individual items.
 /atom/movable/proc/get_cell()

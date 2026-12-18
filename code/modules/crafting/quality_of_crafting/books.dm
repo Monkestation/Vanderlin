@@ -105,6 +105,10 @@ GLOBAL_LIST_EMPTY(linked_recipe_cache)
 					var/datum/wound/sub2 = sub
 					if(!initial(sub2:show_in_book))
 						continue
+				if(ispath(sub, /datum/ritual))
+					var/datum/ritual/sub2 = sub
+					if(initial(sub2:hides_from_books))
+						continue
 				var/list/entry = get_cached_recipe_data(sub)
 				if(entry) recipes += list(entry)
 		else
@@ -601,11 +605,12 @@ GLOBAL_LIST_EMPTY(linked_recipe_cache)
 
 /obj/item/recipe_book/medical
 	name = "The Feldsher's Handbook: Field Medicine and Improvised Care"
-	desc = "Compiled by Grim the fickle."
+	desc = "Compiled, penned, and co-authored by Liezillith a La Lumiere d'Etoiles and Grim the fickle."
 	icon_state ="book4_0"
 	base_icon_state = "book4"
 
 	types = list(
+		/datum/book_entry/liezs_guide,
 		/datum/book_entry/grims_guide,
 		/datum/book_entry/cavity_access,
 		/datum/book_entry/organ_surgery,

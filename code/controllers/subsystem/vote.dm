@@ -6,6 +6,8 @@ SUBSYSTEM_DEF(vote)
 
 	runlevels = RUNLEVEL_LOBBY | RUNLEVELS_DEFAULT
 
+	theatrical_msg = "Pondering democracy..."
+
 	var/initiator = null
 	var/started_time = null
 	var/time_remaining = 0
@@ -191,6 +193,7 @@ SUBSYSTEM_DEF(vote)
 						SSticker.vote_started = TRUE
 					if("Wait for Ruler")
 						SSticker.vote_started = FALSE
+						SSticker.voting = FALSE
 						SSticker.pre_vote = 0
 	if(restart)
 		var/active_admins = 0

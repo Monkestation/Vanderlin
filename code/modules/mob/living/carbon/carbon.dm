@@ -165,6 +165,7 @@
 				victim.CombatKnockdown(30)
 			visible_message("<span class='danger'>[src] crashes into [victim]!",\
 				"<span class='danger'>I violently crash into [victim]!</span>")
+			CombatKnockdown(1.5 SECONDS)
 		playsound(src, "genblunt", 100, TRUE)
 
 //Throwing stuff
@@ -608,6 +609,7 @@
 	else
 		if(!CAN_HAVE_BLOOD(src))
 			return TRUE
+		src.adjust_blood_volume(-20)
 		if(message)
 			visible_message("<span class='danger'>[src] coughs up blood!</span>", "<span class='danger'>I cough up blood!</span>")
 

@@ -42,6 +42,7 @@
 			/obj/effect,
 			/mob/dead))
 	RegisterSignal(SSdcs,COMSIG_MOB_ACTIVE_PERCEPTION,PROC_REF(on_active_perception))
+	ADD_TRAIT(src, TRAIT_REDSTONE, "redstone")
 
 /obj/structure/trap/Destroy()
 	qdel(spark_system)

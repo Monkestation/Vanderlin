@@ -420,7 +420,7 @@
 
 /obj/item/clothing/cloak/blackmeadow
 	name = "jinbaori"
-	desc = "A simple kind of Blackmeadow surcoat, worn here in the distant battlefields of Azuria to differentiate friend from foe."
+	desc = "A simple kind of Blackmeadow surcoat."
 	icon_state = "kazenguncoat"
 	item_state = "kazenguncoat"
 	detail_tag = "_detail"
