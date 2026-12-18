@@ -69,7 +69,7 @@
 		/datum/action/cooldown/spell/essence/mend/spell,
 	)
 
-/datum/job/advclass/mercenary/battlemage/after_spawn(mob/living/carbon/human/spawned, client/player_client)
+/datum/job/advclass/mercenary/battlemage/on_roundstart(mob/living/carbon/human/spawned, client/player_client)
 	. = ..()
 	spawned.merctype = 9
 	spawned.adjust_technique_mastery_points(2, FALSE, TECHNIQUE_IMBUE)
