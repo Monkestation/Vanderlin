@@ -206,8 +206,8 @@
 	desc = "No force is ready for suprises, meneuver warfare does wonders with good flank."
 	icon_state = "trider"
 
-/obj/item/child_toy/toy_soldier/canon
-	name = "tin canon"
+/obj/item/child_toy/toy_soldier/cannon
+	name = "tin cannon"
 	desc = "Castles were formidable in the past, however those daes are long gone."
 	icon_state = "tcan"
 

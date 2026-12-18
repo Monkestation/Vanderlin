@@ -1,6 +1,6 @@
 /datum/action/cooldown/spell/projectile/eora_curse
 	name = "Eora's Curse"
-	desc = ""
+	desc = "Send forth her curse! Bringing down drunkness, disorientation and misfortune upon them!"
 	button_icon_state = "curse2"
 	sound = 'sound/magic/whiteflame.ogg'
 

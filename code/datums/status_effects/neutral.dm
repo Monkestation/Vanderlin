@@ -19,11 +19,13 @@
 /datum/status_effect/aasimar_stasis/on_apply()
 	. = ..()
 	ADD_TRAIT(owner, TRAIT_IMMOBILIZED, "stasis")
+	ADD_TRAIT(owner, TRAIT_PREVENT_BLINKING, "stasis")
 	to_chat(owner, span_notice("My stone settles into stillness."))
 
 /datum/status_effect/aasimar_stasis/on_remove()
 	. = ..()
 	REMOVE_TRAIT(owner, TRAIT_IMMOBILIZED, "stasis")
+	REMOVE_TRAIT(owner, TRAIT_PREVENT_BLINKING, "stasis")
 	to_chat(owner, span_notice("It's time to serve once more."))
 
 /datum/status_effect/aasimar_stasis/deep

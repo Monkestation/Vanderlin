@@ -26,6 +26,17 @@
 		/obj/item/gear/metal = 1,
 		/obj/item/grown/log/tree/stick = 1
 	)
+	supports_directions = FALSE
+	craftdiff = 1
+
+/datum/blueprint_recipe/engineering/leverwall
+	name = "wall lever"
+	desc = "A mechanical lever for operating machinery."
+	result_type = /obj/structure/lever/wall
+	required_materials = list(
+		/obj/item/gear/metal = 1,
+		/obj/item/grown/log/tree/stick = 1
+	)
 	supports_directions = TRUE
 	craftdiff = 1
 

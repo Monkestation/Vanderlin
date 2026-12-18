@@ -349,12 +349,14 @@
 	client.prefs.migrant.viewer = FALSE
 
 /mob/living/carbon/human/proc/adv_hugboxing_start()
+	#ifndef LOWMEMORYMODE
 	to_chat(src, span_warning("I will be in danger once I start moving."))
 	add_traits(list(TRAIT_GODMODE, TRAIT_PACIFISM), HUGBOX_TRAIT)
 	RegisterSignal(src, COMSIG_MOVABLE_MOVED, PROC_REF(adv_hugboxing_moved), TRUE)
 	//Lies, it goes away even if you don't move after enough time
 	if(GLOB.adventurer_hugbox_duration_still)
 		addtimer(CALLBACK(src, TYPE_PROC_REF(/mob/living/carbon/human, adv_hugboxing_end)), GLOB.adventurer_hugbox_duration_still)
+	#endif
 
 /mob/living/carbon/human/proc/adv_hugboxing_moved()
 	UnregisterSignal(src, COMSIG_MOVABLE_MOVED)

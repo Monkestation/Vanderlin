@@ -39,6 +39,8 @@
 			if(gloves)
 				SEND_SIGNAL(gloves, COMSIG_GLOVES_POST_ATTACK_HAND, src, M, damage)
 
+			got_attacked_effects(null, M)
+
 			return TRUE
 
 		if(INTENT_DISARM)
@@ -117,6 +119,9 @@
 			to_chat(M, "<span class='warning'>I don't want to hurt [src]!</span>")
 			return
 		M.do_attack_animation(src, M.used_intent.animname, atom_bounce = TRUE)
+
+		got_attacked_effects(null, M)
+
 		playsound(src, punched_sound, 25, TRUE, -1)
 		var/damage = M.get_punch_dmg()
 		next_attack_msg.Cut()
@@ -155,8 +160,7 @@
 		visible_message("<span class='danger'>\The [M] [pick(M.a_intent.attack_verb)] [src]![next_attack_msg.Join()]</span>", \
 					"<span class='danger'>\The [M] [pick(M.a_intent.attack_verb)] me![next_attack_msg.Join()]</span>", null, COMBAT_MESSAGE_RANGE)
 		next_attack_msg.Cut()
-
-
+		got_attacked_effects(null, M)
 
 /mob/living/simple_animal/onkick(mob/M)
 	var/mob/living/simple_animal/target = src

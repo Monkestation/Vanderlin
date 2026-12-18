@@ -724,3 +724,280 @@
 		var/starting_rand  = rand(100, 50)
 		prices[path] = list("[starting_rand]", "[round(starting_rand * 0.5, 1)]")
 	sell_prices = prices
+
+
+////// MAIL //////
+
+/obj/item/mail_slip
+	name = "mail slip"
+	desc = "A slip of paper with a name on it. It can be signed and sent back through the mail dispenser for a small reward."
+	icon_state = "slip_mail"
+	icon = 'icons/roguetown/items/misc.dmi'
+	w_class = WEIGHT_CLASS_TINY
+	throwforce = 0
+	var/recipient = ""
+	var/signed = FALSE
+
+/obj/item/mail_slip/examine(mob/user)
+	. = ..()
+	if(recipient)
+		. += span_info("This mail is addressed to [recipient].")
+	else
+		. += span_info("This mail has no recipient.")
+	if(signed)
+		. += span_info("This mail slip has been signed.")
+	else
+		. += span_info("This mail slip has not been signed.")
+
+/obj/item/mail_slip/attackby(obj/item/P, mob/living/carbon/human/user, list/modifiers)
+	if(istype(P, /obj/item/natural/thorn) || istype(P, /obj/item/natural/feather))
+		if(!signed)
+			if(user.real_name == recipient)
+				signed = TRUE
+				to_chat(user, span_notice("You sign the slip."))
+				playsound(src, 'sound/items/write.ogg', 50, FALSE)
+				return
+			else
+				to_chat(user, span_warning("This slip isn't meant for me."))
+				return
+	return ..()
+
+/obj/item/mail
+	name = "mail"
+	desc = "I wonder who it is from?"
+	icon_state = "mail_w_slip"
+	icon = 'icons/roguetown/items/misc.dmi'
+	w_class = WEIGHT_CLASS_SMALL
+	throwforce = 0
+	var/list/possible_contents = list(/obj/item/coin/copper)
+	var/list/real_contents = list()
+	var/item_amount = 2
+	var/recipient = null
+	var/slip_attached = TRUE
+	var/signed = FALSE
+	resistance_flags = FLAMMABLE
+	grid_height = 32
+	grid_width = 32
+	item_weight = 100 GRAMS
+
+/obj/item/mail/Initialize()
+	. = ..()
+	for(var/i = 1 to item_amount)
+		var/item_type = pick(possible_contents)
+		if(!item_type)
+			continue
+		var/obj/item/item = new item_type(src)
+		real_contents += item
+
+/obj/item/mail/examine(mob/user)
+	. = ..()
+	if(recipient)
+		. += span_info("This mail is addressed to [recipient].")
+	else
+		. += span_info("This mail has no recipient.")
+
+	if(slip_attached)
+		if(signed)
+			. += span_info("This mail's slip is attached and has been signed.")
+		else
+			. += span_info("This mail's slip is attached and and unsigned.")
+	else
+		. += span_info("This mail's slip has been ripped off.")
+
+/obj/item/mail/update_icon_state()
+	. = ..()
+	if(slip_attached)
+		icon_state = "mail_w_slip"
+	else
+		icon_state = "paper_prep"
+
+/obj/item/mail/attack_self(mob/user)
+	if(user.real_name != recipient)
+		to_chat(user, "You don't want to open up another person's mail, that's an invasion of their privacy!")
+		return
+
+	if(slip_attached)
+		slip_attached = FALSE
+		update_appearance(UPDATE_ICON_STATE)
+		var/obj/item/mail_slip/slip = new /obj/item/mail_slip
+		if(signed)
+			slip.signed = TRUE
+		slip.recipient = recipient
+		user.put_in_hands(slip)
+		return
+
+	if(do_after(user, 1 SECONDS, target = user) && !QDELETED(src))
+		to_chat(user, "You begin to open the envelope.")
+		playsound(loc, 'sound/foley/paper_ripped.ogg', 90, TRUE)
+		user.dropItemToGround(src)
+		for(var/obj/item/I in real_contents)
+			if(istype(I, /obj/item/coin))
+				var/obj/item/coin/coin = I
+				switch(coin.type)
+					if(/obj/item/coin/copper)
+						coin.set_quantity(rand(5, 8))
+					if(/obj/item/coin/silver)
+						coin.set_quantity(rand(2, 4))
+					if(/obj/item/coin/gold)
+						coin.set_quantity(rand(2, 3))
+			if(istype(I, /obj/item/paper))
+				var/obj/item/paper/paper = I
+				paper.info = html_decode(pick(file2list("strings/rt/mail.txt")))
+				paper.update_appearance(UPDATE_ICON_STATE)
+			user.put_in_hands(I)
+		qdel(src)
+
+/obj/item/mail/attackby(obj/item/P, mob/living/carbon/human/user, list/modifiers)
+	if(istype(P, /obj/item/natural/thorn) || istype(P, /obj/item/natural/feather))
+		if(!signed)
+			if(user.real_name == recipient)
+				signed = TRUE
+				to_chat(user, span_notice("You sign the slip on the mail."))
+				playsound(src, 'sound/foley/paper_ripped.ogg', 60, FALSE)
+				return
+			else
+				to_chat(user, span_warning("This mail isn't meant for me."))
+				return
+	..()
+
+/obj/item/mail/generic
+	possible_contents = list(
+		/obj/item/coin/gold,
+		/obj/item/coin/silver,
+		/obj/item/statue/bronze/figurine,
+		/obj/item/child_toy/stick_doll,
+		/obj/item/child_toy/soft_toy/bear,
+		/obj/item/needle,
+		/obj/item/flint,
+		/obj/item/repair_kit/cloth,
+		/obj/item/repair_kit/metal,
+		/obj/item/reagent_containers/food/snacks/hardtack,
+		/obj/item/paper,
+	)
+
+/obj/item/mail/court
+	possible_contents = list(
+		/obj/item/coin/silver,
+		/obj/item/coin/gold,
+		/obj/item/statue/gold/figurine,
+		/obj/item/flint,
+		/obj/item/needle,
+		/obj/item/child_toy/soft_toy/bear,
+		/obj/item/child_toy/toy_soldier/soldier,
+		/obj/item/child_toy/toy_soldier/magos,
+		/obj/item/child_toy/toy_soldier/archer,
+		/obj/item/perfume/random,
+		/obj/item/soap/bath,
+		/obj/item/storage/fancy/cigarettes/tinzig,
+		/obj/item/clothing/ring/silver,
+		/obj/item/statue/silver/comb,
+		/obj/item/paper,
+	)
+
+/obj/item/mail/garrison // GB and inq too
+	possible_contents = list(
+		/obj/item/coin/silver,
+		/obj/item/coin/gold,
+		/obj/item/statue/silver/figurine,
+		/obj/item/flint,
+		/obj/item/needle,
+		/obj/item/storage/fancy/cigarettes/zig,
+		/obj/item/soap,
+		/obj/item/natural/cloth/bandage,
+		/obj/item/orphan_toy/knight,
+		/obj/item/reagent_containers/food/snacks/hardtack,
+		/obj/item/repair_kit/metal,
+		/obj/item/repair_kit/cloth,
+		/obj/item/paper,
+	)
+
+/obj/item/mail/church
+	possible_contents = list(
+		/obj/item/coin/silver,
+		/obj/item/coin/gold,
+		/obj/item/statue/gold/figurine,
+		/obj/item/flint,
+		/obj/item/needle,
+		/obj/item/perfume/random,
+		/obj/item/storage/fancy/cigarettes/tinzig,
+		/obj/item/clothing/neck/psycross/divine,
+		/obj/item/clothing/neck/psycross/unfinished,
+		/obj/item/handheld_bell,
+		/obj/item/paper,
+	)
+
+/obj/item/mail/serf
+	possible_contents = list(
+		/obj/item/coin/silver,
+		/obj/item/coin/gold,
+		/obj/item/child_toy/stick_doll,
+		/obj/item/flint,
+		/obj/item/needle,
+		/obj/item/child_toy/soft_toy/bear,
+		/obj/item/weapon/knife/scissors,
+		/obj/item/weapon/chisel/iron,
+		/obj/item/repair_kit/cloth,
+		/obj/item/reagent_containers/food/snacks/hardtack,
+		/obj/item/weapon/knife/villager,
+		/obj/item/paper,
+	)
+
+/obj/item/mail/company
+	possible_contents = list(
+		/obj/item/coin/silver,
+		/obj/item/coin/gold,
+		/obj/item/statue/gold/figurine,
+		/obj/item/flint,
+		/obj/item/needle,
+		/obj/item/perfume/random,
+		/obj/item/storage/fancy/cigarettes/tinzig,
+		/obj/item/clothing/face/cigarette/rollie/nicotine/zigar,
+		/obj/item/statue/silver/comb,
+		/obj/item/clothing/ring/silver,
+		/obj/item/paper,
+	)
+
+/obj/item/mail/peasants
+	possible_contents = list(
+		/obj/item/coin/copper,
+		/obj/item/coin/silver,
+		/obj/item/child_toy/stick_doll,
+		/obj/item/flint,
+		/obj/item/needle,
+		/obj/item/weapon/knife/scissors,
+		/obj/item/weapon/chisel/iron,
+		/obj/item/repair_kit/cloth,
+		/obj/item/clothing/face/cigarette/rollie/nicotine,
+		/obj/item/reagent_containers/food/snacks/hardtack,
+		/obj/item/weapon/knife/villager,
+		/obj/item/paper,
+	)
+
+/obj/item/mail/apprentices
+	possible_contents = list(
+		/obj/item/coin/silver,
+		/obj/item/flint,
+		/obj/item/storage/fancy/cigarettes/tinzig,
+		/obj/item/clothing/ring/silver,
+		/obj/item/orphan_toy/saiga,
+		/obj/item/child_toy/stick_doll,
+		/obj/item/child_toy/soft_toy/doll,
+		/obj/item/weapon/knife/scissors,
+		/obj/item/weapon/chisel/iron,
+		/obj/item/reagent_containers/food/snacks/hardtack,
+		/obj/item/paper,
+	)
+
+/obj/item/mail/youngfolk
+	possible_contents = list(
+		/obj/item/coin/copper,
+		/obj/item/coin/silver,
+		/obj/item/statue/bronze/figurine,
+		/obj/item/flint,
+		/obj/item/child_toy/soft_toy/doll,
+		/obj/item/child_toy/soft_toy/bear,
+		/obj/item/child_toy/stick_doll,
+		/obj/item/orphan_toy/wizard,
+		/obj/item/reagent_containers/food/snacks/hardtack,
+		/obj/item/paper,
+	)

@@ -103,6 +103,10 @@ GLOBAL_LIST_EMPTY(redstone_objs)
 	redstone_structure = TRUE
 	var/toggled = FALSE
 
+/obj/structure/lever/Initialize()
+	. = ..()
+	ADD_TRAIT(src, TRAIT_REDSTONE, "redstone")
+
 /obj/structure/lever/get_redstone_output()
 	return toggled ? 15 : 0
 
@@ -213,11 +217,16 @@ GLOBAL_LIST_EMPTY(redstone_objs)
 	desc = "Be careful. Stepping on this could either mean a bomb exploding or a door closing on you."
 	icon = 'icons/roguetown/misc/structure.dmi'
 	icon_state = "pressureplate"
+	layer = MID_TURF_LAYER
 	max_integrity = 45
 	density = FALSE
 	anchored = TRUE
 	redstone_structure = TRUE
 	var/list/atom/movable/pressing = list()
+
+/obj/structure/pressure_plate/Initialize()
+	. = ..()
+	ADD_TRAIT(src, TRAIT_REDSTONE, "redstone")
 
 /obj/structure/pressure_plate/get_redstone_output()
 	return length(pressing) ? 15 : 0

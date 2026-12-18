@@ -35,6 +35,7 @@
 
 /datum/action/cooldown/spell/diagnose/holy/pestra
 	name = "Pestra's Diagnosis"
+	desc = "See and diagnose the wounds of the target."
 	shows_reagents = TRUE
 
 /datum/action/cooldown/spell/diagnose/holy/hunt

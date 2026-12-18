@@ -5,6 +5,9 @@ SUBSYSTEM_DEF(field_of_vision)
 	flags = SS_NO_INIT|SS_BACKGROUND
 	runlevels = RUNLEVEL_GAME|RUNLEVEL_POSTGAME
 	wait = 2 SECONDS
+
+	theatrical_msg = "Cancelling peripheral vision..."
+
 	var/list/datum/component/field_of_vision/processing = list()
 
 /datum/controller/subsystem/field_of_vision/fire(resumed)
