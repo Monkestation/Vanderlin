@@ -25,7 +25,7 @@
 /datum/chatmessage
 	/// The visual element of the chat messsage
 	var/image/message
-	var/SELECTED_RUNECHAT_PLANE = RUNECHAT_PLANE
+	var/selected_runechat_plane = RUNECHAT_PLANE
 	/// The location in which the message is appearing
 	var/atom/message_loc
 	/// The client who heard this message
@@ -71,8 +71,8 @@
 		font_size = 7
 		tgt_color = "#adadad"
 
-	if(owner.has_quirk(/datum/quirk/vice/blindness))
-		SELECTED_RUNECHAT_PLANE = RUNECHAT_BLIND_PLANE
+	if(owner.has_status_effect(/datum/status_effect/grouped/blindness/special))
+		selected_runechat_plane = RUNECHAT_BLIND_PLANE
 
 	if(ishuman(owner))
 		var/mob/living/carbon/human/human_owner = owner
@@ -241,7 +241,7 @@
 
 	// Build message image
 	message = image(loc = message_loc, layer = CHAT_LAYER)
-	message.plane = SELECTED_RUNECHAT_PLANE
+	message.plane = selected_runechat_plane
 	message.appearance_flags = APPEARANCE_UI_IGNORE_ALPHA | KEEP_APART
 	message.alpha = 0
 	message.pixel_y = owner.bound_height * 0.95

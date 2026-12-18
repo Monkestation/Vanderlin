@@ -91,7 +91,7 @@
 			LAZYADD(clients_shown, mob_client)
 
 			mob_client.images += fov_image
-			if(living_mob.has_quirk(/datum/quirk/vice/blindness))
+			if(living_mob.has_status_effect(/datum/status_effect/grouped/blindness/special))
 				var/image/fov_image/blindness_fov_image = new()
 				blindness_fov_image.loc = anchor_point
 				blindness_fov_image.icon_state = icon_state
