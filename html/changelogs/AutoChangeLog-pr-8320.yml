@@ -1,5 +1,0 @@
-author: "Monkeke2"
-delete-after: True
-changes:
-  - balance: "Lich player skeletons made with Raise Undead are no longer tethered"
-  - qol: "All skeletons made with Raise Undead can exist on different z-levels from the master"
