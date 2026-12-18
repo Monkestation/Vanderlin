@@ -1,0 +1,7 @@
+author: "TheDoktorZ"
+delete-after: True
+changes:
+  - rscadd: "Adds some backstory to Grenzelhoft Surefire for flavour."
+  - balance: "New CAs have just as much money as the old ones."
+  - balance: "Grenzelhoft Surefire carry a musket instead of puffer."
+  - qol: "Surefire can now better disguise themselves as a Mercenary subclass."

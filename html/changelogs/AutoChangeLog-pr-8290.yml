@@ -1,0 +1,5 @@
+author: "copper-404"
+delete-after: True
+changes:
+  - rscadd: "Added a new Gloves category to the loadout screen."
+  - rscadd: "Added more clothing to the loadout screen. For the full list, see the PR at github."

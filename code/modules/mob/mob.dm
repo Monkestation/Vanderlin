@@ -1154,6 +1154,7 @@ GLOBAL_VAR_INIT(mobids, 1)
 	VV_DROPDOWN_OPTION(VV_HK_DIRECT_CONTROL, "Assume Direct Control")
 	VV_DROPDOWN_OPTION(VV_HK_GIVE_CONTROL_TO_PLAYER, "Give Control To Player")
 	VV_DROPDOWN_OPTION(VV_HK_OFFER_GHOSTS, "Offer Control to Ghosts")
+	VV_DROPDOWN_OPTION(VV_HK_SET_ACCENT, "Set Accent")
 
 /mob/vv_do_topic(list/href_list)
 	. = ..()
@@ -1197,6 +1198,10 @@ GLOBAL_VAR_INIT(mobids, 1)
 		if(!check_rights(NONE))
 			return
 		offer_control(src)
+	if(href_list[VV_HK_SET_ACCENT])
+		if(!check_rights(NONE))
+			return
+		usr.client.cmd_set_accent(src)
 
 /**
  * extra var handling for the logging var

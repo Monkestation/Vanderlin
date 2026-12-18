@@ -368,6 +368,12 @@
 	insert_verb = "put"
 	insert_preposition = "in"
 
+/datum/component/storage/concrete/grid/food/cooking/bowl
+	screen_max_rows = 2
+	screen_max_columns = 2
+	insert_verb = "put"
+	insert_preposition = "in"
+
 /datum/component/storage/concrete/grid/food/cooking/oven
 	screen_max_rows = 2
 	screen_max_columns = 5

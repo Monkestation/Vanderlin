@@ -618,6 +618,56 @@
 /obj/item/proc/funny_attack_effects(mob/living/target, mob/living/user)
 	return
 
+#define TAKE_DAMAGE_PIXEL_DIFF 3
+#define TAKE_DAMAGE_ANIMATION_TIME 0.75
+/mob/living/proc/got_attacked_effects(obj/item/I, mob/living/user)
+
+	// first - animation
+
+	var/attack_dir = get_dir(user, src)
+
+	var/pixel_x_diff = 0
+	var/pixel_y_diff = 0
+	var/turn_dir = 1
+
+	if(attack_dir & NORTH)
+		pixel_y_diff = TAKE_DAMAGE_PIXEL_DIFF + rand(1, 2)
+		turn_dir = prob(50) ? -1 : 1
+	else if(attack_dir & SOUTH)
+		pixel_y_diff = -TAKE_DAMAGE_PIXEL_DIFF + rand(1, 2)
+		turn_dir = prob(50) ? -1 : 1
+
+	if(attack_dir & EAST)
+		pixel_x_diff = TAKE_DAMAGE_PIXEL_DIFF + rand(1, 2)
+	else if(attack_dir & WEST)
+		pixel_x_diff = -TAKE_DAMAGE_PIXEL_DIFF + rand(1, 2)
+		turn_dir = -1
+
+	var/matrix/initial_transform = matrix(transform)
+	var/matrix/rotated_transform = transform.Turn(rand(5, 8) * turn_dir)
+
+	animate( // sync it up with the attack animation
+		src,
+		time = TAKE_DAMAGE_ANIMATION_TIME,
+		flags = ANIMATION_PARALLEL,
+		)
+	animate(
+		pixel_x = pixel_x + pixel_x_diff,
+		pixel_y = pixel_y + pixel_y_diff,
+		transform = rotated_transform,
+		time = TAKE_DAMAGE_ANIMATION_TIME,
+		easing = LINEAR_EASING,
+		)
+	animate(
+		pixel_x = pixel_x - pixel_x_diff,
+		pixel_y = pixel_y - pixel_y_diff,
+		transform = initial_transform,
+		time = TAKE_DAMAGE_ANIMATION_TIME  * 2,
+		easing = SINE_EASING,
+		)
+
+#undef TAKE_DAMAGE_PIXEL_DIFF
+#undef TAKE_DAMAGE_ANIMATION_TIME
 /mob/living/attacked_by(obj/item/I, mob/living/user)
 	var/hitlim = simple_limb_hit(user.zone_selected)
 	I.funny_attack_effects(src, user)
@@ -625,6 +675,8 @@
 		return FALSE
 
 	var/newforce = get_complex_damage(I, user)
+
+	got_attacked_effects(I, user)
 
 	apply_damage(newforce, I.damtype, def_zone = hitlim)
 

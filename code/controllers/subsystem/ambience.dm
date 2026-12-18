@@ -5,6 +5,9 @@ SUBSYSTEM_DEF(ambience)
 	priority = FIRE_PRIORITY_AMBIENCE
 	runlevels = RUNLEVEL_GAME | RUNLEVEL_POSTGAME
 	wait = 1 SECONDS
+
+	theatrical_msg = "Whipping the orchestra..."
+
 	///Assoc list of listening client - next ambience time
 	var/list/ambience_listening_clients = list()
 	var/list/client_old_areas = list()
