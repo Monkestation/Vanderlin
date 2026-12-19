@@ -18,7 +18,7 @@
 	item_state = "mace_greyscale"
 	lefthand_file = 'icons/mob/inhands/weapons/melee_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/melee_righthand.dmi'
-	equip_sound = "rustle"
+	equip_sound = /datum/sound_effect/rummaging
 	sharpness = IS_BLUNT
 	w_class = WEIGHT_CLASS_BULKY
 	slot_flags = ITEM_SLOT_HIP
@@ -26,7 +26,7 @@
 	melting_material = /datum/material/iron
 	melt_amount = 100
 	parrysound = list('sound/combat/parry/parrygen.ogg')
-	swingsound = BLUNTWOOSH_MED
+	swingsound = /datum/sound_effect/bluntwooshmed
 	sellprice = 20
 
 	grid_height = 64
@@ -514,7 +514,7 @@
 	w_class = WEIGHT_CLASS_BULKY
 	slot_flags = ITEM_SLOT_BACK
 	resistance_flags = FLAMMABLE // Weapon made mostly of wood
-	parrysound = "parrywood"
+	parrysound = /datum/sound_effect/parrywood
 	sellprice = 35
 
 	weapon_special = /datum/special_intent/ground_smash
@@ -650,7 +650,7 @@
 	desc = "A great dwarven warhammer made of stern steel, engraved with oaths of battle and time."
 	icon_state = "warhammer"
 	wlength = WLENGTH_GREAT
-	swingsound = BLUNTWOOSH_HUGE
+	swingsound = /datum/sound_effect/bluntwooshhuge
 	item_weight = 4 KILOGRAMS
 	max_integrity = INTEGRITY_WARHAMMER * INTEGRITY_MOD_KETRYL
 	sharpness = IS_SHARP
@@ -679,7 +679,7 @@
 
 	resistance_flags = FLAMMABLE // Weapon made mostly of wood
 	melting_material = /datum/material/copper
-	parrysound = "parrywood"
+	parrysound = /datum/sound_effect/parrywood
 	sellprice = 35
 	item_weight = 2.5 KILOGRAMS
 

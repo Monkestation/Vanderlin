@@ -13,7 +13,7 @@
 	/// Max throw distance
 	var/max_throw = 3
 	/// Sound to play on impact
-	var/impact_sound = 'sound/blank.ogg'
+	var/impact_sound = null
 
 /datum/action/cooldown/meatvine/personal/slicing_sweep/Activate(atom/target)
 	. = ..()

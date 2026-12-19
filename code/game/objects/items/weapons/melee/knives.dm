@@ -18,10 +18,10 @@
 	gripsprite = FALSE
 	thrown_bclass = BCLASS_CUT
 	w_class = WEIGHT_CLASS_SMALL
-	parrysound = list('sound/combat/parry/bladed/bladedsmall (1).ogg','sound/combat/parry/bladed/bladedsmall (2).ogg','sound/combat/parry/bladed/bladedsmall (3).ogg')
-	swingsound = list('sound/combat/wooshes/bladed/wooshmed (1).ogg','sound/combat/wooshes/bladed/wooshmed (2).ogg','sound/combat/wooshes/bladed/wooshmed (3).ogg')
+	parrysound = /datum/sound_effect/dagger
+	swingsound = /datum/sound_effect/bladewooshmed
 	associated_skill = /datum/attribute/skill/combat/knives
-	pickup_sound = 'sound/foley/equip/swordsmall2.ogg'
+	pickup_sound = /datum/sound_effect/unsheathe_sword
 	equip_sound = 'sound/foley/dropsound/holster_sword.ogg'
 	drop_sound = 'sound/foley/dropsound/blade_drop.ogg'
 	melting_material = /datum/material/iron
@@ -75,7 +75,6 @@
 
 /obj/item/weapon/knife/dagger/navaja/attack_self(mob/user)
 	extended = !extended
-	playsound(src, 'sound/blank.ogg', 50, TRUE)
 	if(extended)
 		force = DAMAGE_KNIFE * 2
 		wdefense = MEDIOCRE_PARRY
@@ -184,8 +183,8 @@
 	possible_item_intents = list(DAGGER_CUT, CLEAVER_CHOP)
 	force = DAMAGE_KNIFE + 1
 	throwforce = DAMAGE_KNIFE + 6
-	parrysound = list('sound/combat/parry/bladed/bladedmedium (1).ogg','sound/combat/parry/bladed/bladedmedium (2).ogg','sound/combat/parry/bladed/bladedmedium (3).ogg')
-	swingsound = list('sound/combat/wooshes/bladed/wooshmed (1).ogg','sound/combat/wooshes/bladed/wooshmed (2).ogg','sound/combat/wooshes/bladed/wooshmed (3).ogg')
+	parrysound = /datum/sound_effect/sword
+	swingsound = /datum/sound_effect/bladewooshmed
 	slot_flags = ITEM_SLOT_HIP
 	thrown_bclass = BCLASS_CHOP
 	w_class = WEIGHT_CLASS_NORMAL

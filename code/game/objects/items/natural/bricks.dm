@@ -13,7 +13,7 @@
 	obj_flags = null
 	w_class = WEIGHT_CLASS_TINY
 	experimental_inhand = FALSE
-	hitsound = list('sound/combat/hits/blunt/brick.ogg')
+	hitsound = /datum/sound_effect/brick
 	bundletype = /obj/item/natural/bundle/brick
 	item_weight = 1.1 KILOGRAMS
 
@@ -27,7 +27,7 @@
 	grid_height = 64
 	base_width = 64
 	base_height = 64
-	hitsound = list('sound/combat/hits/blunt/shovel_hit.ogg', 'sound/combat/hits/blunt/shovel_hit2.ogg', 'sound/combat/hits/blunt/shovel_hit3.ogg')
+	hitsound = /datum/sound_effect/shovelhit
 	possible_item_intents = list(/datum/intent/use)
 	force = 2
 	throwforce = 0	// useless for throwing unless solo

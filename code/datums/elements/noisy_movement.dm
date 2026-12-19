@@ -4,7 +4,7 @@
 	var/movement_sound
 	var/volume
 
-/datum/element/noisy_movement/Attach(datum/target, movement_sound = 'sound/blank.ogg', volume = 100)
+/datum/element/noisy_movement/Attach(datum/target, movement_sound = null, volume = 100)
 	. = ..()
 	if(!ismovable(target))
 		return ELEMENT_INCOMPATIBLE
