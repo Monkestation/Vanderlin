@@ -21,11 +21,11 @@
 
 /datum/job/bogwitch
 	title = JOB_BOGWITCH
-	tutorial = "Your ancestor came with the Gallowband as a healer. Eventually, they drifted apart to the fetid cauldron of life that is the Bog, drawn by the strange herbs and magics present in the mud. Even as you venerate the Great Hunt, you work in harmony with the land. Mender, potionmaker, miracle-worker, doomed to seclusion- but maybe your apprentice will carry on the old ways."
+	tutorial = "Your ancestor came to this land from the far shores of Ossland. Eventually, they drifted apart to the fetid cauldron of life that is the Bog, drawn by the strange herbs and magics present in the mud. Even as you venerate the Great Hunt, you work in harmony with the land. Mender, potionmaker, miracle-worker, doomed to seclusion- but maybe your apprentice will carry on the old ways."
 	department_flag = OUTSIDERS
 	job_flags = (JOB_SHOW_IN_CREDITS | JOB_EQUIP_RANK | JOB_NEW_PLAYER_JOINABLE)
 	display_order = JDO_BOGWITCH
-	factions = list(FACTION_GALLOWBAND, FACTION_TOWN)
+	factions = list(FACTION_FOREST_GUARD, FACTION_TOWN)
 	total_positions = 0
 	spawn_positions = 0
 	allowed_races = RACES_PLAYER_ALL
@@ -56,9 +56,9 @@
 		TRAIT_FORAGER,
 		TRAIT_LEGENDARY_ALCHEMIST,
 		TRAIT_STEELHEARTED,
-		TRAIT_GALLOWBAND
+		TRAIT_FOREST_GUARD
 	)
-	mind_traits = list(TRAIT_KNOWBANDITS, TRAIT_GALLOWBAND_SECRETS)
+	mind_traits = list(TRAIT_KNOWBANDITS, TRAIT_FOREST_GUARD_SECRETS)
 	selection_color = "#a33096"
 	languages = list(/datum/language/gronnic)
 	book_type = /obj/item/recipe_book/medical

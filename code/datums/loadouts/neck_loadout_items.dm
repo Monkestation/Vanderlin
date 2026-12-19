@@ -277,10 +277,3 @@
 	ui_category = "Neck"
 
 	triumph_cost_permanent = 5
-
-/datum/loadout_item/scarf
-	name = "Woolen Scarf"
-	item_path = /obj/item/clothing/neck/scarf
-	ui_category = "Neck"
-
-	triumph_cost_permanent = 35
