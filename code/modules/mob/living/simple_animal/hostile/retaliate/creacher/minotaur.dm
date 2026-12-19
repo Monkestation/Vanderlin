@@ -92,7 +92,7 @@
 	attack_verb = list("punches", "strikes", "kicks", "steps on", "crushes", "bites")
 	animname = "blank22"
 	blade_class = BCLASS_CUT
-	hitsound = "smallslash"
+	hitsound = /datum/sound_effect/smallslash
 	chargetime = 0
 	penfactor = 5
 	swingdelay = 3

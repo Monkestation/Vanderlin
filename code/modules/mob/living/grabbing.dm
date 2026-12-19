@@ -774,7 +774,7 @@
 	var/real_damage = typed_actual + blunt_actual
 
 	if(real_damage)
-		playsound(C, "smallslash", 100, FALSE, -1)
+		playsound(C, /datum/sound_effect/smallslash, 100, FALSE, -1)
 		if(typed_actual > 0)
 			limb_grabbed.bodypart_attacked_by(BCLASS_BITE, typed_actual, user, sublimb_grabbed, crit_message = TRUE, pre_applied = TRUE, organ_bonus = CANT_ORGAN)
 		if(blunt_actual > 0)

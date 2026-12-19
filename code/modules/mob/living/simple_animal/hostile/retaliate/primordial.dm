@@ -7,7 +7,7 @@
 	attack_verb = list("claws", "pecks")
 	animname = "blank22"
 	blade_class = BCLASS_CUT
-	hitsound = "smallslash"
+	hitsound = /datum/sound_effect/smallslash
 	chargetime = 0
 	penfactor = 0
 	candodge = TRUE

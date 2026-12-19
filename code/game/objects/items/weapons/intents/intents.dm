@@ -398,7 +398,7 @@
 	attack_verb = list("slashes", "claws")
 	animname = "claw"
 	blade_class = BCLASS_CUT
-	hitsound = "smallslash"
+	hitsound = /datum/sound_effect/smallslash
 	chargetime = 0
 	penfactor = 5
 	swingdelay = 1
@@ -413,7 +413,7 @@
 	attack_verb = list("pecks", "scratches")
 	animname = "blank22"
 	blade_class = BCLASS_CUT
-	hitsound = "smallslash"
+	hitsound = /datum/sound_effect/smallslash
 	chargetime = 0
 	penfactor = 2
 	swingdelay = 1
@@ -428,7 +428,7 @@
 	attack_verb = list("bites")
 	animname = "bite"
 	blade_class = BCLASS_CUT
-	hitsound = "smallslash"
+	hitsound = /datum/sound_effect/smallslash
 	chargetime = 0
 	penfactor = 0
 	swingdelay = 1
@@ -457,7 +457,7 @@
 	attack_verb = list("claws", "scratches", "rends", "tears")
 	animname = "claw"
 	blade_class = BCLASS_CUT
-	hitsound = "smallslash"
+	hitsound = /datum/sound_effect/smallslash
 	penfactor = 35
 	candodge = TRUE
 	canparry = TRUE
@@ -491,7 +491,7 @@
 	attack_verb = list("stings")
 	animname = "blank22"
 	blade_class = BCLASS_STAB
-	hitsound = "smallslash"
+	hitsound = /datum/sound_effect/smallslash
 	chargetime = 0
 	penfactor = 1
 	swingdelay = 0
@@ -506,7 +506,7 @@
 	attack_verb = list("gnashes", "viciously bites")
 	animname = "bite"
 	blade_class = BCLASS_CHOP
-	hitsound = "smallslash"
+	hitsound = /datum/sound_effect/smallslash
 	chargetime = 0
 	penfactor = 20
 	swingdelay = 1
@@ -522,7 +522,7 @@
 	attack_verb = list("impales", "stabs")
 	animname = "stab"
 	blade_class = BCLASS_STAB
-	hitsound = "smallslash"
+	hitsound = /datum/sound_effect/smallslash
 	chargetime = 0
 	penfactor = 25
 	swingdelay = 1
@@ -581,7 +581,7 @@
 	attack_verb = list("bites")
 	animname = "bite"
 	blade_class = BCLASS_BITE
-	hitsound = "smallslash"
+	hitsound = /datum/sound_effect/smallslash
 	chargetime = 0
 	penfactor = 30
 	swingdelay = 3
