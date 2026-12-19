@@ -504,8 +504,7 @@
 	name = "Blindness"
 	desc = "You're blind! You were born that way, or lost your sight somehow!"
 	point_value = 10
-	traits_to_add = list(TRAIT_DARKVISION)
-	traits_to_add = list(TRAIT_UNDODGING)
+	traits_to_add = list(TRAIT_DARKVISION, TRAIT_UNDODGING)
 	incompatible_quirks = list(/datum/quirk/vice/cyclops_left, /datum/quirk/vice/cyclops_right, /datum/quirk/vice/bad_sight)
 
 /datum/quirk/vice/blindness/on_spawn()
