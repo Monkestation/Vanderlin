@@ -79,7 +79,8 @@
 /turf/open/floor/abyss_tile,
 /area/indoors/shelter/bog/inhumen_camp)
 "fZ" = (
-/turf/closed/wall/mineral/abyssal,
+/obj/item/fishing/reel/silk,
+/turf/open/floor/abyss_tile,
 /area/indoors/shelter/bog/inhumen_camp)
 "gH" = (
 /obj/structure/flora/starfish{
@@ -170,7 +171,10 @@
 /area/indoors/shelter/bog/inhumen_camp)
 "kT" = (
 /obj/structure/table/stone_small,
-/obj/item/weapon/polearm/spear/naginata,
+/obj/item/weapon/polearm/halberd/bardiche/glaive{
+	pixel_y = -10;
+	pixel_x = -13
+	},
 /turf/open/water/blood,
 /area/indoors/shelter/bog/inhumen_camp)
 "lb" = (
@@ -183,6 +187,13 @@
 	},
 /turf/open/floor/abyss_sand/path,
 /area/outdoors/bog)
+"lj" = (
+/obj/machinery/light/fueled/wallfire/candle/blue,
+/obj/structure/bed/mediocre,
+/obj/item/bedsheet/wool,
+/mob/living/simple_animal/hostile/deepone,
+/turf/open/floor/abyss_tile/three,
+/area/indoors/shelter/bog/inhumen_camp)
 "lq" = (
 /obj/structure/flora/starfish{
 	icon_state = "driftwood-4"
@@ -293,7 +304,7 @@
 /obj/item/clothing/shirt/robe/abyssor,
 /obj/item/clothing/head/padded/abyssor,
 /obj/item/clothing/neck/psycross/silver/divine/abyssor,
-/obj/item/weapon/polearm/spear/hoplite/abyssal,
+/obj/item/weapon/polearm/spear/steel/partizan,
 /turf/open/floor/abyss_tile/three,
 /area/indoors/shelter/bog/inhumen_camp)
 "ub" = (
@@ -564,7 +575,8 @@
 /turf/open/water/blood,
 /area/indoors/shelter/bog/inhumen_camp)
 "Mo" = (
-/turf/closed/wall/mineral/abyssal,
+/obj/item/gravedecor/headstone/abyssor,
+/turf/open/floor/abyss_tile/three,
 /area/indoors/shelter/bog/inhumen_camp)
 "MC" = (
 /obj/structure/flora/ocean_plants,
@@ -681,7 +693,6 @@
 /obj/effect/decal/cleanable/blood,
 /obj/effect/decal/cleanable/blood/footprints,
 /obj/effect/decal/cleanable/blood/drip,
-/obj/item/soap/evil,
 /turf/open/floor/abyss_tile/three,
 /area/indoors/shelter/bog/inhumen_camp)
 "Yz" = (
@@ -917,7 +928,7 @@ UD
 wo
 Iy
 Iy
-fZ
+Iy
 Qe
 EW
 "}
@@ -938,7 +949,7 @@ xW
 xW
 Lu
 Iy
-Lk
+lj
 wM
 uS
 tJ
@@ -970,7 +981,7 @@ Iy
 Iy
 Iy
 Iy
-fZ
+Iy
 Iy
 Qe
 bu
@@ -1160,7 +1171,7 @@ Bf
 yC
 Iy
 Iy
-Mo
+Iy
 Qe
 EW
 "}
@@ -1175,19 +1186,19 @@ ol
 UD
 UD
 iW
-UD
+wo
 UD
 UD
 UD
 AO
 iW
 AO
-AO
+fZ
 wo
 DR
 Iy
 Iy
-Mo
+Iy
 Yz
 EW
 "}
@@ -1671,7 +1682,7 @@ Or
 UB
 UD
 AO
-UD
+Mo
 Dw
 yH
 Iy
@@ -1779,7 +1790,7 @@ Iy
 UB
 AO
 UD
-UD
+Mo
 Dw
 yH
 Iy
