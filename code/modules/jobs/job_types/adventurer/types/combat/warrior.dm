@@ -43,9 +43,8 @@
 	. = ..()
 
 	if(spawned.gender == FEMALE)
-		spawned.underwear = "Femleotard"
 		spawned.underwear_color = CLOTHING_SOOT_BLACK
-		spawned.update_body()
+		spawned.set_underwear("Femleotard")
 
 	if(spawned.age == AGE_OLD) // old warriors get immunity to see gibs
 		ADD_TRAIT(spawned, TRAIT_STEELHEARTED, TRAIT_GENERIC)
