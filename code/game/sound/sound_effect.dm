@@ -570,3 +570,63 @@ GLOBAL_LIST_INIT(sfx_datums_by_paths, init_subtypes_w_path_keys(/datum/sound_eff
 		'sound/combat/hits/onmetal/sheet (1).ogg',
 		'sound/combat/hits/onmetal/sheet (2).ogg'
 	)
+
+/datum/sound_effect/bigboom
+	file_paths = list(
+		'sound/misc/explode/explosionclose (1).ogg',
+		'sound/misc/explode/explosionclose (2).ogg',
+		'sound/misc/explode/explosionclose (3).ogg',
+	)
+
+/datum/sound_effect/explosion
+	file_paths = list(
+		'sound/misc/explode/explosion.ogg',
+	)
+
+/datum/sound_effect/meteor
+	file_paths = list(
+		'sound/misc/explode/meteor.ogg',
+	)
+
+/datum/sound_effect/match
+	file_paths = list(
+		'sound/items/match.ogg',
+	)
+
+/datum/sound_effect/pillpop
+	file_paths = list(
+		'sound/foley/industrial/pneumaticpop.ogg',
+		'sound/foley/industrial/pneumaticpop2.ogg',
+	)
+
+/datum/sound_effect/pleonexiaphase
+	file_paths = list(
+		'sound/effects/pleonexiaphase.ogg',
+	)
+
+/datum/sound_effect/pageturn
+	file_paths = list(
+		'sound/items/book_page.ogg',
+	)
+
+/datum/sound_effect/disappear_sound
+	file_paths = list(
+		'sound/effects/vampire/conceal.ogg',
+	)
+
+/datum/sound_effect/tableslam
+	file_paths = list(
+		'sound/combat/hits/onwood/woodimpact (1).ogg',
+		'sound/combat/hits/onwood/woodimpact (2).ogg',
+	)
+
+/datum/sound_effect/tableheadsmash
+	file_paths = list(
+		'sound/combat/ground_smash1.ogg',
+		'sound/combat/ground_smash2.ogg',
+	)
+
+/datum/sound_effect/visor
+	file_paths = list(
+		'sound/items/visor.ogg',
+	)

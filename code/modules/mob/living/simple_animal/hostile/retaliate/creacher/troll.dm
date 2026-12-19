@@ -312,7 +312,7 @@
 		return
 
 	caster.visible_message(span_danger("[caster] slams its axe into the ground!"))
-	playsound(caster, "genblunt", 100, TRUE) // swap for a real impact sound
+	playsound(caster, /datum/sound_effect/genblunt, 100, TRUE) // swap for a real impact sound
 
 	for(var/turf/hit_turf as anything in line)
 		for(var/mob/living/hit_mob in hit_turf)

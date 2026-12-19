@@ -40,7 +40,7 @@
 								"<span class='danger'>[M] punches you!</span>", "<span class='hear'>I hear a sickening sound of flesh hitting flesh!</span>", COMBAT_MESSAGE_RANGE, M)
 				to_chat(M, "<span class='danger'>I punch [name]!</span>")
 
-				playsound(src, "punch", 25, TRUE, -1)
+				playsound(src, /datum/sound_effect/punch, 25, TRUE, -1)
 				var/damage = rand(5, 10)
 				if(prob(40))
 					damage = rand(10, 15)

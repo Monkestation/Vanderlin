@@ -313,7 +313,7 @@
 				if(L.apply_damage(15, BRUTE, "chest", L.run_armor_check("chest", "blunt", damage = 10)))
 					playsound = TRUE
 			if(playsound)
-				playsound(src, "genblunt", 100, TRUE)
+				playsound(src, /datum/sound_effect/genblunt, 100, TRUE)
 			if(!instafail)
 				visible_message(span_warning("[src] charges into [L]!"), span_warning("I charge into [L]!"))
 			else
@@ -1554,7 +1554,7 @@
 		attacker.adjust_stamina(rand(5,10))
 
 		log_combat(src, attacker, "counter-attacked grab attempt")
-		playsound(src, "genblunt", 80, TRUE, -1)
+		playsound(src, /datum/sound_effect/genblunt, 80, TRUE, -1)
 
 		// Add grab fatigue to the attacker
 		if(iscarbon(attacker))

@@ -348,7 +348,7 @@
 	if(HAS_TRAIT(user, TRAIT_STRONGBITE))
 		damage = damage*2
 	user.do_attack_animation(src, ATTACK_EFFECT_BITE)
-	playsound(user, "smallslash", 100, FALSE, -1)
+	playsound(user, /datum/sound_effect/smallslash, 100, FALSE, -1)
 	user.next_attack_msg.Cut()
 	if(stat == DEAD && ishuman(user))
 		var/mob/living/carbon/human/H = user

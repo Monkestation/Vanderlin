@@ -119,7 +119,7 @@
 
 	if(found)
 		playsound(src,/datum/sound_effect/plantcross, 90, FALSE)
-		playsound(src,"smashlimb", 35, FALSE)
+		playsound(src, /datum/sound_effect/smashlimb, 35, FALSE)
 		apply_farming_fatigue(user, 10)
 		user.visible_message(
 			span_notice("[user] threshes the stalks!"), \

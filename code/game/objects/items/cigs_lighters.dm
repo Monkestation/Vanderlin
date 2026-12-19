@@ -42,7 +42,7 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 
 /obj/item/match/proc/matchignite()
 	if(!lit && !burnt)
-		playsound(src, "sound/items/match.ogg", 100, FALSE)
+		playsound(src, /datum/sound_effect/match, 100, FALSE)
 		lit = TRUE
 		icon_state = "match_lit"
 		damtype = "fire"

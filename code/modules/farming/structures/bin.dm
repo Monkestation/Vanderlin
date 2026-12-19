@@ -156,7 +156,7 @@
 		user.visible_message(span_info("[user] begins to add [pack] to [src]..."))
 		if(!do_after(user, 3 SECONDS, src))
 			return ITEM_INTERACT_BLOCKING
-		playsound(src, "bubbles", 50, 1)
+		playsound(src, /datum/sound_effect/bubbles, 50, 1)
 		new /obj/structure/dye_bin(get_turf(src), pack)
 		qdel(src)
 		return ITEM_INTERACT_SUCCESS

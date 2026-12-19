@@ -63,7 +63,7 @@
 							span_notice("I thresh the stalks."))
 		user.changeNext_move(CLICK_CD_MELEE)
 		playsound(src,/datum/sound_effect/plantcross, 100, FALSE)
-		playsound(src,"smashlimb", 50, FALSE)
+		playsound(src, /datum/sound_effect/smashlimb, 50, FALSE)
 		src.thresh()
 		return
 	..()
