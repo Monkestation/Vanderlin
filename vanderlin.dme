@@ -2057,6 +2057,7 @@
 #include "code\game\objects\effects\spawners\traveltile_spawner.dm"
 #include "code\game\objects\effects\spawners\guaranteed_map_spawner\guaranteed_map_spawner.dm"
 #include "code\game\objects\effects\spawners\guaranteed_map_spawner\spawners.dm"
+#include "code\game\objects\effects\temporary_visuals\item_land.dm"
 #include "code\game\objects\effects\temporary_visuals\miscellaneous.dm"
 #include "code\game\objects\effects\temporary_visuals\mook.dm"
 #include "code\game\objects\effects\temporary_visuals\offered_item_effect.dm"

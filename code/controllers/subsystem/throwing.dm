@@ -88,8 +88,10 @@ SUBSYSTEM_DEF(throwing)
 	var/delayed_time = 0
 	///The last world.time value stored when the thrownthing was moving.
 	var/last_move = 0
+	///If the object spins while in the air.
+	var/spins = FALSE
 
-/datum/thrownthing/New(thrownthing, target, init_dir, maxrange, speed, thrower, diagonals_first, force, gentle, callback, target_zone)
+/datum/thrownthing/New(atom/movable/thrownthing, target, init_dir, maxrange, speed, thrower, diagonals_first, force, gentle, callback, target_zone, spins = FALSE)
 	. = ..()
 	src.thrownthing = thrownthing
 	RegisterSignal(thrownthing, COMSIG_QDELETING, PROC_REF(on_thrownthing_qdel))
@@ -107,6 +109,35 @@ SUBSYSTEM_DEF(throwing)
 	src.gentle = gentle
 	src.callback = callback
 	src.target_zone = target_zone
+
+	var/dist = get_dist(get_turf(thrownthing), get_turf(target))
+	if(spins && dist >= 3)
+		var/time_to_land = 0.5 SECONDS
+		var/_clockwise = TRUE
+
+		if(target)
+			time_to_land = (dist * 2) / speed
+			var/direction = get_dir(get_turf(thrownthing), get_turf(target))
+
+			switch(direction)
+				if(SOUTHWEST)
+					_clockwise = FALSE
+				if(WEST)
+					_clockwise = FALSE
+				if(NORTHWEST)
+					_clockwise = FALSE
+				if(NORTH)
+					_clockwise = FALSE
+
+
+		thrownthing.SpinAnimation(,
+		speed = time_to_land,
+		loops = 1,
+		clockwise = _clockwise,
+		segments = 3,
+		parallel = TRUE,
+		randomize = TRUE,
+		)
 
 /datum/thrownthing/Destroy()
 	SSthrowing.processing -= thrownthing
@@ -255,7 +286,17 @@ SUBSYSTEM_DEF(throwing)
 	if(thrownthing)
 		SEND_SIGNAL(thrownthing, COMSIG_MOVABLE_THROW_LANDED, src)
 
+	var/turf/turf_thing = get_turf(thrownthing)
+
+	turf_thing.make_landing_effect()
+
 	qdel(src)
 
 #undef MAX_THROWING_DIST
 #undef MAX_TICKS_TO_MAKE_UP
+
+/turf/proc/make_landing_effect(_x = 0, _y = 8)
+	var/obj/effect/temp_visual/item_land/landing_effect = new(src)
+
+	landing_effect.pixel_x += _x
+	landing_effect.pixel_z += _y
