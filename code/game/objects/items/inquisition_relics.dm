@@ -38,13 +38,13 @@
 	to_chat(user, span_info("The reliquary lock takes my key as it opens, I take a moment to ponder what power was delivered to us..."))
 	playsound(src, 'sound/foley/doors/woodlock.ogg', 60)
 	to_chat(user,)
-	var/relics = list("Melancholic Crankbox - Antimagic", "Daybreak - Silver Whip", "Sanctum - Silver Halberd", "Crusade - Silver Greatsword", "Censer of Penitence")
+	var/relics = list("Melancholic Crankbox - Antimagic", "Daebreak - Silver Whip", "Sanctum - Silver Halberd", "Crusade - Silver Greatsword", "Censer of Penitence")
 	var/relicchoice = tgui_input_list(user, "Choose your tool", "RELICS", relics)
 	var/obj/choice
 	switch(relicchoice)
 		if("Melancholic Crankbox - Antimagic")
 			choice = /obj/item/psydonmusicbox
-		if("Daybreak - Silver Whip")
+		if("Daebreak - Silver Whip")
 			choice = /obj/item/weapon/whip/psydon/relic
 		if("Sanctum - Silver Halberd")
 			choice = /obj/item/weapon/polearm/halberd/psydon/relic
