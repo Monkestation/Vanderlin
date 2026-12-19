@@ -9,6 +9,7 @@ GLOBAL_LIST_INIT(noble_positions, list(
 	/datum/job/archivist::title,
 	/datum/job/courtphys::title,
 	/datum/job/minor_noble::title,
+	/datum/job/dignitary::title,
 	/datum/job/sunlord::title,
 ))
 GLOBAL_PROTECT(noble_positions)
