@@ -13,6 +13,7 @@
 	var/list/forbidden_jobs = list(
 		"Inhumen Cleric",
 		"Profane Paladin",
+		"Assassin",
 	)
 	SET_BASE_PIXEL(0, 32)
 
