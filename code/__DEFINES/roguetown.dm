@@ -138,6 +138,7 @@ GLOBAL_LIST_EMPTY(job_respawn_delays)
 #define CTAG_HAND "CAT_HAND" // Hand class - Handles Hand class selector
 #define CTAG_COURTAGENT "CAT_COURT_AGENT"
 #define CTAG_MINOR_NOBLE "CAT_MINOR_NOBLE" // Minor Noble classes
+#define CTAG_DIGNITARY "CAT_DIGNITARY" // Dignitary classes
 #define CTAG_CONSORT "CAT_CONSORT" // Consort classes
 #define CTAG_TOWN_ELDER "CAT_TOWN_ELDER" // Town Elder class - Handles Town Elder class selector
 #define CTAG_ROYALKNIGHT "CAT_ROYAL_KNIGHT"

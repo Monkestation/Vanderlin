@@ -273,6 +273,9 @@
 /obj/item/storage/keyring/courtagent
 	keys = list(/obj/item/key/courtagent, /obj/item/key/manor)
 
+/obj/item/storage/keyring/dignitary
+	keys = list(/obj/item/key/dignitary, /obj/item/key/manor)
+
 /obj/item/storage/keyring/steward
 	keys = list(/obj/item/key/steward, /obj/item/key/vault, /obj/item/key/manor, /obj/item/key/warehouse)
 
