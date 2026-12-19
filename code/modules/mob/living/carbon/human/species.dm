@@ -316,6 +316,7 @@
 /datum/species/proc/handle_speech(datum/source, list/speech_args)
 	var/message = speech_args[SPEECH_MESSAGE]
 	var/language = speech_args[SPEECH_LANGUAGE]
+	var/datum/language/language_instance = GLOB.language_datum_instances[language]
 
 	if(message)
 		var/list/accent_words = strings("accents/spellcheck.json", "spellcheck")
@@ -338,24 +339,13 @@
 	if(message && message[1] && message[1] != "*")
 		message = " [message]"
 
-		var/list/accent_words = strings("accents/accent_universal.json", "universal")
-		for(var/key in accent_words)
-			var/value = accent_words[key]
-			if(islist(value))
-				value = pick(value)
-
-			message = replacetextEx(message, " [uppertext(key)]", " [uppertext(value)]")
-			message = replacetextEx(message, " [capitalize(key)]", " [capitalize(value)]")
-			message = replacetextEx(message, " [key]", " [value]")
-
-
 		var/mob/living/carbon/human/human
 
 		if(ismob(source))
 			human = source
 			var/datum/language_holder/language_holder = human.get_language_holder()
 			var/list/accents_to_apply = list()
-	
+
 			if(language_holder.accent == ACCENT_DEFAULT || language_holder.accent == null)
 				var/default_accent = human.dna.species.default_accent
 				if(default_accent != null)
@@ -367,28 +357,35 @@
 				accents_to_apply |= human.dna.species.forced_native_accent
 
 			for(var/accent in accents_to_apply)
-				var/list/related_languages 
-				if(islist(GLOB.accent_languages_blacklist[accent]))
-					related_languages = GLOB.accent_languages_blacklist[accent]
-				else
-					related_languages = list(GLOB.accent_languages_blacklist[accent])
-
-				var/skip_accent = FALSE
-				for(var/language_entry in related_languages)
-					if(language_entry == language)
-						skip_accent = TRUE
-				if(skip_accent)
+				if(accent in language_instance.accent_blacklists)
 					continue
-				
+
+
 				var/list/accent_words_list = GLOB.accent_list[accent]
 				for(var/key in accent_words_list)
 					var/value = accent_words_list[key]
 					if(islist(value))
 						value = pick(value)
 
-					message = replacetextEx(message, " [uppertext(key)]", " [uppertext(value)]")
-					message = replacetextEx(message, " [capitalize(key)]", " [capitalize(value)]")
-					message = replacetextEx(message, " [key]", " [value]")
+					var/key_text = (copytext(key, 1, 2) == " ") ? copytext(key, 2) : key
+					var/value_text = (copytext(value, 1, 2) == " ") ? copytext(value, 2) : value
+					if(uppertext(key_text) != capitalize(key_text))
+						message = replacetextEx(message, " [uppertext(key_text)]", " [uppertext(value_text)]")
+					message = replacetextEx(message, " [capitalize(key_text)]", " [capitalize(value_text)]")
+					message = replacetextEx(message, " [key_text]", " [value_text]")
+
+		var/list/accent_words = strings("accents/accent_universal.json", "universal")
+		for(var/key in accent_words)
+			var/value = accent_words[key]
+			if(islist(value))
+				value = pick(value)
+
+			var/key_text = (copytext(key, 1, 2) == " ") ? copytext(key, 2) : key
+			var/value_text = (copytext(value, 1, 2) == " ") ? copytext(value, 2) : value
+			if(uppertext(key_text) != capitalize(key_text))
+				message = replacetextEx(message, " [uppertext(key_text)]", " [uppertext(value_text)]")
+			message = replacetextEx(message, " [capitalize(key_text)]", " [capitalize(value_text)]")
+			message = replacetextEx(message, " [key_text]", " [value_text]")
 
 	speech_args[SPEECH_MESSAGE] = trim(message)
 
@@ -1370,6 +1367,7 @@
 		var/list/split = list()
 		target.run_armor_check(selzone, damage_type, blade_dulling = user.used_intent.blade_class, damage = damage, split_output = split)
 
+		target.got_attacked_effects(null, user)
 
 		target.lastattacker = user.real_name
 		if(target.mind)
@@ -1797,6 +1795,8 @@
 
 	// Only batons (Unused, will be refactored out at some point)
 	I.funny_attack_effects(H, user)
+
+	H.got_attacked_effects(I, user)
 
 	if(!item_force)
 		SEND_SIGNAL(I, COMSIG_ITEM_SPEC_ATTACKEDBY, H, user, affecting, 0)

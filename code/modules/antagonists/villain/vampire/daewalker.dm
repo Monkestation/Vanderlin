@@ -92,9 +92,7 @@
 	blade.flavortext = null
 	blade.flavortext_display = null
 	blade.culture = GLOB.culture_singletons[/datum/culture/universal/grenzelhoft]
-	var/datum/language_holder/lh = blade.get_language_holder()
-	if(lh)
-		lh.accent = ACCENT_NONE
+	blade.set_accent(ACCENT_NONE)
 
 	. = ..()
 

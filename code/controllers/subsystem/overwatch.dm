@@ -3,6 +3,8 @@ SUBSYSTEM_DEF(overwatch)
 	init_order = INIT_ORDER_OW
 	flags = SS_NO_FIRE
 
+	theatrical_msg = "INITIALIZING GOD'S HAND..."
+
 	var/max_error_count = 4
 
 	var/is_active = FALSE

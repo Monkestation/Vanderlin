@@ -3,6 +3,9 @@ PROCESSING_SUBSYSTEM_DEF(fishing)
 	name = "Fishing"
 	flags = SS_BACKGROUND
 	wait = 0.05 SECONDS // If you raise it to 0.1 SECONDS, you better also modify [datum/fish_movement/move_fish()]
+
+	theatrical_msg = "Feeding the fishes..."
+
 	///A list of cached fish icons
 	var/list/cached_fish_icons
 	///A list of cached fish icons turns into outlines with a queston mark in the middle, denoting fish you haven't caught yet.

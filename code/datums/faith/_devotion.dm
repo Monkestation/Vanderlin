@@ -181,7 +181,7 @@
 						grant_miracle(favored_miracle)
 
 /datum/devotion/proc/make_priest()
-	devotion = 300
+	devotion = 1000
 	progression = CLERIC_REQ_3
 	passive_devotion_gain = 1
 	miracles_extra += list(
@@ -193,36 +193,32 @@
 	devotion_class = DEVOTION_CLASS_PRIEST
 
 /datum/devotion/proc/make_gmtemplar()
-	devotion = 150
+	devotion = 350
 	max_devotion = 350
 	progression = CLERIC_REQ_3
 	max_progression = CLERIC_REQ_3
 	devotion_class = DEVOTION_CLASS_GRANDMASTER
 
 /datum/devotion/proc/make_templar()
-	devotion = 50
+	devotion = 240
 	max_devotion = CLERIC_REQ_3
-	progression = CLERIC_REQ_1
+	progression = CLERIC_REQ_2
 	max_progression = CLERIC_REQ_2
 	devotion_class = DEVOTION_CLASS_TEMPLAR
 
 /datum/devotion/proc/make_acolyte()
-	progression = CLERIC_REQ_1
+	devotion = 1000
+	progression = CLERIC_REQ_3
 	devotion_class = DEVOTION_CLASS_ACOLYTE
 
 /datum/devotion/proc/make_cleric()
-	devotion = 50
+	devotion = 240
 	max_devotion = CLERIC_REQ_3
-	progression = CLERIC_REQ_1
+	progression = CLERIC_REQ_3
 	max_progression = CLERIC_REQ_3
 
-/datum/devotion/proc/make_shaman()
-	devotion = 80
-	max_devotion = CLERIC_REQ_1
-	progression = CLERIC_REQ_1
-	max_progression = CLERIC_REQ_1
-
 /datum/devotion/proc/make_churchling()
+	devotion = 80
 	max_devotion = CLERIC_REQ_1
 	progression = CLERIC_REQ_1
 	max_progression = CLERIC_REQ_1

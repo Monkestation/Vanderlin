@@ -93,8 +93,9 @@
 	animname = "stab"
 	hitsound = /datum/sound_effect/genstab
 	clickcd = 20
-	misscost = 8
-	penfactor = 80
+	misscost = 20
+	chargetime = 2 SECONDS
+	penfactor = 50
 	damfactor = 0.9
 	item_damage_type = "stab"
 	acc_bonus = 12

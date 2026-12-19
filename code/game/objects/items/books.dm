@@ -862,8 +862,8 @@ ____________End of Example*/
 
 /obj/item/book/bibble/psy
 	name = "The PSY Book"
-	icon_state = "bibble_0" // change when sprites avaliable
-	base_icon_state = "bibble"
+	icon_state = "psyble_0"
+	base_icon_state = "psyble"
 	title = "psydon bible"
 	dat = "gott.json"
 	verses_file = "strings/psybibble.txt"
