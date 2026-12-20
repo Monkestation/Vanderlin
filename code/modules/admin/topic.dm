@@ -802,6 +802,29 @@
 		src.manage_free_slots()
 
 
+	else if(href_list["disablealljobs"])
+		if(!check_rights(R_ADMIN))
+			return
+
+		for(var/datum/job/job in SSjob.joinable_occupations)
+			job.enabled = FALSE
+			job.total_positions = 0
+			job.spawn_positions = 0
+
+		src.manage_free_slots()
+
+	else if(href_list["enablealljobs"])
+		if(!check_rights(R_ADMIN))
+			return
+
+		for(var/datum/job/job in SSjob.joinable_occupations)
+			job.enabled = TRUE
+			job.total_positions = initial(job.total_positions)
+			job.spawn_positions = initial(job.spawn_positions)
+
+		src.manage_free_slots()
+
+
 	else if(href_list["adminsmite"])
 		if(!check_rights(R_ADMIN|R_FUN))
 			return
