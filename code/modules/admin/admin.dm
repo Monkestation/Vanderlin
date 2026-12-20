@@ -871,6 +871,10 @@
 		alert(usr, "You cannot manage jobs before the job subsystem is initialized!")
 		return
 
+	dat += "<div style='margin-bottom:8px;'>"
+	dat += "<A href='byond://?src=[REF(src)];[HrefToken()];disablealljobs=1'>Disable All Jobs</A> | "
+	dat += "<A href='byond://?src=[REF(src)];[HrefToken()];enablealljobs=1'>Enable All Jobs</A>"
+	dat += "</div>"
 	dat += "<table>"
 
 	for(var/datum/job/job as anything in SSjob.joinable_occupations)
