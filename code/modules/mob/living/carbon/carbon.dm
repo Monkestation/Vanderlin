@@ -1446,20 +1446,30 @@
 	else
 		set_lying_angle(new_lying_angle)
 
-/mob/living/carbon/can_speak_vocal()
+/mob/living/carbon/can_speak_vocal(message, feedback = FALSE)
 	. = ..()
 	if(!.)
 		return
 	if(mouth?.muteinmouth)
+		if(feedback)
+			to_chat(src, span_warning("The [mouth] is preventing me from speaking!"))
 		return FALSE
 	for(var/obj/item/grabbing/grab in grabbedby)
 		if(grab.sublimb_grabbed == BODY_ZONE_PRECISE_MOUTH)
+			if(feedback)
+				to_chat(src, span_warning("I can't speak, Someone is holding my mouth shut!"))
 			return FALSE
 	if(istype(loc, /turf/open/water) && body_position == LYING_DOWN)
+		if(feedback)
+			to_chat(src, span_warning("I can't speak, I'm underwater!"))
 		return FALSE
 	if(has_status_effect(/datum/status_effect/debuff/blood_choke))
+		if(feedback)
+			to_chat(src, span_warning("I can't speak, I am choking on my own blood!"))
 		return FALSE
 	if(has_status_effect(/datum/status_effect/debuff/silenced))
+		if(feedback)
+			to_chat(src, span_warning("I can't speak, I am silenced!"))
 		return FALSE
 
 /mob/living/carbon/proc/try_skin_burn(reaction_volume)

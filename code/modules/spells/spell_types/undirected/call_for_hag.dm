@@ -24,7 +24,7 @@
 
 	var/mob/living/carbon/caster = owner // need to be carbon for these checks
 
-	if(!caster.can_speak_vocal() || caster.mouth?.muteinmouth || HAS_TRAIT(caster, TRAIT_BAGGED))
+	if(!caster.can_speak_vocal(null, TRUE))
 		to_chat(owner, span_red("I am unable to yell out to her!"))
 		return . | SPELL_CANCEL_CAST
 
