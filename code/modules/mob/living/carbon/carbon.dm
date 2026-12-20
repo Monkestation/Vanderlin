@@ -1451,15 +1451,20 @@
 	if(!.)
 		return
 	if(mouth?.muteinmouth)
+		to_chat(src, span_warning("The [mouth] is preventing me from speaking!"))
 		return FALSE
 	for(var/obj/item/grabbing/grab in grabbedby)
 		if(grab.sublimb_grabbed == BODY_ZONE_PRECISE_MOUTH)
+			to_chat(src, span_warning("I can't speak, Someone is holding my mouth shut!"))
 			return FALSE
 	if(istype(loc, /turf/open/water) && body_position == LYING_DOWN)
+		to_chat(src, span_warning("I can't speak, I'm underwater!"))
 		return FALSE
 	if(has_status_effect(/datum/status_effect/debuff/blood_choke))
+		to_chat(src, span_warning("I can't speak, I am choking on my own blood!"))
 		return FALSE
 	if(has_status_effect(/datum/status_effect/debuff/silenced))
+		to_chat(src, span_warning("I can't speak, I am silenced!"))
 		return FALSE
 
 /mob/living/carbon/proc/try_skin_burn(reaction_volume)
