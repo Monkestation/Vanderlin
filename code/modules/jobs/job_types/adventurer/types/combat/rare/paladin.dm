@@ -58,6 +58,9 @@
 		if(/datum/patron/divine/noc)
 			spawned.cmode_music = 'sound/music/cmode/church/CombatNoc.ogg'
 			ADD_TRAIT(spawned, TRAIT_VIRGIN, JOB_TRAIT)
+			ADD_TRAIT(spawned, TRAIT_DUALWIELDER, JOB_TRAIT)
+			ADD_TRAIT(spawned, TRAIT_LUNAR_ORDER, JOB_TRAIT)
+			spawned.grant_language(/datum/language/celestial_moon)
 		if(/datum/patron/divine/dendor)
 			spawned.cmode_music = 'sound/music/cmode/garrison/CombatForestGarrison2.ogg'
 		if(/datum/patron/divine/abyssor)
@@ -65,6 +68,7 @@
 		if(/datum/patron/divine/necra)
 			spawned.cmode_music = 'sound/music/cmode/church/CombatGravekeeper.ogg'
 			ADD_TRAIT(spawned, TRAIT_GRAVEROBBER, JOB_TRAIT)
+			ADD_TRAIT(spawned, TRAIT_DEATHSIGHT, JOB_TRAIT)
 		if(/datum/patron/divine/ravox)
 			spawned.cmode_music = 'sound/music/cmode/church/CombatRavox.ogg'
 		if(/datum/patron/divine/xylix)
@@ -96,20 +100,22 @@
 /datum/outfit/paladin
 	name = "Paladin"
 
-	armor = /obj/item/clothing/armor/cuirass
-	shirt = /obj/item/clothing/armor/chainmail
+	armor = /obj/item/clothing/armor/plate/
+	shirt = /obj/item/clothing/shirt/undershirt/fancy
 	pants = /obj/item/clothing/pants/chainlegs
 	shoes = /obj/item/clothing/shoes/boots/darkboots
-	belt = /obj/item/storage/belt/leather/black
-	beltl = /obj/item/storage/belt/pouch/coins/mid
+	belt = /obj/item/storage/belt/leather/steel
+	beltl = /obj/item/weapon/sword/long/judgement
+	beltr = /obj/item/flashlight/flare/torch/lantern
 	ring = /obj/item/clothing/ring/silver/toper
-	cloak = /obj/item/clothing/cloak/tabard
-	neck = /obj/item/clothing/neck/psycross/silver
-	gloves = /obj/item/clothing/gloves/leather
-	backr = /obj/item/weapon/sword/long/judgement
+	gloves = /obj/item/clothing/gloves/plate
 	backl = /obj/item/storage/backpack/satchel
+	backpack_contents = list(
+		/obj/item/storage/belt/pouch/coins/mid = 1)
 	head = /obj/item/clothing/head/helmet/heavy/bucket
-	wrists = /obj/item/clothing/wrists/bracers/jackchain
+	wrists = /obj/item/clothing/neck/psycross/silver
+	scabbards = list(/obj/item/weapon/scabbard/sword)
+
 
 /datum/outfit/paladin/pre_equip(mob/living/carbon/human/H, visuals_only)
 	. = ..()
@@ -117,32 +123,43 @@
 	switch(H.patron?.type)
 		if(/datum/patron/divine/astrata)
 			head = /obj/item/clothing/head/helmet/heavy/necked/astrata
-			neck = /obj/item/clothing/neck/psycross/silver/divine/astrata
+			wrists = /obj/item/clothing/neck/psycross/silver/divine/astrata
+			cloak = /obj/item/clothing/cloak/cadwyn/astrata
 		if(/datum/patron/divine/noc)
 			head = /obj/item/clothing/head/helmet/heavy/necked/noc
-			neck = /obj/item/clothing/neck/psycross/silver/divine/noc
+			wrists = /obj/item/clothing/neck/psycross/silver/divine/noc
+			cloak = /obj/item/clothing/cloak/stabard/templar/noc
 		if(/datum/patron/divine/dendor)
 			head = /obj/item/clothing/head/helmet/heavy/necked/dendorhelm
-			neck = /obj/item/clothing/neck/psycross/silver/divine/dendor
+			wrists = /obj/item/clothing/neck/psycross/silver/divine/dendor
+			cloak = /obj/item/clothing/cloak/raincloak/bush
 		if(/datum/patron/divine/abyssor)
 			head = /obj/item/clothing/head/helmet/heavy/necked/abyssor
-			neck = /obj/item/clothing/neck/psycross/silver/divine/abyssor
+			wrists = /obj/item/clothing/neck/psycross/silver/divine/abyssor
+			cloak = /obj/item/clothing/cloak/stabard/templar/abyssor
 		if(/datum/patron/divine/necra)
 			head = /obj/item/clothing/head/helmet/heavy/necked/necra
-			neck = /obj/item/clothing/neck/psycross/silver/divine/necra
+			wrists = /obj/item/clothing/neck/psycross/silver/divine/necra
+			cloak = /obj/item/clothing/cloak/cadwyn/necra
 		if(/datum/patron/divine/ravox)
 			head = /obj/item/clothing/head/helmet/heavy/necked/ravox
-			neck = /obj/item/clothing/neck/psycross/silver/divine/ravox
+			wrists = /obj/item/clothing/neck/psycross/silver/divine/ravox
+			cloak = /obj/item/clothing/cloak/cadwyn/ravox
 		if(/datum/patron/divine/xylix)
 			head = /obj/item/clothing/head/helmet/heavy/necked/xylix
-			neck = /obj/item/clothing/neck/psycross/silver/divine/xylix
+			wrists = /obj/item/clothing/neck/psycross/silver/divine/xylix
+			cloak = /obj/item/clothing/cloak/templar/xylixian
 		if(/datum/patron/divine/pestra)
 			head = /obj/item/clothing/head/helmet/heavy/necked/pestrahelm
-			neck = /obj/item/clothing/neck/psycross/silver/divine/pestra
+			wrists = /obj/item/clothing/neck/psycross/silver/divine/pestra
+			cloak = /obj/item/clothing/cloak/templar/pestran
 		if(/datum/patron/divine/malum)
 			head = /obj/item/clothing/head/helmet/heavy/necked/malumhelm
-			neck = /obj/item/clothing/neck/psycross/silver/divine/malum
+			wrists = /obj/item/clothing/neck/psycross/silver/divine/malum
+			cloak = /obj/item/clothing/cloak/templar/malumite
 		if(/datum/patron/divine/eora)
 			mask = /obj/item/clothing/head/roguehood/eora
 			head = /obj/item/clothing/head/helmet/sallet/eoran
-			neck = /obj/item/clothing/neck/psycross/silver/divine/eora
+			wrists = /obj/item/clothing/neck/psycross/silver/divine/eora
+			neck = /obj/item/clothing/neck/gorget
+			cloak = /obj/item/clothing/cloak/stabard/templar/eora

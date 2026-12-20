@@ -64,15 +64,15 @@
 	worn_y_dimension = 64
 	slot_flags = ITEM_SLOT_HEAD|ITEM_SLOT_MASK
 	resistance_flags = FIRE_PROOF // Made of metal
-	armor_type = /datum/armor/head/maille/iron
+	armor_type = /datum/armor/mask/metal/iron
 	blocksound = CHAINHIT
-	prevent_crits = CUT_AND_MINOR_CRITS
+	prevent_crits = ALL_EXCEPT_BLUNT
 	break_sound = 'sound/foley/breaksound.ogg'
 	drop_sound = 'sound/foley/dropsound/armor_drop.ogg'
-	body_parts_covered = FACE | NECK
-	hooded_body_parts_covered = HEAD_EXCEPT_MOUTH
-
-	max_integrity = INTEGRITY_OLD_STANDARD
+	body_parts_covered = FACE
+	hooded_body_parts_covered = FULL_HEAD
+	flags_inv = HIDEFACE
+	max_integrity = INTEGRITY_OLD_STRONG
 	item_weight = 250 GRAMS
 
 /obj/item/clothing/head/roguehood/astrata
