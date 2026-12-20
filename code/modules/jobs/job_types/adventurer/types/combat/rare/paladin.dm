@@ -125,7 +125,7 @@
 			head = /obj/item/clothing/head/helmet/heavy/necked/astrata
 			wrists = /obj/item/clothing/neck/psycross/silver/divine/astrata
 			cloak = /obj/item/clothing/cloak/cadwyn/astrata
-		if(/datum/patron/divine/noc)
+		if(/datum/patron/divine/noc) //a suprising lack of cloaks for Noc.
 			head = /obj/item/clothing/head/helmet/heavy/necked/noc
 			wrists = /obj/item/clothing/neck/psycross/silver/divine/noc
 			cloak = /obj/item/clothing/cloak/stabard/templar/noc
