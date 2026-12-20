@@ -140,7 +140,8 @@ GLOBAL_LIST_EMPTY(custom_outfits) //Admin created outfits
 		trait_options += "<option value='[trait]'>[trait]</option>"
 
 	for(var/datum/attribute/skill/skill_instance in skills_list)
-		skills_options += "<option value='[initial(skill_instance.type)]'>[initial(skill_instance.name)]</option>"
+	for(var/datum/attribute/skill/skill_instance as anything in skills_list)
+		skills_options += "<option value='[skill_instance]'>[skill_instance::name]</option>"
 
 	for(var/stat in stats_list)
 		stat_options += "<option value='[(stat)]'>[stat]</option>"
