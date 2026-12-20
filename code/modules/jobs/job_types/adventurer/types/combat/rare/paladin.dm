@@ -58,7 +58,6 @@
 		if(/datum/patron/divine/noc)
 			spawned.cmode_music = 'sound/music/cmode/church/CombatNoc.ogg'
 			ADD_TRAIT(spawned, TRAIT_VIRGIN, JOB_TRAIT)
-			ADD_TRAIT(spawned, TRAIT_DUALWIELDER, JOB_TRAIT)
 			ADD_TRAIT(spawned, TRAIT_LUNAR_ORDER, JOB_TRAIT)
 			spawned.grant_language(/datum/language/celestial_moon)
 		if(/datum/patron/divine/dendor)
