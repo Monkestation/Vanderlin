@@ -36,6 +36,9 @@
 	total_positions = 1
 	category_tags = list(CTAG_ADVENTURER)
 	roll_chance = 7
+	is_recognized = TRUE
+	honorary = "Brother"
+	honorary_f = "Sister"
 
 	exp_types_granted = list(EXP_TYPE_ADVENTURER, EXP_TYPE_COMBAT, EXP_TYPE_CLERIC)
 
