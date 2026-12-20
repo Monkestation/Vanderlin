@@ -13,39 +13,39 @@
 	w_class = WEIGHT_CLASS_NORMAL
 
 	///sound when inserting magazine
-	var/load_sound = 'sound/blank.ogg'
+	var/load_sound = null
 	///sound when inserting an empty magazine
-	var/load_empty_sound = 'sound/blank.ogg'
+	var/load_empty_sound = null
 	///volume of loading sound
 	var/load_sound_volume = 40
 	///whether loading sound should vary
 	var/load_sound_vary = TRUE
 	///sound of racking
-	var/rack_sound = 'sound/blank.ogg'
+	var/rack_sound = null
 	///volume of racking
 	var/rack_sound_volume = 60
 	///whether racking sound should vary
 	var/rack_sound_vary = TRUE
 	///sound of when the bolt is locked back manually
-	var/lock_back_sound = 'sound/blank.ogg'
+	var/lock_back_sound = null
 	///volume of lock back
 	var/lock_back_sound_volume = 60
 	///whether lock back varies
 	var/lock_back_sound_vary = TRUE
 	///Sound of ejecting a magazine
-	var/eject_sound = 'sound/blank.ogg'
+	var/eject_sound = null
 	///sound of ejecting an empty magazine
-	var/eject_empty_sound = 'sound/blank.ogg'
+	var/eject_empty_sound = null
 	///volume of ejecting a magazine
 	var/eject_sound_volume = 40
 	///whether eject sound should vary
 	var/eject_sound_vary = TRUE
 	///sound of dropping the bolt or releasing a slide
-	var/bolt_drop_sound = 'sound/blank.ogg'
+	var/bolt_drop_sound = null
 	///volume of bolt drop/slide release
 	var/bolt_drop_sound_volume = 60
 	///empty alarm sound (if enabled)
-	var/empty_alarm_sound = 'sound/blank.ogg'
+	var/empty_alarm_sound = null
 	///empty alarm volume sound
 	var/empty_alarm_volume = 70
 	///whether empty alarm sound varies

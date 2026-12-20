@@ -396,7 +396,7 @@
 
 /obj/item/clothing/head/helmet/visored/AdjustClothes(mob/user)
 	if(loc == user)
-		playsound(user, "sound/items/visor.ogg", 100, TRUE, -1)
+		playsound(user, /datum/sound_effect/visor, 100, TRUE, -1)
 		if(adjustable == CAN_CADJUST)
 			adjustable = CADJUSTED
 			icon_state = "[initial(icon_state)][raise_state]"

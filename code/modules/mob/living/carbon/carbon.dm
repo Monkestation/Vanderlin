@@ -152,7 +152,7 @@
 			if(prob(20))
 				emote("scream") // lifeweb reference ?? xd
 			take_bodypart_damage(10,check_armor = TRUE)
-			playsound(src,"genblunt",100,TRUE)
+			playsound(src,/datum/sound_effect/genblunt,100,TRUE)
 
 	if(iscarbon(hit_atom) && hit_atom != src)
 		var/mob/living/carbon/victim = hit_atom
@@ -166,7 +166,7 @@
 			visible_message("<span class='danger'>[src] crashes into [victim]!",\
 				"<span class='danger'>I violently crash into [victim]!</span>")
 			CombatKnockdown(1.5 SECONDS)
-		playsound(src, "genblunt", 100, TRUE)
+		playsound(src, /datum/sound_effect/genblunt, 100, TRUE)
 
 //Throwing stuff
 /mob/living/carbon/proc/toggle_throw_mode()
@@ -255,7 +255,7 @@
 				var/obj/item/mob_holder/old = thrown_thing
 				thrown_thing = thrown_thing:held_mob
 				old.release()
-				used_sound = pick(I.swingsound)
+				used_sound = I.swingsound
 			else
 				dropItemToGround(I, silent = TRUE)
 
@@ -274,7 +274,7 @@
 		log_message("has thrown [thrown_thing]", LOG_ATTACK)
 		thrown_thing.safe_throw_at(end_T, thrown_range, thrown_speed, src, null, null, null, move_force)
 		if(!used_sound)
-			used_sound = pick(PUNCHWOOSH)
+			used_sound = /datum/sound_effect/punchwoosh
 		playsound(src, used_sound, 60, FALSE)
 
 /mob/living/carbon/proc/canBeHandcuffed()
