@@ -414,12 +414,12 @@
 	name = "Light Plate Boots"
 	created_item = /obj/item/clothing/shoes/boots/armor/light
 
-/datum/anvil_recipe/armor/iron/ironbriar
+/datum/anvil_recipe/armor/iron/ironbriar_crown
 	name = "Crown of Iron Thorns"
 	created_item = /obj/item/clothing/head/helmet/ironbriar
 	craftdiff = 2
 
-/datum/anvil_recipe/armor/iron/ironbriar
+/datum/anvil_recipe/armor/iron/ironbriar_bracers
 	name = "Dendorian Thorns"
 	created_item = /obj/item/clothing/wrists/bracers/ironbriar
 	craftdiff = 2
