@@ -161,7 +161,7 @@
 
 /obj/item/rope/net
 	name = "rope net"
-	desc = "A rope mesh of designed to slow a person down."
+	desc = "A rope mesh designed to slow a person down."
 	icon = 'icons/roguetown/items/misc.dmi'
 	icon_state = "net"
 	slot_flags = ITEM_SLOT_HIP|ITEM_SLOT_WRISTS
