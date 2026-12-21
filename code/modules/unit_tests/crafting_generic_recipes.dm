@@ -3,19 +3,22 @@
 	for(var/datum/container_craft/recipe as anything in subtypesof(/datum/container_craft))
 		if(recipe::abstract_type)
 			continue
-		if(recipe::name == recipe::abstract_type::name)
+		var/datum/container_craft/mommy = recipe::abstract_type
+		if(recipe::name == mommy::name)
 			fails += "[recipe]"
 
 	for(var/datum/orderless_slapcraft/recipe as anything in subtypesof(/datum/orderless_slapcraft))
-		if(recipe.abstract_type)
+		if(recipe::abstract_type)
 			continue
-		if(recipe::name == recipe::abstract_type::name)
+		var/datum/orderless_slapcraft/mommy = recipe::abstract_type
+		if(recipe::name == mommy::name)
 			fails += "[recipe]"
 
 	for(var/datum/repeatable_crafting_recipe/recipe as anything in subtypesof(/datum/repeatable_crafting_recipe))
 		if(recipe::abstract_type)
 			continue
-		if(recipe::name == recipe::abstract_type::name)
+		var/datum/repeatable_crafting_recipe/mommy = recipe::abstract_type
+		if(recipe::name == mommy::name)
 			fails += "[recipe]"
 
 	if(fails.len)
