@@ -53,6 +53,7 @@
 	exp_types_granted = list(EXP_TYPE_CLERIC)
 	attribute_sheet = /datum/attribute_holder/sheet/job/royal_chaplain
 	spells = list(/datum/action/cooldown/spell/undirected/call_bird/priest)
+	languages = list(/datum/language/celestial)
 
 	traits = list(
 		TRAIT_MEDIUMARMOR
