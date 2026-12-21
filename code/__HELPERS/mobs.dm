@@ -192,6 +192,8 @@ GLOBAL_LIST_INIT(oldhc, sortList(
 		if(!hidden && delay >= 1 SECONDS)
 			cog = new(user)
 
+	stack_trace("kek")
+
 	SEND_SIGNAL(user, COMSIG_DO_AFTER_BEGAN)
 
 	var/endtime = world.time + delay
