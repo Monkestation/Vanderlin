@@ -6,6 +6,10 @@ GLOBAL_DATUM_INIT(fire_overlay, /mutable_appearance, mutable_appearance('icons/e
 /obj/item
 	name = "item"
 	var/examine_name = null
+	/// Types this item may accept for insertion.
+	var/list/insert_whitelist
+	/// Types this item forbids for insertion.
+	var/list/insert_blacklist
 	icon = 'icons/obj/items_and_weapons.dmi'
 	pass_flags_self = PASSITEM
 	pass_flags = PASSTABLE
