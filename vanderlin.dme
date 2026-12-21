@@ -4690,7 +4690,6 @@
 #include "code\modules\tooltip\tooltip.dm"
 #include "code\modules\underworld\underworld.dm"
 #include "code\modules\unit_tests\_unit_tests.dm"
-#include "code\modules\unit_tests\crafting_generic_recipes.dm"
 #include "code\modules\visual_ui\_base.dm"
 #include "code\modules\visual_ui\blood_runes\_base.dm"
 #include "code\modules\visual_ui\blood_runes\draw_rune.dm"

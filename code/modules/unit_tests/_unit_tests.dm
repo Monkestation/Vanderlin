@@ -102,6 +102,7 @@
 #include "timer_sanity.dm"
 #include "unit_test.dm"
 #include "weapon_icons.dm"
+#include "crafting_generic_recipes.dm"
 // END_INCLUDE
 
 #ifdef REFERENCE_TRACKING_DEBUG //Don't try and parse this file if ref tracking isn't turned on. IE: don't parse ref tracking please mr linter
