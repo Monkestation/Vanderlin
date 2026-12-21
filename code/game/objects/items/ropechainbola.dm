@@ -73,14 +73,17 @@
 			if(C.num_hands)
 				C.visible_message(span_warning("[user] is trying to tie [C]'s arms with [src.name]!"), \
 									span_danger("[user] is trying to tie my arms with [src.name]!"))
+				log_message("[key_name(user)] is trying to tie [key_name(C)]'s arms with [src.name]!", LOG_COMBAT)
 				if(do_after(user, 6 SECONDS * (surrender_mod), C) && C.num_hands)
 					apply_cuffs(C, user, leg = FALSE)
 					C.visible_message(span_warning("[user] ties [C]' arms with [src.name]."), \
 										span_danger("[user] ties my arms up with [src.name]."))
+					log_message("[key_name(user)] ties [key_name(C)]'s arms with [src.name]!", LOG_COMBAT)
 					SSblackbox.record_feedback("tally", "handcuffs", 1, type)
 					user.adjust_experience(/datum/attribute/skill/craft/traps, GET_MOB_ATTRIBUTE_VALUE(C, STAT_INTELLIGENCE), FALSE)
 					log_combat(user, C, "handcuffed")
 				else
+					log_message("[key_name(user)] failed to tie [key_name(C)]'s arms with [src.name]!", LOG_COMBAT)
 					to_chat(user, span_warning("I fail to tie up [C]'s arms!</span>"))
 			else
 				to_chat(user, span_warning("[C] is missing two or one arms."))
@@ -89,6 +92,7 @@
 			if(C.num_legs)
 				C.visible_message(span_warning("[user] is trying to tie [C]'s legs with [src.name]!"), \
 									span_danger("[user] is trying to tie my legs with [src.name]!"))
+				log_message("[key_name(user)] is trying to tie [key_name(C)]'s legs with [src.name]!", LOG_COMBAT)
 				if(do_after(user, 6 SECONDS * (C.surrendering ? 0.5 : 1), C) && C.num_legs)
 					apply_cuffs(C, user, leg = TRUE)
 					C.visible_message(span_warning("[user] ties [C]' legs with [src.name]."), \
@@ -97,6 +101,7 @@
 					user.adjust_experience(/datum/attribute/skill/craft/traps, GET_MOB_ATTRIBUTE_VALUE(C, STAT_INTELLIGENCE), FALSE)
 					log_combat(user, C, "legcuffed")
 				else
+					log_message("[key_name(user)] failed to tie [key_name(C)]'s legs with [src.name]!", LOG_COMBAT)
 					to_chat(user, span_warning("I fail to tie up [C]'s legs!</span>"))
 			else
 				to_chat(user, span_warning("[C] is missing two or one legs."))
