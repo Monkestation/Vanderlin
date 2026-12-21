@@ -26,7 +26,7 @@
 			A show of the continual worship and veneration of the Great Hunt in Ossland."
 	icon = 'icons/roguetown/weapons/32/fists_claws.dmi'
 	icon_state = "ironclaws"
-	parrysound = list('sound/combat/parry/bladed/bladedthin (1).ogg', 'sound/combat/parry/bladed/bladedthin (2).ogg', 'sound/combat/parry/bladed/bladedthin (3).ogg')
+	parrysound = /datum/sound_effect/rapier
 	force = DAMAGE_KATAR + 5
 	throwforce = DAMAGE_KATAR - 3
 	wbalance = DODGE_CHANCE_NORMAL
@@ -38,10 +38,11 @@
 
 	slot_flags = ITEM_SLOT_HIP
 	thrown_bclass = BCLASS_CUT
-	swingsound = list('sound/combat/wooshes/bladed/wooshmed (1).ogg','sound/combat/wooshes/bladed/wooshmed (2).ogg','sound/combat/wooshes/bladed/wooshmed (3).ogg')
+	swingsound = /datum/sound_effect/bladewooshmed
 	associated_skill = /datum/attribute/skill/combat/unarmed
-	pickup_sound = 'sound/foley/equip/swordsmall2.ogg'
-	smeltresult = /obj/item/ingot/iron
+	pickup_sound = /datum/sound_effect/unsheathe_sword
+	melting_material = /datum/material/iron
+	melt_amount = 100
 	anvilrepair = /datum/attribute/skill/craft/weaponsmithing
 	grid_height = 96
 	grid_width = 32
@@ -58,7 +59,7 @@
 	wbalance = EASY_TO_DODGE
 	max_blade_int = 250
 	max_integrity = INTEGRITY_HANDCLAW * INTEGRITY_MOD_STEEL
-	smeltresult = /obj/item/ingot/steel_slag
+	melting_material = /datum/material/steel
 	item_weight = 900 GRAMS
 
 /obj/item/weapon/handclaw/steel/silver
@@ -67,12 +68,12 @@
 	icon_state = "silverclaws"
 	force = DAMAGE_KATAR + 7
 	max_integrity = INTEGRITY_HANDCLAW * INTEGRITY_MOD_SILVER
-	smeltresult = /obj/item/ingot/silver
+	melting_material = /datum/material/silver
 	item_weight = 800 GRAMS
 
 /obj/item/weapon/handclaw/steel/silver/Initialize(mapload)
 	. = ..()
-	enchant(/datum/enchantment/silver)
+	enchant(/datum/enchantment/on_hit/silver)
 
 /obj/item/weapon/handclaw/steel/blacksteel
 	name = "blacksteel mantis claws"
@@ -80,7 +81,7 @@
 	icon_state = "bskatarclaw"
 	force = DAMAGE_KATAR + 9
 	max_integrity = INTEGRITY_HANDCLAW * INTEGRITY_MOD_BLACKSTEEL
-	smeltresult = /obj/item/ingot/blacksteel
+	melting_material = /datum/material/blacksteel
 
 /obj/item/weapon/handclaw/steel/bloodsteel
 	name = "bloodsteel mantis claws"
@@ -89,11 +90,10 @@
 	force = DAMAGE_KATAR + 8
 	max_integrity = INTEGRITY_HANDCLAW * INTEGRITY_MOD_BLOODSTEEL
 	melting_material = /datum/material/bloodsteel
-	melt_amount = 100
 
 /obj/item/weapon/handclaw/steel/bloodsteel/Initialize(mapload)
 	. = ..()
-	enchant(/datum/enchantment/bloodcurse)
+	enchant(/datum/enchantment/on_hit/bloodcurse)
 
 /obj/item/weapon/handclaw/steel/bloodsteel/relic
 	name = "\proper regret"
@@ -128,7 +128,7 @@
 	attack_verb = list("lunges")
 	animname = "stab"
 	blade_class = BCLASS_STAB
-	hitsound = list('sound/combat/hits/bladed/genstab (1).ogg', 'sound/combat/hits/bladed/genstab (2).ogg', 'sound/combat/hits/bladed/genstab (3).ogg')
+	hitsound = /datum/sound_effect/genstab
 	swingdelay = 3
 	penfactor = 20
 	misscost = 4
@@ -145,7 +145,7 @@
 	attack_verb = list("cuts", "slashes")
 	animname = "cut"
 	blade_class = BCLASS_CUT
-	hitsound = list('sound/combat/hits/bladed/smallslash (1).ogg', 'sound/combat/hits/bladed/smallslash (2).ogg', 'sound/combat/hits/bladed/smallslash (3).ogg')
+	hitsound = /datum/sound_effect/smallslash
 	item_damage_type = "slash"
 	misscost = 4
 	penfactor = AP_AXE_CHOP
@@ -166,7 +166,7 @@
 	clickcd = 16
 	damfactor = 1.1
 	no_early_release = TRUE
-	hitsound = list('sound/combat/hits/bladed/genslash (1).ogg', 'sound/combat/hits/bladed/genslash (2).ogg', 'sound/combat/hits/bladed/genslash (3).ogg')
+	hitsound = /datum/sound_effect/genslash
 	item_damage_type = "slash"
 	misscost = 8
 
@@ -182,11 +182,12 @@
 	force_wielded = DAMAGE_HEAVYCLUB_WIELD - 3 //-3 compared to grand mace(steel goden). Better intents.
 	wdefense = GOOD_PARRY
 	wlength = WLENGTH_LONG
+	sharpness = IS_BLUNT
 	possible_item_intents = list(/datum/intent/mace/strike)
 	gripped_intents = list(/datum/intent/mace/strike, /datum/intent/mace/smash, /datum/intent/effect/daze, /datum/intent/effect/hobble)
 	minstr = 12
 
-	swingsound = BLUNTWOOSH_HUGE
+	swingsound = /datum/sound_effect/bluntwooshhuge
 	slot_flags = null //No.
 	bigboy = TRUE
 	gripsprite = TRUE
@@ -199,7 +200,7 @@
 	icon_state = "incrack"//Temp. Just so it's easy to differentiate.
 	attack_verb = list("hobbles")
 	animname = "strike"
-	hitsound = list('sound/combat/hits/blunt/shovel_hit3.ogg')
+	hitsound = /datum/sound_effect/shovel_hit
 	swingdelay = 6
 	damfactor = 0.8
 	penfactor = AP_CLUB_STRIKE

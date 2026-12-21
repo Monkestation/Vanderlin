@@ -15,8 +15,8 @@
 	dropshrink = 0.6
 	drop_sound = 'sound/foley/dropsound/book_drop.ogg'
 	attack_verb = list("bashed", "whacked", "educated")
-	drop_sound = 'sound/blank.ogg'
-	pickup_sound =  'sound/blank.ogg'
+	drop_sound = null
+	pickup_sound =  null
 	firefuel = 2 MINUTES
 	obj_flags = CAN_BE_HIT
 	item_weight = 493 GRAMS

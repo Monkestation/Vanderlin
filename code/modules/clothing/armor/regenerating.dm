@@ -103,6 +103,16 @@
 	max_integrity = 300
 	repair_time = 20 SECONDS
 
+/obj/item/clothing/armor/regenerating/skin/absolver
+	name = "Absolver Skin"
+	desc = "Your devotion to Psydon has not gone unrewarded. Silver sigils of the All-Father mark your body, may you ENDURE for those who cannot."
+	color = "#C4C4C4"
+	armor_type = /datum/armor/skin/absolver
+	prevent_crits = list(BCLASS_CUT, BCLASS_BLUNT)
+	max_integrity = 300
+	repair_time = 20 SECONDS
+
+
 /obj/item/clothing/armor/regenerating/skin/easttats
 	name = "bouhoi bujeog tattoos"
 	desc = "A mystic style of tattoos used to honor the kin that fell generations ago, a sign of companionship and secretive brotherhood. These are styled into the shape of clouds, created by a mystical ink which shifts and moves in ripples like a pond to harden where your skin is struck. Its movement causes you to shudder."

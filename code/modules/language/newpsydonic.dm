@@ -15,6 +15,14 @@
 	additional_syllable_high = 2
 	default_priority = 80
 
+	mutual_understanding = list(
+		/datum/language/oldpsydonic = 35,
+	)
+
+	accent_blacklists = list(
+		ACCENT_GRENZ,
+	)
+
 	syllables = list(
 		"ja",
 		"ne",

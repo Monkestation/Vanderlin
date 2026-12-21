@@ -178,3 +178,27 @@
 	item_path = /obj/item/clothing/head/peel_pin
 	ui_category = "Hats"
 	loadout_flags = LOADOUT_FLAG_GIVEAWAY_ONLY
+
+/datum/loadout_item/easthat
+	name = "Bamboo Hat"
+	item_path = /obj/item/clothing/head/mentorhat
+	ui_category = "Hats"
+	triumph_cost_permanent = 75
+
+/datum/loadout_item/head
+	abstract_type = /datum/loadout_item/head
+
+/datum/loadout_item/head/winter
+	name = "Winter Hood"
+	item_path = /obj/item/clothing/head/winter
+	ui_category = "Hats"
+	triumph_cost_permanent = 200
+
+/datum/loadout_item/head/wizhat
+	abstract_type = /datum/loadout_item/head/wizhat
+
+/datum/loadout_item/head/wizhat/winter
+	name = "Winter Wizard Hat"
+	item_path = /obj/item/clothing/head/wizhat/winter
+	ui_category = "Hats"
+	triumph_cost_permanent = 200

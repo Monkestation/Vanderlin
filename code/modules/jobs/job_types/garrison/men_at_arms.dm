@@ -5,7 +5,7 @@
 	department_flag = GARRISON
 	job_flags = (JOB_ANNOUNCE_ARRIVAL | JOB_SHOW_IN_CREDITS | JOB_EQUIP_RANK | JOB_NEW_PLAYER_JOINABLE)
 	display_order = JDO_MENATARMS
-	factions = list(FACTION_TOWN, SUB_FACTION_KEEP)
+	factions = list(FACTION_TOWN, SUB_FACTION_GARRISON, SUB_FACTION_KEEP)
 	total_positions = 4
 	spawn_positions = 4
 
@@ -35,7 +35,6 @@
 
 /datum/outfit/watchman
 	name = "Men-at-arms Base"
-	cloak = /obj/item/clothing/cloak/stabard/guard
 	shoes = /obj/item/clothing/shoes/boots/leather/advanced/watch
 	belt = /obj/item/storage/belt/leather
 	backl = /obj/item/storage/backpack/satchel
@@ -51,6 +50,17 @@
 	)
 
 	spawned.select_equippable(player_client, selectablehelmets, message = "Choose Your Helmet", title = JOB_MAN_AT_ARMS)
+
+	var/cloaks = list("Surcoat", "Tabard", "Jupon")
+	var/cloaks_choice = tgui_input_list(spawned, "CHOOSE YOUR CLOAK.", "EQUIP YOURSELF.", cloaks)
+
+	switch(cloaks_choice)
+		if("Surcoat")
+			spawned.equip_to_slot_or_del(new /obj/item/clothing/cloak/stabard/guard, ITEM_SLOT_CLOAK, TRUE)
+		if("Tabard")
+			spawned.equip_to_slot_or_del(new /obj/item/clothing/cloak/tabard/knight/guard, ITEM_SLOT_CLOAK, TRUE)
+		if("Jupon")
+			spawned.equip_to_slot_or_del(new /obj/item/clothing/cloak/stabard/jupon/guard, ITEM_SLOT_CLOAK, TRUE)
 
 /datum/outfit/watchman/post_equip(mob/living/carbon/human/H, visuals_only = FALSE)
 	. = ..()
@@ -171,7 +181,7 @@
 	)
 
 /datum/job/advclass/menatarms/watchman_ranger
-	title = "Archer Men-At-Arms"
+	title = "Archer Man-At-Arms"
 	tutorial = "While the others charge into the fray hacking at anything they see, \
 	you’re behind them, taking precise shots with bolts and arrows. \
 	You are the bane of any would-be sieger, and your weapon is your life."
@@ -238,7 +248,7 @@
 	)
 
 /datum/job/advclass/menatarms/watchman_hospitaller
-	title = "Hospitaller Men-At-Arms"
+	title = "Hospitaller Man-At-Arms"
 	tutorial = "You never had the raw capacity of violence like the rest of them, \
 	nor the surgical talent of the feldsher, but what you do have is the best of both worlds, \
 	you keep them fighting, alive, and grateful for your help when you crack the skull of the bastard trying to twist the knife."
@@ -308,7 +318,7 @@
 	)
 
 /datum/job/advclass/menatarms/watchman_cavalry
-	title = "Cavalry Men-At-Arms"
+	title = "Cavalry Man-At-Arms"
 	tutorial = "You can hold yourself high above the rest. \
 	you’re quicker than any ne’er do well that dares to attack your city with your mount \
 	and you’re no slouch when it comes to running them through with a sabre while you’re at it. \

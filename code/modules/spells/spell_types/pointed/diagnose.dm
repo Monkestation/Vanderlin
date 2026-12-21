@@ -35,10 +35,12 @@
 
 /datum/action/cooldown/spell/diagnose/holy/pestra
 	name = "Pestra's Diagnosis"
+	desc = "See and diagnose the wounds of the target."
 	shows_reagents = TRUE
 
 /datum/action/cooldown/spell/diagnose/holy/hunt
 	name = "Hunter's Mercy"
+	spell_type = SPELL_UNHOLY_MIRACLE
 	required_items = list(/obj/item/clothing/neck/psycross/great_hunt)
 	associated_skill = /datum/attribute/skill/magic/druidic
 

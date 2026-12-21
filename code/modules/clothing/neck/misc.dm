@@ -26,7 +26,7 @@
 
 /obj/item/clothing/neck/silveramulet/Initialize()
 	. = ..()
-	enchant(/datum/enchantment/silver)
+	enchant(/datum/enchantment/on_hit/silver)
 
 /obj/item/clothing/neck/jadeamulet
 	name = "joapstone amulet"
@@ -216,10 +216,10 @@
 	desc = "A leather collar with a small bell attached, popular among Hollow-Kin."
 	icon_state = "bell_collar"
 	blocksound = SOFTHIT
-	equip_sound = SFX_JINGLE_BELLS
-	pickup_sound = SFX_JINGLE_BELLS
+	equip_sound = /datum/sound_effect/jingle_bells
+	pickup_sound = /datum/sound_effect/jingle_bells
 	break_sound = 'sound/foley/cloth_rip.ogg'
-	drop_sound = SFX_JINGLE_BELLS
+	drop_sound = /datum/sound_effect/jingle_bells
 	sewrepair = /datum/attribute/skill/craft/tanning/patching
 	salvage_amount = 0
 	salvage_result = /obj/item/natural/hide/cured
@@ -234,7 +234,7 @@
 
 /obj/item/clothing/neck/bellcollar/Initialize()
 	. = ..()
-	AddComponent(/datum/component/item_equipped_movement_rustle, custom_sounds = list(SFX_JINGLE_BELLS))
+	AddComponent(/datum/component/item_equipped_movement_rustle, custom_sounds = /datum/sound_effect/jingle_bells)
 
 /obj/item/clothing/neck/woolen
 	name = "woolen collar"
@@ -249,6 +249,18 @@
 	spitoutmouth = FALSE
 	sewrepair = TRUE
 
+/obj/item/clothing/neck/scarf
+	name = "woolen scarf"
+	desc = "A comfortable and warm scarf made of wools and cloth, not protective but it sure keeps your neck warm."
+	icon_state = "scarf"
+	item_state = "scarf"
+	slot_flags = ITEM_SLOT_NECK|ITEM_SLOT_MOUTH
+	salvage_result = /obj/item/natural/cloth
+	salvage_amount = 1
+	muteinmouth = FALSE
+	spitoutmouth = FALSE
+	sewrepair = TRUE
+	dyeable = TRUE
 //..................................................................................................................................
 /*---------------\
 |			 	 |
@@ -270,7 +282,8 @@
 	adjustable = CAN_CADJUST
 	toggle_icon_state = TRUE
 	blocksound = CHAINHIT
-	smeltresult = /obj/item/ingot/steel_slag
+	smeltresult = null
+	melting_material = /datum/material/steel
 	clothing_flags = CANT_SLEEP_IN
 
 	armor_class = AC_MEDIUM
@@ -315,7 +328,7 @@
 	name = "iron chain coif"
 	desc = "A chain coif made of interwoven iron rings. Affordable protection against arrows and blades, \
 			but should be used as padding rather than relied upon as armor."
-	smeltresult = /obj/item/ingot/iron
+	melting_material = /datum/material/iron
 
 	armor_type = /datum/armor/neck/maille/iron
 	max_integrity = INTEGRITY_OLD_STRONG
@@ -324,7 +337,7 @@
 	name = "neck protector"
 	icon_state = "copperneck"
 	desc = "An antique and simple protection for the neck, used more as an accessory by the common folk. But poor protection is still better than nothing."
-	smeltresult = /obj/item/ingot/copper
+	melting_material = /datum/material/copper
 
 	armor_class = AC_MEDIUM
 	armor_type = /datum/armor/neck/leather/good
@@ -343,6 +356,7 @@
 	icon_state = "bevor"
 	flags_inv = HIDEFACIALHAIR
 	melting_material = /datum/material/steel
+	smeltresult = null
 	melt_amount = 75
 	equip_sound = 'sound/foley/equip/equip_armor.ogg'
 	drop_sound = 'sound/foley/dropsound/armor_drop.ogg'
@@ -374,7 +388,6 @@
 	name = "iron bevor"
 	desc = "A piece of iron plate armor meant to protect the throat and neck of its wearer against decapitation, extending the protection of armor plates."
 	icon_state = "ibevor"
-	smeltresult = /obj/item/ingot/iron
 	melting_material = /datum/material/iron
 
 	armor_type = /datum/armor/plate/bad
@@ -392,7 +405,9 @@
 	equip_sound = 'sound/foley/equip/equip_armor.ogg'
 	drop_sound = 'sound/foley/dropsound/armor_drop.ogg'
 	break_sound = 'sound/foley/breaksound.ogg'
-	smeltresult = /obj/item/ingot/iron
+	smeltresult = null
+	melting_material = /datum/material/iron
+	melt_amount = 100
 	clothing_flags = CANT_SLEEP_IN
 
 	armor_class = AC_HEAVY
@@ -518,7 +533,7 @@
 	desc = "A series of resplendant golden plates designed to protect the neck, traditionally worn atop a jacket or cuirass. The holy sigil between its buckled halves promises to carry the flame of its wearer, no matter what strike's poised its way."
 	icon_state = "goldgorget"
 	armor_class = AC_HEAVY //Ceremonial. Heavy is the head that bares the burden.
-	smeltresult = /obj/item/ingot/gold
+	melting_material = /datum/material/gold
 	grid_height = 96
 	grid_width = 96
 	sellprice = 200
@@ -531,10 +546,11 @@
 	name = "silver gorget"
 	desc = "A sparkling set of plates designed to protect the neck, traditionally worn atop a jacket or cuirass. They seem to shine with moonlight, even in the darkness."
 	icon_state = "sgorget"
+	melting_material = /datum/material/silver
 
 /obj/item/clothing/neck/gorget/silver/Initialize()
 	. = ..()
-	enchant(/datum/enchantment/silver)
+	enchant(/datum/enchantment/on_hit/silver)
 
 /obj/item/collar_detonator
 	name = "collar detonator"
@@ -569,7 +585,7 @@
 	name = "bronze gorget"
 	desc = "A heavy collar of great age, meant to protect the neck."
 	icon_state = "aasimarneck"
-	smeltresult = /obj/item/ingot/bronze
+	melting_material = /datum/material/bronze
 	armor_type = /datum/armor/neck/maille/good
 
 /obj/item/clothing/neck/highcollier
@@ -589,7 +605,9 @@
 	adjustable = CAN_CADJUST
 	toggle_icon_state = TRUE
 	blocksound = CHAINHIT
-	smeltresult = /obj/item/ingot/steel_slag
+	melting_material = /datum/material/steel
+	melt_amount = 100
+	smeltresult = null
 	clothing_flags = CANT_SLEEP_IN
 	max_integrity = INTEGRITY_OLD_STRONGEST
 	prevent_crits = ALL_EXCEPT_BLUNT
@@ -629,7 +647,7 @@
 	body_parts_covered = NECK|MOUTH
 	armor_type = /datum/armor/neck/maille/iron
 	max_integrity = INTEGRITY_OLD_STRONG
-	smeltresult = /obj/item/ingot/iron
+	melting_material = /datum/material/iron
 
 /obj/item/clothing/neck/highcollier/iron/renegadecollar
 	icon_state = "renegadecollar"

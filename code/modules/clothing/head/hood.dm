@@ -125,7 +125,7 @@
 
 /obj/item/clothing/head/roguehood/bloodweave/Initialize(mapload)
 	. = ..()
-	enchant(/datum/enchantment/bloodcurse)
+	enchant(/datum/enchantment/on_hit/bloodcurse)
 
 //............... Feldshers Hood ............... //
 /obj/item/clothing/head/roguehood/feld
@@ -196,6 +196,8 @@
 	icon_state = "leatherhood"
 	item_state = "leatherhood"
 	prevent_crits = MINOR_CRITICALS
+	body_parts_covered = NECK
+	hooded_body_parts_covered = HEAD_EXCEPT_FACE | NECK
 	armor_type = /datum/armor/leather
 	blocksound = SOFTUNDERHIT
 	item_weight = 145 GRAMS
@@ -204,7 +206,6 @@
 	name = "hardened leather hood"
 	desc = "A simple if foreboding hood made out of expertly treated leather. Worn more by those venturing out into the wilds, rather than street thugs and honest yeoman."
 	max_integrity = INTEGRITY_OLD_STRONG
-	body_parts_covered = HEAD_EXCEPT_MOUTH | NECK
 	prevent_crits = ALL_EXCEPT_CHOP_AND_STAB
 	armor_type = /datum/armor/head/leather/advanced
 
@@ -212,7 +213,6 @@
 	name = "masterwork leather hood"
 	desc = "A simple if foreboding hood made out of masterfully treated and tanned leather. Worn by veteran hunters and adventurers venturing out into the wilds, this hood will keep out most anything, besides death, and fire."
 	max_integrity = INTEGRITY_OLD_STRONG + 100
-	body_parts_covered = HEAD_EXCEPT_MOUTH | NECK
 	prevent_crits = ALL_EXCEPT_STAB
 	armor_type = /datum/armor/head/leather/master
 
@@ -256,3 +256,43 @@
 
 /obj/item/clothing/head/roguehood/monk/colored/black
 	color = CLOTHING_SOOT_BLACK
+
+/obj/item/clothing/head/winter
+	name = "winter hood"
+	desc = "A fur lined hood to keep the biting winds at bay."
+	icon_state = "winter_hood"
+	detail_tag = "_detail"
+	detail_color = "#FFFFFF"
+	flags_inv = HIDEEARS|HIDEHAIR
+	slot_flags = ITEM_SLOT_HEAD
+	adjustable = CAN_CADJUST
+	toggle_icon_state = TRUE
+
+	body_parts_covered = NECK|HAIR|EARS|HEAD
+	max_integrity = INTEGRITY_OLD_STRONGEST
+
+	salvage_result = /obj/item/natural/fur
+	salvage_amount = 1
+
+/obj/item/clothing/head/winter/AdjustClothes(mob/user)
+	if(loc == user)
+		if(adjustable == CAN_CADJUST)
+			adjustable = CADJUSTED
+			if(toggle_icon_state)
+				icon_state = "[initial(icon_state)]_t"
+			flags_inv = null
+			body_parts_covered = HEAD
+			if(ishuman(user))
+				var/mob/living/carbon/H = user
+				H.update_inv_neck()
+				H.update_inv_head()
+		else if(adjustable == CADJUSTED)
+			ResetAdjust(user)
+			flags_inv = HIDEEARS|HIDEHAIR
+			if(user)
+				if(ishuman(user))
+					var/mob/living/carbon/H = user
+					H.update_inv_neck()
+					H.update_inv_head()
+
+	user.regenerate_clothes()

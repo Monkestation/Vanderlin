@@ -3,7 +3,7 @@
 	desc = "Allows to see entities, auras and their health through walls."
 	icon_state = "auspex"
 	power_type = /datum/coven_power/auspex
-	max_level = 2
+	max_level = 1
 
 /datum/coven_power/auspex
 	name = "Auspex power name"
@@ -37,25 +37,13 @@
 	owner.update_sight()
 
 
-//PSYCHIC PROJECTION
-/datum/coven_power/auspex/psychic_projection
-	name = "Psychic Projection"
-	desc = "Leave your body behind and fly across the land."
-
-	level = 2
-	check_flags = COVEN_CHECK_CONSCIOUS
-	vitae_cost = 250
-	violates_masquerade = TRUE
-
-/datum/coven_power/auspex/psychic_projection/activate()
-	. = ..()
-	var/obj/effect/blood_rune/rune = write_full_rune(get_turf(owner), /datum/rune_spell/astraljourney)
-	rune.trigger(owner)
+// OLD ASTRAL PROJECTION CODE BELOW
+// TRYING TO REMOVE IT IS LIKE NAVIGATING A LANDMINE
 
 /mob
 	var/obj/effect/blood_rune/ajourn
 
-////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////
 GLOBAL_LIST_INIT(astral_projections, list())
 
 /datum/action/cooldown/spell/undirected/astral_return
@@ -179,7 +167,7 @@ GLOBAL_LIST_INIT(astral_projections, list())
 				A.dir = dir
 				for(var/mob/M in dview(world.view, loc, INVISIBILITY_MAXIMUM))
 					if (M.client)
-						M.playsound_local(loc, get_sfx("disappear_sound"), 75, 0, -2)
+						M.playsound_local(loc, /datum/sound_effect/disappear_sound, 75, 0, -2)
 			anchor.key = key
 			to_chat(anchor, span_notice("You reconnect with your body.") )
 			anchor.ajourn = null
@@ -206,7 +194,7 @@ GLOBAL_LIST_INIT(astral_projections, list())
 					A.dir = dir
 					for(var/mob/M in dview(world.view, loc, INVISIBILITY_MAXIMUM))
 						if (M.client)
-							M.playsound_local(loc, get_sfx("disappear_sound"), 75, 0, -2)
+							M.playsound_local(loc, /datum/sound_effect/disappear_sound, 75, 0, -2)
 				anchor.key = key
 				to_chat(anchor, span_notice("You reconnect with your body.") )
 				anchor.ajourn = null

@@ -180,12 +180,12 @@
 		typecacheof(list(/obj/item/reagent_containers/food/snacks/egg)
 	))
 
-/datum/component/storage/concrete/grid/magebag
+/datum/component/storage/concrete/grid/sack/magebag
 	max_w_class = WEIGHT_CLASS_NORMAL
 	screen_max_rows = 8
 	screen_max_columns = 5
 
-/datum/component/storage/concrete/grid/magebag/New(datum/P, ...)
+/datum/component/storage/concrete/grid/sack/magebag/New(datum/P, ...)
 	. = ..()
 	set_holdable(list(
 		/obj/item/natural/infernalash,
@@ -259,6 +259,9 @@
 	screen_max_rows = 5
 	screen_max_columns = 5
 	max_w_class = WEIGHT_CLASS_HUGE
+	click_gather = TRUE
+	collection_mode = COLLECT_EVERYTHING
+	allow_quick_gather = TRUE
 	not_while_equipped = TRUE
 	allow_big_nesting = TRUE
 
@@ -362,6 +365,12 @@
 /datum/component/storage/concrete/grid/food/cooking/pot
 	screen_max_rows = 3
 	screen_max_columns = 3
+	insert_verb = "put"
+	insert_preposition = "in"
+
+/datum/component/storage/concrete/grid/food/cooking/bowl
+	screen_max_rows = 2
+	screen_max_columns = 2
 	insert_verb = "put"
 	insert_preposition = "in"
 

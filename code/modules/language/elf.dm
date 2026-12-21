@@ -19,6 +19,12 @@
 		/datum/language/dwarvish = 33,
 	)
 
+	accent_blacklists = list(
+		ACCENT_DELF,
+		ACCENT_ELF,
+		ACCENT_WINTERMARE,
+	)
+
 	syllables = list(
 		"ac",
 		"ad",

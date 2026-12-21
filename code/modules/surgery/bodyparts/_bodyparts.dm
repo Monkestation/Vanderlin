@@ -868,8 +868,7 @@
 
 /obj/item/bodypart/throw_impact(atom/hit_atom, datum/thrownthing/throwingdatum)
 	. = ..()
-	if(status != BODYPART_ROBOTIC)
-		playsound(src, 'sound/blank.ogg', 50, TRUE, -1)
+
 	pixel_x = base_pixel_x + rand(-3, 3)
 	pixel_y = base_pixel_y + rand(-3, 3)
 	if(!skeletonized)
@@ -932,12 +931,13 @@
 	for(var/obj/item/I in embedded_objects)
 		remove_embedded_object(I)
 
-	for(var/atom/movable/thing as anything in src) //dust organs
-		if(isorgan(thing)) // don't delete the brain
-			var/obj/item/organ/organ = thing
-			if(organ.organ_flags & ORGAN_VITAL)
-				continue
-		qdel(thing)
+	if(lethal)
+		for(var/atom/movable/thing as anything in src) //dust organs
+			if(isorgan(thing)) // don't delete the brain
+				var/obj/item/organ/organ = thing
+				if(organ.organ_flags & ORGAN_VITAL)
+					continue
+			qdel(thing)
 
 	skeletonized = TRUE
 

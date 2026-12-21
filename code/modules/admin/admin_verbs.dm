@@ -16,6 +16,7 @@ GLOBAL_PROTECT(admin_verbs_default)
 	/client/proc/remove_liquid,
 	/client/proc/adjust_pq,
 	/client/proc/stop_restart,
+	/datum/admins/proc/accelerate_or_delay_round_end,
 	/client/proc/ghostears,
 	/client/proc/ghostwhispers,
 	/client/proc/ghosteyes,
@@ -49,6 +50,7 @@ GLOBAL_PROTECT(admin_verbs_default)
 	/client/proc/manage_paintings,
 	/client/proc/ShowAllFamilies,
 	/datum/admins/proc/anoint_priest,
+	/datum/admins/proc/extinguish_flames,
 	/client/proc/scan_health,
 	)
 GLOBAL_LIST_INIT(admin_verbs_admin, world.AVerbsAdmin())
@@ -140,6 +142,7 @@ GLOBAL_PROTECT(admin_verbs_admin)
 	/client/proc/ShowAllFamilies,
 	/client/proc/send_bird_letter,
 	/client/proc/grant_ticket_to,
+	/client/proc/loot_table_editor,
 	)
 GLOBAL_LIST_INIT(admin_verbs_ban, list(/client/proc/unban_panel, /client/proc/ban_panel, /client/proc/role_ban_panel, /client/proc/check_pq, /client/proc/adjust_pq, /client/proc/getcurrentlogs, /client/proc/getserverlogs))
 GLOBAL_PROTECT(admin_verbs_ban)
@@ -174,7 +177,6 @@ GLOBAL_PROTECT(admin_verbs_server)
 	/datum/admins/proc/restart,
 	/datum/admins/proc/end_round,
 	/datum/admins/proc/delay,
-	/datum/admins/proc/accelerate_or_delay_round_end,
 	/datum/admins/proc/toggleaban,
 	/client/proc/everyone_random,
 	/datum/admins/proc/toggleAI,
@@ -208,7 +210,6 @@ GLOBAL_PROTECT(admin_verbs_debug)
 	/client/proc/test_movable_UI,
 	/client/proc/test_snap_UI,
 	/client/proc/check_bomb_impacts,
-	/client/proc/debug_loot_tables,
 	/client/proc/debug_influences,
 	/client/proc/get_dynex_power,		//*debug verbs for dynex explosions.
 	/client/proc/get_dynex_range,		//*debug verbs for dynex explosions.
@@ -501,7 +502,7 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 	SSblackbox.record_feedback("tally", "admin_verb", 1, "Banning Panel") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
 /client/proc/role_ban_panel()
-	set name = "Role Ban Panel"
+	set name = "Role Ban Panel (Legacy)"
 	set category = "Admin.Bans"
 	if(!check_rights(R_BAN))
 		return

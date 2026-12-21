@@ -24,7 +24,7 @@
 
 /obj/item/clothing/armor/leather/shamancoat/masterwork
 	name = "masterwork shaman's coat"
-	desc = "This coat was masterfully hand crafted with Dendor's blessing, and interwined with the fur and hide of beasts of the true, untamed wilds, often made by hand masterfully from a dangerous beast killed in the bearer's many hunts."
+	desc = "This coat was masterfully hand crafted with Dendor's blessing, and interwined with the fur and hide of beasts of the true, untamed wilds."
 	max_integrity = INTEGRITY_OLD_STRONG + 100
 	prevent_crits = ALL_EXCEPT_STAB
 	armor_type = /datum/armor/leather/master
@@ -103,6 +103,8 @@
 	block2add = null
 	worn_x_dimension = 32
 	worn_y_dimension = 48
+	melting_material = /datum/material/steel
+	melt_amount = 100
 
 /obj/item/clothing/head/helmet/leather/saiga/moose
 	name = "moose hood"
@@ -119,7 +121,7 @@
 	experimental_onhip = FALSE
 
 /obj/item/clothing/shoes/boots/leather/furlined
-	name = "fur-lined leather boots"
+	name = "fur-lined boots"
 	desc = "A pair of strong leather boots, designed to endure battle and the chill of the frozen north both."
 	icon_state = "atgervi_boots"
 	item_state = "atgervi_boots"
@@ -135,7 +137,7 @@
 	throwforce = DAMAGE_SHIELD
 	dropshrink = 0.8
 	coverage = 80
-	attacked_sound = list('sound/combat/parry/shield/towershield (1).ogg','sound/combat/parry/shield/towershield (2).ogg','sound/combat/parry/shield/towershield (3).ogg')
+	attacked_sound = /datum/sound_effect/towershield_parry
 	parrysound = list('sound/combat/parry/shield/towershield (1).ogg','sound/combat/parry/shield/towershield (2).ogg','sound/combat/parry/shield/towershield (3).ogg')
 	max_integrity = 300
 	experimental_inhand = FALSE
@@ -245,7 +247,7 @@
 /obj/item/clothing/head/helmet/leather/shaman_hood/AdjustClothes(mob/user)
 	if(loc == user)
 		if(adjustable == CAN_CADJUST)
-			playsound(src, 'sound/foley/equip/rummaging-03.ogg', 50, TRUE)
+			playsound(src, /datum/sound_effect/rummaging, 50, TRUE)
 			if(on)
 				toggle_helmet_light(user)
 			if(toggle_icon_state)

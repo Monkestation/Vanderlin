@@ -47,7 +47,7 @@
         "You're as threatening as a candle in the dark.",
         "Keep swinging, it's almost adorable!",
         "Oh my, You're not a complete idiot, some parts are obviously missing!",
-        "Even a mushroom in the Underdark has more grace than you.",
+        "Even a mushroom in Subterra has more grace than you.",
         "Do you even know how to fight, or do you just flail and hope for a hit?"
 	],
     "halforc_mockery": [
@@ -68,7 +68,8 @@
      "Idiots always talk alot!",
      "A tear in your eye, ha!",
      "You stink, whitesoil!",
-     "Every word a spit!"
+     "Every word a spit!",
+     "Can't speak with your mouth full of dirt!"
  ]
 
 }

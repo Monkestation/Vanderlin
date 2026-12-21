@@ -28,7 +28,6 @@
 /datum/job/advclass/combat/sfighter
 	title = "Fighter"
 	tutorial = "Wandering sellswords, foolhardy gloryhounds, deserters, armed peasants... many and varied folk turn to the path of the fighter. Very few meet anything greater than the bottom of a tankard or the wrong end of a noose. ¿why do you fight? Gold? Fame? Justice? or because all you got left are your hands and the will to use them?"
-	allowed_races = RACES_PLAYER_NONEXOTIC
 	outfit = /datum/outfit/adventurer/sfighter
 	category_tags = list(CTAG_ADVENTURER, CTAG_VAMP_ADVENTURE)
 	cmode_music = 'sound/music/cmode/adventurer/CombatWarrior.ogg'
@@ -112,7 +111,7 @@
 /datum/outfit/adventurer/sfighter/pre_equip(mob/living/carbon/human/H, visuals_only)
 	. = ..()
 
-	shoes = pick(/obj/item/clothing/shoes/boots/darkboots, /obj/item/clothing/shoes/boots/furlinedboots) // no armored boots for common adventurers.
+	shoes = pick(/obj/item/clothing/shoes/boots/darkboots, /obj/item/clothing/shoes/boots/furboots) // no armored boots for common adventurers.
 	gloves = pick(/obj/item/clothing/gloves/leather, /obj/item/clothing/gloves/leather/advanced, /obj/item/clothing/gloves/fingerless)
 	armor = pick(/obj/item/clothing/armor/chainmail/iron, /obj/item/clothing/armor/leather/splint, /obj/item/clothing/armor/cuirass/iron, /obj/item/clothing/armor/brigandine/light)
 	neck = pick(/obj/item/clothing/neck/chaincoif/iron, /obj/item/clothing/neck/gorget, /obj/item/clothing/neck/highcollier/iron, /obj/item/clothing/neck/coif/cloth, /obj/item/clothing/neck/coif)

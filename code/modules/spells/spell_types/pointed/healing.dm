@@ -314,12 +314,14 @@
 	required_items = list(/obj/item/clothing/neck/psycross/great_hunt)
 	healing_type = HEALING_HUNT
 
+	spell_type = SPELL_UNHOLY_MIRACLE
 	base_healing = 35
 	wound_modifier = 0.35
 	associated_skill = /datum/attribute/skill/magic/druidic
 
 /datum/action/cooldown/spell/healing/greater
 	name = "Miracle"
+	desc = "Regenerate blood and heal wounds with great efficiency. This burns and stuns the undead."
 	button_icon_state = "astrata"
 
 	charge_required = TRUE

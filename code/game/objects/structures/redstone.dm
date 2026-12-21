@@ -103,6 +103,10 @@ GLOBAL_LIST_EMPTY(redstone_objs)
 	redstone_structure = TRUE
 	var/toggled = FALSE
 
+/obj/structure/lever/Initialize()
+	. = ..()
+	ADD_TRAIT(src, TRAIT_REDSTONE, "redstone")
+
 /obj/structure/lever/get_redstone_output()
 	return toggled ? 15 : 0
 
@@ -132,7 +136,7 @@ GLOBAL_LIST_EMPTY(redstone_objs)
 		L.changeNext_move(CLICK_CD_MELEE)
 		user.visible_message("<span class='warning'>[user] kicks the lever!</span>")
 		user.log_message("kicked the lever with redstone id \"[redstone_id]\"", LOG_GAME)
-		playsound(src, 'sound/combat/hits/onwood/woodimpact (1).ogg', 100)
+		playsound(src, /datum/sound_effect/woodimpact, 100)
 		if(prob(GET_MOB_ATTRIBUTE_VALUE(L, STAT_STRENGTH) * 4))
 			toggled = !toggled
 			icon_state = "leverfloor[toggled]"
@@ -213,11 +217,16 @@ GLOBAL_LIST_EMPTY(redstone_objs)
 	desc = "Be careful. Stepping on this could either mean a bomb exploding or a door closing on you."
 	icon = 'icons/roguetown/misc/structure.dmi'
 	icon_state = "pressureplate"
+	layer = MID_TURF_LAYER
 	max_integrity = 45
 	density = FALSE
 	anchored = TRUE
 	redstone_structure = TRUE
 	var/list/atom/movable/pressing = list()
+
+/obj/structure/pressure_plate/Initialize()
+	. = ..()
+	ADD_TRAIT(src, TRAIT_REDSTONE, "redstone")
 
 /obj/structure/pressure_plate/get_redstone_output()
 	return length(pressing) ? 15 : 0
@@ -280,7 +289,7 @@ GLOBAL_LIST_EMPTY(redstone_objs)
 		to_chat(user, span_warning("I have no idea how to use [src]!"))
 		return
 	if(user.used_intent.type == INTENT_HARM)
-		playsound(src, 'sound/combat/hits/punch/punch (1).ogg', 100, FALSE, -1)
+		playsound(src, /datum/sound_effect/punch, 100, FALSE, -1)
 		sleep(1)
 		switch(mode)
 			if(0)
@@ -445,7 +454,7 @@ GLOBAL_LIST_EMPTY(redstone_objs)
 	var/static/list/turf_traits = list(TRAIT_IMMERSE_STOPPED, TRAIT_CHASM_STOPPED)
 
 /obj/structure/floordoor/Initialize()
-	AddElement(/datum/element/footstep_override, footstep = FOOTSTEP_OLDWOOD)
+	AddElement(/datum/element/footstep_override, footstep = FOOTSTEP_OLDWOOD, barefootstep = FOOTSTEP_HARD_BAREFOOT, land_sound = 'sound/foley/jumpland/woodland.ogg')
 	AddElement(/datum/element/give_turf_traits, string_list(turf_traits))
 	AddComponent(/datum/component/squeak, list('sound/foley/footsteps/FTMET_A1.ogg','sound/foley/footsteps/FTMET_A2.ogg','sound/foley/footsteps/FTMET_A3.ogg','sound/foley/footsteps/FTMET_A4.ogg'), 40, extrarange = SHORT_RANGE_SOUND_EXTRARANGE)
 	return ..()
@@ -544,7 +553,7 @@ GLOBAL_LIST_EMPTY(redstone_objs)
 
 /obj/structure/kybraxor/Initialize()
 	. = ..()
-	AddElement(/datum/element/footstep_override, footstep = FOOTSTEP_CATWALK)
+	AddElement(/datum/element/footstep_override, footstep = FOOTSTEP_CATWALK, land_sound = 'sound/foley/jumpland/metalland.ogg')
 
 /obj/structure/kybraxor/redstone_triggered(mob/user)
 	if(changing_state)
