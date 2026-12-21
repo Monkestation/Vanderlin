@@ -611,7 +611,7 @@
 	prevent_crits = ALL_EXCEPT_BLUNT
 	break_sound = 'sound/foley/breaksound.ogg'
 	drop_sound = 'sound/foley/dropsound/armor_drop.ogg'
-	salvage_result = /obj/item/natural/silk, /obj/item/ingot/silver
+	salvage_result = /obj/item/ingot/silver
 	flags_inv = HIDEFACE
 	resistance_flags = FIRE_PROOF // made with silver
 	body_parts_covered = EYES|FACE|EARS|MOUTH
