@@ -419,7 +419,7 @@
 	created_item = /obj/item/clothing/head/helmet/ironbriar
 	craftdiff = 2
 
-/datum/anvil_recipe/armor/iron/wrists/bracers/ironbriar
+/datum/anvil_recipe/armor/iron/ironbriar
 	name = "Dendorian Thorns"
 	created_item = /obj/item/clothing/wrists/bracers/ironbriar
 	craftdiff = 2
