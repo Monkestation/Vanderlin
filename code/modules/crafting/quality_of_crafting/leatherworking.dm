@@ -14,6 +14,8 @@
 	subtypes_allowed = TRUE // so you can use any subtype of fur
 	category = "Leatherworking"
 
+/datum/repeatable_crafting_recipe/leather/kek
+
 /// Storage ///
 /datum/repeatable_crafting_recipe/leather/storage
 	abstract_type = /datum/repeatable_crafting_recipe/leather/storage
