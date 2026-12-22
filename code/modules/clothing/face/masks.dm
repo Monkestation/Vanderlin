@@ -597,7 +597,7 @@
 
 /obj/item/clothing/face/operavisage
 	name = "opera visage"
-	desc = "A painted wooden opera mask worn by the faithful of Eora, usually during their rituals."
+	desc = "A silver opera mask with carefully woven silk and cloth. Worn by the faithful of Eora, usually during their rituals"
 	icon_state = "eoramask"
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/64x64/head.dmi'
 	bloody_icon = 'icons/effects/blood64x64.dmi'
@@ -605,10 +605,18 @@
 	worn_x_dimension = 64
 	worn_y_dimension = 64
 	dynamic_hair_suffix = ""
-	salvage_result = /obj/item/natural/silk
+	slot_flags = ITEM_SLOT_HEAD|ITEM_SLOT_MASK
+	armor_type = /datum/armor/mask/metal/iron
+	blocksound = CHAINHIT
+	prevent_crits = ALL_EXCEPT_BLUNT
+	break_sound = 'sound/foley/breaksound.ogg'
+	drop_sound = 'sound/foley/dropsound/armor_drop.ogg'
+	salvage_result = /obj/item/ingot/silver
 	flags_inv = HIDEFACE
-	resistance_flags = FLAMMABLE
-	item_weight = 356 GRAMS
+	resistance_flags = FIRE_PROOF // made with silver
+	body_parts_covered = EYES|FACE|EARS|MOUTH
+	max_integrity = INTEGRITY_OLD_STRONG
+	item_weight = 250 GRAMS
 
 /obj/item/clothing/face/xylixmask
 	name = "jester mask"
