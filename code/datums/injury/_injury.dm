@@ -159,6 +159,8 @@
 		if(parent_mob?.getorgan(ORGAN_SLOT_ZOMBIE))
 			add_germs = round(add_germs * 1.5, 1)
 	germ_level = clamp(germ_level + add_germs, minimum_germs, maximum_germs)
+	if(HAS_TRAIT(parent_mob, TRAIT_BEING_DEBUGGED))
+		stack_trace("germ level adjusted to [germ_level] on [src] for [parent_mob]")
 
 //makes the injury get infected more when the victim is moving around
 /datum/injury/proc/movement_infect(mob/living/carbon/source)

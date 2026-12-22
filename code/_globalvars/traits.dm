@@ -191,6 +191,7 @@ GLOBAL_LIST_INIT(traits_by_type, list(
 		"Tiny" = TRAIT_TINY,
 		"Foreigner" = TRAIT_FOREIGNER,
 		"Beautiful" = TRAIT_BEAUTIFUL,
+		"being debugged" = TRAIT_BEING_DEBUGGED,
 		"Bad Mood" = TRAIT_BAD_MOOD,
 		"Night Owl" = TRAIT_NIGHT_OWL,
 		"Ugly" = TRAIT_UGLY,

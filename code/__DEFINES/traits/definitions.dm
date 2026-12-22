@@ -489,6 +489,7 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_LEPROSY "Leprosy"
 #define TRAIT_NUDE_SLEEPER "Nude Sleeper"
 #define TRAIT_BEAUTIFUL "Beautiful"
+#define TRAIT_BEING_DEBUGGED "being_debugged"
 #define TRAIT_UGLY "Ugly"
 #define TRAIT_FISHFACE "Fishface"
 #define TRAIT_SCHIZO_FLAW "Schizophrenic"
