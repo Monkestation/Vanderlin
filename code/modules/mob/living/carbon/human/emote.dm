@@ -140,7 +140,7 @@
 	if(!.)
 		return FALSE
 
-	if(get_species(user) == /datum/species/rakshari || get_species(user) == /datum/species/demihuman)
+	if(israkshari(user) || ishollowkin(user))
 		return TRUE
 
 /datum/emote/living/carbon/human/rakshari/meow
