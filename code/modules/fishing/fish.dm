@@ -1223,12 +1223,56 @@ GLOBAL_LIST_INIT(fish_compatible_fluid_types, list(
 	desc = "A small, flat fish that attaches to larger marine animals, try on yourself if you want!."
 	icon_state = "remora"
 	fish_id = "remora"
+	possible_item_intents = list(/datum/intent/food, /datum/intent/use)
 	average_size = 50
 	average_weight = 700
 	required_fluid_type = FISH_FLUID_SALTWATER
 	fishing_difficulty_modifier = 10
 	fish_movement_type = /datum/fish_movement/slow
 	sellprice = 20
+	embedding = list(
+		"embed_chance" = 100,
+		"embedded_unsafe_removal_time" = 0,
+		"embedded_pain_chance" = 0,
+		"embedded_fall_chance" = 0,
+		"embedded_bloodloss" = 0,
+		"embedded_ignore_throwspeed_threshold" = TRUE,
+	)
+
+/obj/item/reagent_containers/food/snacks/fish/remora/interact_with_atom(atom/interacting_with, mob/living/user, list/modifiers)
+	if(!ishuman(interacting_with))
+		return ..()
+
+	var/mob/living/carbon/human/H = interacting_with
+	var/target_zone = check_zone(user.zone_selected)
+	var/obj/item/bodypart/affecting = H.get_bodypart(target_zone)
+	if(!affecting)
+		return ITEM_INTERACT_BLOCKING
+
+	if(!get_location_accessible(H, target_zone))
+		to_chat(user, span_warning("Something is in the way."))
+		return ITEM_INTERACT_BLOCKING
+
+	var/used_time = (7 SECONDS - (GET_MOB_SKILL_VALUE_OLD(H, /datum/attribute/skill/misc/medicine) * 1 SECONDS)) / 2
+	if(!do_after(user, used_time, H))
+		return ITEM_INTERACT_BLOCKING
+
+	if(!affecting.add_embedded_object(src, silent = TRUE, crit_message = FALSE))
+		to_chat(user, span_warning("The remora cannot attach there."))
+		return ITEM_INTERACT_BLOCKING
+
+	if(H == user)
+		user.visible_message(
+			span_notice("[user] lets [src] cling to [user.p_their()] [affecting]."),
+			span_notice("I let [src] cling to my [affecting].")
+		)
+	else
+		user.visible_message(
+			span_notice("[user] lets [src] cling to [H]'s [affecting]."),
+			span_notice("I let [src] cling to [H]'s [affecting].")
+		)
+
+	return ITEM_INTERACT_SUCCESS
 
 /obj/item/reagent_containers/food/snacks/fish/barracuda
 	name = "barracuda"
@@ -1238,7 +1282,7 @@ GLOBAL_LIST_INIT(fish_compatible_fluid_types, list(
 	average_size = 120
 	average_weight = 30000
 	required_fluid_type = FISH_FLUID_SALTWATER
-	fishing_difficulty_modifier = 10
+	fishing_difficulty_modifier = 30
 	fish_movement_type = /datum/fish_movement/plunger
 	sellprice = 50
 
@@ -1265,6 +1309,10 @@ GLOBAL_LIST_INIT(fish_compatible_fluid_types, list(
 	fishing_difficulty_modifier = 10
 	fish_movement_type = /datum/fish_movement/plunger
 	sellprice = 2000
+	favorite_bait = list(
+		list( /obj/item/natural/worms/leech/abyssoid,
+		),
+	)
 
 /obj/item/reagent_containers/food/snacks/fryfish
 	icon = 'icons/roguetown/misc/fish.dmi'
