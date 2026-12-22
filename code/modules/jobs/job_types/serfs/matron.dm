@@ -48,7 +48,7 @@
 	f_title = "Matron"
 	m_title = "Headmaster"
 	alt_titles = list("Teacher", "Housemaster")
-	tutorial = "You are the Matron of the orphanage, once a cunning rogue who walked the shadows alongside legends. \
+	tutorial = "You are the Master of the orphanage, once a cunning rogue who walked the shadows alongside legends. \
 		Time has softened your edge but not your wit, thanks to your unlikely kinship with your old adventuring party. \
 		Now, you guide the orphans with both a firm and gentle hand, ensuring they grow up sharp, swift, and self-sufficient. \
 		Perhaps one day, those fledglings might leap from your nest and soar to a greater legacy."
