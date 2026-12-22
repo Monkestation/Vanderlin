@@ -16,6 +16,7 @@
 /datum/job/innkeep_son
 	title = JOB_INNKEEP_SON
 	f_title = "Innkeepers Daughter"
+	alt_titles = list("Innkeepers Ward")
 	tutorial = "One nite the Innkeeper took you in during a harsh winter, \
 	you've been thankful ever since."
 	department_flag = YOUNGFOLK
