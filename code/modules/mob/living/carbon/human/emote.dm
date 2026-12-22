@@ -135,6 +135,14 @@
 
 /datum/emote/living/carbon/human/rakshari
 
+/datum/emote/living/carbon/human/rakshari/can_run_emote(mob/user, status_check, intentional)
+	. = ..()
+	if(!.)
+		return FALSE
+
+	if(israkshari(user) || ishollowkin(user))
+		return TRUE
+
 /datum/emote/living/carbon/human/rakshari/meow
 	key = "meow"
 	key_third_person = "meows"
@@ -142,7 +150,7 @@
 	message_muffled = "meows silently."
 	emote_type = EMOTE_VISIBLE | EMOTE_AUDIBLE
 	vary = TRUE
-	sound = /datum/sound_effect/cat_purr
+	sound = /datum/sound_effect/assoc/cat_meow
 
 /datum/emote/living/carbon/human/rakshari/purr
 	key = "purr"
