@@ -45,6 +45,9 @@
 
 /datum/job/matron
 	title = JOB_MATRON
+	f_title = "Matron"
+	m_title = "Headmaster"
+	alt_titles = list("Teacher", "Housemaster")
 	tutorial = "You are the Matron of the orphanage, once a cunning rogue who walked the shadows alongside legends. \
 		Time has softened your edge but not your wit, thanks to your unlikely kinship with your old adventuring party. \
 		Now, you guide the orphans with both a firm and gentle hand, ensuring they grow up sharp, swift, and self-sufficient. \
@@ -56,7 +59,7 @@
 	total_positions = 1
 	spawn_positions = 1
 
-	allowed_sexes = list(FEMALE)
+
 	allowed_ages = list(AGE_MIDDLEAGED, AGE_OLD, AGE_IMMORTAL)
 	allowed_races = RACES_PLAYER_NO_KOBOLD
 	blacklisted_species = list(SPEC_ID_HALFLING, SPEC_ID_HALF_SNOW_ELF, SPEC_ID_SNOW_ELF)
@@ -67,7 +70,8 @@
 	known_by_the_town = TRUE
 	can_have_apprentices = TRUE
 	cmode_music = 'sound/music/cmode/nobility/CombatSpymaster.ogg'
-	honorary = "Miss"
+	honorary = "Mister"
+	honorary_f = "Miss"
 
 	spells = list(
 		/datum/action/cooldown/spell/undirected/hag_call,
@@ -97,13 +101,15 @@
 
 	languages = list(/datum/language/thievescant)
 
+
+
+
 /datum/job/matron/after_spawn(mob/living/carbon/human/spawned, client/player_client)
 	. = ..()
 	spawned.add_quirk(/datum/quirk/boon/folk_hero)
 
 /datum/outfit/matron
 	name = JOB_MATRON
-	shirt = /obj/item/clothing/shirt/dress/gen/colored/black
 	armor = /obj/item/clothing/armor/leather/vest/colored/black
 	pants = /obj/item/clothing/pants/trou/beltpants
 	belt = /obj/item/storage/belt/leather/cloth/lady
@@ -122,3 +128,10 @@
 		beltl = /obj/item/storage/belt/pouch/coins/rich
 	else
 		beltl = /obj/item/storage/belt/pouch/coins/mid
+
+	if(equipped_human.gender == MALE)
+		shirt = /obj/item/clothing/shirt/undershirt/fancy
+		head = /obj/item/clothing/head/tophat
+	else
+		shirt = /obj/item/clothing/shirt/dress/gen/colored/black
+

@@ -1,10 +1,10 @@
-#define LIST_CALLS list ("Matron, where are you?", "Matron?", "Matron where did you go?")
+#define LIST_CALLS list ("Headmaster, where are you?", "Teacher?", " where did you go?")
 
-#define LIST_CALLS_HELP list ("Help", "I need help", "Aaah, help me", "Matron save me", "They are going to get me", "I am just an orphan, please")
+#define LIST_CALLS_HELP list ("Help", "I need help", "Aaah, help me", "save me", "They are going to get me", "I am just an orphan, please")
 
 /datum/action/cooldown/spell/undirected/call_for_hag
-	name = "Call for That Hag"
-	desc = "Callout to the Matron. If you are fighting, you can call out for help..."
+	name = "Call for That Curmudgeon"
+	desc = "Callout to the Orphanage's governer. If you are fighting, you can call out for help..."
 	button_icon_state = "message"
 
 	spell_type = NONE
@@ -25,7 +25,7 @@
 	var/mob/living/carbon/caster = owner // need to be carbon for these checks
 
 	if(!caster.can_speak_vocal(null, TRUE))
-		to_chat(owner, span_red("I am unable to yell out to her!"))
+		to_chat(owner, span_red("I am unable to yell out to them!"))
 		return . | SPELL_CANCEL_CAST
 
 	matrons = list() //reset list
