@@ -868,8 +868,7 @@
 
 /obj/item/bodypart/throw_impact(atom/hit_atom, datum/thrownthing/throwingdatum)
 	. = ..()
-	if(status != BODYPART_ROBOTIC)
-		playsound(src, 'sound/blank.ogg', 50, TRUE, -1)
+
 	pixel_x = base_pixel_x + rand(-3, 3)
 	pixel_y = base_pixel_y + rand(-3, 3)
 	if(!skeletonized)

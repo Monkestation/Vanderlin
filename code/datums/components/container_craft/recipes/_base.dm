@@ -12,7 +12,7 @@ GLOBAL_LIST_INIT(container_craft_to_singleton, init_container_crafts())
 	return recipes
 
 /datum/container_craft
-	var/name = "GENERIC RECIPE CHANGE THIS"
+	var/name = "Generic Recipe"
 	abstract_type = /datum/container_craft
 
 	var/atom/output

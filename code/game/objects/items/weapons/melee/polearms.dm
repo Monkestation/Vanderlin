@@ -16,7 +16,7 @@
 	max_blade_int = 100
 	associated_skill = /datum/attribute/skill/combat/polearms
 	drop_sound = 'sound/foley/dropsound/wooden_drop.ogg'
-	parrysound = list('sound/combat/parry/wood/parrywood (1).ogg', 'sound/combat/parry/wood/parrywood (2).ogg', 'sound/combat/parry/wood/parrywood (3).ogg')
+	parrysound = /datum/sound_effect/parrywood
 	thrown_bclass = BCLASS_STAB
 	grid_height = 96
 	grid_width = 64
@@ -686,7 +686,7 @@
 	desc = "A mighty halberd capable of cutting down the heretical with remarkable ease, be it effigy, man, or beast."
 	icon = 'icons/roguetown/weapons/64/psydonite.dmi'
 	icon_state = "psyhalberd"
-	swingsound = BLADEWOOSH_MED
+	swingsound = /datum/sound_effect/bladewooshmed
 	axe_cut = 10
 	resistance_flags = FIRE_PROOF
 	smeltresult = /obj/item/ingot/silverblessed
@@ -736,7 +736,7 @@
 	gripped_intents = list(AXE_CUT, AXE_GRTCHOP, SPEAR_THRUST)
 	max_blade_int = 200
 
-	swingsound = BLADEWOOSH_MED
+	swingsound = /datum/sound_effect/bladewooshmed
 	axe_cut = 10
 	melting_material = /datum/material/iron
 	melt_amount = 140
@@ -756,7 +756,7 @@
 	gripped_intents = list(AXE_CUT, AXE_GRTCHOP)
 
 	bigboy = TRUE
-	parrysound = list('sound/combat/parry/wood/parrywood (1).ogg', 'sound/combat/parry/wood/parrywood (2).ogg', 'sound/combat/parry/wood/parrywood (3).ogg')
+	parrysound = /datum/sound_effect/parrywood
 	resistance_flags = FLAMMABLE // Weapon made mostly of wood
 	associated_skill = /datum/attribute/skill/combat/axesmaces //It's ultimately a massive axe
 	axe_cut = 15
@@ -809,7 +809,7 @@
 	gripped_intents = list(AXE_CUT, AXE_GRTCHOP, AXE_THRUST, PICK_INTENT)
 
 	bigboy = TRUE
-	parrysound = list('sound/combat/parry/wood/parrywood (1).ogg', 'sound/combat/parry/wood/parrywood (2).ogg', 'sound/combat/parry/wood/parrywood (3).ogg')
+	parrysound = /datum/sound_effect/parrywood
 	resistance_flags = FLAMMABLE // Weapon made mostly of wood
 	associated_skill = /datum/attribute/skill/combat/axesmaces
 	axe_cut = 15

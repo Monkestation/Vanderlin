@@ -25,7 +25,7 @@
 	addtimer(CALLBACK(src, PROC_REF(drive_spike), victim), 1 SECONDS)
 
 /datum/action/cooldown/spell/mind_spike/proc/drive_spike(turf/victim)
-	playsound(victim, "genslash", 80, TRUE)
+	playsound(victim, /datum/sound_effect/genslash, 80, TRUE)
 	new /obj/effect/temp_visual/mind_spike(victim)
 	for(var/mob/living/L in victim)
 		var/obj/item/organ/brain/brain = L.getorganslot(ORGAN_SLOT_BRAIN)

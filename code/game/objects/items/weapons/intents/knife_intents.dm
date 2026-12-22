@@ -9,7 +9,7 @@
 	attack_verb = list("cuts", "slashes")
 	animname = "cut"
 	blade_class = BCLASS_CUT
-	hitsound = list('sound/combat/hits/bladed/smallslash (1).ogg', 'sound/combat/hits/bladed/smallslash (2).ogg', 'sound/combat/hits/bladed/smallslash (3).ogg')
+	hitsound = /datum/sound_effect/smallslash
 	penfactor = 10
 	swingdelay = 1
 	clickcd = 10	// between normal and fast
@@ -25,7 +25,7 @@
 	attack_verb = list("stabs")
 	animname = "stab"
 	blade_class = BCLASS_STAB
-	hitsound = list('sound/combat/hits/bladed/genstab (1).ogg', 'sound/combat/hits/bladed/genstab (2).ogg', 'sound/combat/hits/bladed/genstab (3).ogg')
+	hitsound = /datum/sound_effect/smallslash
 	penfactor = 30
 	clickcd = CLICK_CD_FAST
 	swingdelay = 1
@@ -46,7 +46,7 @@
 	attack_verb = list("chops")
 	animname = "chop"
 	blade_class = BCLASS_CHOP
-	hitsound = list('sound/combat/hits/bladed/smallslash (1).ogg', 'sound/combat/hits/bladed/smallslash (2).ogg', 'sound/combat/hits/bladed/smallslash (3).ogg')
+	hitsound = /datum/sound_effect/smallslash
 	penfactor = 10
 	damfactor = 1.5
 	swingdelay = 1
@@ -54,7 +54,7 @@
 	item_damage_type = "slash"
 
 /datum/intent/dagger/chop/cleaver
-	hitsound = list('sound/combat/hits/bladed/genchop (1).ogg', 'sound/combat/hits/bladed/genchop (2).ogg', 'sound/combat/hits/bladed/genchop (3).ogg')
+	hitsound = /datum/sound_effect/genchop
 	damfactor = 2
 
 /datum/intent/snip // The salvaging intent! Used only for the scissors for now!

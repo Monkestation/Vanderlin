@@ -142,6 +142,7 @@
 	crafting_sound = 'sound/foley/dropsound/food_drop.ogg'
 	crafting_message = "stuff a wiener"
 	extra_chance = 100
+	blacklisted_paths = list(/obj/item/reagent_containers/food/snacks/meat/mince/beef/mett)
 
 /datum/repeatable_crafting_recipe/cooking/pestranstick
 	name = "Pestran Stick"
@@ -335,6 +336,9 @@
 	crafting_sound = 'sound/foley/dropsound/food_drop.ogg'
 	crafting_message = "curing the ollies with salt"
 	extra_chance = 100
+
+/datum/repeatable_crafting_recipe/tallow
+	abstract_type = /datum/repeatable_crafting_recipe/tallow
 
 // Redtallow can be crafted using visceras (rendered from animal sinew)
 /datum/repeatable_crafting_recipe/tallow/red
