@@ -152,3 +152,10 @@
 	ui_category = "Shirts"
 
 	triumph_cost_permanent = 25
+
+/datum/loadout_item/fancy
+	name = "Rockhill Sweater"
+	item_path = /obj/item/clothing/shirt/sweater
+	ui_category = "Shirts"
+
+	triumph_cost_permanent = 100
