@@ -729,6 +729,41 @@
 		examination += bodypart.check_for_injuries(user, deep_examination)
 		all_untreated |= bodypart.get_injury_types()
 
+	var/list/relevant_organs = list()
+	for(var/obj/item/organ/organ as anything in internal_organs)
+		if(!organ || istype(organ, /obj/item/organ/artery))
+			continue
+		relevant_organs += organ
+
+	var/list/organ_status = list()
+	for(var/obj/item/organ/organ as anything in relevant_organs)
+		if(organ.damage <= 0 && !CHECK_BITFIELD(organ.organ_flags, ORGAN_FAILING|ORGAN_DESTROYED|ORGAN_NECROTIC|ORGAN_CUT_AWAY))
+			continue
+		organ_status += "[capitalize(organ.name)]: damaged ([round(organ.damage, 1)]/[organ.maxHealth])"
+
+	var/list/organ_wounds = list()
+	for(var/obj/item/bodypart/bodypart as anything in bodyparts)
+		for(var/datum/wound/wound as anything in bodypart.wounds)
+			if(length(wound.organ_efficiency_reduction))
+				organ_wounds |= wound.name
+	for(var/datum/wound/wound as anything in get_wounds())
+		if(!istype(wound, /datum/wound/facial))
+			continue
+		var/datum/wound/facial/facial_wound = wound
+		if(istype(facial_wound, /datum/wound/facial/ears) || istype(facial_wound, /datum/wound/facial/eyes) || istype(facial_wound, /datum/wound/facial/tongue))
+			organ_wounds |= facial_wound.name
+
+	var/organ_summary = "<details><summary>Organs</summary>"
+	if(!length(organ_status) && !length(organ_wounds))
+		organ_summary += "Organs are healthy."
+	else
+		for(var/status_line in organ_status)
+			organ_summary += "[status_line]\n"
+		if(length(organ_wounds))
+			organ_summary += "Wounds: [english_list(organ_wounds)]"
+	organ_summary += "</details>"
+	examination += organ_summary
+
 	if(length(all_untreated))
 		var/list/mechanics_result = list()
 		for(var/wound_type in all_untreated)
