@@ -767,14 +767,6 @@ GLOBAL_DATUM_INIT(fire_overlay, /mutable_appearance, mutable_appearance('icons/e
 		if(SEND_SIGNAL(loc, COMSIG_STORAGE_BLOCK_USER_TAKE, src, user, TRUE))
 			return
 
-	if(!ontable() && isturf(loc))
-		if(stored_in)
-			if(!do_after(user, 3 DECISECONDS, stored_in))
-				return
-		else
-			if(!do_after(user, 3 DECISECONDS, src))
-				return
-
 	//If the item is in a storage item, take it out
 	var/outside_storage = !(item_flags & IN_STORAGE)
 	var/turf/storage_turf
