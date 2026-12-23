@@ -25,7 +25,7 @@
 	base_intents = list(/datum/intent/simple/claw/skeleton_unarmed)
 	attack_verb_continuous = "hacks"
 	attack_verb_simple = "hack"
-	attack_sound = 'sound/blank.ogg'
+	attack_sound = null
 	canparry = TRUE
 	d_intent = INTENT_PARRY
 	defprob = 50
@@ -177,7 +177,7 @@
 	attack_verb = list("claws", "strikes", "punches")
 	blade_class = BCLASS_CHOP
 	animname = "cut"
-	hitsound = list('sound/combat/hits/bladed/genchop (1).ogg', 'sound/combat/hits/bladed/genchop (2).ogg', 'sound/combat/hits/bladed/genchop (3).ogg')
+	hitsound = /datum/sound_effect/genchop
 	chargetime = 2
 	penfactor = 5
 	swingdelay = 8

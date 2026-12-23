@@ -265,7 +265,7 @@
 		return FALSE
 	if(user.used_intent)
 		if(!user.used_intent.noaa)
-			playsound(src, pick(swingsound), 100, FALSE, -1)
+			playsound(src, swingsound, 100, FALSE, -1)
 		if(user.used_intent.no_attack) //BYE!!!
 			return TRUE
 
@@ -308,7 +308,7 @@
 						if(tempsound)
 							playsound(M, tempsound, get_clamped_volume(), FALSE, extrarange = stealthy_audio ? SILENCED_SOUND_EXTRARANGE : -1, falloff_distance = 0)
 						else
-							playsound(M, "nodmg", get_clamped_volume(), FALSE, extrarange = stealthy_audio ? SILENCED_SOUND_EXTRARANGE : -1, falloff_distance = 0)
+							playsound(M, /datum/sound_effect/nodmg, get_clamped_volume(), FALSE, extrarange = stealthy_audio ? SILENCED_SOUND_EXTRARANGE : -1, falloff_distance = 0)
 				log_combat(user, M, "attacked", src.name, "(INTENT: [uppertext(user.used_intent.name)]) (DAMTYPE: [uppertext(damtype)])")
 				add_fingerprint(user)
 		if(M.d_intent == INTENT_DODGE)
@@ -353,7 +353,7 @@
 			if(tempsound)
 				playsound(M,  tempsound, 100, FALSE, -1)
 			else
-				playsound(M,  "nodmg", 100, FALSE, -1)
+				playsound(M,  /datum/sound_effect/nodmg, 100, FALSE, -1)
 
 	log_combat(user, M, "attacked", src.name, "(INTENT: [uppertext(user.used_intent.name)]) (DAMTYPE: [uppertext(damtype)])")
 	add_fingerprint(user)
@@ -823,10 +823,10 @@
 				user.do_attack_animation(target, visual_effect_icon = user.used_intent.animname, used_item = src, used_intent = user.used_intent)
 			else
 				user.do_attack_animation(get_ranged_target_turf(user, get_dir(user, target), 1), visual_effect_icon = user.used_intent.animname, used_item = src, used_intent = user.used_intent)
-			playsound(src, pick(swingsound), 100, FALSE, -1)
+			playsound(src, swingsound, 100, FALSE, -1)
 			user.aftermiss()
 		if(!proximity_flag && ismob(target) && !user.used_intent?.noaa) //this block invokes miss cost clicking on seomone who isn't adjacent to you
-			playsound(src, pick(swingsound), 100, FALSE, -1)
+			playsound(src, swingsound, 100, FALSE, -1)
 			user.aftermiss()
 
 /**

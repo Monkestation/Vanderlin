@@ -141,7 +141,7 @@ SUBSYSTEM_DEF(housing)
 					if(door.lock)
 						QDEL_NULL(door.lock)
 					door.lock = new /datum/lock/key(door, lock_list)
-				for(var/obj/item/saved_item in T.contents)
+				for(var/obj/item/saved_item in T.get_all_contents())
 					if(!(load_flags & LOAD_VALUE))
 						saved_item.sellprice = 0
 					if(!(load_flags & LOAD_SALVAGE))

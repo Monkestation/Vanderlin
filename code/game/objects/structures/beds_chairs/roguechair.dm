@@ -5,7 +5,7 @@
 	buildstackamount = 1
 	item_chair = null
 	destroy_sound = 'sound/combat/hits/onwood/destroyfurniture.ogg'
-	attacked_sound = "woodimpact"
+	attacked_sound = /datum/sound_effect/woodimpact
 	sleepy = 0.55
 	layer = OBJ_LAYER
 	metalizer_result = /obj/item/statue/iron/deformed
@@ -106,7 +106,7 @@
 	item_chair = /obj/item/chair
 	blade_dulling = DULLING_BASHCHOP
 	destroy_sound = 'sound/combat/hits/onwood/destroyfurniture.ogg'
-	attacked_sound = "woodimpact"
+	attacked_sound = /datum/sound_effect/woodimpact
 	metalizer_result = /obj/item/statue/iron/deformed
 
 /obj/structure/chair/wood/alt/Initialize()
@@ -130,7 +130,7 @@
 	item_chair = /obj/item/chair/chair3
 	blade_dulling = DULLING_BASHCHOP
 	destroy_sound = 'sound/combat/hits/onwood/destroyfurniture.ogg'
-	attacked_sound = "woodimpact"
+	attacked_sound = /datum/sound_effect/woodimpact
 
 /obj/item/chair/chair3
 	icon_state = "chair3"
@@ -144,7 +144,7 @@
 	item_chair = /obj/item/chair/chair_nobles
 	blade_dulling = DULLING_BASHCHOP
 	destroy_sound = 'sound/combat/hits/onwood/destroyfurniture.ogg'
-	attacked_sound = "woodimpact"
+	attacked_sound = /datum/sound_effect/woodimpact
 
 /obj/item/chair/chair_nobles
 	icon_state = "chair_green"
@@ -254,7 +254,7 @@
 	obj_flags = CAN_BE_HIT
 	max_integrity = 100
 	destroy_sound = 'sound/combat/hits/onwood/destroyfurniture.ogg'
-	attacked_sound = "woodimpact"
+	attacked_sound = /datum/sound_effect/woodimpact
 
 /obj/item/chair/stool/bar/getonmobprop(tag)
 	. = ..()

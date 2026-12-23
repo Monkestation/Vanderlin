@@ -126,7 +126,7 @@ GLOBAL_LIST_INIT(arcane_tomes, list())
 	if(href_list["page"])
 		current_page=text2num(href_list["page"])
 		flick("tome-flick", src)
-		playsound(usr, "pageturn", 50, 1, -5)
+		playsound(usr, /datum/sound_effect/pageturn, 50, 1, -5)
 
 	if(href_list["talisman"])
 		var/obj/item/talisman/T=locate(href_list["talisman"])
@@ -158,7 +158,7 @@ GLOBAL_LIST_INIT(arcane_tomes, list())
 /obj/item/tome/attack_hand(mob/living/user)
 	if(!user.clan && state == TOME_OPEN)
 		to_chat(user, span_warning("As you reach to pick up \the [src], you feel a searing heat inside of you!") )
-		playsound(src, 'sound/effects/sparks2.ogg', 50, 1, 0, 0, 0)
+		playsound(src, /datum/sound_effect/sparks, 50, 1, 0, 0, 0)
 		user.Knockdown(5)
 		user.Stun(5)
 		flick("tome-stun", src)
@@ -178,7 +178,7 @@ GLOBAL_LIST_INIT(arcane_tomes, list())
 /obj/item/tome/attack_self(mob/living/user)
 	if(!user.clan)//Too dumb to live.
 		to_chat(user, span_warning("You try to peek inside \the [src], only to feel a discharge of energy and a searing heat inside of you!") )
-		playsound(src, 'sound/effects/sparks2.ogg', 50, 1, 0, 0, 0)
+		playsound(src, /datum/sound_effect/sparks, 50, 1, 0, 0, 0)
 		user.Knockdown(5)
 		user.Stun(5)
 		if (state == TOME_OPEN)
@@ -192,7 +192,7 @@ GLOBAL_LIST_INIT(arcane_tomes, list())
 		if (state == TOME_CLOSED)
 			icon_state="tome-open"
 			flick("tome-flickopen", src)
-			playsound(user, "pageturn", 50, 1, -5)
+			playsound(user, /datum/sound_effect/pageturn, 50, 1, -5)
 			state=TOME_OPEN
 			usr << browse(tome_text(), "window=arcanetome;size=900x600")
 		else
@@ -207,7 +207,7 @@ GLOBAL_LIST_INIT(arcane_tomes, list())
 		if (Adjacent(user))
 			to_chat(user, "You flick a page.")
 			flick("tome-flick", src)
-			playsound(user, "pageturn", 50, 1, -3)
+			playsound(user, /datum/sound_effect/pageturn, 50, 1, -3)
 			can_flick=0
 			spawn(5)
 				can_flick=1
@@ -261,7 +261,7 @@ GLOBAL_LIST_INIT(arcane_tomes, list())
 	if (state == TOME_CLOSED)
 		icon_state="tome-open"
 		flick("tome-flickopen", src)
-		playsound(user, "pageturn", 50, 1, -5)
+		playsound(user, /datum/sound_effect/pageturn, 50, 1, -5)
 		state=TOME_OPEN
 
 	var/choice=show_radial_menu(user, loc, made_choices, tooltips=TRUE)

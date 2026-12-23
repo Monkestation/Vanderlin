@@ -47,3 +47,114 @@
   - rscadd: Saving player made painting on canvases in persistent houses
   - rscadd: Adds feathers, paint brushes and palettes and canvases to the persisten
       house whitelist
+2026-12-18:
+  AnnoyingIncantation:
+  - code_imp: changed one line of code in mason.dm
+  Banditwithdrugs:
+  - rscadd: 'gave knights Leotards
+
+      :cl:
+
+      <!-- Both :cl:''s are required for the changelog to work! You can put your name
+      to the right of the first :cl: if you want to overwrite your GitHub username
+      as author ingame. -->
+
+      <!-- You can use multiple of the same prefix (they''re only used for the icon
+      ingame) and delete the unneeded ones. Despite some of the tags, changelogs should
+      generally represent how a player might be affected by the changes rather than
+      a summary of the PR''s contents. -->
+
+      ## Pre-Merge Checklist
+
+      <!-- Don''t bother filling these in while creating your Pull Request, just click
+      the checkboxes after the Pull Request is opened and you are redirected to the
+      page. -->
+
+      - [x] You tested this on a local server.
+
+      - [x] This code did not runtime during testing.
+
+      - [x] You documented all of your changes.
+
+      <!-- Neither the compiler nor workflow checks are perfect at detecting runtimes
+      and errors. It is important to test your code/feature/fix locally. -->'
+  - rscadd: Eoran acolytes spawn with an apple.
+  - rscadd: Xylixian acolytes now spawn with a singular tomato for throwing.
+  - rscadd: Ravoxian acolyte now spawns with pants.
+  - balance: Ravox acolyte gets 25 polearm skills.
+  - balance: Pestran acolytes had their medicine skills buffed by 5 points.
+  - balance: All not-old acolytes now have their fist fighting and wrestling buffed
+      from 10 to 20.
+  - bugfix: 'Eoran T2 miracle "Instill Perfection" no longer gives bad fragrances.
+
+      :cl:
+
+      <!-- Both :cl:''s are required for the changelog to work! You can put your name
+      to the right of the first :cl: if you want to overwrite your GitHub username
+      as author ingame. -->
+
+      <!-- You can use multiple of the same prefix (they''re only used for the icon
+      ingame) and delete the unneeded ones. Despite some of the tags, changelogs should
+      generally represent how a player might be affected by the changes rather than
+      a summary of the PR''s contents. -->
+
+      ## Pre-Merge Checklist
+
+      <!-- Don''t bother filling these in while creating your Pull Request, just click
+      the checkboxes after the Pull Request is opened and you are redirected to the
+      page. -->
+
+      - [x] You tested this on a local server.
+
+      - [x] This code did not runtime during testing.
+
+      - [x] You documented all of your changes.
+
+      <!-- Neither the compiler nor workflow checks are perfect at detecting runtimes
+      and errors. It is important to test your code/feature/fix locally. -->'
+  Blundir:
+  - bugfix: fixed psy bible having incorrect sprite
+  Lukas-Seltz:
+  - map: modified the Vanderlin blacksmith shop into one massive shop instead of being
+      two independent shops.
+  MissyNym:
+  - map: Fixes the merchants' levers from the old shop. No more remote operation please!
+  Monkeke2:
+  - balance: Lich player skeletons made with Raise Undead are no longer tethered
+  - qol: All skeletons made with Raise Undead can exist on different z-levels from
+      the master
+  Savemanul:
+  - rscadd: Added ''Blindness'' quirk.
+  Sulaboy:
+  - rscadd: Adds the Short Surcoat
+  TheDoktorZ:
+  - qol: You can pick your cloak as MAA & RK.
+  - bugfix: RK loadout now tells you the truth about what you get.
+  - rscadd: Adds some backstory to Grenzelhoft Surefire for flavour.
+  - balance: New CAs have just as much money as the old ones.
+  - balance: Grenzelhoft Surefire carry a musket instead of puffer.
+  - qol: Surefire can now better disguise themselves as a Mercenary subclass.
+  - map: The Church has a small batch of red tallow.
+  copper-404:
+  - rscadd: Added a new Gloves category to the loadout screen.
+  - rscadd: Added more clothing to the loadout screen. For the full list, see the
+      PR at github.
+  grungussuss:
+  - bugfix: fixed Liez's guide
+  - bugfix: fixed removing items from mortars making them glitched.
+  - bugfix: actually fixed egg washed bird meat
+  - bugfix: fixed tea and co being cookable only in teapots
+  - rscadd: player characters now have eyelids.
+  - admin: added an admin tool to set accents
+  - code_imp: improved accent code
+  realforest2001:
+  - admin: Added a button to put out fires in an AOE around the admin.
+  - admin: Made the submit button in ban panel bigger.
+  - admin: Admins can now jump to explosion messages.
+  - admin: Trialmins can now delay rounds.
+  ta3754859-max:
+  - bugfix: Oversight where items in persistent housing, that were insides of crates
+      wouldn't have their value stripped
+  - rscadd: Sneaking against NPCs, uses player's sneaking skill, light level and distance
+      to NPC
+  - rscadd: NPC's no longer instantly break out of cuffs

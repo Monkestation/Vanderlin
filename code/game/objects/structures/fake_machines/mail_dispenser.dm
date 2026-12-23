@@ -13,6 +13,7 @@
 	var/list/forbidden_jobs = list(
 		"Inhumen Cleric",
 		"Profane Paladin",
+		"Assassin",
 	)
 	SET_BASE_PIXEL(0, 32)
 
@@ -55,21 +56,19 @@
 		spawn_mail(pick_candidate(), user)
 		to_chat(user, "You pull out an envelope from the dispenser.")
 
-/obj/structure/fake_machine/mail_dispenser/attackby(obj/item/I, mob/user)
-	if(!ishuman(user))
-		return
-	if(!I)
-		return
-	if(istype(I, /obj/item/mail_slip))
-		var/obj/item/mail_slip/slip = I
-		if(!slip.signed)
-			to_chat(user, "You need the recipient to sign the mail slip before you can send it.")
-		else
-			to_chat(user, "You put the mail slip into the slot and a few coins fall out of the machine.")
-			qdel(I)
-			budget2change(rand(4, 8), user)
-			return
-	return ..()
+/obj/structure/fake_machine/mail_dispenser/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
+	if(!istype(tool, /obj/item/mail_slip))
+		return NONE
+
+	var/obj/item/mail_slip/slip = tool
+	if(!slip.signed)
+		to_chat(user, "You need the recipient to sign the mail slip before you can send it.")
+		return ITEM_INTERACT_BLOCKING
+
+	to_chat(user, "You put the mail slip into the slot and a few coins fall out of the machine.")
+	qdel(tool)
+	budget2change(rand(4, 8), user)
+	return ITEM_INTERACT_SUCCESS
 
 /obj/structure/fake_machine/mail_dispenser/AltClick(mob/user, list/modifiers)
 	. = ..()
@@ -140,4 +139,5 @@
 	var/obj/item/mail/new_mail = new mail_type(get_turf(src))
 	new_mail.recipient = candidate.real_name
 	new_mail.name = "mail to [new_mail.recipient], [candidate.mind.assigned_role.title]"
+	new_mail.forceMove(get_turf(user))
 	user.put_in_hands(new_mail)

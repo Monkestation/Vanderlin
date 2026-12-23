@@ -56,7 +56,7 @@
 /datum/wound/spill/gut/on_bodypart_gain(obj/item/bodypart/new_limb)
 	. = ..()
 	if(sound_effect)
-		playsound(new_limb.owner, pick(sound_effect), 100, TRUE)
+		playsound(new_limb.owner, sound_effect, 100, TRUE)
 	new_limb.spilled = TRUE
 	owner?.bleed(20)
 	owner?.update_damage_overlays()

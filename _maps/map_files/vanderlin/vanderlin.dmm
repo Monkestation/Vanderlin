@@ -8897,13 +8897,13 @@
 /obj/structure/lever{
 	pixel_x = -6;
 	pixel_y = 13;
-	redstone_id = "Merchant";
+	redstone_id = "Merchant_old";
 	name = "Lockdown"
 	},
 /obj/structure/lever{
 	pixel_x = -6;
 	pixel_y = 7;
-	redstone_id = "merchantStorage";
+	redstone_id = "merchantStorage_old";
 	name = "Vault"
 	},
 /obj/item/natural/feather{
@@ -17619,7 +17619,7 @@
 /obj/structure/rack/shelf/biggest,
 /obj/structure/lever/wall{
 	pixel_x = 32;
-	redstone_id = "Merchant2"
+	redstone_id = "Merchant2_old"
 	},
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/ruinedwood/chevron,
@@ -19244,7 +19244,7 @@
 	},
 /obj/effect/mapping_helpers/access/locker,
 /obj/structure/bars/passage/shutter/open{
-	redstone_id = "Merchant2"
+	redstone_id = "Merchant2_old"
 	},
 /obj/structure/barricade/wooden,
 /turf/open/floor/ruinedwood/chevron,
@@ -20769,7 +20769,7 @@
 /obj/structure/table/wood/bar,
 /obj/structure/bars/bent,
 /obj/structure/bars/passage/shutter/open{
-	redstone_id = "Merchant"
+	redstone_id = "Merchant_old"
 	},
 /obj/structure/barricade/wooden,
 /turf/open/floor/tile,
@@ -22128,7 +22128,7 @@
 /obj/effect/mapping_helpers/access/locker,
 /obj/effect/mapping_helpers/access/keyset/town/merchant,
 /obj/structure/bars/passage/shutter/open{
-	redstone_id = "Merchant1"
+	redstone_id = "Merchant1_old"
 	},
 /obj/structure/barricade/wooden,
 /turf/open/floor/ruinedwood/two,
@@ -22193,7 +22193,7 @@
 /obj/structure/lever/wall{
 	pixel_x = -2;
 	pixel_y = 29;
-	redstone_id = "Merchant1"
+	redstone_id = "Merchant1_old"
 	},
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/ruinedwood/two,
@@ -24207,7 +24207,7 @@
 /area/indoors/town)
 "jnR" = (
 /obj/structure/floordoor{
-	redstone_id = "Merchant"
+	redstone_id = "Merchant_old"
 	},
 /turf/open/openspace,
 /area/outdoors/river)
@@ -25073,13 +25073,6 @@
 "jEY" = (
 /turf/closed/wall/mineral/pipe,
 /area/indoors/town/shop)
-"jFi" = (
-/obj/structure/grindwheel{
-	pixel_y = 21;
-	density = 0
-	},
-/turf/open/floor/blocks,
-/area/indoors/town/smithy)
 "jFm" = (
 /turf/open/floor/dirt/road,
 /area/indoors/town)
@@ -38974,7 +38967,7 @@
 	dir = 4
 	},
 /obj/structure/bars/passage/shutter/open{
-	redstone_id = "merchantStorage"
+	redstone_id = "merchantStorage_old"
 	},
 /turf/open/floor/metal/barograte,
 /area/indoors/town)
@@ -39479,13 +39472,6 @@
 	},
 /turf/closed/wall/mineral/wood,
 /area/indoors/town/keep/jester)
-"pmC" = (
-/obj/machinery/light/fueled/wallfire/candle{
-	pixel_x = -32;
-	pixel_y = 0
-	},
-/turf/closed/wall/mineral/stone,
-/area/indoors/town/smithy)
 "pmN" = (
 /turf/open/floor/metal/alt,
 /area/indoors/town/shop)
@@ -44082,7 +44068,7 @@
 /area/under/town/sewer)
 "rcI" = (
 /obj/structure/floordoor{
-	redstone_id = "Merchant"
+	redstone_id = "Merchant_old"
 	},
 /obj/structure/fluff/railing/wood{
 	dir = 8;
@@ -44218,19 +44204,6 @@
 /obj/structure/fake_machine/scomm/l,
 /turf/open/floor/ruinedwood/spiralfade,
 /area/indoors/town/adv_guild)
-"rfJ" = (
-/obj/structure/closet/crate/crafted_closet/inn/chest,
-/obj/item/ore/coal,
-/obj/item/ore/coal,
-/obj/item/ore/coal,
-/obj/item/ore/iron,
-/obj/item/ore/iron,
-/obj/item/ore/tin,
-/obj/item/ore/tin,
-/obj/item/ore/copper,
-/obj/item/ore/copper,
-/turf/open/floor/blocks,
-/area/indoors/town/smithy)
 "rga" = (
 /obj/structure/bookcase/random_recipes,
 /turf/open/floor/ruinedwood/turned/darker,
@@ -45264,12 +45237,12 @@
 /turf/open/floor/churchmarble,
 /area/indoors/town/church/chapel)
 "rAN" = (
-/obj/structure/floordoor{
-	redstone_id = "Merchant"
-	},
 /obj/structure/fluff/railing/wood{
 	dir = 4;
 	pixel_x = 1
+	},
+/obj/structure/floordoor{
+	redstone_id = "Merchant_old"
 	},
 /turf/open/openspace,
 /area/outdoors/river)
@@ -51818,7 +51791,6 @@
 /obj/structure/door/violet{
 	name = "Servant Quarters"
 	},
-/obj/effect/mapping_helpers/access/keyset/town/merchant,
 /obj/effect/decal/cleanable/blood/tracks{
 	dir = 4
 	},
@@ -58984,6 +58956,16 @@
 	dir = 1
 	},
 /area/indoors/town/keep/halls/s)
+"wNt" = (
+/obj/structure/fluff/railing/wood{
+	dir = 8;
+	pixel_y = -1
+	},
+/obj/structure/floordoor{
+	redstone_id = "Merchant_old"
+	},
+/turf/open/openspace,
+/area/outdoors/river)
 "wNy" = (
 /obj/item/weapon/polearm/woodstaff,
 /obj/item/weapon/polearm/woodstaff{
@@ -108014,7 +107996,7 @@ eVH
 orX
 qtP
 grr
-rcI
+wNt
 rcI
 hWv
 dip
