@@ -1417,14 +1417,17 @@ GLOBAL_LIST_INIT(name_adjustments, list())
 
 	return TRUE
 
-/datum/headshot_link_resolver
-	var/share_host
-	var/share_path_pattern
-	var/direct_host_suffix
-	var/direct_host_prefixes = list()
-	var/image_meta_pattern
+GLOBAL_LIST_INIT(headshot_link_resolvers, list(
+	"imgbox" = list(
+		"share_host" = "imgbox.com",
+		"share_path_pattern" = @{"^/[A-Za-z0-9]+/?$"},
+		"direct_host_suffix" = ".imgbox.com",
+		"direct_host_prefixes" = list("images", "thumbs"),
+		"image_meta_pattern" = @{"<meta[^>]+property=\x22og:image\x22[^>]+content=\x22([^\x22]+)\x22"}
+	)
+))
 
-/datum/headshot_link_resolver/proc/get_url_parts(value)
+/proc/get_headshot_link_url_parts(value)
 	if(findtext(value, "https://") != 1)
 		return null
 	var/start_index = length("https://") + 1
@@ -1433,49 +1436,16 @@ GLOBAL_LIST_INIT(name_adjustments, list())
 	var/path = end_index ? copytext(value, end_index) : ""
 	return list("domain" = domain, "path" = path)
 
-/datum/headshot_link_resolver/proc/matches_share_url(value)
-	var/list/parts = get_url_parts(value)
-	if(!parts || parts["domain"] != share_host || !share_path_pattern)
-		return FALSE
-	var/regex/share_path = regex(share_path_pattern)
-	return share_path.Find(parts["path"])
-
-/datum/headshot_link_resolver/proc/matches_direct_host(domain)
-	if(!direct_host_suffix || findtext(domain, direct_host_suffix) == 0)
-		return FALSE
-	for(var/prefix in direct_host_prefixes)
-		if(findtext(domain, prefix) == 1)
-			return TRUE
-	return FALSE
-
-/datum/headshot_link_resolver/proc/resolve(value)
-	if(!matches_share_url(value))
-		return value
-	var/list/http = world.Export(value)
-	if(!http)
-		return null
-	var/page = file2text(http["CONTENT"])
-	if(!page || !image_meta_pattern)
-		return null
-	var/regex/image_meta = regex(image_meta_pattern, "i")
-	if(!image_meta.Find(page))
-		return null
-	var/direct_url = image_meta.group[1]
-	return is_valid_headshot_link(null, direct_url, TRUE) ? direct_url : null
-
-/datum/headshot_link_resolver/imgbox
-	share_host = "imgbox.com"
-	share_path_pattern = @{"^/[A-Za-z0-9]+/?$"}
-	direct_host_suffix = ".imgbox.com"
-	direct_host_prefixes = list("images", "thumbs")
-	image_meta_pattern = @{"<meta[^>]+property=\x22og:image\x22[^>]+content=\x22([^\x22]+)\x22"}
-
-/proc/get_headshot_link_resolvers()
-	return list(new /datum/headshot_link_resolver/imgbox)
-
 /proc/get_headshot_link_resolver_for_share_url(value)
-	for(var/datum/headshot_link_resolver/resolver as anything in get_headshot_link_resolvers())
-		if(resolver.matches_share_url(value))
+	var/list/parts = get_headshot_link_url_parts(value)
+	if(!parts)
+		return null
+	for(var/resolver_name in GLOB.headshot_link_resolvers)
+		var/list/resolver = GLOB.headshot_link_resolvers[resolver_name]
+		if(parts["domain"] != resolver["share_host"] || !resolver["share_path_pattern"])
+			continue
+		var/regex/share_path = regex(resolver["share_path_pattern"])
+		if(share_path.Find(parts["path"]))
 			return resolver
 	return null
 
@@ -1483,11 +1453,28 @@ GLOBAL_LIST_INIT(name_adjustments, list())
 	return !!get_headshot_link_resolver_for_share_url(value)
 
 /proc/has_headshot_link_resolver_for_direct_host(domain)
-	for(var/datum/headshot_link_resolver/resolver as anything in get_headshot_link_resolvers())
-		if(resolver.matches_direct_host(domain))
-			return TRUE
+	for(var/resolver_name in GLOB.headshot_link_resolvers)
+		var/list/resolver = GLOB.headshot_link_resolvers[resolver_name]
+		var/direct_host_suffix = resolver["direct_host_suffix"]
+		if(!direct_host_suffix || findtext(domain, direct_host_suffix) == 0)
+			continue
+		for(var/prefix in resolver["direct_host_prefixes"])
+			if(findtext(domain, prefix) == 1)
+				return TRUE
 	return FALSE
 
 /proc/resolve_headshot_link(value)
-	var/datum/headshot_link_resolver/resolver = get_headshot_link_resolver_for_share_url(value)
-	return resolver ? resolver.resolve(value) : value
+	var/list/resolver = get_headshot_link_resolver_for_share_url(value)
+	if(!resolver)
+		return value
+	var/list/http = world.Export(value)
+	if(!http)
+		return null
+	var/page = file2text(http["CONTENT"])
+	if(!page || !resolver["image_meta_pattern"])
+		return null
+	var/regex/image_meta = regex(resolver["image_meta_pattern"], "i")
+	if(!image_meta.Find(page))
+		return null
+	var/direct_url = image_meta.group[1]
+	return is_valid_headshot_link(null, direct_url, TRUE) ? direct_url : null
