@@ -48,6 +48,24 @@
 			if("onbelt")
 				return list("shrink" = 0.3,"sx" = -2,"sy" = -5,"nx" = 4,"ny" = -5,"wx" = 0,"wy" = -5,"ex" = 2,"ey" = -5,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0)
 
+/obj/item/weapon/knife/interact_with_atom(atom/interacting_with, mob/living/user, list/modifiers)
+	if(isitem(interacting_with))
+		var/obj/item/sharpening = interacting_with
+		if(!sharpening.max_blade_int)
+			return NONE
+		playsound(src, pick('sound/items/sharpen_long1.ogg','sound/items/sharpen_long2.ogg'), 100)
+		user.visible_message("<span class='notice'>[user] sharpens [sharpening]!</span>")
+		sharpening.degrade_bintegrity(0.25)
+		sharpening.add_bintegrity(sharpening.max_blade_int * 0.1, user)
+		if(prob(35))
+			var/datum/effect_system/spark_spread/S = new()
+			var/turf/front = get_step(user,user.dir)
+			S.set_up(1, 1, front)
+			S.start()
+
+		user.changeNext_move(CLICK_CD_FAST)
+
+		return ITEM_INTERACT_SUCCESS
 
 //................ Hunting Knife ............... //
 /obj/item/weapon/knife/hunting
