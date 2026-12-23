@@ -194,7 +194,7 @@
 		if(!chosen_keyword)
 			return FALSE
 	if(!is_bled)
-		playsound(src, get_sfx("genslash"), 100, TRUE)
+		playsound(src, /datum/sound_effect/genslash, 100, TRUE)
 		user.visible_message(span_warning("[user] cuts open [user.p_their()] palm!"), \
 			span_cult("I slice open my palm!"))
 		if(user.get_blood_volume())

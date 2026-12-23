@@ -160,7 +160,7 @@
 	max_integrity = 500
 	resistance_flags = FIRE_PROOF
 	armor_type = /datum/armor/cursedrosa
-	attacked_sound = list('sound/combat/hits/armor/chain_slashed (1).ogg', 'sound/combat/hits/armor/chain_slashed (2).ogg', 'sound/combat/hits/armor/chain_slashed (3).ogg')
+	attacked_sound = /datum/sound_effect/chainslash
 	examine_highlight_type = /datum/examine_highlight/blackbriar
 
 /obj/item/ore/cursedrosa/Initialize(mapload)

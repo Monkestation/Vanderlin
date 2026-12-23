@@ -8,7 +8,6 @@
 				visible_message("<span class='notice'>[M] [response_help_continuous] [src].</span>", \
 								"<span class='notice'>[M] [response_help_continuous] you.</span>", null, null, M)
 				to_chat(M, "<span class='notice'>I [response_help_simple] [src].</span>")
-				playsound(src, 'sound/blank.ogg', 50, TRUE, -1)
 			return TRUE
 
 		if(INTENT_GRAB)
@@ -146,7 +145,6 @@
 			visible_message("<span class='notice'>[M.name] [response_help_continuous] [src].</span>", \
 							"<span class='notice'>[M.name] [response_help_continuous] you.</span>", null, COMBAT_MESSAGE_RANGE, M)
 			to_chat(M, "<span class='notice'>I [response_help_simple] [src].</span>")
-			playsound(src, 'sound/blank.ogg', 50, TRUE, -1)
 
 
 /mob/living/simple_animal/attack_animal(mob/living/simple_animal/M)

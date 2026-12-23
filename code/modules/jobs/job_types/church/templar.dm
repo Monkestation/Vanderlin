@@ -298,6 +298,7 @@
 			mask = /obj/item/clothing/head/roguehood/eora
 			wrists = /obj/item/clothing/neck/psycross/silver/divine/eora
 			cloak = /obj/item/clothing/cloak/stabard/templar/eora
+			neck = /obj/item/clothing/neck/gorget
 		if(/datum/patron/divine/ravox)
 			wrists = /obj/item/clothing/neck/psycross/silver/divine/ravox
 			head = /obj/item/clothing/head/helmet/heavy/necked/ravox

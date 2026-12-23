@@ -242,7 +242,7 @@ GLOBAL_LIST_INIT(primordial_wounds, init_primordial_wounds())
 /datum/wound/proc/get_sound_effect(mob/living/affected, obj/item/bodypart/affected_bodypart)
 	if(critical && prob(3))
 		return 'sound/combat/CriticalHit.ogg'
-	return pick(sound_effect)
+	return sound_effect
 
 /// Returns whether or not this wound can be applied to a given bodypart.
 /// Setting zone_precise will check whether its in viable_zones and if it matches limb body_zone

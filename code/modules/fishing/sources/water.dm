@@ -6,18 +6,21 @@
 		/obj/item/reagent_containers/food/snacks/fish/eel = 2,
 		/obj/item/reagent_containers/food/snacks/fish/angler = 1,
 		/obj/item/reagent_containers/food/snacks/fish/clownfish = 1,
+		/obj/item/reagent_containers/food/snacks/fish/catfish = 1,
 	)
 	fish_counts = list(
 		/obj/item/reagent_containers/food/snacks/fish/carp = 6,
 		/obj/item/reagent_containers/food/snacks/fish/eel = 2,
 		/obj/item/reagent_containers/food/snacks/fish/angler = 1,
 		/obj/item/reagent_containers/food/snacks/fish/clownfish = 1,
+		/obj/item/reagent_containers/food/snacks/fish/catfish = 1,
 	)
 	fish_count_regen = list(
 		/obj/item/reagent_containers/food/snacks/fish/carp = 2 MINUTES,
 		/obj/item/reagent_containers/food/snacks/fish/eel = 4 MINUTES,
 		/obj/item/reagent_containers/food/snacks/fish/angler = 30 MINUTES,
 		/obj/item/reagent_containers/food/snacks/fish/clownfish = 20 MINUTES,
+		/obj/item/reagent_containers/food/snacks/fish/catfish = 30 MINUTES,
 	)
 	fish_source_flags = FISH_SOURCE_FLAG_EXPLOSIVE_MALUS
 	associated_safe_turfs = list(/turf/open/water)
@@ -31,16 +34,31 @@
 		/obj/item/reagent_containers/food/snacks/fish/angler = 1,
 		/obj/item/reagent_containers/food/snacks/fish/clownfish = 2,
 		/obj/item/reagent_containers/food/snacks/fish/shrimp = 3,
+		/obj/item/reagent_containers/food/snacks/fish/lobster = 6,
+		/obj/item/reagent_containers/food/snacks/fish/remora = 8,
+		/obj/item/reagent_containers/food/snacks/fish/feiyu = 6,
+		/obj/item/reagent_containers/food/snacks/fish/squid = 10,
+		/obj/item/reagent_containers/food/snacks/fish/blue_lobster = 0.2,
 	)
 	fish_counts = list(
 		/obj/item/reagent_containers/food/snacks/fish/clownfish = 3,
 		/obj/item/reagent_containers/food/snacks/fish/shrimp = 4,
 		/obj/item/reagent_containers/food/snacks/fish/angler = 1,
+		/obj/item/reagent_containers/food/snacks/fish/lobster = 3,
+		/obj/item/reagent_containers/food/snacks/fish/remora = 4,
+		/obj/item/reagent_containers/food/snacks/fish/feiyu = 3,
+		/obj/item/reagent_containers/food/snacks/fish/squid = 5,
+		/obj/item/reagent_containers/food/snacks/fish/blue_lobster = 1,
 	)
 	fish_count_regen = list(
 		/obj/item/reagent_containers/food/snacks/fish/clownfish = 4 MINUTES,
 		/obj/item/reagent_containers/food/snacks/fish/shrimp = 3 MINUTES,
 		/obj/item/reagent_containers/food/snacks/fish/angler = 32 MINUTES,
+		/obj/item/reagent_containers/food/snacks/fish/lobster = 20 MINUTES,
+		/obj/item/reagent_containers/food/snacks/fish/remora = 15 MINUTES,
+		/obj/item/reagent_containers/food/snacks/fish/feiyu = 20 MINUTES,
+		/obj/item/reagent_containers/food/snacks/fish/squid = 10 MINUTES,
+		/obj/item/reagent_containers/food/snacks/fish/blue_lobster = 60 MINUTES,
 	)
 	fish_source_flags = FISH_SOURCE_FLAG_EXPLOSIVE_MALUS
 	associated_safe_turfs = list(/turf/open/water/ocean)
@@ -55,18 +73,36 @@
 		/obj/item/reagent_containers/food/snacks/fish/carp = 2,
 		/obj/item/reagent_containers/food/snacks/fish/shrimp = 1,
 		/obj/item/reagent_containers/food/snacks/fish/eel = 2,
+		/obj/item/reagent_containers/food/snacks/fish/lobster = 6,
+		/obj/item/reagent_containers/food/snacks/fish/remora = 8,
+		/obj/item/reagent_containers/food/snacks/fish/feiyu = 6,
+		/obj/item/reagent_containers/food/snacks/fish/barracuda = 5,
+		/obj/item/reagent_containers/food/snacks/fish/squid =10,
+		/obj/item/reagent_containers/food/snacks/fish/blue_lobster = 0.1,
 	)
 	fish_counts = list(
 		/obj/item/reagent_containers/food/snacks/fish/carp = 1,
 		/obj/item/reagent_containers/food/snacks/fish/shrimp = 1,
 		/obj/item/reagent_containers/food/snacks/fish/angler = 3,
 		/obj/item/reagent_containers/food/snacks/fish/eel = 5,
+		/obj/item/reagent_containers/food/snacks/fish/lobster = 3,
+		/obj/item/reagent_containers/food/snacks/fish/remora = 4,
+		/obj/item/reagent_containers/food/snacks/fish/feiyu = 3,
+		/obj/item/reagent_containers/food/snacks/fish/barracuda = 2,
+		/obj/item/reagent_containers/food/snacks/fish/squid = 5,
+		/obj/item/reagent_containers/food/snacks/fish/blue_lobster = 1,
 	)
 	fish_count_regen = list(
 		/obj/item/reagent_containers/food/snacks/fish/eel = 3 MINUTES,
 		/obj/item/reagent_containers/food/snacks/fish/carp = 3 MINUTES,
 		/obj/item/reagent_containers/food/snacks/fish/shrimp = 6 MINUTES,
 		/obj/item/reagent_containers/food/snacks/fish/angler = 5 MINUTES,
+		/obj/item/reagent_containers/food/snacks/fish/lobster = 20 MINUTES,
+		/obj/item/reagent_containers/food/snacks/fish/remora = 15 MINUTES,
+		/obj/item/reagent_containers/food/snacks/fish/feiyu = 20 MINUTES,
+		/obj/item/reagent_containers/food/snacks/fish/barracuda = 30 MINUTES,
+		/obj/item/reagent_containers/food/snacks/fish/squid = 10 MINUTES,
+		/obj/item/reagent_containers/food/snacks/fish/blue_lobster = 60 MINUTES,
 	)
 	fish_source_flags = FISH_SOURCE_FLAG_EXPLOSIVE_MALUS
 	associated_safe_turfs = list(/turf/open/water/ocean/abyss)
@@ -80,16 +116,19 @@
 		/obj/item/reagent_containers/food/snacks/fish/eel = 6,
 		/obj/item/reagent_containers/food/snacks/fish/carp = 2,
 		/obj/item/reagent_containers/food/snacks/fish/shrimp = 1,
+		/obj/item/reagent_containers/food/snacks/fish/catfish = 1,
 	)
 	fish_counts = list(
 		/obj/item/reagent_containers/food/snacks/fish/eel = 6,
 		/obj/item/reagent_containers/food/snacks/fish/carp = 2,
 		/obj/item/reagent_containers/food/snacks/fish/shrimp = 1,
+		/obj/item/reagent_containers/food/snacks/fish/catfish = 1,
 	)
 	fish_count_regen = list(
 		/obj/item/reagent_containers/food/snacks/fish/eel = 2 MINUTES,
 		/obj/item/reagent_containers/food/snacks/fish/carp = 4 MINUTES,
 		/obj/item/reagent_containers/food/snacks/fish/shrimp = 8 MINUTES,
+		/obj/item/reagent_containers/food/snacks/fish/catfish = 30 MINUTES,
 	)
 	fish_source_flags = FISH_SOURCE_FLAG_EXPLOSIVE_MALUS
 	associated_safe_turfs = list(/turf/open/water/swamp)
@@ -103,18 +142,21 @@
 		/obj/item/reagent_containers/food/snacks/fish/carp = 3,
 		/obj/item/reagent_containers/food/snacks/fish/shrimp = 1,
 		/obj/item/reagent_containers/food/snacks/fish/angler = 2,
+		/obj/item/reagent_containers/food/snacks/fish/catfish = 2,
 	)
 	fish_counts = list(
 		/obj/item/reagent_containers/food/snacks/fish/eel = 5,
 		/obj/item/reagent_containers/food/snacks/fish/carp = 3,
 		/obj/item/reagent_containers/food/snacks/fish/shrimp = 1,
 		/obj/item/reagent_containers/food/snacks/fish/angler = 2,
+		/obj/item/reagent_containers/food/snacks/fish/catfish = 2,
 	)
 	fish_count_regen = list(
 		/obj/item/reagent_containers/food/snacks/fish/eel = 2 MINUTES,
 		/obj/item/reagent_containers/food/snacks/fish/carp = 3 MINUTES,
 		/obj/item/reagent_containers/food/snacks/fish/shrimp = 7 MINUTES,
 		/obj/item/reagent_containers/food/snacks/fish/angler = 25 MINUTES,
+		/obj/item/reagent_containers/food/snacks/fish/catfish = 5 MINUTES,
 	)
 	fish_source_flags = FISH_SOURCE_FLAG_EXPLOSIVE_MALUS
 	associated_safe_turfs = list(/turf/open/water/swamp/deep)
@@ -127,14 +169,17 @@
 		FISHING_DUD = 2,
 		/obj/item/reagent_containers/food/snacks/fish/carp = 5,
 		/obj/item/reagent_containers/food/snacks/fish/eel = 3,
+		/obj/item/reagent_containers/food/snacks/fish/catfish = 2,
 	)
 	fish_counts = list(
 		/obj/item/reagent_containers/food/snacks/fish/carp = 5,
 		/obj/item/reagent_containers/food/snacks/fish/eel = 3,
+		/obj/item/reagent_containers/food/snacks/fish/catfish = 2,
 	)
 	fish_count_regen = list(
 		/obj/item/reagent_containers/food/snacks/fish/carp = 2 MINUTES,
 		/obj/item/reagent_containers/food/snacks/fish/eel = 4 MINUTES,
+		/obj/item/reagent_containers/food/snacks/fish/catfish = 5 MINUTES,
 	)
 	fish_source_flags = FISH_SOURCE_FLAG_EXPLOSIVE_MALUS
 	associated_safe_turfs = list(/turf/open/water/clean)
@@ -147,16 +192,19 @@
 		/obj/item/reagent_containers/food/snacks/fish/carp = 6,
 		/obj/item/reagent_containers/food/snacks/fish/eel = 2,
 		/obj/item/reagent_containers/food/snacks/fish/angler = 1,
+		/obj/item/reagent_containers/food/snacks/fish/catfish = 1,
 	)
 	fish_counts = list(
 		/obj/item/reagent_containers/food/snacks/fish/carp = 6,
 		/obj/item/reagent_containers/food/snacks/fish/eel = 2,
 		/obj/item/reagent_containers/food/snacks/fish/angler = 1,
+		/obj/item/reagent_containers/food/snacks/fish/catfish = 1,
 	)
 	fish_count_regen = list(
 		/obj/item/reagent_containers/food/snacks/fish/carp = 2 MINUTES,
 		/obj/item/reagent_containers/food/snacks/fish/eel = 4 MINUTES,
 		/obj/item/reagent_containers/food/snacks/fish/angler = 30 MINUTES,
+		/obj/item/reagent_containers/food/snacks/fish/catfish = 30 MINUTES,
 	)
 	fish_source_flags = FISH_SOURCE_FLAG_EXPLOSIVE_MALUS
 	associated_safe_turfs = list(/turf/open/water/river)

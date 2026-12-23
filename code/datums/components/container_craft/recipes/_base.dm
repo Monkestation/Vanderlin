@@ -12,7 +12,7 @@ GLOBAL_LIST_INIT(container_craft_to_singleton, init_container_crafts())
 	return recipes
 
 /datum/container_craft
-	var/name = "GENERIC RECIPE CHANGE THIS"
+	var/name = "Generic Recipe"
 	abstract_type = /datum/container_craft
 
 	var/atom/output
@@ -77,6 +77,9 @@ GLOBAL_LIST_INIT(container_craft_to_singleton, init_container_crafts())
 	return TRUE
 
 /datum/container_craft/proc/try_craft(obj/item/crafter, list/pathed_items, mob/initiator, datum/callback/on_craft_start, datum/callback/on_craft_failed)
+	if(required_container && !istype(crafter, required_container))
+		return FALSE
+
 	var/highest_multiplier = 0
 
 	// Check reagent requirements
