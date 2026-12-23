@@ -124,11 +124,11 @@
 		var/weapon_choice = browser_input_list(spawned, "CHOOSE YOUR WEAPON.", "PRAISE BAOTHA! MY SOUL FOR BAOTHA!", weapons)
 		switch(weapon_choice)
 			if("Twin Daggers")
-				spawned.equip_to_slot_or_del(new /obj/item/weapon/knife/dagger/steel/inhumen/baotha, ITEM_SLOT_BELT_L, TRUE)
-				spawned.equip_to_slot_or_del(new /obj/item/weapon/knife/dagger/steel/inhumen/baotha, ITEM_SLOT_BELT_R, TRUE)
+				spawned.equip_to_appropriate_slot(new /obj/item/weapon/knife/dagger/steel/inhumen/baotha)
+				spawned.equip_to_appropriate_slot(new /obj/item/weapon/knife/dagger/steel/inhumen/baotha)
 				spawned.clamped_adjust_skill_level(/datum/attribute/skill/combat/knives, 40, 40)
 			if("Swordstaff")
-				spawned.equip_to_slot_or_del(new /obj/item/weapon/polearm/spear/steel/baotha, ITEM_SLOT_BACK_R, TRUE)
+				spawned.equip_to_appropriate_slot(new /obj/item/weapon/polearm/spear/steel/baotha)
 				spawned.clamped_adjust_skill_level(/datum/attribute/skill/combat/polearms, 40, 40)
 
 /datum/outfit/wretch/heretic
