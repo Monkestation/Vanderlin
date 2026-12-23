@@ -13,9 +13,9 @@
 	max_integrity = INTEGRITY_OLD_WORST
 
 	equip_sound = /datum/sound_effect/rummaging
-	pickup_sound = /datum/sound_effect/rummaging
-	break_sound = 'sound/foley/cloth_rip.ogg'
-	drop_sound = 'sound/foley/dropsound/cloth_drop.ogg'
+	pickup_sound = /datum/sound_effect/cloth_pickup
+	break_sound = /datum/sound_effect/cloth_rip
+	drop_sound = /datum/sound_effect/cloth_drop
 
 	grid_height = 32
 	grid_width = 64

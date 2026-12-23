@@ -9,7 +9,8 @@
 	throwforce = 0
 	w_class = WEIGHT_CLASS_SMALL
 	resistance_flags = FLAMMABLE
-	drop_sound = 'sound/foley/dropsound/cloth_drop.ogg'
+	pickup_sound = 'sound/items/skins/skin_pick_up.ogg'
+	drop_sound = 'sound/items/skins/skin_drop.ogg'
 	sellprice = 5
 	item_weight = 350 GRAMS
 
@@ -70,7 +71,7 @@
 	throwforce = 0
 	w_class = WEIGHT_CLASS_SMALL
 	resistance_flags = FLAMMABLE
-	drop_sound = 'sound/foley/dropsound/cloth_drop.ogg'
+	drop_sound = /datum/sound_effect/cloth_drop
 	sellprice = 5
 	item_weight = 300 GRAMS
 

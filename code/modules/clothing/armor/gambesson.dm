@@ -8,8 +8,8 @@
 	blade_dulling = DULLING_BASHCHOP
 	equip_sound = 'sound/foley/equip/cloak_equip.ogg'
 	pickup_sound = 'sound/foley/equip/cloak_take_off.ogg'
-	break_sound = 'sound/foley/cloth_rip.ogg'
-	drop_sound = 'sound/foley/dropsound/cloth_drop.ogg'
+	break_sound = /datum/sound_effect/cloth_rip
+	drop_sound = /datum/sound_effect/cloth_drop
 	sewrepair = /datum/attribute/skill/misc/sewing/mending
 	salvage_amount = 1
 	salvage_result = /obj/item/natural/cloth

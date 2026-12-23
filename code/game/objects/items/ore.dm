@@ -9,6 +9,8 @@
 	melt_amount = 100
 	recipe_quality = SMELTERY_QUALITY_NORMAL
 	var/atom/mill_result // What this ore becomes when milled
+	pickup_sound = /datum/sound_effect/stone_pickup
+	drop_sound = /datum/sound_effect/stone_drop
 
 /obj/item/ore/set_quality(quality)
 	. = ..()

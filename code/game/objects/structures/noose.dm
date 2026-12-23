@@ -35,14 +35,14 @@
 		return ..()
 
 	if(do_after(user, 1 SECONDS, src))
-		playsound(src, 'sound/foley/dropsound/cloth_drop.ogg', 50, TRUE)
+		playsound(src, /datum/sound_effect/cloth_drop, 50, TRUE)
 		user.visible_message(span_notice("[user] cuts down the noose."), span_notice("I cut down the noose."), span_hear("I hear something snap."))
 		deconstruct(TRUE)
 		return TRUE
 
 /obj/structure/noose/bullet_act(obj/projectile/P, def_zone, piercing_hit = FALSE)
 	. = ..()
-	playsound(src, 'sound/foley/dropsound/cloth_drop.ogg', 50, TRUE)
+	playsound(src, /datum/sound_effect/cloth_drop, 50, TRUE)
 	visible_message(span_danger("The noose is shot down by [P]!"))
 	deconstruct()
 
