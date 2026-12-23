@@ -80,7 +80,7 @@
 	beltr = /obj/item/storage/keyring/dignitary
 	shoes = /obj/item/clothing/shoes/boots/darkboots
 	backpack_contents = list(
-		/obj/item/storage/belt/pouch = 1,
+		/obj/item/storage/belt/pouch/coins/poor = 1,
 		/obj/item/reagent_containers/glass/bottle/redwine = 1,
 		/obj/item/reagent_containers/glass/cup/golden = 1,
 		/obj/item/book/bibble = 1,
@@ -207,7 +207,7 @@
 	shoes = /obj/item/clothing/shoes/boots/darkboots
 	scabbards = list(/obj/item/weapon/scabbard/sword/noble, /obj/item/weapon/scabbard/sword/noble)
 	backpack_contents = list(
-		/obj/item/storage/belt/pouch = 1,
+		/obj/item/storage/belt/pouch/coins/poor = 1,
 		/obj/item/reagent_containers/glass/bottle/redwine = 1,
 		/obj/item/weapon/knife/dagger/steel/jile = 1,
 		/obj/item/storage/keyring/dignitary = 1,
@@ -255,7 +255,7 @@
 	beltr = /obj/item/storage/keyring/dignitary
 	shoes = /obj/item/clothing/shoes/grenzel
 	backpack_contents = list(
-		/obj/item/storage/belt/pouch = 1,
+		/obj/item/storage/belt/pouch/coins/poor = 1,
 		/obj/item/reagent_containers/food/snacks/chocolate = 12,
 		/obj/item/reagent_containers/powder/flour = 12,
 		/obj/item/reagent_containers/food/snacks/sugar = 4,
