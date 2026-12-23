@@ -256,3 +256,43 @@
 
 /obj/item/clothing/head/roguehood/monk/colored/black
 	color = CLOTHING_SOOT_BLACK
+
+/obj/item/clothing/head/winter
+	name = "winter hood"
+	desc = "A fur lined hood to keep the biting winds at bay."
+	icon_state = "winter_hood"
+	detail_tag = "_detail"
+	detail_color = "#FFFFFF"
+	flags_inv = HIDEEARS|HIDEHAIR
+	slot_flags = ITEM_SLOT_HEAD
+	adjustable = CAN_CADJUST
+	toggle_icon_state = TRUE
+
+	body_parts_covered = NECK|HAIR|EARS|HEAD
+	max_integrity = INTEGRITY_OLD_STRONGEST
+
+	salvage_result = /obj/item/natural/fur
+	salvage_amount = 1
+
+/obj/item/clothing/head/winter/AdjustClothes(mob/user)
+	if(loc == user)
+		if(adjustable == CAN_CADJUST)
+			adjustable = CADJUSTED
+			if(toggle_icon_state)
+				icon_state = "[initial(icon_state)]_t"
+			flags_inv = null
+			body_parts_covered = HEAD
+			if(ishuman(user))
+				var/mob/living/carbon/H = user
+				H.update_inv_neck()
+				H.update_inv_head()
+		else if(adjustable == CADJUSTED)
+			ResetAdjust(user)
+			flags_inv = HIDEEARS|HIDEHAIR
+			if(user)
+				if(ishuman(user))
+					var/mob/living/carbon/H = user
+					H.update_inv_neck()
+					H.update_inv_head()
+
+	user.regenerate_clothes()
