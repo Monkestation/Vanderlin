@@ -3,7 +3,7 @@
 	name = "osslandic hinterblade"
 	desc = "Due to the shortage of forged steel in Ossland, their iron blades have become hardier and thicker than what one may see elsewhere. The favoured weapon of choice for any able-bodied hunter of Ossland, the hinterblade is the heftier, unwieldy cousin of the arming sword."
 	icon_state = "gronnsword"
-	force = DAMAGE_SWORD
+	force = DAMAGE_SWORD_WIELD //desc
 	wdefense = GOOD_PARRY
 	possible_item_intents = list(/datum/intent/sword/cut/militia, /datum/intent/sword/chop/militia, SHORT_THRUST)
 	wlength = WLENGTH_SHORT
