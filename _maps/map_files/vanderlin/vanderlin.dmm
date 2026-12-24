@@ -258,10 +258,6 @@
 /obj/structure/fluff/walldeco/customflag,
 /turf/closed/wall/mineral/stone,
 /area/indoors/town/garrison)
-"aaM" = (
-/obj/structure/fluff/traveltile/fast/vanderlin/basin_forest,
-/turf/open/floor/dirt/road,
-/area/outdoors/basin)
 "aaN" = (
 /obj/structure/fluff/railing/wood{
 	dir = 8
@@ -1119,6 +1115,10 @@
 "adm" = (
 /turf/open/water/hotspring,
 /area/under/cave)
+"adn" = (
+/obj/structure/fluff/traveltile/fast/vanderlin/basin_forest,
+/turf/open/floor/cobble,
+/area/outdoors/basin)
 "ado" = (
 /obj/structure/bookcase/random{
 	pixel_y = 18;
@@ -1127,6 +1127,10 @@
 /obj/structure/carpet/red,
 /turf/open/floor/herringbone,
 /area/indoors/town/noble_manor/red)
+"adp" = (
+/obj/structure/fluff/traveltile/fast/vanderlin/basin_forest,
+/turf/open/floor/cobblerock,
+/area/outdoors/basin)
 "ads" = (
 /obj/structure/carpet,
 /turf/open/floor/ruinedwood/chevron,
@@ -153961,7 +153965,7 @@ ibK
 ibK
 ibK
 ibK
-ibK
+xBL
 ibK
 ibK
 ibK
@@ -154163,10 +154167,10 @@ cUb
 uoD
 ibK
 ibK
+nDW
 ibK
 ibK
-ibK
-ibK
+nDW
 ibK
 ibK
 jdz
@@ -154367,10 +154371,10 @@ ryv
 jdz
 ibK
 ibK
-ibK
-ibK
-ibK
-ibK
+nDW
+nDW
+xBL
+nDW
 ibK
 ibK
 ibK
@@ -154571,17 +154575,17 @@ kUC
 jdz
 jdz
 ibK
+nDW
+nDW
+nDW
+xBL
+xBL
+nDW
 ibK
-ibK
-ibK
-ibK
-ibK
-ibK
-ibK
-ibK
-ibK
-ibK
-aaM
+nDW
+nDW
+nDW
+adn
 rrW
 "}
 (55,1,3) = {"
@@ -154775,15 +154779,15 @@ jdz
 fwT
 jdz
 xgQ
-ibK
-ibK
-ibK
-ibK
-ibK
-ibK
-ibK
-ibK
-aaM
+nDW
+nDW
+nDW
+xBL
+nDW
+xBL
+nDW
+nDW
+adp
 rrW
 "}
 (56,1,3) = {"
@@ -154980,12 +154984,12 @@ fwT
 jdz
 cAG
 uoD
-jdz
-ibK
-ibK
-ibK
-ibK
-aaM
+nDW
+nDW
+nDW
+nDW
+xBL
+adp
 rrW
 "}
 (57,1,3) = {"
