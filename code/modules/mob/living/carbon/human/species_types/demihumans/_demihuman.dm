@@ -169,7 +169,7 @@
 /datum/species/demihuman/on_species_gain(mob/living/carbon/C, datum/species/old_species)
 	..()
 	C.grant_language(/datum/language/common)
-	character.add_spell(/datum/action/cooldown/self_amputation, TRUE)
+	C.add_spell(/datum/action/cooldown/self_amputation, TRUE)
 
 /datum/species/demihuman/after_creation(mob/living/carbon/C)
 	. = ..()
