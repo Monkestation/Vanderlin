@@ -1,4 +1,4 @@
-/datum/action/innate/self_amputation
+/datum/action/cooldown/self_amputation
 	name = "Drop a limb"
 	desc = "Concentrate to make a limb pop right off your body."
 
