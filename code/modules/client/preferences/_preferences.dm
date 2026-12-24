@@ -440,6 +440,20 @@ GLOBAL_LIST_INIT(name_adjustments, list())
 		window.addEventListener('load', function() {
 			document.querySelectorAll('.auto-shrink').forEach(shrinkText);
 		});
+
+		// Adjusts the sheet size to fit the window and keeps the character preview aligned
+		const SHEET = { width: 272, height: 315 };
+		const PREVIEW = { x: 10, y: 50.8, width: 94, height: 79 };
+		window.onload = window.onresize = function(event) {
+			const scale = Math.min(innerWidth / SHEET.width, innerHeight / SHEET.height);
+			const marginX = (innerWidth - SHEET.width * scale) / 2, marginY = (innerHeight - SHEET.height * scale) / 2;
+			const toPixels = (value) => Math.round(value * devicePixelRatio);
+			document.body.style.overflow = 'hidden';
+			document.querySelector('.ui-container').style.transform = 'scale(' + scale + ')';
+			if(event.type == 'load') window.location = 'byond://winset?stonekeep_prefwin.preferences_browser.anchor2=100,100&stonekeep_prefwin.size=' + toPixels(SHEET.width * scale) + 'x' + toPixels(innerHeight);
+			window.location = 'byond://winset?id=stonekeep_prefwin.character_preview_map&pos=' + toPixels(marginX + PREVIEW.x * scale) + ',' + toPixels(marginY + PREVIEW.y * scale)
+				+ '&size=' + toPixels(PREVIEW.width * scale) + 'x' + toPixels(PREVIEW.height * scale);
+		};
 	</script>
 </head>
 <body>
