@@ -1049,7 +1049,6 @@
 #include "code\datums\brewing_recipes\oil.dm"
 #include "code\datums\brewing_recipes\onion_beer.dm"
 #include "code\datums\brewing_recipes\sugar.dm"
-#include "code\datums\brewing_recipes\tea.dm"
 #include "code\datums\brewing_recipes\vodden.dm"
 #include "code\datums\brewing_recipes\wine.dm"
 #include "code\datums\brewing_recipes\items\butter.dm"
