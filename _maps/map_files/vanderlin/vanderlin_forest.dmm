@@ -7015,11 +7015,15 @@
 /turf/open/floor/twig,
 /area/indoors/wilderness)
 "yP" = (
-/obj/effect/mapping_helpers/access/locker,
-/obj/structure/door/stone{
-	name = "Warden's room"
+/obj/structure/table/wood/large/corner{
+	dir = 10
 	},
-/obj/effect/mapping_helpers/access/keyset/garrison/forest,
+/obj/machinery/light/fueled/wallfire/candle,
+/obj/item/weapon/knife/hunting{
+	pixel_y = 11;
+	pixel_x = 1
+	},
+/obj/effect/decal/cleanable/blood/old,
 /turf/open/floor/ruinedwood/spiral,
 /area/indoors/wilderness/forestguard)
 "yQ" = (
@@ -9716,31 +9720,9 @@
 /turf/open/floor/grass,
 /area/outdoors/wilderness/central)
 "GN" = (
-/obj/structure/table/wood/large/corner{
-	dir = 10
-	},
-/obj/machinery/light/fueled/wallfire/candle,
-/obj/item/weapon/knife/hunting{
-	pixel_y = 11;
-	pixel_x = 1
-	},
-/turf/open/floor/ruinedwood/spiral,
-/area/indoors/wilderness/forestguard)
-"GO" = (
-/obj/structure/table/wood/large/corner,
-/turf/open/floor/ruinedwood/spiral,
-/area/indoors/wilderness/forestguard)
-"GP" = (
-/obj/structure/table/wood/large/corner{
-	dir = 6
-	},
-/obj/machinery/light/fueled/wallfire/candle,
-/obj/item/restraints/legcuffs/beartrap/crafted{
-	pixel_y = 13;
-	pixel_x = 2
-	},
-/turf/open/floor/ruinedwood/spiral,
-/area/indoors/wilderness/forestguard)
+/mob/living/simple_animal/hostile/retaliate/honse,
+/turf/open/floor/grass,
+/area/outdoors/wilderness)
 "GQ" = (
 /obj/structure/mannequin/male,
 /obj/machinery/light/fueled/wallfire/candle,
@@ -9999,13 +9981,11 @@
 /turf/open/floor/dirt/road,
 /area/outdoors/wilderness/outpost/vanderlin)
 "HJ" = (
-/obj/machinery/tanningrack,
-/obj/machinery/light/fueled/wallfire/candle{
-	pixel_y = -32
+/obj/effect/mapping_helpers/access/locker,
+/obj/structure/door/stone{
+	name = "Warden's Room"
 	},
-/obj/structure/fluff/walldeco/church/line{
-	dir = 8
-	},
+/obj/effect/mapping_helpers/access/keyset/garrison/forest,
 /turf/open/floor/ruinedwood/spiral,
 /area/indoors/wilderness/forestguard)
 "HK" = (
@@ -10436,17 +10416,21 @@
 /turf/open/floor/blocks,
 /area/indoors/wilderness/forestguard)
 "IW" = (
-/obj/structure/fluff/railing/stonehedge{
-	dir = 1
+/obj/structure/table/wood/large/corner,
+/obj/item/reagent_containers/food/snacks/pear_dried,
+/obj/item/reagent_containers/food/snacks/pear_dried{
+	pixel_x = -8;
+	pixel_y = 14
 	},
-/obj/structure/fluff/walldeco/sparrowflag{
-	pixel_x = -32
+/obj/item/reagent_containers/food/snacks/pear_dried{
+	pixel_y = 9;
+	pixel_x = 4
 	},
-/obj/structure/closet/crate/crafted_closet,
-/obj/item/reagent_containers/glass/bucket/wooden,
-/obj/item/natural/bundle/cloth,
-/obj/item/broom,
-/turf/open/floor/hexstone,
+/obj/item/reagent_containers/food/snacks/meat/salami{
+	pixel_x = -12;
+	pixel_y = 5
+	},
+/turf/open/floor/ruinedwood/spiral,
 /area/indoors/wilderness/forestguard)
 "IX" = (
 /turf/closed/mineral/random,
@@ -10663,13 +10647,86 @@
 /obj/item/child_toy/ball,
 /turf/open/openspace,
 /area/outdoors/wilderness/outpost/vanderlin)
+"JH" = (
+/obj/machinery/light/fueled/wallfire/candle{
+	pixel_y = -32
+	},
+/obj/structure/fluff/walldeco/church/line{
+	dir = 8
+	},
+/obj/structure/closet/crate/crafted_closet,
+/obj/item/reagent_containers/glass/bucket/wooden,
+/obj/item/broom,
+/obj/item/natural/bundle/cloth,
+/turf/open/floor/ruinedwood/spiral,
+/area/indoors/wilderness/forestguard)
 "JI" = (
 /obj/structure/fluff/walldeco/vinez,
 /turf/open/floor/dirt,
 /area/outdoors/wilderness/east)
+"JJ" = (
+/obj/structure/fluff/walldeco/church/line{
+	dir = 8
+	},
+/obj/machinery/tanningrack,
+/turf/open/floor/ruinedwood/spiral,
+/area/indoors/wilderness/forestguard)
+"JK" = (
+/obj/structure/fluff/railing/stonehedge{
+	dir = 1
+	},
+/obj/structure/fluff/walldeco/sparrowflag{
+	pixel_x = -32
+	},
+/turf/open/floor/hexstone,
+/area/indoors/wilderness/forestguard)
+"JL" = (
+/obj/machinery/light/fueled/wallfire/candle,
+/obj/structure/fluff/walldeco/bath/wallrope{
+	pixel_y = 28
+	},
+/turf/open/floor/ruinedwood/spiral,
+/area/indoors/wilderness/forestguard)
 "JM" = (
 /turf/open/floor/twig,
 /area/outdoors/wilderness/central)
+"JN" = (
+/obj/structure/fluff/walldeco/bath/wallrope{
+	pixel_y = 28
+	},
+/obj/structure/fluff/walldeco/maidendrape,
+/turf/open/floor/ruinedwood/spiral,
+/area/indoors/wilderness/forestguard)
+"JO" = (
+/obj/structure/fluff/walldeco/bath/wallrope{
+	pixel_y = 28
+	},
+/turf/open/floor/ruinedwood/spiral,
+/area/indoors/wilderness/forestguard)
+"JP" = (
+/obj/machinery/light/fueled/wallfire/candle,
+/obj/structure/fluff/walldeco/bath/wallrope{
+	pixel_y = 28
+	},
+/obj/structure/fluff/walldeco/maidendrape,
+/turf/open/floor/ruinedwood/spiral,
+/area/indoors/wilderness/forestguard)
+"JQ" = (
+/obj/structure/table/wood/large/corner{
+	dir = 6
+	},
+/obj/machinery/light/fueled/wallfire/candle,
+/obj/item/reagent_containers/glass/bottle/waterskin/water,
+/obj/item/reagent_containers/glass/bottle/waterskin/water{
+	pixel_y = 7;
+	pixel_x = -2
+	},
+/obj/item/reagent_containers/glass/bottle/waterskin/water{
+	pixel_y = 12;
+	pixel_x = 6
+	},
+/turf/open/floor/ruinedwood/spiral,
+/area/indoors/wilderness/forestguard)
 "JT" = (
 /obj/item/weapon/whip/chain,
 /obj/effect/decal/cleanable/dirt,
@@ -23713,7 +23770,7 @@ qT
 qT
 Pv
 AR
-GN
+yP
 Bu
 Bu
 Bu
@@ -23915,7 +23972,7 @@ Ps
 qT
 qT
 AR
-GO
+IW
 Bu
 Bu
 Bu
@@ -24117,7 +24174,7 @@ Ps
 qT
 qT
 Cp
-GP
+JQ
 Bu
 Bu
 Bu
@@ -56431,7 +56488,7 @@ Gd
 Gd
 Gd
 Gd
-Gd
+pm
 pR
 pR
 pR
@@ -59671,7 +59728,7 @@ pR
 pR
 AR
 Jc
-IW
+JK
 IH
 Il
 Bg
@@ -60481,8 +60538,8 @@ AR
 Jj
 Im
 Im
-Im
-HJ
+JJ
+JH
 AR
 tR
 tR
@@ -60884,7 +60941,7 @@ pS
 AR
 Jj
 Bu
-yP
+HJ
 Bu
 HL
 AR
@@ -62094,7 +62151,7 @@ pU
 pU
 pU
 AR
-Jj
+JL
 Br
 AR
 Is
@@ -62296,7 +62353,7 @@ pU
 pU
 pU
 AR
-Bu
+JN
 Bu
 AR
 AR
@@ -62498,7 +62555,7 @@ pR
 pR
 pR
 Qs
-Jj
+JL
 Bu
 AY
 Bu
@@ -63104,7 +63161,7 @@ pR
 pR
 pR
 AR
-Bu
+JO
 Br
 AR
 AR
@@ -63306,7 +63363,7 @@ pR
 pR
 pR
 AR
-Jj
+JP
 Bu
 AY
 Bu
@@ -63508,7 +63565,7 @@ pR
 pR
 pR
 Qs
-Bu
+JO
 Bu
 AR
 Iu
@@ -67149,7 +67206,7 @@ Gd
 Gd
 Gd
 Gd
-Gd
+al
 pR
 AR
 AR
@@ -133250,7 +133307,7 @@ Mi
 Mi
 Mi
 Xt
-kw
+GN
 Nf
 YM
 YM
