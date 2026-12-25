@@ -57,7 +57,7 @@
 	REMOVE_TRAIT(contained_atom, TRAIT_STASIS, "[type]")
 	contained_atom = null
 
-	playsound(loc, "plantcross", 100, FALSE, 3)
+	playsound(loc, /datum/sound_effect/plantcross, 100, FALSE, 3)
 
 	qdel(src)
 

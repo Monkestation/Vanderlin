@@ -156,7 +156,7 @@
 		flick(pick("left_swing", "right_swing"), S)
 		QDEL_IN(S, 1 SECONDS)
 
-	playsound(center, pick("genslash"), 80, TRUE)
+	playsound(center, /datum/sound_effect/genslash, 80, TRUE)
 
 	for(var/turf/T in ring_turfs)
 		for(var/mob/living/victim in T)

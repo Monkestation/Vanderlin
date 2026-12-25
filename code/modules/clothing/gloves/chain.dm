@@ -7,7 +7,7 @@
 	blocksound = CHAINHIT
 	blade_dulling = DULLING_BASHCHOP
 	equip_sound = 'sound/foley/equip/equip_armor_chain.ogg'
-	pickup_sound = "rustle"
+	pickup_sound = /datum/sound_effect/rummaging
 	break_sound = 'sound/foley/breaksound.ogg'
 	drop_sound = 'sound/foley/dropsound/chain_drop.ogg'
 	anvilrepair = /datum/attribute/skill/craft/armor_repair

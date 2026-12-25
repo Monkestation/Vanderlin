@@ -83,8 +83,10 @@
 			var/static/list/selectablehelmets = list(
 				"Royal Slitted Kettle Helmet" = /obj/item/clothing/head/helmet/kettle/slit/atarms,
 				"Slitted Kettle Helmet" = /obj/item/clothing/head/helmet/kettle/slit,
-				"Kettle Helmet"	= /obj/item/clothing/head/helmet/kettle,
-				"Steel Sallet" = /obj/item/clothing/head/helmet/sallet,
+				"Knight's Helmet"	= /obj/item/clothing/head/helmet/visored/knight,
+				"Houndskull" = /obj/item/clothing/head/helmet/visored/hounskull,
+				"Steel Sallet" = /obj/item/clothing/head/helmet/visored/sallet,
+				"Bellow Sallet" = /obj/item/clothing/head/helmet/visored/bellow,
 				"Nasal Helmet" = /obj/item/clothing/head/helmet/nasal,
 			)
 			spawned.select_equippable(player_client, selectablehelmets, message = "Choose Your Helmet", title = "Hedge Knight")

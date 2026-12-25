@@ -245,6 +245,23 @@
 		return FALSE //Not an item
 	if(I == parent)
 		return FALSE //no paradoxes for you
+	if(bodypart_affected)
+		if(length(bodypart_affected.insert_whitelist) && !is_type_in_list(I, bodypart_affected.insert_whitelist))
+			if(!stop_messages)
+				to_chat(user, span_warning("\The [bodypart_affected] cannot hold [I]!"))
+			return FALSE
+		if(is_type_in_list(I, bodypart_affected.insert_blacklist))
+			if(!stop_messages)
+				to_chat(user, span_warning("\The [bodypart_affected] cannot hold [I]!"))
+			return FALSE
+		if(length(I.insert_whitelist) && !is_type_in_list(bodypart_affected, I.insert_whitelist))
+			if(!stop_messages)
+				to_chat(user, span_warning("[I] cannot be inserted into [bodypart_affected]!"))
+			return FALSE
+		if(is_type_in_list(bodypart_affected, I.insert_blacklist))
+			if(!stop_messages)
+				to_chat(user, span_warning("[I] cannot be inserted into [bodypart_affected]!"))
+			return FALSE
 	if(!user.used_intent.type == INTENT_HELP)
 		return FALSE //must be on grab intent
 	var/organ_volume = bodypart_affected?.get_cavity_volume()

@@ -47,7 +47,7 @@
 
 /datum/anvil_recipe/tools/tin/canon
 	name = "toy canon"
-	created_item = /obj/item/child_toy/toy_soldier/canon
+	created_item = /obj/item/child_toy/toy_soldier/cannon
 	output_amount = 2
 
 /datum/anvil_recipe/tools/tin/archer

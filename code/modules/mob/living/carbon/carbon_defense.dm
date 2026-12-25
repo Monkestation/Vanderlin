@@ -269,6 +269,8 @@
 
 	I.funny_attack_effects(src, user)
 
+	got_attacked_effects(I, user)
+
 	var/statforce = get_complex_damage(I, user)
 
 	if(user == src || pulledby == user)
@@ -425,7 +427,6 @@
 	AdjustImmobilized(-60)
 	set_resting(FALSE)
 
-	playsound(src, 'sound/blank.ogg', 50, TRUE, -1)
 
 	if(!getorganslot(ORGAN_SLOT_BRAIN) || HAS_TRAIT(src, TRAIT_CRITICAL_CONDITION) || (HAS_TRAIT(src, TRAIT_FAKEDEATH)))
 		return

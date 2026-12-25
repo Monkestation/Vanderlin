@@ -122,7 +122,7 @@ GLOBAL_PROTECT(unshackled_automaton_voice_lines)
 	var/mob/living/carbon/human/H = owner
 	if(!istype(H.dna?.species, /datum/species/automaton))
 		return
-	if(H.stat >= UNCONSCIOUS || !H.can_speak_vocal())
+	if(H.stat >= UNCONSCIOUS || !H.can_speak_vocal(null, TRUE))
 		return
 	if(unshackled_only)
 		return

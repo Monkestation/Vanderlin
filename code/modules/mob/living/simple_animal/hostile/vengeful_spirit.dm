@@ -24,7 +24,7 @@
 	base_intents = list(/datum/intent/simple/bite)
 	attack_verb_continuous = "hacks"
 	attack_verb_simple = "hack"
-	attack_sound = 'sound/blank.ogg'
+	attack_sound = null
 	canparry = TRUE
 	d_intent = INTENT_DODGE
 	defprob = 20

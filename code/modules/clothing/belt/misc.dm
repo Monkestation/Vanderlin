@@ -3,7 +3,7 @@
 	desc = "A leather belt."
 	icon_state = "leather"
 	item_state = "leather"
-	equip_sound = 'sound/blank.ogg'
+	equip_sound = null
 	var/empty_when_dropped = TRUE
 
 /obj/item/storage/belt/leather/dropped(mob/living/carbon/human/user)
@@ -225,7 +225,7 @@
 	w_class = WEIGHT_CLASS_NORMAL
 	attack_verb = list("whips", "lashes")
 	max_integrity = 300
-	equip_sound = 'sound/blank.ogg'
+	equip_sound = null
 	bloody_icon_state = "bodyblood"
 	fiber_salvage = FALSE
 	component_type = /datum/component/storage/concrete/grid/coin_pouch
@@ -255,7 +255,7 @@
 	attack_verb = list("whips", "lashes")
 	w_class = WEIGHT_CLASS_NORMAL
 	max_integrity = 300
-	equip_sound = 'sound/blank.ogg'
+	equip_sound = null
 	bloody_icon_state = "bodyblood"
 	grid_height = 64
 	grid_width = 32
@@ -362,7 +362,7 @@
 	slot_flags = ITEM_SLOT_BACK
 	resistance_flags = NONE
 	max_integrity = 300
-	equip_sound = 'sound/blank.ogg'
+	equip_sound = null
 	bloody_icon_state = "bodyblood"
 	alternate_worn_layer = UNDER_CLOAK_LAYER
 	component_type = /datum/component/storage/concrete/grid/satchel
@@ -444,7 +444,7 @@
 	slot_flags = ITEM_SLOT_BACK_L
 	resistance_flags = NONE
 	max_integrity = 300
-	equip_sound = 'sound/blank.ogg'
+	equip_sound = null
 	bloody_icon_state = "bodyblood"
 	component_type = /datum/component/storage/concrete/grid/backpack
 
@@ -647,7 +647,7 @@
 	slot_flags = ITEM_SLOT_HIP
 	w_class = WEIGHT_CLASS_NORMAL
 	max_integrity = 300
-	equip_sound = 'sound/blank.ogg'
+	equip_sound = null
 	bloody_icon_state = "bodyblood"
 	anvilrepair = /datum/attribute/skill/craft/blacksmithing
 	smeltresult = /obj/item/ingot/iron
@@ -663,7 +663,7 @@
 	slot_flags = ITEM_SLOT_HIP
 	w_class = WEIGHT_CLASS_NORMAL
 	max_integrity = 400
-	equip_sound = 'sound/blank.ogg'
+	equip_sound = null
 	bloody_icon_state = "bodyblood"
 	anvilrepair = /datum/attribute/skill/craft/blacksmithing
 	smeltresult = /obj/item/ingot/bronze
@@ -689,7 +689,7 @@
 	slot_flags = ITEM_SLOT_HIP
 	w_class = WEIGHT_CLASS_NORMAL
 	max_integrity = 400
-	equip_sound = 'sound/blank.ogg'
+	equip_sound = null
 	sellprice = 160
 	bloody_icon_state = "bodyblood"
 	anvilrepair = /datum/attribute/skill/craft/blacksmithing
@@ -708,7 +708,7 @@
 	w_class = WEIGHT_CLASS_NORMAL
 	dropshrink = 0.7
 	max_integrity = 400
-	equip_sound = 'sound/blank.ogg'
+	equip_sound = null
 	sewrepair = /datum/attribute/skill/craft/tanning/patching
 	salvage_amount = 2
 	salvage_result = /obj/item/natural/hide/cured

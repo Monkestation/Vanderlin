@@ -219,11 +219,23 @@
 			owc += list(list("name" = owt.name, "count" = optional_wildcard_requirements[owt]))
 		data["opt_wildcards"] = owc
 
-	if(required_container)
-		data["container_name"] = initial(required_container.name)
-		data["container_icon"] = "[initial(required_container.icon)]"
-		data["container_state"] = "[initial(required_container.icon_state)]"
-		data["_container_path"] = "[required_container]"
+	if(required_containers)
+		var/atom/movable/container = required_containers
+		var/list/container_names = list()
+		if(islist(required_containers))
+			if(!length(required_containers))
+				container = null
+			else
+				container = required_containers[1]
+				for(var/atom/movable/container_type as anything in required_containers)
+					container_names += initial(container_type.name)
+		else
+			container_names += initial(container.name)
+		if(container)
+			data["container_name"] = length(container_names) ? english_list(container_names) : initial(container.name)
+			data["container_icon"] = "[initial(container.icon)]"
+			data["container_state"] = "[initial(container.icon_state)]"
+			data["_container_path"] = "[container]"
 
 	if(output)
 		data["output_name"] = output.name
@@ -869,3 +881,32 @@
 	data["required_skill"] = required_skill
 
 	return data
+
+/datum/ritual/return_recipe_data()
+	var/list/data = list()
+	data["type"] = "zizo_ritual"
+	data["name"] = name
+	data["category"] = is_cultist_ritual ? "Zizo's Chosen" : "Magick Forbidden"
+	data["description"] = description
+	data["is_cultist_ritual"] = is_cultist_ritual
+	data["desc_requirement"] = desc_requirement
+
+	// Ingredients — unordered item typepaths
+	var/list/ing_list = list()
+	for(var/item_type in ingredients)
+		ing_list += list(list(
+			"name" = initial(item_type:name),
+			"icon" = "[initial(item_type:icon)]",
+			"icon_state" = "[initial(item_type:icon_state)]",
+			"_path" = "[item_type]"
+		))
+	data["ingredients"] = ing_list
+
+	// Output item
+	data["output_name"] = initial(output:name)
+	data["output_icon"] = "[initial(output:icon)]"
+	data["output_state"] = "[initial(output:icon_state)]"
+	data["_output_path"] = "[output]"
+
+	return data
+

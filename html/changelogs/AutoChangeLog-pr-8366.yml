@@ -1,0 +1,4 @@
+author: "grungussuss"
+delete-after: True
+changes:
+  - rscadd: "Improved the examine closer panel,"

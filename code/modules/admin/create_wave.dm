@@ -139,8 +139,8 @@ GLOBAL_LIST_EMPTY(custom_outfits) //Admin created outfits
 	for(var/trait in traits_list)
 		trait_options += "<option value='[trait]'>[trait]</option>"
 
-	for(var/datum/attribute/skill/skill_instance in skills_list)
-		skills_options += "<option value='[initial(skill_instance.type)]'>[initial(skill_instance.name)]</option>"
+	for(var/datum/attribute/skill/skill_instance as anything in skills_list)
+		skills_options += "<option value='[skill_instance]'>[skill_instance::name]</option>"
 
 	for(var/stat in stats_list)
 		stat_options += "<option value='[(stat)]'>[stat]</option>"
@@ -771,6 +771,7 @@ GLOBAL_LIST_EMPTY(custom_outfits) //Admin created outfits
 	dat += "<a href='byond://?src=[REF(src)];[HrefToken()];outfit_manager_menu=1'>Outfit Manager Menu</a><br>"
 
 	var/datum/browser/popup = new(admin, "menu", "Menu", 500, 500, src)
+	popup.add_stylesheet("create_wave", 'html/admin/create_wave.css')
 	popup.set_content(dat.Join())
 	popup.open(FALSE)
 
@@ -804,6 +805,7 @@ GLOBAL_LIST_EMPTY(custom_outfits) //Admin created outfits
 	dat += "<a href='byond://?src=[REF(src)];[HrefToken()];import_jobs=1'>Import Job</a><br>"
 
 	var/datum/browser/popup = new(admin, "customjobmanager", "Custom Job Manager", 670, 650, src)
+	popup.add_stylesheet("create_wave", 'html/admin/create_wave.css')
 	popup.set_content(dat.Join())
 	popup.open(FALSE)
 
@@ -851,6 +853,7 @@ GLOBAL_LIST_EMPTY(custom_outfits) //Admin created outfits
 	dat += "<a href='byond://?src=[REF(src)];[HrefToken()];announce_wave=1'>Announce Wave</a>"
 
 	var/datum/browser/popup = new(admin, "customwavemanager", "Custom Wave Manager", 670, 650, src)
+	popup.add_stylesheet("create_wave", 'html/admin/create_wave.css')
 	popup.set_content(dat.Join())
 	popup.open(FALSE)
 
@@ -867,6 +870,7 @@ GLOBAL_LIST_EMPTY(custom_outfits) //Admin created outfits
 	dat += "<a href='byond://?src=[REF(src)];[HrefToken()];create_outfit_menu=1'>Create</a><br>"
 	dat += "<a href='byond://?src=[REF(src)];[HrefToken()];load_outfit=1'>Load from file</a>"
 	var/datum/browser/popup = new(admin, "outfitmanager", "Outfit Manager", 670, 650)
+	popup.add_stylesheet("create_wave", 'html/admin/create_wave.css')
 	popup.set_content(dat.Join())
 	popup.open()
 
@@ -958,6 +962,7 @@ GLOBAL_LIST_EMPTY(custom_outfits) //Admin created outfits
 	dat += "</body></html>"
 
 	var/datum/browser/popup = new(admin, "customjob_view", "Custom Job Preview", 600, 520, src)
+	popup.add_stylesheet("create_wave", 'html/admin/create_wave.css')
 	popup.set_content(dat.Join())
 	popup.open(FALSE)
 
@@ -1229,6 +1234,7 @@ GLOBAL_LIST_EMPTY(custom_outfits) //Admin created outfits
 
 
 	var/datum/browser/popup = new(admin, "customjob_create", "Create Custom Job", 600, 700, src)
+	popup.add_stylesheet("create_wave", 'html/admin/create_wave.css')
 	popup.set_content(dat)
 	popup.open(TRUE)
 
@@ -1631,6 +1637,7 @@ GLOBAL_LIST_EMPTY(custom_outfits) //Admin created outfits
 	dat += "</form></body></html>"
 
 	var/datum/browser/popup = new(admin, "customwave_edit", "Edit Custom Job", 600, 700, src)
+	popup.add_stylesheet("create_wave", 'html/admin/create_wave.css')
 	popup.set_content(dat)
 	popup.open(FALSE)
 
@@ -1738,6 +1745,7 @@ GLOBAL_LIST_EMPTY(custom_outfits) //Admin created outfits
 	</form></body></html>
 	"}
 	var/datum/browser/popup = new(admin, "customwave_create", "Create Wave Job", 600, 700, src)
+	popup.add_stylesheet("create_wave", 'html/admin/create_wave.css')
 	popup.set_content(dat)
 	popup.open(FALSE)
 
@@ -1772,6 +1780,7 @@ GLOBAL_LIST_EMPTY(custom_outfits) //Admin created outfits
 	dat += "</body></html>"
 
 	var/datum/browser/popup = new(admin, "customwave_view", "Custom Wave Preview", 600, 520, src)
+	popup.add_stylesheet("create_wave", 'html/admin/create_wave.css')
 	popup.set_content(dat.Join())
 	popup.open(FALSE)
 
@@ -1909,6 +1918,7 @@ GLOBAL_LIST_EMPTY(custom_outfits) //Admin created outfits
 	dat += "</form></body></html>"
 
 	var/datum/browser/popup = new(admin, "customwave_edit", "Edit Custom Wave", 600, 700, src)
+	popup.add_stylesheet("create_wave", 'html/admin/create_wave.css')
 	popup.set_content(dat)
 	popup.open(FALSE)
 
@@ -1957,6 +1967,7 @@ GLOBAL_LIST_EMPTY(custom_outfits) //Admin created outfits
 
 		// Send ghost/lobby popup
 		var/datum/browser/popup = new(dead_mob, "wave_call", "Join Custom Wave", 400, 300)
+		popup.add_stylesheet("create_wave", 'html/admin/create_wave.css')
 		var/list/dat = list("<html><body>")
 		dat += "<center><b>An admin is forming a custom wave named: [CW.name].</b><br>Join it?</b><br><br>"
 		dat += "<b>Available roles in this wave:</b>" + job_list_html + "<br>"
@@ -2577,6 +2588,7 @@ GLOBAL_LIST_EMPTY(custom_outfits) //Admin created outfits
 	"}
 
 	var/datum/browser/popup = new (admin, "outfit_manager", "Outfit Manager", 500, 550)
+	popup.add_stylesheet("create_wave", 'html/admin/create_wave.css')
 	popup.set_content(dat)
 
 	popup.open()
@@ -2631,6 +2643,7 @@ GLOBAL_LIST_EMPTY(custom_outfits) //Admin created outfits
 	dat += "</body></html>"
 
 	var/datum/browser/popup = new(admin, "customjob_view", "Custom Outfit Preview", 500, 500, src)
+	popup.add_stylesheet("create_wave", 'html/admin/create_wave.css')
 	popup.set_content(dat.Join())
 	popup.open(FALSE)
 

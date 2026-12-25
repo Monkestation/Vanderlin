@@ -15,8 +15,8 @@
 	dropshrink = 0.6
 	drop_sound = 'sound/foley/dropsound/book_drop.ogg'
 	attack_verb = list("bashed", "whacked", "educated")
-	drop_sound = 'sound/blank.ogg'
-	pickup_sound =  'sound/blank.ogg'
+	drop_sound = null
+	pickup_sound =  null
 	firefuel = 2 MINUTES
 	obj_flags = CAN_BE_HIT
 	item_weight = 493 GRAMS
@@ -98,7 +98,7 @@
 		if(!user.CanReach(src))
 			return
 		to_chat(user, span_notice("You begin writing in [src] concepts about [LOWER_TEXT(skill)] of [LOWER_TEXT(level_name)] difficulty."))
-		playsound(src, 'sound/items/write.ogg', 50, FALSE, ignore_walls = FALSE)
+		playsound(src, /datum/sound_effect/writing_pen, 50, FALSE, ignore_walls = FALSE)
 		skilltoteach = teachable_skills[skill]
 		if(do_after(user, 10 SECONDS, src))
 			skill_name = LOWER_TEXT(level_name)
@@ -107,7 +107,7 @@
 			update_appearance(UPDATE_DESC | UPDATE_NAME)
 			to_chat(user, span_notice("You finish writing [src]."))
 			icon_state = "basic_book_1"
-			playsound(src, 'sound/items/write.ogg', 50, FALSE, ignore_walls = FALSE)
+			playsound(src, /datum/sound_effect/writing_pen, 50, FALSE, ignore_walls = FALSE)
 		else
 			skilltoteach = null
 		return TRUE

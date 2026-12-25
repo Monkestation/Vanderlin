@@ -23,7 +23,7 @@
 
 	spell_impact_intensity = SPELL_IMPACT_MEDIUM
 
-	sound = list('sound/combat/wooshes/punch/punchwoosh (1).ogg','sound/combat/wooshes/punch/punchwoosh (2).ogg','sound/combat/wooshes/punch/punchwoosh (3).ogg')
+	sound = /datum/sound_effect/punchwoosh
 	spell_tier = 2
 
 	var/base_damage = 40

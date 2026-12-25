@@ -296,8 +296,8 @@
 	dynamic_hair_suffix = ""
 	equip_sound = 'sound/foley/equip/cloak_equip.ogg'
 	pickup_sound = 'sound/foley/equip/cloak_take_off.ogg'
-	break_sound = 'sound/foley/cloth_rip.ogg'
-	drop_sound = 'sound/foley/dropsound/cloth_drop.ogg'
+	break_sound = /datum/sound_effect/cloth_rip
+	drop_sound = /datum/sound_effect/cloth_drop
 	adjustable = CAN_CADJUST
 	toggle_icon_state = TRUE
 	var/default_hidden = null
@@ -355,8 +355,8 @@
 	item_state = "psydonhood"
 	color = null
 	blocksound = SOFTHIT
-	break_sound = 'sound/foley/cloth_rip.ogg'
-	drop_sound = 'sound/foley/dropsound/cloth_drop.ogg'
+	break_sound = /datum/sound_effect/cloth_rip
+	drop_sound = /datum/sound_effect/cloth_drop
 	body_parts_covered = NECK | HEAD | HAIR
 	slot_flags = ITEM_SLOT_HEAD|ITEM_SLOT_MASK
 	prevent_crits = list(BCLASS_CUT, BCLASS_BLUNT, BCLASS_TWIST)
@@ -459,3 +459,15 @@
 /obj/item/clothing/head/rosa/six
 	name = "maroon cap"
 	icon_state = "rosahat6"
+
+/obj/item/clothing/head/wizhat/winter
+	name = "winter wizard hat"
+	desc = "Wintermare is famous for its breakthroughs in the arcyne arts and its weather, this hat is a testament to both fames."
+	icon_state = "winter_wizard_hat"
+	item_state = "winter_wizard_hat"
+	detail_tag = "_detail"
+	detail_color = "#FFFFFF"
+	salvage_result = /obj/item/natural/fur
+	salvage_result = /obj/item/natural/cloth
+	salvage_result = /obj/item/natural/fibers
+	salvage_amount = 1
