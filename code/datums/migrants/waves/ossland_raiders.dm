@@ -37,7 +37,7 @@
 
 	allowed_ages = list(AGE_MIDDLEAGED, AGE_OLD, AGE_IMMORTAL)
 	allowed_races = RACES_PLAYER_ALL
-	blacklisted_species = list(SPEC_ID_HALFLING, SPEC_ID_KOBOLD, SPEC_ID_KOBOLD_FORMIKRAG)
+	blacklisted_species = list(SPEC_ID_HALFLING, SPEC_ID_KOBOLD, SPEC_ID_KOBOLD_FORMIKRAG, SPEC_ID_HALF_SNOW_ELF, SPEC_ID_SNOW_ELF)
 
 
 	exp_types_granted  = list(EXP_TYPE_COMBAT)
@@ -79,7 +79,8 @@
 	r_hand = /obj/item/weapon/mace/goden/maul
 	backpack_contents = list(
 		/obj/item/weapon/knife/hunting = 1,
-		/obj/item/rope/chain = 1
+		/obj/item/rope/chain = 1,
+		/obj/item/flashlight/flare/torch/lantern = 1,
 	)
 
 /datum/migrant_role/osslandraider
@@ -126,6 +127,7 @@
 	backl = /obj/item/storage/backpack/satchel
 	backpack_contents = list(
 		/obj/item/needle/thorn = 1,
+		/obj/item/flashlight/flare/torch/lantern = 1,
 	)
 
 /datum/outfit/osslandraider/pre_equip(mob/living/carbon/human/equipped_human, visuals_only)
@@ -302,7 +304,7 @@
 	shirt = /obj/item/clothing/armor/chainmail/hauberk/gronn
 	beltl = /obj/item/weapon/mace/steel/morningstar
 	armor = /obj/item/clothing/armor/leather/advanced/forrester
-	backr = /obj/item/weapon/polearm/halberd/bardiche/woodcutter
+	backr = /obj/item/weapon/axe/iron
 	beltr = /obj/item/weapon/axe/iron
 	backpack_contents = list(
 		/obj/item/weapon/knife/hunting = 1,
@@ -346,6 +348,7 @@
 	attribute_sheet = /datum/attribute_holder/sheet/job/osslandraider/ossland_scout
 
 	traits = list(
+		TRAIT_DUALWIELDER,
 		TRAIT_MEDIUMARMOR,
 		TRAIT_FORAGER,
 		TRAIT_CLOSECOMBAT,
@@ -366,6 +369,7 @@
 	pants = /obj/item/clothing/pants/trou/leather/gronn
 	armor = /obj/item/clothing/armor/leather/gronn
 	beltl = /obj/item/weapon/handclaw/gronn
+	beltr = /obj/item/weapon/handclaw/gronn
 	backpack_contents = list(
 		/obj/item/weapon/knife/hunting = 1,
 		/obj/item/rope/chain = 1,
