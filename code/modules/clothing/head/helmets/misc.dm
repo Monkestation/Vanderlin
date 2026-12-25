@@ -252,7 +252,7 @@
 	flags_inv = HIDEEARS|HIDEHAIR
 	equip_sound = 'sound/foley/equip/cloak_equip.ogg'
 	pickup_sound = 'sound/foley/equip/cloak_take_off.ogg'
-	break_sound = 'sound/foley/cloth_rip.ogg'
+	break_sound = /datum/sound_effect/cloth_rip
 	blocksound = CHAINHIT
 	resistance_flags = FIRE_PROOF
 
@@ -269,7 +269,7 @@
 	flags_inv = HIDEEARS|HIDEHAIR
 	equip_sound = 'sound/foley/equip/cloak_equip.ogg'
 	pickup_sound = 'sound/foley/equip/cloak_take_off.ogg'
-	break_sound = 'sound/foley/cloth_rip.ogg'
+	break_sound = /datum/sound_effect/cloth_rip
 	blocksound = CHAINHIT
 	resistance_flags = FIRE_PROOF
 

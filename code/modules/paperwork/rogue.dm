@@ -180,7 +180,7 @@
 							signedjob = user.mind.assigned_role.get_informed_title(user)
 							user.visible_message(span_notice("[user] signs [src]."), span_notice("I sign [src]."))
 							update_appearance(UPDATE_ICON_STATE)
-							playsound(src, 'sound/items/write.ogg', 100, FALSE)
+							playsound(src, /datum/sound_effect/writing_pen, 100, FALSE)
 							rebuild_info()
 
 /obj/item/paper/scroll/cargo/proc/rebuild_info()
@@ -488,7 +488,7 @@
 			signee = user.real_name
 			signeejob = user.mind.assigned_role.get_informed_title(user)
 			visible_message(span_warning("[user] writes [user.p_their()] name on [src]."))
-			playsound(src, 'sound/items/write.ogg', 100, FALSE)
+			playsound(src, /datum/sound_effect/writing_pen, 100, FALSE)
 			return
 
 /obj/item/frumentarii
@@ -586,7 +586,7 @@
 
 			GLOB.ex_court_agents -= reattachChoice
 			GLOB.court_agents += reattachChoice
-			playsound(src, 'sound/items/write.ogg', 50, FALSE, -4, ignore_walls = FALSE)
+			playsound(src, /datum/sound_effect/writing_pen, 50, FALSE, -4, ignore_walls = FALSE)
 			return ITEM_INTERACT_SUCCESS
 
 		if("Sever")
@@ -600,7 +600,7 @@
 
 			GLOB.court_agents -= severChoice
 			GLOB.ex_court_agents += severChoice
-			playsound(src, 'sound/items/write.ogg', 50, FALSE, -4, ignore_walls = FALSE)
+			playsound(src, /datum/sound_effect/writing_pen, 50, FALSE, -4, ignore_walls = FALSE)
 			return ITEM_INTERACT_SUCCESS
 
 /obj/item/paper/scroll/keep_plans
@@ -761,7 +761,7 @@
 
 	signed = TRUE
 	to_chat(user, span_notice("You sign the slip."))
-	playsound(src, 'sound/items/write.ogg', 50, FALSE)
+	playsound(src, /datum/sound_effect/writing_pen, 50, FALSE)
 	return ITEM_INTERACT_SUCCESS
 
 /obj/item/mail
@@ -865,7 +865,7 @@
 
 	signed = TRUE
 	to_chat(user, span_notice("You sign the slip on the mail."))
-	playsound(src, 'sound/items/write.ogg', 50, FALSE)
+	playsound(src, /datum/sound_effect/writing_pen, 50, FALSE)
 	return ITEM_INTERACT_SUCCESS
 
 /obj/item/mail/generic

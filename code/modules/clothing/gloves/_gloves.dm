@@ -8,10 +8,10 @@
 	bloody_icon_state = "bloodyhands"
 	sleevetype = "shirt"
 
-	break_sound = 'sound/foley/cloth_rip.ogg'
-	drop_sound = 'sound/foley/dropsound/cloth_drop.ogg'
-	equip_sound = 'sound/foley/equip/cloak_equip.ogg'
-	pickup_sound = 'sound/foley/equip/cloak_take_off.ogg'
+	pickup_sound = 'sound/items/gloves/glove_pick_up.ogg'
+	break_sound = /datum/sound_effect/cloth_rip
+	drop_sound = 'sound/items/gloves/glove_drop.ogg'
+	equip_sound = 'sound/items/gloves/glove_equip.ogg'
 
 	gender = PLURAL
 	w_class = WEIGHT_CLASS_SMALL

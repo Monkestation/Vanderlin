@@ -363,8 +363,8 @@
 	name = "bedroll"
 	desc = "So you can sleep on the ground in relative peace."
 	icon_state = "sleepingcloth"
-	attacked_sound = 'sound/foley/cloth_rip.ogg'
-	break_sound = 'sound/foley/cloth_rip.ogg'
+	attacked_sound = /datum/sound_effect/cloth_rip
+	break_sound = /datum/sound_effect/cloth_rip
 	sleepy = 0.75
 	var/item_path = /obj/item/sleepingbag
 

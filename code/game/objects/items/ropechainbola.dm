@@ -14,7 +14,7 @@
 	slipouttime = 30 SECONDS
 	possible_item_intents = list(/datum/intent/tie)
 	firefuel = 5 MINUTES
-	drop_sound = 'sound/foley/dropsound/cloth_drop.ogg'
+	drop_sound = /datum/sound_effect/cloth_drop
 	grid_height = 64
 	grid_width = 32
 	item_weight = 300 GRAMS

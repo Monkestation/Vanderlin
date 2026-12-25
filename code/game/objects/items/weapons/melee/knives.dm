@@ -167,7 +167,7 @@
 	var/probability = max(0, 50 - (skill_level * 10))
 	if(prob(probability))
 		to_chat(user, span_warning("I ruined some of the materials due to my lack of skill..."))
-		playsound(item, 'sound/foley/cloth_rip.ogg', 50, TRUE)
+		playsound(item, /datum/sound_effect/cloth_rip, 50, TRUE)
 		qdel(item)
 		user.mind.add_sleep_experience(item.sewrepair, GET_MOB_ATTRIBUTE_VALUE(user, STAT_INTELLIGENCE)) //Getting exp for failing
 		return ITEM_INTERACT_SUCCESS

@@ -405,7 +405,7 @@
 			else
 				info += t // Oh, he wants to edit to the end of the file, let him.
 				updateinfolinks()
-			playsound(src, 'sound/items/write.ogg', 100, FALSE)
+			playsound(src, /datum/sound_effect/writing_pen, 100, FALSE)
 			format_browse(info_links, usr)
 			update_appearance(UPDATE_ICON_STATE | UPDATE_NAME)
 

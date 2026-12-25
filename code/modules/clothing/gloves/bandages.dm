@@ -14,8 +14,8 @@
 	flags_inv = HIDEHANDS
 	blocksound = SOFTHIT
 	blade_dulling = DULLING_BASHCHOP
-	break_sound = 'sound/foley/cloth_rip.ogg'
-	drop_sound = 'sound/foley/dropsound/cloth_drop.ogg'
+	break_sound = /datum/sound_effect/cloth_rip
+	drop_sound = /datum/sound_effect/cloth_drop
 	anvilrepair = null
 	sewrepair = /datum/attribute/skill/misc/sewing/mending
 	dyeable = TRUE
