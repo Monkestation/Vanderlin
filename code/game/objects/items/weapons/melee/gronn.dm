@@ -48,6 +48,25 @@
 	grid_width = 32
 	item_weight = 800 GRAMS
 
+/obj/item/weapon/handclaw/interact_with_atom(atom/interacting_with, mob/living/user, list/modifiers)
+	if(istype(interacting_with, /obj/item/weapon/handclaw))
+		var/obj/item/sharpening = interacting_with
+		if(!sharpening.max_blade_int)
+			return NONE
+		playsound(src, pick('sound/items/sharpen_long1.ogg','sound/items/sharpen_long2.ogg'), 100)
+		user.visible_message("<span class='notice'>[user] sharpens [sharpening]!</span>")
+		sharpening.add_bintegrity(sharpening.max_blade_int * 0.1, user)
+		add_bintegrity(sharpening.max_blade_int * 0.1, user)
+		if(prob(45))
+			var/datum/effect_system/spark_spread/S = new()
+			var/turf/front = get_step(user,user.dir)
+			S.set_up(1, 1, front)
+			S.start()
+
+		user.changeNext_move(CLICK_CD_FAST)
+
+		return ITEM_INTERACT_SUCCESS
+
 /obj/item/weapon/handclaw/steel
 	name = "steel mantis claws"
 	desc = "A pair of steel claws, an uncommon sight in Ossland as they do not forge their own steel. \
