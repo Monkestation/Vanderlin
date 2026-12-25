@@ -13,7 +13,7 @@
 	var/do_sound = FALSE
 	equip_sound = 'sound/foley/equip/equip_armor_chain.ogg'
 	drop_sound = 'sound/foley/dropsound/chain_drop.ogg'
-	pickup_sound = "rustle"
+	pickup_sound = /datum/sound_effect/rummaging
 	break_sound = 'sound/foley/breaksound.ogg'
 	anvilrepair = /datum/attribute/skill/craft/armor_repair
 	melt_amount = 75

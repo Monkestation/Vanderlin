@@ -585,6 +585,17 @@
 					/obj/item/alch/herb/matricaria = 2)
 	output = /obj/item/clothing/head/flowercrown/matricaria
 
+/datum/repeatable_crafting_recipe/sewing/neck
+	abstract_type = /datum/repeatable_crafting_recipe/sewing/neck
+	craftdiff = 1
+	category = "Neck"
+
+/datum/repeatable_crafting_recipe/sewing/neck/scarf
+	name = "woolen scarf"
+	output = /obj/item/clothing/neck/scarf
+	requirements = list(/obj/item/natural/cloth = 3)
+	craftdiff = 1
+
 /*.............. recipes requiring skill 2 ..............*/
 /datum/repeatable_crafting_recipe/sewing/gambeson
 	name = "gambeson"
@@ -657,6 +668,14 @@
 	name = "surcoat"
 	output = /obj/item/clothing/cloak/stabard
 	requirements = list(/obj/item/natural/cloth = 3,
+				/obj/item/natural/fibers = 1)
+	craftdiff = 2
+	category = "Cloak"
+
+/datum/repeatable_crafting_recipe/sewing/shortcoat
+	name = "short surcoat"
+	output = /obj/item/clothing/cloak/stabard/shortcoat
+	requirements = list(/obj/item/natural/cloth = 2,
 				/obj/item/natural/fibers = 1)
 	craftdiff = 2
 	category = "Cloak"
@@ -1002,7 +1021,7 @@
 	category = "Cloak"
 
 /datum/repeatable_crafting_recipe/sewing/knight_tabard
-	name = "knight's tabbard"
+	name = "knight's tabard"
 	output = /obj/item/clothing/cloak/tabard/knight
 	requirements = list(/obj/item/natural/cloth = 2,
 				/obj/item/natural/fibers = 1)
@@ -1010,7 +1029,7 @@
 	category = "Cloak"
 
 /datum/repeatable_crafting_recipe/sewing/guard_tabard
-	name = "garrison tabbard"
+	name = "guard tabard"
 	output = /obj/item/clothing/cloak/tabard/knight/guard
 	requirements = list(/obj/item/natural/cloth = 2,
 				/obj/item/natural/fibers = 1)
@@ -1018,14 +1037,14 @@
 	category = "Cloak"
 
 /datum/repeatable_crafting_recipe/sewing/crusader_tabard_alt
-	name = "crusader tabbard (alt)"
+	name = "crusader tabard (alt)"
 	output = /obj/item/clothing/cloak/tabard/crusader/tief
 	requirements = list(/obj/item/natural/cloth = 2,
 				/obj/item/natural/fibers = 1)
 	craftdiff = 3
 	category = "Cloak"
 
-/datum/repeatable_crafting_recipe/sewing/psydon_tabbard
+/datum/repeatable_crafting_recipe/sewing/psydon_tabard
 	name = "psydonic tababrd"
 	output = /obj/item/clothing/cloak/tabard/adept
 	requirements = list(/obj/item/natural/cloth = 2,
@@ -1034,7 +1053,7 @@
 	category = "Cloak"
 
 /datum/repeatable_crafting_recipe/sewing/guard_surcoat
-	name = "garrison surcoat"
+	name = "guard surcoat"
 	output = /obj/item/clothing/cloak/stabard/guard
 	requirements = list(/obj/item/natural/cloth = 2,
 				/obj/item/natural/fibers = 1)
@@ -1295,8 +1314,73 @@
 	craftdiff = 3
 	category = "Belt"
 
+/datum/repeatable_crafting_recipe/sewing/shoes
+	abstract_type = /datum/repeatable_crafting_recipe/sewing/shoes
+	category = "Shoes"
+
+/datum/repeatable_crafting_recipe/sewing/shoes/winter
+	name = "winter boots"
+	requirements = list(
+		/obj/item/natural/hide = 1,
+		/obj/item/natural/cloth = 1,
+	)
+	output = /obj/item/clothing/shoes/boots/winter
+	craftdiff = 3
+
+/datum/repeatable_crafting_recipe/sewing/wizhat/winter
+	name = "winter wizard hat"
+	output = /obj/item/clothing/head/wizhat/winter
+	requirements = list(
+		/obj/item/natural/cloth = 2,
+		/obj/item/natural/fibers = 2,
+		/obj/item/natural/fur = 1
+		)
+	craftdiff = 4
+	category = "Hat"
+
+/datum/repeatable_crafting_recipe/sewing/skirt/winter
+	name = "winter skirt"
+	output = /obj/item/clothing/pants/skirt/winter
+	requirements = list(
+		/obj/item/natural/cloth = 2,
+		/obj/item/natural/fibers = 1,
+		/obj/item/natural/fur = 1
+		)
+	craftdiff = 3
+	category = "Pants"
 
 /* .............. recipes requiring skill 4 ..............*/
+/datum/repeatable_crafting_recipe/sewing/sweater
+	name = "rockhill sweater"
+	output = /obj/item/clothing/shirt/sweater
+	requirements = list(
+		/obj/item/natural/cloth = 2,
+		/obj/item/natural/fibers = 4,
+	)
+	category = "Armor"
+	craftdiff = 4
+
+/datum/repeatable_crafting_recipe/sewing/poncho/winter
+	name = "winter poncho"
+	output = /obj/item/clothing/cloak/poncho/winter
+	requirements = list(
+		/obj/item/natural/cloth = 2,
+		/obj/item/natural/fibers = 1,
+		/obj/item/natural/fur = 1
+		)
+	craftdiff = 4
+	category = "Cloak"
+
+/datum/repeatable_crafting_recipe/sewing/winter
+	name = "winter hood"
+	requirements = list(
+		/obj/item/natural/cloth = 1,
+		/obj/item/natural/fibers = 1,
+		/obj/item/natural/fur = 1
+		)
+	output = /obj/item/clothing/head/winter
+	craftdiff = 4
+	category = "Hat"
 
 /datum/repeatable_crafting_recipe/sewing/camisole
 	name = "Camisole"
@@ -1385,8 +1469,17 @@
 	craftdiff = 4
 	category = "Hat"
 
+/datum/repeatable_crafting_recipe/sewing/shortcoat_guard
+	name = "guard short surcoat"
+	output = /obj/item/clothing/cloak/stabard/shortcoat/guard
+	requirements = list(/obj/item/natural/cloth = 2,
+				/obj/item/natural/fibers = 1)
+	craftdiff = 4
+	category = "Cloak"
+
+
 /datum/repeatable_crafting_recipe/sewing/jupon_guard
-	name = "guard's jupon"
+	name = "guard jupon"
 	output = /obj/item/clothing/cloak/stabard/jupon/guard
 	requirements = list(/obj/item/natural/cloth = 2,
 				/obj/item/natural/fibers = 1)
@@ -1851,47 +1944,6 @@
 		/obj/item/natural/fibers = 1
 	)
 	craftdiff = 3
-	category = "Cloak"
-
-/datum/repeatable_crafting_recipe/sewing/wardencloak
-	name = "warden cloak"
-	output = /obj/item/clothing/cloak/wardencloak
-	requirements = list(
-		/obj/item/natural/cloth = 2,
-		/obj/item/natural/hide/cured = 1
-	)
-	craftdiff = 1
-	category = "Cloak"
-
-/datum/repeatable_crafting_recipe/sewing/graggar_cloak
-	name = "vicious cloak"
-	output = /obj/item/clothing/cloak/graggar
-	requirements = list(
-		/obj/item/natural/cloth = 2,
-		/obj/item/natural/hide/cured = 1
-	)
-	craftdiff = 2
-	category = "Cloak"
-
-/datum/repeatable_crafting_recipe/sewing/forrestercloak
-	name = "forrester cloak"
-	output = /obj/item/clothing/cloak/forrestercloak
-	requirements = list(
-		/obj/item/natural/cloth = 2,
-		/obj/item/natural/hide/cured = 1
-	)
-	craftdiff = 1
-	category = "Cloak"
-
-/datum/repeatable_crafting_recipe/sewing/snowcloak
-	name = "snow cloak"
-	output = /obj/item/clothing/cloak/forrestercloak/snow
-	requirements = list(
-		/obj/item/natural/cloth = 2,
-		/obj/item/natural/hide/cured = 1,
-		/obj/item/natural/fur = 1
-	)
-	craftdiff = 1
 	category = "Cloak"
 
 /datum/repeatable_crafting_recipe/sewing/psyaltrist

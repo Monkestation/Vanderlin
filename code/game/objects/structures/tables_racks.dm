@@ -32,7 +32,7 @@
 	max_integrity = 100
 	integrity_failure = 0.33
 	destroy_sound = 'sound/combat/hits/onwood/destroyfurniture.ogg'
-	attacked_sound = list('sound/combat/hits/onwood/woodimpact (1).ogg','sound/combat/hits/onwood/woodimpact (2).ogg')
+	attacked_sound = /datum/sound_effect/woodimpact
 	blade_dulling = DULLING_BASHCHOP
 
 /obj/structure/table/Initialize()
@@ -121,7 +121,7 @@
 	pushed_mob.apply_damage(40, STAMINA)
 	if(user.mind?.martial_art.smashes_tables && user.mind?.martial_art.can_use(user))
 		deconstruct(FALSE)
-	playsound(pushed_mob, "sound/effects/tableslam.ogg", 90, TRUE)
+	playsound(pushed_mob, /datum/sound_effect/tableslam, 90, TRUE)
 	pushed_mob.visible_message("<span class='danger'>[user] slams [pushed_mob] onto \the [src]!</span>", \
 								"<span class='danger'>[user] slams you onto \the [src]!</span>")
 	log_combat(user, pushed_mob, "tabled", null, "onto [src]")
@@ -133,7 +133,7 @@
 	take_damage(50)
 	if(user.mind?.martial_art.smashes_tables && user.mind?.martial_art.can_use(user))
 		deconstruct(FALSE)
-	playsound(pushed_mob, "sound/effects/tableheadsmash.ogg", 90, TRUE)
+	playsound(pushed_mob, /datum/sound_effect/tableheadsmash, 90, TRUE)
 	pushed_mob.visible_message("<span class='danger'>[user] smashes [pushed_mob]'s head against \the [src]!</span>",
 								"<span class='danger'>[user] smashes your head against \the [src]</span>")
 	log_combat(user, pushed_mob, "head slammed", null, "against [src]")
@@ -160,6 +160,17 @@
 
 	return ITEM_INTERACT_SUCCESS
 
+/obj/structure/table/atom_deconstruct(disassembled)
+	. = ..()
+	var/turf/target_turf = get_turf(src)
+	if(buildstack)
+		new buildstack(target_turf, buildstackamount)
+
+	if(frame)
+		new frame(target_turf)
+	else if(framestack)
+		new framestack(get_turf(src), framestackamount)
+
 /obj/structure/table/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
 	if(user.cmode)
 		return NONE
@@ -172,6 +183,10 @@
 
 	if(!user.transferItemToLoc(tool, drop_location(), silent = FALSE))
 		return NONE
+
+	if(istype(tool, /obj/item/tablecloth))
+		if(try_add_tablecloth(user,tool))
+			return NONE
 
 	var/icon_x = text2num(LAZYACCESS(modifiers, ICON_X))
 	var/icon_y = text2num(LAZYACCESS(modifiers, ICON_Y))
@@ -187,16 +202,32 @@
 
 	return ITEM_INTERACT_SUCCESS
 
-/obj/structure/table/atom_deconstruct(disassembled)
-	. = ..()
-	var/turf/target_turf = get_turf(src)
-	if(buildstack)
-		new buildstack(target_turf, buildstackamount)
+/obj/structure/table/proc/try_add_tablecloth(mob/living/user, obj/item/tablecloth/cloth)
+	if(!istype(cloth, /obj/item/tablecloth))
+		return FALSE
+	if(locate(/obj/item/tablecloth) in src)
+		balloon_alert(user, "already has tablecloth!")
+		return FALSE
+	if(!user.transferItemToLoc(cloth, src))
+		return FALSE
 
-	if(frame)
-		new frame(target_turf)
-	else if(framestack)
-		new framestack(get_turf(src), framestackamount)
+	vis_contents += cloth
+	cloth.vis_flags |= (VIS_INHERIT_PLANE|VIS_INHERIT_LAYER)
+	return TRUE
+
+/obj/structure/table/proc/remove_tablecloth()
+	var/obj/item/tablecloth/cloth = locate(/obj/item/tablecloth) in src
+	if(!cloth)
+		return FALSE
+	cloth.forceMove(get_turf(src))
+
+	vis_contents -= cloth
+	cloth.vis_flags &= (VIS_INHERIT_PLANE|VIS_INHERIT_LAYER)
+
+/obj/structure/table/examine(mob/user)
+	. = ..()
+	if(locate(/obj/item/tablecloth) in src)
+		. += span_info("The table has a tablecloth on it, you can remove it by interacting with it using your hand.")
 
 /*
  * Wooden tables
@@ -449,7 +480,7 @@
 	pass_flags_self = LETPASSTHROW|PASSTABLE
 	max_integrity = 40
 	destroy_sound = 'sound/combat/hits/onwood/destroyfurniture.ogg'
-	attacked_sound = list('sound/combat/hits/onwood/woodimpact (1).ogg','sound/combat/hits/onwood/woodimpact (2).ogg')
+	attacked_sound = /datum/sound_effect/woodimpact
 	blade_dulling = DULLING_BASHCHOP
 
 /obj/structure/rack/CanAStarPass(ID, dir, requester)

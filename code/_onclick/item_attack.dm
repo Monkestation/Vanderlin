@@ -265,7 +265,7 @@
 		return FALSE
 	if(user.used_intent)
 		if(!user.used_intent.noaa)
-			playsound(src, pick(swingsound), 100, FALSE, -1)
+			playsound(src, swingsound, 100, FALSE, -1)
 		if(user.used_intent.no_attack) //BYE!!!
 			return TRUE
 
@@ -308,7 +308,7 @@
 						if(tempsound)
 							playsound(M, tempsound, get_clamped_volume(), FALSE, extrarange = stealthy_audio ? SILENCED_SOUND_EXTRARANGE : -1, falloff_distance = 0)
 						else
-							playsound(M, "nodmg", get_clamped_volume(), FALSE, extrarange = stealthy_audio ? SILENCED_SOUND_EXTRARANGE : -1, falloff_distance = 0)
+							playsound(M, /datum/sound_effect/nodmg, get_clamped_volume(), FALSE, extrarange = stealthy_audio ? SILENCED_SOUND_EXTRARANGE : -1, falloff_distance = 0)
 				log_combat(user, M, "attacked", src.name, "(INTENT: [uppertext(user.used_intent.name)]) (DAMTYPE: [uppertext(damtype)])")
 				add_fingerprint(user)
 		if(M.d_intent == INTENT_DODGE)
@@ -353,7 +353,7 @@
 			if(tempsound)
 				playsound(M,  tempsound, 100, FALSE, -1)
 			else
-				playsound(M,  "nodmg", 100, FALSE, -1)
+				playsound(M,  /datum/sound_effect/nodmg, 100, FALSE, -1)
 
 	log_combat(user, M, "attacked", src.name, "(INTENT: [uppertext(user.used_intent.name)]) (DAMTYPE: [uppertext(damtype)])")
 	add_fingerprint(user)
@@ -618,6 +618,56 @@
 /obj/item/proc/funny_attack_effects(mob/living/target, mob/living/user)
 	return
 
+#define TAKE_DAMAGE_PIXEL_DIFF 3
+#define TAKE_DAMAGE_ANIMATION_TIME 0.75
+/mob/living/proc/got_attacked_effects(obj/item/I, mob/living/user)
+
+	// first - animation
+
+	var/attack_dir = get_dir(user, src)
+
+	var/pixel_x_diff = 0
+	var/pixel_y_diff = 0
+	var/turn_dir = 1
+
+	if(attack_dir & NORTH)
+		pixel_y_diff = TAKE_DAMAGE_PIXEL_DIFF + rand(1, 2)
+		turn_dir = prob(50) ? -1 : 1
+	else if(attack_dir & SOUTH)
+		pixel_y_diff = -TAKE_DAMAGE_PIXEL_DIFF + rand(1, 2)
+		turn_dir = prob(50) ? -1 : 1
+
+	if(attack_dir & EAST)
+		pixel_x_diff = TAKE_DAMAGE_PIXEL_DIFF + rand(1, 2)
+	else if(attack_dir & WEST)
+		pixel_x_diff = -TAKE_DAMAGE_PIXEL_DIFF + rand(1, 2)
+		turn_dir = -1
+
+	var/matrix/initial_transform = matrix(transform)
+	var/matrix/rotated_transform = transform.Turn(rand(5, 8) * turn_dir)
+
+	animate( // sync it up with the attack animation
+		src,
+		time = TAKE_DAMAGE_ANIMATION_TIME,
+		flags = ANIMATION_PARALLEL,
+		)
+	animate(
+		pixel_x = pixel_x + pixel_x_diff,
+		pixel_y = pixel_y + pixel_y_diff,
+		transform = rotated_transform,
+		time = TAKE_DAMAGE_ANIMATION_TIME,
+		easing = LINEAR_EASING,
+		)
+	animate(
+		pixel_x = pixel_x - pixel_x_diff,
+		pixel_y = pixel_y - pixel_y_diff,
+		transform = initial_transform,
+		time = TAKE_DAMAGE_ANIMATION_TIME  * 2,
+		easing = SINE_EASING,
+		)
+
+#undef TAKE_DAMAGE_PIXEL_DIFF
+#undef TAKE_DAMAGE_ANIMATION_TIME
 /mob/living/attacked_by(obj/item/I, mob/living/user)
 	var/hitlim = simple_limb_hit(user.zone_selected)
 	I.funny_attack_effects(src, user)
@@ -625,6 +675,8 @@
 		return FALSE
 
 	var/newforce = get_complex_damage(I, user)
+
+	got_attacked_effects(I, user)
 
 	apply_damage(newforce, I.damtype, def_zone = hitlim)
 
@@ -771,10 +823,10 @@
 				user.do_attack_animation(target, visual_effect_icon = user.used_intent.animname, used_item = src, used_intent = user.used_intent)
 			else
 				user.do_attack_animation(get_ranged_target_turf(user, get_dir(user, target), 1), visual_effect_icon = user.used_intent.animname, used_item = src, used_intent = user.used_intent)
-			playsound(src, pick(swingsound), 100, FALSE, -1)
+			playsound(src, swingsound, 100, FALSE, -1)
 			user.aftermiss()
 		if(!proximity_flag && ismob(target) && !user.used_intent?.noaa) //this block invokes miss cost clicking on seomone who isn't adjacent to you
-			playsound(src, pick(swingsound), 100, FALSE, -1)
+			playsound(src, swingsound, 100, FALSE, -1)
 			user.aftermiss()
 
 /**

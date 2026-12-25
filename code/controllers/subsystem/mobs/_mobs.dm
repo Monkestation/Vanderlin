@@ -7,6 +7,8 @@ SUBSYSTEM_DEF(mobs)
 	flags = SS_KEEP_TIMING | SS_NO_INIT
 	runlevels = RUNLEVEL_GAME | RUNLEVEL_POSTGAME
 
+	theatrical_msg = "Writing up census..."
+
 	// While this base doesn't process it's subtypes may
 	var/list/processing = list()
 	var/list/currentrun = list()

@@ -14,13 +14,20 @@
 
 /datum/preference/text/flavortext/handle_link(datum/preferences/prefs, mob/user)
 	to_chat(user, span_notice("["<span class='bold'>Flavortext should not include nonphysical nonsensory attributes such as backstory or the character's internal thoughts. NSFW descriptions are prohibited.</span>"]"))
-	var/new_flavortext = input(user, "Input your character description", "DESCRIBE YOURSELF", prefs.read_preference(/datum/preference/text/flavortext)) as message|null // browser_input_text sanitizes in the box itself, which makes it look kind of ugly when editing A LOT of FTs
+	var/new_flavortext = tgui_input_text(
+		user,
+		message = "Input your character description",
+		title = "DESCRIBE YOURSELF",
+		default = prefs.read_preference(/datum/preference/text/flavortext),
+		max_length = maximum_value_length,
+		multiline = TRUE,
+		encode = FALSE
+	)
 	if(new_flavortext == null)
 		return
 	if(new_flavortext == "")
 		prefs.write_preference(/datum/preference/text/flavortext, null)
 		prefs.write_preference(/datum/preference/text/flavortext_display, null)
-		prefs.update_menu_data(user)
 		return
 	prefs.write_preference(/datum/preference/text/flavortext, new_flavortext)
 	var/ft = prefs.read_preference(/datum/preference/text/flavortext)

@@ -4,7 +4,7 @@
 /obj/item/weapon/axe
 	icon = 'icons/roguetown/weapons/32/axes_picks.dmi'
 	item_state = "axe"
-	parrysound = "parrywood"
+	parrysound = /datum/sound_effect/parrywood
 	force = DAMAGE_AXE
 	force_wielded = DAMAGE_AXE_WIELD
 	wdefense = AVERAGE_PARRY
@@ -14,8 +14,8 @@
 	slot_flags = ITEM_SLOT_HIP|ITEM_SLOT_BACK
 	wlength = WLENGTH_NORMAL
 
-	parrysound = "parrywood"
-	swingsound = BLADEWOOSH_MED
+	parrysound = /datum/sound_effect/parrywood
+	swingsound = /datum/sound_effect/bladewooshmed
 	associated_skill = /datum/attribute/skill/combat/axesmaces
 	resistance_flags = FLAMMABLE // Weapon made mostly of wood
 	axe_cut = 10	// bonus damage to trees
@@ -67,7 +67,7 @@
 	max_blade_int = 300
 	max_integrity = INTEGRITY_BATTLEAXE * INTEGRITY_MOD_STEEL
 
-	parrysound = "sword"
+	parrysound = /datum/sound_effect/sword
 	drop_sound = 'sound/foley/dropsound/armor_drop.ogg'
 	smeltresult = null
 	melting_material = /datum/material/steel
@@ -107,7 +107,7 @@
 	max_blade_int = 200
 	max_integrity = INTEGRITY_AXE * INTEGRITY_MOD_IRON
 
-	parrysound = "sword"
+	parrysound = /datum/sound_effect/sword
 	drop_sound = 'sound/foley/dropsound/armor_drop.ogg'
 
 	sellprice = 20
@@ -163,7 +163,7 @@
 	max_integrity = INTEGRITY_AXE * INTEGRITY_MOD_BRONZE
 
 	melting_material = /datum/material/bronze
-	parrysound = "sword"
+	parrysound = /datum/sound_effect/sword
 	drop_sound = 'sound/foley/dropsound/armor_drop.ogg'
 
 	sellprice = 20
@@ -192,7 +192,7 @@
 	resistance_flags = FIRE_PROOF //So the blessing doesn't fuck up
 	smeltresult = /obj/item/ingot/silverblessed
 	melting_material = /datum/material/silver
-	parrysound = "sword"
+	parrysound = /datum/sound_effect/sword
 	drop_sound = 'sound/foley/dropsound/armor_drop.ogg'
 	sellprice = 60
 	item_weight = 1.3 KILOGRAMS
@@ -236,8 +236,8 @@
 	melt_amount = 175
 	sharpness = IS_SHARP
 	resistance_flags = FIRE_PROOF
-	parrysound = list('sound/combat/parry/wood/parrywood (1).ogg', 'sound/combat/parry/wood/parrywood (2).ogg', 'sound/combat/parry/wood/parrywood (3).ogg')
-	swingsound = BLADEWOOSH_MED
+	parrysound = /datum/sound_effect/parrywood
+	swingsound = /datum/sound_effect/bladewooshmed
 	sellprice = 50
 	pickmult = 1.2 // It's a pick...
 	axe_cut = 15 // ...and an Axe!
@@ -395,25 +395,62 @@
 				return list("shrink" = 0.3,"sx" = -2,"sy" = -5,"nx" = 4,"ny" = -5,"wx" = 0,"wy" = -5,"ex" = 2,"ey" = -5,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0)
 
 
-//................ Copper Hatchet ............... //
-/obj/item/weapon/axe/copper
+//................ Hatchets ............... //
+
+/obj/item/weapon/axe/hatchet
+	name = "hunting hatchet"
+	desc = "A simple iron handaxe with a hammer bit, a tool often used by hunters and travelers alike."
+	icon_state = "hatchet"
+	force = DAMAGE_AXE + 4
+	force_wielded = 0
+	gripped_intents = null
+	alt_intents = list(MACE_STRIKE, MACE_SMASH)//Has a hammer on the back of it, can be used to smash things
+	throwforce = DAMAGE_AXE_WIELD + 4
+	wbalance = HARD_TO_DODGE
+	wlength = WLENGTH_SHORT
+	wdefense = AVERAGE_PARRY
+	w_class = WEIGHT_CLASS_NORMAL
+	max_blade_int = 200
+	max_integrity = INTEGRITY_AXE * INTEGRITY_MOD_IRON
+	smeltresult = /obj/item/ingot/iron
+	melting_material = /datum/material/iron
+	melt_amount = 150
+	pickup_sound = 'sound/foley/equip/rummaging-03.ogg'
+	sellprice = 25
+	item_weight = 1000 GRAMS
+
+	throw_speed = 3
+	embedding = list("embedded_pain_multiplier" = 5, "embed_chance" = 40, "embedded_fall_chance" = 0, "embedded_ignore_throwspeed_threshold" = 1)
+
+/obj/item/weapon/axe/hatchet/getonmobprop(tag)
+	. = ..()
+	if(tag)
+		switch(tag)
+			if("gen")
+				return list("shrink" = 0.5,"sx" = -10,"sy" = -8,"nx" = 10,"ny" = -8,"wx" = -8,"wy" = -7,"ex" = 3,"ey" = -9,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = 90,"sturn" = -90,"wturn" = -90,"eturn" = 90,"nflip" = 0,"sflip" = 8,"wflip" = 8,"eflip" = 0)
+			if("onbelt")
+				return list("shrink" = 0.3,"sx" = -2,"sy" = -5,"nx" = 4,"ny" = -5,"wx" = 0,"wy" = -5,"ex" = 2,"ey" = -5,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0)
+
+/obj/item/weapon/axe/hatchet/copper
 	name = "copper hatchet"
 	desc = "A simply designed handaxe, an outdated weapon from simpler times."
 	icon_state = "chatchet"
-	force = DAMAGE_BAD_AXE
-	force_wielded = DAMAGE_BAD_AXE_WIELD
-	throwforce = DAMAGE_BAD_AXE_WIELD
-	wlength = WLENGTH_SHORT
-	wdefense = AVERAGE_PARRY
+	force = DAMAGE_BAD_AXE + 4
+	throwforce = DAMAGE_BAD_AXE_WIELD + 4
 	max_blade_int = 100
 	max_integrity = INTEGRITY_AXE * INTEGRITY_MOD_COPPER
+	smeltresult = /obj/item/ingot/copper
 	melting_material = /datum/material/copper
 	melt_amount = 150
-	pickup_sound = 'sound/foley/equip/rummaging-03.ogg'
+	pickup_sound = /datum/sound_effect/rummaging
 	sellprice = 15
 	item_weight = 700 GRAMS
 
-/obj/item/weapon/axe/copper/getonmobprop(tag)
+	throw_speed = 2
+	embedding = list("embedded_pain_multiplier" = 4, "embed_chance" = 40, "embedded_fall_chance" = 0, "embedded_ignore_throwspeed_threshold" = 1)
+
+
+/obj/item/weapon/axe/hatchet/copper/getonmobprop(tag)
 	. = ..()
 	if(tag)
 		switch(tag)
@@ -424,20 +461,22 @@
 			if("onbelt")
 				return list("shrink" = 0.3,"sx" = -2,"sy" = -5,"nx" = 4,"ny" = -5,"wx" = 0,"wy" = -5,"ex" = 2,"ey" = -5,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0)
 
+
+
 //................ Bone Axe ............... //
 /obj/item/weapon/axe/boneaxe
 	name = "bone axe"
 	desc = "A rough axe made of bones."
 	icon_state = "boneaxe"
-	force = DAMAGE_BAD_AXE
-	force_wielded =	DAMAGE_BAD_AXE_WIELD
+	force = DAMAGE_BAD_AXE + 2
+	force_wielded =	DAMAGE_BAD_AXE_WIELD + 2
 	wdefense = MEDIOCRE_PARRY
 	wlength = WLENGTH_SHORT
 	anvilrepair = /datum/attribute/skill/craft/crafting
 	max_blade_int = 100
 	max_integrity = INTEGRITY_AXE * INTEGRITY_MOD_IMPROV
 	smeltresult = /obj/item/fertilizer/ash
-	pickup_sound = 'sound/foley/equip/rummaging-03.ogg'
+	pickup_sound = /datum/sound_effect/rummaging
 	item_weight = 900 GRAMS
 
 /obj/item/weapon/axe/boneaxe/getonmobprop(tag)
@@ -453,17 +492,17 @@
 
 /obj/item/weapon/axe/trollboneaxe
 	name = "troll-horn bone axe"
-	desc = "A rough axe made of bones, strengthed with a troll's horn."
+	desc = "A rough axe made of bones, strengthened with a troll's horn."
 	icon_state = "boneaxe"
-	force = DAMAGE_BAD_AXE
-	force_wielded =	DAMAGE_BAD_AXE_WIELD
+	force = DAMAGE_BAD_AXE + 3
+	force_wielded =	DAMAGE_BAD_AXE_WIELD + 3
 	wdefense = MEDIOCRE_PARRY
 	wlength = WLENGTH_SHORT
 	anvilrepair = /datum/attribute/skill/craft/crafting
 	max_blade_int = 150
 	max_integrity = INTEGRITY_AXE * INTEGRITY_MOD_IMPROV * INTEGRITY_SPECIAL_BONUS
 	smeltresult = /obj/item/fertilizer/ash
-	pickup_sound = 'sound/foley/equip/rummaging-03.ogg'
+	pickup_sound = /datum/sound_effect/rummaging
 	item_weight = 900 GRAMS
 
 /obj/item/weapon/axe/trollboneaxe/getonmobprop(tag)

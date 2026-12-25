@@ -38,7 +38,7 @@
 	nodamage = TRUE
 	damage = 0
 	flag = "fire"
-	hitsound = 'sound/blank.ogg'
+	hitsound = null
 	reflectable = FALSE
 	var/smoke_range = 1
 	var/has_burst = FALSE

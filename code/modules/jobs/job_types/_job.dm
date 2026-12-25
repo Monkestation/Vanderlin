@@ -13,6 +13,8 @@
 	var/title_override = null
 	/// The title of this job given to female mobs. Fluff, not as important as [var/title].
 	var/f_title = null
+	/// The title of this job given to male mobs. Fluff, not as important as [var/title].
+	var/m_title = null
 	/// Used if the job gets switched later to something else.
 	var/datum/job/parent_job
 	/// When joining the round, this text will be shown to the player.
@@ -841,8 +843,12 @@
 		return title_override
 
 	if(f_title)
-		if(ignore_pronouns && mob.gender == FEMALE || !ignore_pronouns && mob.pronouns == SHE_HER)
+		if((ignore_pronouns && mob.gender == FEMALE) || (!ignore_pronouns && mob.pronouns == SHE_HER))
 			return f_title
+
+	if(m_title)
+		if((ignore_pronouns && mob.gender == MALE) || (!ignore_pronouns && mob.pronouns == HE_HIM))
+			return m_title
 
 	return title
 
@@ -869,6 +875,7 @@
 	data["job_type"] = type
 	data["title"] = title
 	data["f_title"] = f_title
+	data["m_title"] = m_title
 	data["enabled"] = enabled
 	data["spawn_positions"] = spawn_positions
 	data["cmode_music"] = cmode_music
@@ -949,6 +956,7 @@
 
 	title = data["title"]
 	f_title = data["f_title"]
+	m_title = data["m_title"]
 	enabled = data["enabled"]
 	spawn_positions = data["spawn_positions"]
 	cmode_music = data["cmode_music"]
@@ -1084,7 +1092,7 @@
 
 	if(species.id == SPEC_ID_SNOW_ELF)
 		var/datum/job/tested = parent_job ? SSjob.GetJobType(parent_job) : src
-		if(!tested || !(tested.department_flag & (OUTSIDERS | PEASANTS | SERFS | YOUNGFOLK)))
+		if(!tested || !(tested.department_flag & (OUTSIDERS | PEASANTS | SERFS | YOUNGFOLK | APPRENTICES)))
 			return FALSE
 
 	return TRUE

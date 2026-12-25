@@ -1,0 +1,5 @@
+author: "grungussuss"
+delete-after: True
+changes:
+  - rscadd: "automaton brains can no longer be inserted into organic heads"
+  - rscadd: "organic brains can no longer be inserted into automaton heads"

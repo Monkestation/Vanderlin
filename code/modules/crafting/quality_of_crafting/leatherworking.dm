@@ -551,6 +551,16 @@
 	name = "forrester cloak (snow)"
 	output = /obj/item/clothing/cloak/forrestercloak/snow
 
+/datum/repeatable_crafting_recipe/leather/cloak/forrester/snow/hunter_bush
+	name = "bush cloak"
+	requirements = list(
+		/obj/item/natural/fibers/sinew = 1,
+		/obj/item/natural/fur = 1,
+		/obj/item/natural/hide/cured = 2,
+		/obj/item/alch/tobaccodust = 1
+	)
+	output = /obj/item/clothing/cloak/raincloak/bush
+
 /datum/repeatable_crafting_recipe/leather/cloak/battlenun
 	name = "battlenun cloak"
 	requirements = list(
@@ -1135,7 +1145,7 @@
 				/obj/item/natural/fibers/sinew = 1)
 	craftdiff = 4
 
-/datum/repeatable_crafting_recipe/leather/fur_pants/advanced
+/datum/repeatable_crafting_recipe/leather/fur_pants_advanced
 	name = "hardened fur trousers"
 	output = /obj/item/clothing/pants/trou/leather/furpants/advanced
 	requirements = list(/obj/item/natural/fur = 2,
@@ -1165,7 +1175,7 @@
 	craftdiff = 5
 	category = "Special Leather"
 
-/datum/repeatable_crafting_recipe/leather/standalone/hunterboots/masterwork
+/datum/repeatable_crafting_recipe/leather/standalone/hunterboots_masterwork
 	name = "masterwork hunting boots"
 	output = /obj/item/clothing/shoes/boots/hunter/masterwork
 	attacked_atom = /obj/item/clothing/shoes/boots/hunter

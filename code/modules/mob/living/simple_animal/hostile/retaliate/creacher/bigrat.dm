@@ -30,7 +30,7 @@
 					/obj/item/organ)
 
 	base_intents = list(/datum/intent/simple/bite)
-	attack_sound = 'sound/combat/wooshes/punch/punchwoosh (2).ogg'
+	attack_sound = /datum/sound_effect/punchwoosh
 	melee_damage_lower = 12
 	melee_damage_upper = 14
 

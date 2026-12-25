@@ -38,13 +38,13 @@
 	to_chat(user, span_info("The reliquary lock takes my key as it opens, I take a moment to ponder what power was delivered to us..."))
 	playsound(src, 'sound/foley/doors/woodlock.ogg', 60)
 	to_chat(user,)
-	var/relics = list("Melancholic Crankbox - Antimagic", "Daybreak - Silver Whip", "Sanctum - Silver Halberd", "Crusade - Silver Greatsword", "Censer of Penitence")
+	var/relics = list("Melancholic Crankbox - Antimagic", "Daebreak - Silver Whip", "Sanctum - Silver Halberd", "Crusade - Silver Greatsword", "Censer of Penitence")
 	var/relicchoice = tgui_input_list(user, "Choose your tool", "RELICS", relics)
 	var/obj/choice
 	switch(relicchoice)
 		if("Melancholic Crankbox - Antimagic")
 			choice = /obj/item/psydonmusicbox
-		if("Daybreak - Silver Whip")
+		if("Daebreak - Silver Whip")
 			choice = /obj/item/weapon/whip/psydon/relic
 		if("Sanctum - Silver Halberd")
 			choice = /obj/item/weapon/polearm/halberd/psydon/relic
@@ -246,7 +246,7 @@
 	timer = 15 MINUTES
 
 /datum/intent/flail/strike/smash/golgotha
-	hitsound = list('sound/items/beartrap2.ogg')
+	hitsound = /datum/sound_effect/beartrap
 
 /obj/effect/temp_visual/censer_dust
 	icon = 'icons/effects/effects.dmi'
@@ -268,7 +268,7 @@
 	canparry = FALSE
 
 /datum/intent/flail/strike/smash/golgotha
-	hitsound = list('sound/items/beartrap2.ogg')
+	hitsound = /datum/sound_effect/beartrap
 
 /obj/item/flashlight/flare/torch/lantern/psycenser
 	name = "Censer of Penitence"
@@ -1044,8 +1044,8 @@
 	icon = 'icons/roguetown/clothing/head.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/head.dmi'
 	blocksound = SOFTHIT
-	break_sound = 'sound/foley/cloth_rip.ogg'
-	drop_sound = 'sound/foley/dropsound/cloth_drop.ogg'
+	break_sound = /datum/sound_effect/cloth_rip
+	drop_sound = /datum/sound_effect/cloth_drop
 	armor_type = /datum/armor/blackbag
 	prevent_crits = list(BCLASS_CUT, BCLASS_BLUNT, BCLASS_TWIST, BCLASS_PIERCE, BCLASS_CHOP, BCLASS_LASHING, BCLASS_STAB)
 	unequip_delay_self = 45
@@ -1197,7 +1197,7 @@
 	throwforce = 15
 	force = 15
 	dropshrink = 0
-	hitsound = 'sound/blank.ogg'
+	hitsound = null
 	sellprice = 0
 	resistance_flags = FIRE_PROOF
 	item_weight = 400 GRAMS

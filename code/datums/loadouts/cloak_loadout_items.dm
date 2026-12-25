@@ -34,6 +34,13 @@
 
 	triumph_cost_permanent = 75
 
+/datum/loadout_item/surcoat
+	name = "Short Surcoat"
+	item_path = /obj/item/clothing/cloak/stabard/shortcoat
+	ui_category = "Cloaks"
+
+	triumph_cost_permanent = 75
+
 /datum/loadout_item/justicesurcoat
 	name = "Surcoat of the Justice Order"
 	item_path = /obj/item/clothing/cloak/stabard/templar/justice
@@ -141,6 +148,12 @@
 	ui_category = "Cloaks"
 	triumph_cost_permanent = 100
 
+/datum/loadout_item/huntercloakbush
+	name = "Hunter's Bush Cloak"
+	ui_category = "Cloaks"
+	item_path = /obj/item/clothing/cloak/raincloak/bush
+	triumph_cost_permanent = 150
+
 /datum/loadout_item/forestcloaksnow
 	name = "Forester's Snow Cloak"
 	ui_category = "Cloaks"
@@ -182,3 +195,16 @@
 	item_path = /obj/item/clothing/cloak/cape/inquisitorgold
 	ui_category = "Cloaks"
 	triumph_cost_permanent = 3000
+
+/datum/loadout_item/duelcpae
+	name = "Duelist Cape"
+	item_path = /obj/item/clothing/cloak/half/duelcape
+	ui_category = "Cloaks"
+	triumph_cost_permanent = 75
+
+/datum/loadout_item/poncho/winter
+	name = "Winter Poncho"
+	item_path = /obj/item/clothing/cloak/poncho/winter
+	ui_category = "Cloaks"
+
+	triumph_cost_permanent = 200

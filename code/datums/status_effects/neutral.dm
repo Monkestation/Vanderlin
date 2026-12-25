@@ -19,29 +19,32 @@
 /datum/status_effect/aasimar_stasis/on_apply()
 	. = ..()
 	ADD_TRAIT(owner, TRAIT_IMMOBILIZED, "stasis")
+	ADD_TRAIT(owner, TRAIT_PREVENT_BLINKING, "stasis")
 	to_chat(owner, span_notice("My stone settles into stillness."))
 
 /datum/status_effect/aasimar_stasis/on_remove()
 	. = ..()
 	REMOVE_TRAIT(owner, TRAIT_IMMOBILIZED, "stasis")
+	REMOVE_TRAIT(owner, TRAIT_PREVENT_BLINKING, "stasis")
 	to_chat(owner, span_notice("It's time to serve once more."))
 
 /datum/status_effect/aasimar_stasis/deep
 	id = "aasimar_stasis_deep"
-	duration = 20 SECONDS
-	remove_on_fullheal = TRUE
+	duration = 60 SECONDS
 
 /datum/status_effect/aasimar_stasis/deep/on_apply()
 	. = ..()
 	to_chat(owner, span_notice("I let my 'self' sink deep."))
 	ADD_TRAIT(owner, TRAIT_DEAF, "stasis")
-	owner.apply_status_effect(/datum/status_effect/grouped/blindness)
+	ADD_TRAIT(owner, TRAIT_MUTE, "stasis")
+	owner.adjust_temp_blindness(55 SECONDS) // 5 seconds shoter so you can look around a bit
+	owner.remove_status_effect(/datum/status_effect/debuff/sleepytime) // Removes the debuff, but no sleep Triumph or dream XP boost
 
 /datum/status_effect/aasimar_stasis/deep/on_remove()
 	. = ..()
 	to_chat(owner, span_notice("I return to the surface."))
 	REMOVE_TRAIT(owner, TRAIT_DEAF, "stasis")
-	owner.remove_status_effect(/datum/status_effect/grouped/blindness)
+	REMOVE_TRAIT(owner, TRAIT_MUTE, "stasis")
 
 /datum/status_effect/aasimar_stasis/deep/tick()
 	. = ..()
@@ -118,7 +121,6 @@
 
 /datum/status_effect/bounty/on_apply()
 	to_chat(owner, span_boldnotice("You hear something behind you talking... \"You have been marked for death by [rewarded]. If you die, they will be rewarded.\""))
-	playsound(owner, 'sound/blank.ogg', 75, FALSE)
 	return ..()
 
 /datum/status_effect/bounty/tick()
@@ -129,7 +131,6 @@
 /datum/status_effect/bounty/proc/rewards()
 	if(rewarded && rewarded.mind && rewarded.stat != DEAD)
 		to_chat(owner, span_boldnotice("You hear something behind you talking... \"Bounty claimed.\""))
-		playsound(owner, 'sound/blank.ogg', 75, FALSE)
 		to_chat(rewarded, span_greentext("You feel a surge of mana flow into you!"))
 		for(var/datum/action/cooldown/spell/spell in rewarded.actions)
 			spell.reset_spell_cooldown()

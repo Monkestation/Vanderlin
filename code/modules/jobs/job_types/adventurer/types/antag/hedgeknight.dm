@@ -59,7 +59,7 @@
 	if(weapon_choice == "Steel Warhammer & Shield" || weapon_choice == "Steel Sword & Shield" || weapon_choice == "Longsword & Shield")
 		spawned.clamped_adjust_skill_level(/datum/attribute/skill/combat/shields, 33, 33)
 
-	var/armors = list("Rusted Set, Brigandine Set")
+	var/armors = list("Rusted Set", "Brigandine Set")
 	var/armor_choice = browser_input_list(spawned, "CHOOSE YOUR ARMOR.", "EQUIP YOURSELF.", armors)
 
 	switch(armor_choice)
@@ -83,8 +83,10 @@
 			var/static/list/selectablehelmets = list(
 				"Royal Slitted Kettle Helmet" = /obj/item/clothing/head/helmet/kettle/slit/atarms,
 				"Slitted Kettle Helmet" = /obj/item/clothing/head/helmet/kettle/slit,
-				"Kettle Helmet"	= /obj/item/clothing/head/helmet/kettle,
-				"Steel Sallet" = /obj/item/clothing/head/helmet/sallet,
+				"Knight's Helmet"	= /obj/item/clothing/head/helmet/visored/knight,
+				"Houndskull" = /obj/item/clothing/head/helmet/visored/hounskull,
+				"Steel Sallet" = /obj/item/clothing/head/helmet/visored/sallet,
+				"Bellow Sallet" = /obj/item/clothing/head/helmet/visored/bellow,
 				"Nasal Helmet" = /obj/item/clothing/head/helmet/nasal,
 			)
 			spawned.select_equippable(player_client, selectablehelmets, message = "Choose Your Helmet", title = "Hedge Knight")

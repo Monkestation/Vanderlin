@@ -129,7 +129,7 @@
 		if(L.can_feel_pain())
 			L.emote("painscream", forced = FALSE)
 		src.visible_message("<span class='danger'>[src] snatches [L]!</span>")
-		playsound(src, "plantcross", 100, FALSE, -1)
+		playsound(src, /datum/sound_effect/plantcross, 100, FALSE, -1)
 	else if(istype(AM, /obj/item))
 		if(is_type_in_list(AM, eatablez))
 			aggroed = world.time

@@ -1,0 +1,12 @@
+author: "grungussuss"
+delete-after: True
+changes:
+  - sound: "added sfx for boots"
+  - sound: "added sfx for gloves"
+  - sound: "added sfx for cloths"
+  - sound: "added sfx for bandaging"
+  - sound: "added sfx for ore"
+  - sound: "added sfx for hide"
+  - sound: "added sfx for writing"
+  - sound: "added sfx for planks"
+  - sound: "added sfx for backpacks (satchels)"

@@ -378,7 +378,7 @@ GLOBAL_LIST_EMPTY(broodmother_eggs)
 	if(hatched)
 		return
 
-	playsound(src, SFX_EGG_HATCHING, 70, TRUE)
+	playsound(src, /datum/sound_effect/egg_hatching, 70, TRUE)
 	animate(src, time = rand(1, 3), pixel_w = rand(1, 4) * pick(1, -1), pixel_z = rand(1, 4) * pick(1, -1), easing = ELASTIC_EASING, tag = "hatching_animation")
 	animate(time = rand(1, 3), pixel_w = rand(1, 4) * pick(1, -1), pixel_z = rand(1, 4) * pick(1, -1), easing = ELASTIC_EASING)
 	animate(time = rand(1, 3), pixel_w = rand(1, 4) * pick(1, -1), pixel_z = rand(1, 4) * pick(1, -1), easing = ELASTIC_EASING)

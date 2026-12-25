@@ -13,8 +13,8 @@
 	)
 	armor_type = /datum/armor/padded/good
 	max_integrity = ARMOR_INT_CHEST_LIGHT_MASTER
-	break_sound = 'sound/foley/cloth_rip.ogg'
-	drop_sound = 'sound/foley/dropsound/cloth_drop.ogg'
+	break_sound = /datum/sound_effect/cloth_rip
+	drop_sound = /datum/sound_effect/cloth_drop
 	sewrepair = /datum/attribute/skill/misc/sewing/mending
 	dyeable = TRUE
 	salvage_result = /obj/item/natural/cloth
