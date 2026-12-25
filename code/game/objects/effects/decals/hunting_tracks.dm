@@ -54,7 +54,8 @@
 	if(!move_hunting_track_to_valid_ground(src))
 		return INITIALIZE_HINT_QDEL
 
-/obj/effect/decal/hunting_track_reveal/initialize(mapload)
+/obj/effect/decal/hunting_track_reveal
+	Initialize(mapload)
 		. = ..()
 		if(. == INITIALIZE_HINT_QDEL)
 			return .
