@@ -364,6 +364,13 @@
 		/datum/action/innate/clench_fists
 	)
 
+	languages = list(/datum/language/gronnic)
+
+/datum/job/advclass/osslandraider/ossland_scout/after_spawn(mob/living/carbon/human/spawned, client/player_client)
+	. = ..()
+	spawned.set_patron(/datum/patron/alternate/great_hunt/proven)
+	spawned.set_accent(ACCENT_OSSLAND)
+
 /datum/outfit/osslandraider/ossland_scout
 	name = "Huskarl Scout"
 	head = /obj/item/clothing/head/helmet/bascinet/owl/gronn/ownel
