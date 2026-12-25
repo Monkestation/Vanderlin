@@ -34,7 +34,8 @@ The pipeline:
 		split it into tokens, and measure its height.
 		If the code needs to yield, the message setup is queued so it doesn’t block the Runechat subsystem.
 
-	4. Calculate the layout before spelling starts.
+	4. In a crowd, show the entire message in one image and skip the letter layout.
+		Otherwise calculate the layout before spelling starts or reuse it for matching listeners.
 		Measure the tokens, decide which line each one belongs to, account for spaces and HTML,
 		wrap words that don’t fit,
 		calculate each visible token’s horizontal offset.
@@ -74,26 +75,28 @@ The pipeline:
 	var/tgt_color = null
 	/// Additional styling classes applied to the message.
 	var/list/_extra_classes
+	/// Joined once for layout cache keys, measurements and individual letter markup.
+	var/style_classes
 	/// Ordered tokens to reveal, including spaces and markup.
 	var/list/remaining_tokens
 	/// Tokens that have already been processed for display.
 	var/list/revealed_tokens = list()
-	/// Individual images used to render visible tokens.
+	/// Busy scenes render all tokens as one fading message.
+	var/compact = FALSE
+	/// Images currently visible to this listener.
 	var/list/letter_images = list()
 	/// HTML tags currently active while rendering tokens.
 	var/list/open_html_tags = list()
 	/// Line number for each letter image.
 	var/list/letter_line_numbers = list()
 	/// Horizontal pixel offset for each token.
-	var/list/token_pixel_offsets = list()
+	var/list/token_pixel_offsets
 	/// Line number assigned to each token.
-	var/list/token_line_numbers = list()
+	var/list/token_line_numbers
 	/// Cumulative line width after each token.
-	var/list/token_line_width_after = list()
+	var/list/token_line_width_after
 	/// Measured width of each laid-out line.
-	var/list/layout_line_widths = list()
-	/// Tokens containing spaces omitted at line breaks.
-	var/list/dropped_space_tokens = list()
+	var/list/layout_line_widths
 	/// Cached text-width measurements used during layout.
 	var/list/token_width_cache = list()
 	/// Layer assigned to the next letter image.
@@ -160,9 +163,7 @@ The pipeline:
 	if (owned_by)
 		if (owned_by.seen_messages)
 			LAZYREMOVEASSOC(owned_by.seen_messages, message_loc, src)
-		owned_by.images.Remove(message)
-		for(var/image/letter_image as anything in letter_images)
-			owned_by.images.Remove(letter_image)
+		owned_by.images -= letter_images
 	owned_by = null
 	message_loc = null
 	message = null
@@ -179,7 +180,7 @@ The pipeline:
 
 /datum/chatmessage/proc/on_parent_take_damage(datum/source, damage, damagetype, def_zone)
 	SIGNAL_HANDLER
-	if(QDELETED(source))
+	if(QDELETED(source) || !message || premature_end || is_retiring)
 		return
 
 	if(damage < 4)
@@ -246,7 +247,8 @@ The pipeline:
 
 	// Non mobs speakers can be small
 	if (!ismob(target))
-		extra_classes |= "small"
+		_extra_classes |= "small"
+	style_classes = _extra_classes.Join(" ")
 
 	var/list/prefixes
 
@@ -282,7 +284,7 @@ The pipeline:
 	SSrunechat.message_queue += our_callback
 
 /datum/chatmessage/proc/create_message_overlay(mheight, atom/target, mob/owner, async_spelling = FALSE)
-	if(!owned_by || QDELETED(owned_by))
+	if(QDELETED(src) || QDELETED(owned_by))
 		return qdel(src)
 
 	if(!target || QDELETED(target))
@@ -307,21 +309,70 @@ The pipeline:
 	message.maptext_width = CHAT_MESSAGE_WIDTH
 	message.maptext_height = mheight
 	message.maptext_x = (CHAT_MESSAGE_WIDTH - owner.bound_width) * -0.5
-	prepare_letter_layout()
-
-	// View the message
 	LAZYADDASSOCLIST(owned_by.seen_messages, message_loc, src)
-	owned_by.images |= message
-	animate(message, alpha = 150, time = CHAT_MESSAGE_SPAWN_TIME)
+	if(use_compact_message())
+		return show_compact_message()
 
+	// The positioning template has no text of its own. Only send the visible letters.
+	prepare_shared_layout(mheight)
 	if(async_spelling)
 		INVOKE_ASYNC(src, PROC_REF(spelling_loop))
 	else
 		spelling_loop()
 
+/// A speaker's audience is normally processed together. Scan it once per tick.
+/datum/chatmessage/proc/use_compact_message()
+	if(!isliving(message_loc))
+		return FALSE
+	var/static/last_tick
+	var/static/list/crowded
+	if(!crowded || last_tick != world.time)
+		last_tick = world.time
+		crowded = list()
+	var/key = REF(message_loc)
+	if(isnull(crowded[key]))
+		var/listeners = 0
+		for(var/mob/living/seer in oview(message_loc))
+			if(seer.client && ++listeners > 4)
+				break
+		crowded[key] = listeners > 4
+	return crowded[key]
+
+/datum/chatmessage/proc/show_compact_message()
+	compact = TRUE
+	message.maptext = turn_to_styled(remaining_tokens.Join())
+	letter_images += message
+	owned_by.images += message
+	animate(message, alpha = 255, time = CHAT_MESSAGE_SPAWN_TIME)
+
+	// Preserve reading time and punctuation pauses without spawning per-letter animations.
+	var/delay = CHAT_SPELLING_DELAY_WITH_EXCLAIMED_MULTIPLIER
+	for(var/token in remaining_tokens)
+		delay += CHAT_SPELLING_DELAY_WITH_EXCLAIMED_MULTIPLIER + spelling_extra_delays(token) + 0.15 SECONDS
+	end_timer = addtimer(CALLBACK(src, PROC_REF(end_of_life)), delay + 2 SECONDS, TIMER_STOPPABLE)
+
+/// Keep one layout for matching listeners. Interruptions append text and need private writable arrays.
+/datum/chatmessage/proc/prepare_shared_layout(mheight)
+	var/static/last_tick
+	var/static/last_key
+	var/static/list/last_layout
+	var/key = "[font_size]|[mheight]|[style_classes]|[remaining_tokens.Join()]"
+	if(last_tick == world.time && last_key == key && last_layout)
+		token_pixel_offsets = last_layout[1].Copy()
+		token_line_numbers = last_layout[2].Copy()
+		token_line_width_after = last_layout[3].Copy()
+		layout_line_widths = last_layout[4].Copy()
+		return
+
+	prepare_letter_layout()
+	token_width_cache.Cut()
+	last_layout = list(token_pixel_offsets.Copy(), token_line_numbers.Copy(), token_line_width_after.Copy(), layout_line_widths.Copy())
+	last_tick = world.time
+	last_key = key
+
 /datum/chatmessage/proc/turn_to_styled(string)
 	var/extra_font_style = _extra_classes.Find("god_zizo") ? "font-weight:bold;" : ""
-	return {"<span style='font-size:[font_size]pt;font-family:"Pterra";color:[tgt_color];text-shadow:0 0 5px #000,0 0 5px #000,0 0 5px #000,0 0 5px #000;[extra_font_style]' class='center maptext [_extra_classes != null ? _extra_classes.Join(" ") : ""]'>[string]</span>"} //AAAAAAAAAAAAAAA
+	return {"<span style='font-size:[font_size]pt;font-family:"Pterra";color:[tgt_color];-dm-text-outline:1px #0005;[extra_font_style]' class='center maptext [style_classes]'>[string]</span>"}
 
 /datum/chatmessage/proc/split_text_preserving_html(text, max_length = null)
 	var/list/result = list()
@@ -398,10 +449,12 @@ The pipeline:
 	return result
 
 /datum/chatmessage/proc/spelling_extra_delays(character)
-	if(character in CHAT_SPELLING_EXCEPTIONS)
+	var/static/list/exceptions = CHAT_SPELLING_EXCEPTIONS
+	var/static/list/pauses = CHAT_SPELLING_PUNCTUATION
+	if(character in exceptions)
 		return null
 
-	return CHAT_SPELLING_PUNCTUATION[character] ? CHAT_SPELLING_PUNCTUATION[character] : 0
+	return pauses[character] || 0
 
 /datum/chatmessage/proc/spelling_loop()
 	if(QDELETED(src))
@@ -410,26 +463,12 @@ The pipeline:
 	var/delay = CHAT_SPELLING_DELAY_WITH_EXCLAIMED_MULTIPLIER
 	var/direction = 1
 
-	var/skip_spelling = FALSE
-	if(isliving(message_loc))
-		var/mobs_around = 0
-		for(var/mob/living/seer in oview(message_loc))
-			if(seer.client)
-				mobs_around++
-		if(mobs_around > 4)
-			skip_spelling = TRUE
 	for(var/string_index in 1 to length(remaining_tokens))
+		if(QDELETED(src) || premature_end)
+			return
 		var/letter = remaining_tokens[string_index]
 		current_string_index = string_index
-		if(premature_end)
-			return
 		var/extra_delay = spelling_extra_delays(letter)
-		if(skip_spelling) // this is dogshit code quality btw
-			animate_letter_into_existence(letter, direction, FALSE)
-			if(isnull(extra_delay))
-				extra_delay = 0
-			delay += CHAT_SPELLING_DELAY_WITH_EXCLAIMED_MULTIPLIER + extra_delay + 0.15 SECONDS
-			continue
 
 		if(isnull(extra_delay))
 			animate_letter_into_existence(letter, direction, FALSE)
@@ -446,13 +485,13 @@ The pipeline:
 	current_string_index = 0
 	if(!QDELETED(message))
 		// Prepare for destruction
-		end_timer = addtimer(CALLBACK(src, PROC_REF(end_of_life)), delay + 2 SECONDS)
+		end_timer = addtimer(CALLBACK(src, PROC_REF(end_of_life)), delay + 2 SECONDS, TIMER_STOPPABLE)
 
 /datum/chatmessage/proc/animate_letter_into_existence(string, direction = 1, audible = TRUE, reveal_delay = 0)
 	var/list/new_images = _add_string(string, direction, audible)
 	var/spawn_offset = get_letter_spawn_offset()
 	for(var/image/letter_image as anything in new_images)
-		owned_by.images |= letter_image
+		owned_by.images += letter_image
 		var/spawn_pixel_y = letter_image.pixel_y
 		var/target_pixel_y = spawn_pixel_y - spawn_offset
 
@@ -471,7 +510,7 @@ The pipeline:
 				time = CHAT_MESSAGE_LETTER_MOVE_TIME,
 				easing = SINE_EASING | EASE_OUT,
 			)
-	if(length(new_images) && (audible || exclaimed) && !_extra_classes.Find("emote"))
+	if(length(new_images) && (exclaimed || (audible && source_shake)) && !_extra_classes.Find("emote"))
 		do_shift(direction, new_images)
 	if(reveal_delay)
 		sleep(reveal_delay)
@@ -488,7 +527,7 @@ The pipeline:
 
 	var/list/added_images = list()
 	var/list/tokens
-	if(findtext(string, "\\icon") == 1)
+	if(current_string_index || findtext(string, "\\icon") == 1)
 		tokens = list(string)
 	else
 		tokens = split_text_preserving_html(string)
@@ -589,8 +628,7 @@ The pipeline:
 	token_line_numbers = list()
 	token_line_width_after = list()
 	layout_line_widths = list()
-	dropped_space_tokens = list()
-	token_width_cache = list()
+	var/list/dropped_space_tokens = list()
 
 	var/list/token_widths = list()
 	var/list/line_break_tokens = list()
@@ -968,8 +1006,7 @@ The pipeline:
 /// Returns a cached advance for an ASCII glyph, or for its pair with the previous glyph.
 /datum/chatmessage/proc/get_cached_ascii_advance(character, previous_character)
 	var/static/list/advance_cache = list()
-	var/static/list/cache_order = list()
-	var/cache_profile = "[font_size]|[_extra_classes != null ? _extra_classes.Join() : ""]"
+	var/cache_profile = "[font_size]|[style_classes]"
 	var/cache_key = isnull(previous_character) ? "[cache_profile]|glyph|[character]" : "[cache_profile]|pair|[previous_character][character]"
 	var/cached_advance = advance_cache[cache_key]
 	if(!isnull(cached_advance))
@@ -987,12 +1024,10 @@ The pipeline:
 	if(advance <= 0)
 		return null
 
-	if(length(cache_order) >= 8192)
-		var/expired_key = cache_order[1]
-		cache_order.Cut(1, 2)
-		advance_cache.Remove(expired_key)
+	// Evict in batches so a miss at capacity doesn't shift thousands of entries every time.
+	if(length(advance_cache) >= 8192)
+		advance_cache.Cut(1, 1025)
 	advance_cache[cache_key] = advance
-	cache_order += cache_key
 	return advance
 
 /datum/chatmessage/proc/measure_layout_width(text, list/active_html_tags)
@@ -1005,7 +1040,7 @@ The pipeline:
 		return cached_width
 
 	var/extra_font_style = _extra_classes.Find("god_zizo") ? "font-weight:bold;" : ""
-	var/measurement_text = {"<span style='font-size:[font_size]pt;font-family:"Pterra";-dm-text-outline:1px #0005;[extra_font_style]' class='[_extra_classes != null ? _extra_classes.Join(" ") : ""]'>[text]"}
+	var/measurement_text = {"<span style='font-size:[font_size]pt;font-family:"Pterra";-dm-text-outline:1px #0005;[extra_font_style]' class='[style_classes]'>[text]"}
 	for(var/index = length(active_html_tags), index > 0, index--)
 		var/open_tag = active_html_tags[index]
 		var/tag_end = findtext(open_tag, ">")
@@ -1036,7 +1071,7 @@ The pipeline:
 		return cached_width
 
 	var/extra_font_style = _extra_classes.Find("god_zizo") ? "font-weight:bold;" : ""
-	var/measurement_text = {"<span style='font-size:[font_size]pt;font-family:"Pterra";[extra_font_style]' class='[_extra_classes != null ? _extra_classes.Join(" ") : ""]'>[active_html_tags.Join()][token]"}
+	var/measurement_text = {"<span style='font-size:[font_size]pt;font-family:"Pterra";[extra_font_style]' class='[style_classes]'>[active_html_tags.Join()][token]"}
 	for(var/index = length(active_html_tags), index > 0, index--)
 		var/open_tag = active_html_tags[index]
 		var/tag_end = findtext(open_tag, ">")
@@ -1081,7 +1116,7 @@ The pipeline:
 	return letter_image
 
 /datum/chatmessage/proc/get_letter_maptext(token, list/active_html_tags)
-	var/render_text = active_html_tags.Join() + token
+	var/render_text = length(active_html_tags) ? active_html_tags.Join() + token : token
 	for(var/close_index = length(active_html_tags), close_index > 0, close_index--)
 		var/open_tag = active_html_tags[close_index]
 		var/tag_end = findtext(open_tag, ">")
@@ -1092,7 +1127,7 @@ The pipeline:
 		render_text += "</[tag_name]>"
 
 	var/extra_font_style = _extra_classes.Find("god_zizo") ? "font-weight:bold;" : ""
-	return {"<span style='font-size:[font_size]pt;font-family:"Pterra";color:[tgt_color];-dm-text-outline: 1px #0005;[extra_font_style]' class='maptext [_extra_classes != null ? _extra_classes.Join(" ") : ""]'>[render_text]</span>"}
+	return {"<span style='font-size:[font_size]pt;font-family:"Pterra";color:[tgt_color];-dm-text-outline: 1px #0005;[extra_font_style]' class='maptext [style_classes]'>[render_text]</span>"}
 
 /datum/chatmessage/proc/end_for_new_message(rise_height)
 	if(QDELETED(src) || is_retiring)
@@ -1105,12 +1140,12 @@ The pipeline:
 		end_timer = TIMER_ID_NULL
 
 	current_string_index = 0
-	if(!ends_with_ellipsis())
+	if(!compact && !ends_with_ellipsis())
 		var/list/ellipsis_images = _add_string("...", 1, FALSE)
 		for(var/image/ellipsis_image as anything in ellipsis_images)
 			ellipsis_image.pixel_y -= get_letter_spawn_offset()
 			ellipsis_image.alpha = 255
-			owned_by.images |= ellipsis_image
+			owned_by.images += ellipsis_image
 
 	for(var/image/letter_image as anything in letter_images)
 		animate(
@@ -1199,12 +1234,18 @@ The pipeline:
 		)
 
 /datum/chatmessage/proc/premature_end_of_life()
-	if(QDELETED(message))
+	if(QDELETED(message) || is_retiring || premature_end)
 		return
 
+	if(end_timer != TIMER_ID_NULL)
+		deltimer(end_timer)
+		end_timer = TIMER_ID_NULL
 	premature_end = TRUE
 	current_string_index = 0
-	animate_letter_into_existence(pick(CHAT_GLORF_LIST), 1, FALSE)
+	if(compact)
+		message.maptext = turn_to_styled(remaining_tokens.Join() + pick(CHAT_GLORF_LIST))
+	else
+		animate_letter_into_existence(pick(CHAT_GLORF_LIST), 1, FALSE)
 	var/delay = rand(10, 20) * 0.01 SECONDS // yes, I'm dividing by 100 and then using the SECONDS define which multiplies by 10, deal with it. ^_^
 
 	for(var/image/letter_image as anything in letter_images)
@@ -1228,7 +1269,7 @@ The pipeline:
 	end_timer = TIMER_ID_NULL
 	is_retiring = TRUE
 	for(var/image/letter_image as anything in letter_images)
-		animate(letter_image, alpha = 0, pixel_z = -14, alpha = 0, time = fadetime, flags = ANIMATION_PARALLEL)
+		animate(letter_image, alpha = 0, pixel_z = -14, time = fadetime, flags = ANIMATION_PARALLEL)
 
 	if(QDELETED(src))
 		return
