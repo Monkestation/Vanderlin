@@ -129,6 +129,13 @@ GLOBAL_DATUM_INIT(fire_overlay, /mutable_appearance, mutable_appearance('icons/e
 
 	var/datum/embedding_behavior/embedding
 	var/is_embedded = FALSE
+	/// Clockwise angle of the resting sprite's point. Null uses ordinary throwing.
+	var/throw_sprite_angle
+	/// Distance in pixels from the sprite center to the point buried in the limb.
+	var/embed_tip_offset
+	var/obj/effect/embedded_projectile/embed_visual
+	/// Incoming angle relative to the victim's facing at impact.
+	var/embed_angle
 
 	var/flags_cover = 0 //for flags such as GLASSESCOVERSEYES
 	var/heat = 0
@@ -1435,9 +1442,24 @@ GLOBAL_DATUM_INIT(fire_overlay, /mutable_appearance, mutable_appearance('icons/e
 	return ..()
 
 /obj/item/proc/embedded(atom/embedded_target, obj/item/bodypart/part)
-	return
+	if(isnull(throw_sprite_angle) || !isliving(embedded_target))
+		return
+	var/mob/living/victim = embedded_target
+	// Convert the incoming world angle once. The mob rotates the limb and shaft together afterwards.
+	embed_angle = throw_rotation + throw_sprite_angle - dir2angle(victim.dir) - victim.get_sprite_rotation()
+	embed_visual = new(null, src, victim)
+	victim.vis_contents += embed_visual
+	RegisterSignal(victim, COMSIG_ATOM_DIR_CHANGE, PROC_REF(turn_embedded_weapon))
+	RegisterSignal(victim, COMSIG_LIVING_POST_UPDATE_TRANSFORM, PROC_REF(refresh_embedded_pose))
+	update_embed_visual(victim.dir)
 
 /obj/item/proc/unembedded(mob/living/owner)
+	if(embed_visual)
+		if(owner)
+			UnregisterSignal(owner, list(COMSIG_ATOM_DIR_CHANGE, COMSIG_LIVING_POST_UPDATE_TRANSFORM))
+			owner.vis_contents -= embed_visual
+		QDEL_NULL(embed_visual)
+		embed_angle = null
 	if(item_flags & DROPDEL && !QDELETED(src))
 		qdel(src)
 		return TRUE

@@ -3,6 +3,8 @@
 	desc = "A small and sturdy bolt, with simple plume and metal tip, alongside a groove to load onto a crossbow."
 	icon = 'icons/roguetown/weapons/ammo.dmi'
 	icon_state = "bolt"
+	throw_sprite_angle = 135
+	embed_tip_offset = 12
 	projectile_type = /obj/projectile/bullet/reusable/bolt
 	possible_item_intents = list(DAGGER_THRUST)
 	caliber = "bolt"

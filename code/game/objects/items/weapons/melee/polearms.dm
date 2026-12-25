@@ -186,6 +186,9 @@
 //................ Spear ............... //
 /obj/item/weapon/polearm/spear
 	name = "spear"
+	throw_sprite_angle = 45
+	embed_tip_offset = 21
+	embedding = list("embed_chance" = 100, "embedded_fall_chance" = 0)
 	desc = "The humble spear. Use the pointy end."
 	icon_state = "spear"
 	force = DAMAGE_SPEARPLUS
@@ -219,7 +222,7 @@
 	var/dy = flight.target_turf.y - flight.starting_turf.y
 	if(dx || dy)
 		// The resting sprite points northeast.
-		throw_rotation = delta_to_angle(dx, dy) - 45
+		throw_rotation = delta_to_angle(dx, dy) - throw_sprite_angle
 		update_transform()
 
 /obj/item/weapon/polearm/spear/getonmobprop(tag)

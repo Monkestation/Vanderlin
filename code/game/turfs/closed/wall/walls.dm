@@ -154,6 +154,7 @@
 	color = "#ffddd7"
 
 /turf/closed/wall/mineral/wood
+	embed_protection = 0
 	name = "wooden wall"
 	desc = "A rough-hewn wall of wood."
 	icon = 'icons/turf/smooth/walls/wood.dmi'
@@ -190,6 +191,7 @@
 	add_overlay(M)
 
 /turf/closed/wall/mineral/tent
+	embed_protection = 0
 	name = "tent"
 	desc = "Made from durable fabric and wooden branches."
 	icon = 'icons/turf/walls.dmi'
@@ -279,6 +281,7 @@
 	desc = "A colourful tent wall embossed with silver, popular amongst Noccites."
 
 /turf/closed/wall/mineral/wooddark
+	embed_protection = 0
 	name = "dark wood wall"
 	desc = "Made from durable, somewhat darker wood."
 	icon = 'icons/turf/walls.dmi'
@@ -324,6 +327,7 @@
 	return
 
 /turf/closed/wall/mineral/roofwall
+	embed_protection = 0
 	name = "wall"
 	icon = 'icons/turf/walls.dmi'
 	icon_state = ""
@@ -354,6 +358,7 @@
 	icon_state = "roofTurf_IC"
 
 /turf/closed/wall/mineral/decowood
+	embed_protection = 0
 	name = "daub wall"
 	desc = "A wattle and daub wall."
 	icon = 'icons/turf/walls.dmi'
@@ -472,6 +477,7 @@
 	plane = FLOOR_PLANE
 
 /turf/closed/wall/mineral/pipe
+	embed_protection = INFINITY
 	name = "metal wall"
 	icon = 'icons/turf/smooth/walls/pipe_used.dmi'
 	icon_state = MAP_SWITCH("pipe", "pipe-0")
@@ -524,6 +530,7 @@
 	desc = "The work of wisdom beyond all understanding."
 
 /turf/closed/wall/mineral/abyssal
+	embed_protection = INFINITY
 	name = "abyssal wall"
 	icon = 'icons/delver/abyss_walls.dmi'
 	icon_state = MAP_SWITCH("wallformed", "wallformed")
@@ -581,6 +588,7 @@
 	hardness = 10
 
 /turf/closed/wall/mineral/baddaub
+	embed_protection = 0
 	name = "daub wall"
 	desc = "An old wattle and daub wall. It's not in the best shape."
 	icon = 'icons/turf/walls.dmi'

@@ -4,6 +4,20 @@
 	/// Simple embedded objects with no associated bodyparts
 	var/list/obj/item/simple_embedded_objects
 
+/// Shared by the inspection links and the individual projectile click targets.
+/mob/living/proc/try_remove_embedded_item(mob/user, obj/item/item)
+	if(QDELETED(item) || !user.can_perform_action(src, FORBID_TELEKINESIS_REACH))
+		return
+	if(!simple_remove_embedded_object(item))
+		return
+	if(!QDELETED(item))
+		user.put_in_hands(item)
+	playsound(src, 'sound/foley/flesh_rem.ogg', 100, TRUE, -2)
+	if(user == src)
+		user.visible_message(span_notice("[user] rips [item] out of [user.p_them()]self!"), span_notice("I remove [item] from myself."))
+	else
+		user.visible_message(span_notice("[user] rips [item] out of [src]!"), span_notice("I rip [item] from [src]."))
+
 /// Returns every embedded object we have, simple or not
 /mob/living/proc/get_embedded_objects()
 	var/list/all_embedded_objects = list()
