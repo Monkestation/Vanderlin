@@ -6,22 +6,28 @@
 \---------------*/
 /obj/item/clothing/neck/goldamulet
 	name = "gold amulet"
+	smeltresult = null
+	melting_material = /datum/material/gold
+	melt_amount = 50
 	icon_state = "amuletg"
 	slot_flags = ITEM_SLOT_NECK
 	equip_sound = 'sound/foley/equip/cloak_equip.ogg'
 	pickup_sound = 'sound/foley/equip/cloak_take_off.ogg'
-	break_sound = 'sound/foley/cloth_rip.ogg'
-	drop_sound = 'sound/foley/dropsound/cloth_drop.ogg'
+	break_sound = /datum/sound_effect/cloth_rip
+	drop_sound = /datum/sound_effect/cloth_drop
 	sellprice = 60
 
 /obj/item/clothing/neck/silveramulet
 	name = "silver amulet"
+	smeltresult = null
+	melting_material = /datum/material/silver
+	melt_amount = 50
 	icon_state = "amulets"
 	slot_flags = ITEM_SLOT_NECK | ITEM_SLOT_WRISTS // It needs this or else it is less useful than a psycross
 	equip_sound = 'sound/foley/equip/cloak_equip.ogg'
 	pickup_sound = 'sound/foley/equip/cloak_take_off.ogg'
-	break_sound = 'sound/foley/cloth_rip.ogg'
-	drop_sound = 'sound/foley/dropsound/cloth_drop.ogg'
+	break_sound = /datum/sound_effect/cloth_rip
+	drop_sound = /datum/sound_effect/cloth_drop
 	sellprice = 35
 
 /obj/item/clothing/neck/silveramulet/Initialize()
@@ -34,8 +40,8 @@
 	slot_flags = ITEM_SLOT_NECK
 	equip_sound = 'sound/foley/equip/cloak_equip.ogg'
 	pickup_sound = 'sound/foley/equip/cloak_take_off.ogg'
-	break_sound = 'sound/foley/cloth_rip.ogg'
-	drop_sound = 'sound/foley/dropsound/cloth_drop.ogg'
+	break_sound = /datum/sound_effect/cloth_rip
+	drop_sound = /datum/sound_effect/cloth_drop
 	sellprice = 60
 
 /obj/item/clothing/neck/turqamulet
@@ -44,8 +50,8 @@
 	slot_flags = ITEM_SLOT_NECK
 	equip_sound = 'sound/foley/equip/cloak_equip.ogg'
 	pickup_sound = 'sound/foley/equip/cloak_take_off.ogg'
-	break_sound = 'sound/foley/cloth_rip.ogg'
-	drop_sound = 'sound/foley/dropsound/cloth_drop.ogg'
+	break_sound = /datum/sound_effect/cloth_rip
+	drop_sound = /datum/sound_effect/cloth_drop
 	sellprice = 85
 
 /obj/item/clothing/neck/onyxaamulet
@@ -54,8 +60,8 @@
 	slot_flags = ITEM_SLOT_NECK
 	equip_sound = 'sound/foley/equip/cloak_equip.ogg'
 	pickup_sound = 'sound/foley/equip/cloak_take_off.ogg'
-	break_sound = 'sound/foley/cloth_rip.ogg'
-	drop_sound = 'sound/foley/dropsound/cloth_drop.ogg'
+	break_sound = /datum/sound_effect/cloth_rip
+	drop_sound = /datum/sound_effect/cloth_drop
 	sellprice = 40
 
 /obj/item/clothing/neck/coralamulet
@@ -64,8 +70,8 @@
 	slot_flags = ITEM_SLOT_NECK
 	equip_sound = 'sound/foley/equip/cloak_equip.ogg'
 	pickup_sound = 'sound/foley/equip/cloak_take_off.ogg'
-	break_sound = 'sound/foley/cloth_rip.ogg'
-	drop_sound = 'sound/foley/dropsound/cloth_drop.ogg'
+	break_sound = /datum/sound_effect/cloth_rip
+	drop_sound = /datum/sound_effect/cloth_drop
 	sellprice = 70
 
 /obj/item/clothing/neck/amberamulet
@@ -74,8 +80,8 @@
 	slot_flags = ITEM_SLOT_NECK
 	equip_sound = 'sound/foley/equip/cloak_equip.ogg'
 	pickup_sound = 'sound/foley/equip/cloak_take_off.ogg'
-	break_sound = 'sound/foley/cloth_rip.ogg'
-	drop_sound = 'sound/foley/dropsound/cloth_drop.ogg'
+	break_sound = /datum/sound_effect/cloth_rip
+	drop_sound = /datum/sound_effect/cloth_drop
 	sellprice = 60
 
 /obj/item/clothing/neck/opalamulet
@@ -84,8 +90,8 @@
 	slot_flags = ITEM_SLOT_NECK
 	equip_sound = 'sound/foley/equip/cloak_equip.ogg'
 	pickup_sound = 'sound/foley/equip/cloak_take_off.ogg'
-	break_sound = 'sound/foley/cloth_rip.ogg'
-	drop_sound = 'sound/foley/dropsound/cloth_drop.ogg'
+	break_sound = /datum/sound_effect/cloth_rip
+	drop_sound = /datum/sound_effect/cloth_drop
 	sellprice = 90
 
 /obj/item/clothing/neck/roseamulet
@@ -94,8 +100,8 @@
 	slot_flags = ITEM_SLOT_NECK
 	equip_sound = 'sound/foley/equip/cloak_equip.ogg'
 	pickup_sound = 'sound/foley/equip/cloak_take_off.ogg'
-	break_sound = 'sound/foley/cloth_rip.ogg'
-	drop_sound = 'sound/foley/dropsound/cloth_drop.ogg'
+	break_sound = /datum/sound_effect/cloth_rip
+	drop_sound = /datum/sound_effect/cloth_drop
 	sellprice = 25
 
 /obj/item/clothing/neck/shellamulet
@@ -104,8 +110,8 @@
 	slot_flags = ITEM_SLOT_NECK
 	equip_sound = 'sound/foley/equip/cloak_equip.ogg'
 	pickup_sound = 'sound/foley/equip/cloak_take_off.ogg'
-	break_sound = 'sound/foley/cloth_rip.ogg'
-	drop_sound = 'sound/foley/dropsound/cloth_drop.ogg'
+	break_sound = /datum/sound_effect/cloth_rip
+	drop_sound = /datum/sound_effect/cloth_drop
 	sellprice = 25
 
 /obj/item/clothing/neck/coif
@@ -118,8 +124,8 @@
 	blocksound = SOFTHIT
 	equip_sound = 'sound/foley/equip/cloak_equip.ogg'
 	pickup_sound = 'sound/foley/equip/cloak_take_off.ogg'
-	break_sound = 'sound/foley/cloth_rip.ogg'
-	drop_sound = 'sound/foley/dropsound/cloth_drop.ogg'
+	break_sound = /datum/sound_effect/cloth_rip
+	drop_sound = /datum/sound_effect/cloth_drop
 	adjustable = CAN_CADJUST
 	toggle_icon_state = TRUE
 	sewrepair = /datum/attribute/skill/craft/tanning/patching
@@ -196,8 +202,8 @@
 	blocksound = SOFTHIT
 	equip_sound = 'sound/foley/equip/cloak_equip.ogg'
 	pickup_sound = 'sound/foley/equip/cloak_take_off.ogg'
-	break_sound = 'sound/foley/cloth_rip.ogg'
-	drop_sound = 'sound/foley/dropsound/cloth_drop.ogg'
+	break_sound = /datum/sound_effect/cloth_rip
+	drop_sound = /datum/sound_effect/cloth_drop
 	sewrepair = /datum/attribute/skill/craft/tanning/patching
 	salvage_amount = 0
 	salvage_result = /obj/item/natural/hide/cured
@@ -218,7 +224,7 @@
 	blocksound = SOFTHIT
 	equip_sound = /datum/sound_effect/jingle_bells
 	pickup_sound = /datum/sound_effect/jingle_bells
-	break_sound = 'sound/foley/cloth_rip.ogg'
+	break_sound = /datum/sound_effect/cloth_rip
 	drop_sound = /datum/sound_effect/jingle_bells
 	sewrepair = /datum/attribute/skill/craft/tanning/patching
 	salvage_amount = 0

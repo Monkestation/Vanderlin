@@ -156,6 +156,9 @@
 	icon_state = "bust_silv"
 
 /obj/item/statue/silver/figurine
+	smeltresult = null
+	melting_material = /datum/material/silver
+	melt_amount = 50
 	name = "silver figurine"
 	desc = "A figurine made out of silver. Popular among adults as a decoration, popular among children as a toy."
 	icon = 'icons/roguetown/items/precious_objects.dmi'
@@ -179,6 +182,9 @@
 	icon_state = "obelisk_silv"
 
 /obj/item/statue/silver/fish
+	smeltresult = null
+	melting_material = /datum/material/silver
+	melt_amount = 50
 	name = "silver fish figurine"
 	desc = "A fish figurine made out of silver."
 	icon = 'icons/roguetown/items/precious_objects.dmi'
@@ -202,6 +208,9 @@
 	icon_state = "tablet_silv"
 
 /obj/item/statue/silver/cameo
+	smeltresult = null
+	melting_material = /datum/material/silver
+	melt_amount = 50
 	name = "silver cameo"
 	desc = "A cameo made out of silver depicting...someone? Use your imagination for who it could be."
 	icon = 'icons/roguetown/items/precious_objects.dmi'
@@ -213,6 +222,9 @@
 	icon_state = "cameo_silv"
 
 /obj/item/statue/silver/comb
+	smeltresult = null
+	melting_material = /datum/material/silver
+	melt_amount = 50
 	name = "silver comb"
 	desc = "A silver comb, great for combing your hair or lack thereof."
 	icon = 'icons/roguetown/items/precious_objects.dmi'
@@ -310,6 +322,9 @@
 	icon_state = "bust_gold"
 
 /obj/item/statue/gold/figurine
+	smeltresult = null
+	melting_material = /datum/material/gold
+	melt_amount = 50
 	name = "golden figurine"
 	desc = "A figurine made out of gold. Popular among adults as a decoration, popular among children as a toy."
 	icon = 'icons/roguetown/items/precious_objects.dmi'
@@ -321,6 +336,9 @@
 	icon_state = "figurine_gold"
 
 /obj/item/statue/gold/cameo
+	smeltresult = null
+	melting_material = /datum/material/gold
+	melt_amount = 50
 	name = "golden cameo"
 	desc =  "A cameo made out of gold depicting...someone? Use your imagination for who it could be."
 	icon = 'icons/roguetown/items/precious_objects.dmi'
@@ -356,6 +374,9 @@
 	icon_state = "tablet_gold"
 
 /obj/item/statue/gold/fish
+	smeltresult = null
+	melting_material = /datum/material/gold
+	melt_amount = 50
 	name = "golden fish figurine"
 	desc =  "A fish figurine made out of gold."
 	icon = 'icons/roguetown/items/precious_objects.dmi'
@@ -379,6 +400,9 @@
 	icon_state = "elven_gold"
 
 /obj/item/statue/gold/comb
+	smeltresult = null
+	melting_material = /datum/material/gold
+	melt_amount = 50
 	name = "golden comb "
 	desc =  "A golden comb, great for combing your hair or lack thereof."
 	icon = 'icons/roguetown/items/precious_objects.dmi'
@@ -435,6 +459,9 @@
 	sellprice = 30
 
 /obj/item/statue/bronze/figurine
+	smeltresult = null
+	melting_material = /datum/material/bronze
+	melt_amount = 50
 	name = "bronze figurine"
 	desc = "A figurine made out of bronze. Popular among adults as a decoration, popular among children as a toy."
 	icon = 'icons/roguetown/items/precious_objects.dmi'
@@ -442,6 +469,9 @@
 	sellprice = 15
 
 /obj/item/statue/bronze/cameo
+	smeltresult = null
+	melting_material = /datum/material/bronze
+	melt_amount = 50
 	name = "bronze cameo"
 	desc =  "A cameo made out of bronze depicting...someone? Use your imagination for who it could be."
 	icon = 'icons/roguetown/items/precious_objects.dmi'
@@ -463,6 +493,9 @@
 	sellprice = 30
 
 /obj/item/statue/bronze/fish
+	smeltresult = null
+	melting_material = /datum/material/bronze
+	melt_amount = 50
 	name = "bronze fish figurine"
 	desc =  "A fish figurine made out of bronze."
 	icon = 'icons/roguetown/items/precious_objects.dmi'
@@ -477,6 +510,9 @@
 	sellprice = 30
 
 /obj/item/statue/bronze/comb
+	smeltresult = null
+	melting_material = /datum/material/bronze
+	melt_amount = 50
 	name = "bronze comb"
 	desc =  "A bronze comb, great for combing your hair or lack thereof."
 	icon = 'icons/roguetown/items/precious_objects.dmi'

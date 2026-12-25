@@ -630,3 +630,67 @@ GLOBAL_LIST_INIT(sfx_datums_by_paths, init_subtypes_w_path_keys(/datum/sound_eff
 	file_paths = list(
 		'sound/items/visor.ogg',
 	)
+
+/datum/sound_effect/cloth_pickup
+	file_paths = list(
+		'sound/items/cloth/cloth_pickup1.ogg',
+		'sound/items/cloth/cloth_pickup2.ogg',
+		'sound/items/cloth/cloth_pickup3.ogg',
+		'sound/items/cloth/cloth_pickup4.ogg',
+	)
+
+/datum/sound_effect/cloth_drop
+	file_paths = list(
+		'sound/items/cloth/cloth_drop1.ogg',
+		'sound/items/cloth/cloth_drop2.ogg',
+		'sound/items/cloth/cloth_drop3.ogg',
+		'sound/items/cloth/cloth_drop4.ogg',
+	)
+
+/datum/sound_effect/cloth_rip
+	file_paths = list(
+		'sound/items/cloth/rip1.ogg',
+		'sound/items/cloth/rip2.ogg',
+		'sound/items/cloth/rip3.ogg',
+		'sound/items/cloth/rip4.ogg',
+	)
+
+/datum/sound_effect/writing_pen
+	file_paths = list(
+		'sound/effects/writing_pen/writing_pen1.ogg',
+		'sound/effects/writing_pen/writing_pen2.ogg',
+		'sound/effects/writing_pen/writing_pen3.ogg',
+		'sound/effects/writing_pen/writing_pen4.ogg',
+		'sound/effects/writing_pen/writing_pen5.ogg',
+		'sound/effects/writing_pen/writing_pen6.ogg',
+		'sound/effects/writing_pen/writing_pen7.ogg',
+	)
+
+/datum/sound_effect/stone_drop
+	file_paths = list(
+		'sound/items/ore/stone_drop1.ogg',
+		'sound/items/ore/stone_drop2.ogg',
+		'sound/items/ore/stone_drop3.ogg',
+	)
+
+/datum/sound_effect/stone_pickup
+	file_paths = list(
+		'sound/items/ore/stone_pick_up1.ogg',
+		'sound/items/ore/stone_pick_up2.ogg',
+	)
+
+/datum/sound_effect/bandage_begin
+	file_paths = list(
+		'sound/items/bandage/bandage_begin1.ogg',
+		'sound/items/bandage/bandage_begin2.ogg',
+		'sound/items/bandage/bandage_begin3.ogg',
+		'sound/items/bandage/bandage_begin4.ogg',
+	)
+
+/datum/sound_effect/bandage_end
+	file_paths = list(
+		'sound/items/bandage/bandage_end1.ogg',
+		'sound/items/bandage/bandage_end2.ogg',
+		'sound/items/bandage/bandage_end3.ogg',
+		'sound/items/bandage/bandage_end4.ogg',
+	)

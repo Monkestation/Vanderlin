@@ -63,8 +63,8 @@
 	icon = 'icons/effects/effects.dmi'
 	icon_state = "barriershimmer"
 	color = "#ada588"
-	break_sound = 'sound/foley/cloth_rip.ogg'
-	drop_sound = 'sound/foley/dropsound/cloth_drop.ogg'
+	break_sound = /datum/sound_effect/cloth_rip
+	drop_sound = /datum/sound_effect/cloth_drop
 
 	resistance_flags = FIRE_PROOF
 	body_parts_covered = COVERAGE_FULL

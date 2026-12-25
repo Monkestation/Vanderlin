@@ -1,6 +1,6 @@
 /datum/container_craft/pan
 	abstract_type = /datum/container_craft/pan
-	required_container = /obj/item/cooking/pan
+	required_containers = list(/obj/item/cooking/pan)
 	crafting_time = 25 SECONDS
 	category = "Pan"
 
