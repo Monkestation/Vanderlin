@@ -172,8 +172,7 @@
 
 /datum/job/advclass/osslandraider/infantry
 	title = "Thegn Ravager"
-	tutorial = "In the many battles, you alone were deployed to the front lines, caving skulls and chopping legs - saving your family-at-arms through your reckless diversions. With your bloodied axe and flail, every swing and crack was another hatch on your tally. Now the forest is calmer, for the moment. Keep up your indomitable spirit and tireless zeal. Let no orc or goblin past."
-	outfit = /datum/outfit/osslandraider/infantry
+	tutorial = "During hunts in your homeland, you alone stood as a bulkwark, saving your family-at-arms through your reckless diversions. With your bloodied axe and flail, you set your sights on unknown lands to pillage."
 	category_tags = list(CTAG_OSSLAND)
 	allowed_ages = ALL_AGES_LIST
 	blacklisted_species = list(SPEC_ID_HALFLING, SPEC_ID_KOBOLD, SPEC_ID_KOBOLD_FORMIKRAG, SPEC_ID_HALF_SNOW_ELF, SPEC_ID_SNOW_ELF)
@@ -227,7 +226,7 @@
 
 /datum/job/advclass/osslandraider/ranger
 	title = "Thegn Ranger"
-	tutorial = "In the many battles, you were always one of the fastest, as well as one of the frailest in the platoon. Your trusty bow has served you well- of course, none you've set your sights on have found the tongue to disagree."
+	tutorial = "During hunts in your homeland, you were always one of the fastest, as well as one of the frailest in the pack. Your trusty bow has served you well, and your precise aim slayed many beasts. Now it is time to put it to use against the civilised world."
 	outfit = /datum/outfit/osslandraider/ranger
 	category_tags = list(CTAG_OSSLAND)
 	allowed_ages = ALL_AGES_LIST
@@ -282,7 +281,7 @@
 
 /datum/job/advclass/osslandraider/reaver
 	title = "Thegn Reaver"
-	tutorial = "In your youth you took an oath to never shy from a hit. Axe in hand, thirsting for blood, you simply enjoy the <i>chaos of battle...</i>"
+	tutorial = "In your youth you took an oath to never shy from a hit. Dual wielding axes, thirsting for blood, you simply enjoy the <i>chaos of battle...</i>"
 	outfit = /datum/outfit/osslandraider/reaver
 	category_tags = list(CTAG_OSSLAND)
 	allowed_ages = ALL_AGES_LIST
@@ -339,7 +338,7 @@
 
 /datum/job/advclass/osslandraider/ossland_scout
 	title = "Huskarl Scout"
-	tutorial = "The younger of your band do not remember the Goblin Wars as deeply as you. Keep up your vigilance. Pass down your knowledge to those less experienced in the Hunt. When the Graggarspawn tide rises again, you'll be the first to know."
+	tutorial = "You're a veteran of previous raids, although the lands you approach are still unknown to you. Specialising in fighting with deadly claws, you can take down most opponents in a duel. Although you are a scout, remember to not lose track of where your warband is."
 	outfit = /datum/outfit/osslandraider/ossland_scout
 	category_tags = list(CTAG_OSSLAND)
 	allowed_ages = list(AGE_MIDDLEAGED, AGE_OLD, AGE_IMMORTAL)
@@ -404,7 +403,7 @@
 
 /datum/job/advclass/osslandraider/ossland_fighter
 	title = "Huskarl Fighter"
-	tutorial = "The younger of your band do not remember the Goblin Wars as closely as you. Uphold your warband's oath to the crown. Let no orc, goblin, or beast slay those who aren't ready to go to the Skull. Your blade stands between them and being severed from the cycle."
+	tutorial = "You're a veteran of previous raids, although the lands you approach are still unknown to you. Your trusty blade took lives of many men before, and it shall do so again. Protect the younger of your band and teach them the ways of the Hunt."
 	outfit = /datum/outfit/osslandraider/ossland_fighter
 	category_tags = list(CTAG_OSSLAND)
 	allowed_ages = list(AGE_MIDDLEAGED, AGE_OLD, AGE_IMMORTAL)
