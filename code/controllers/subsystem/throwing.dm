@@ -66,6 +66,8 @@ SUBSYSTEM_DEF(throwing)
 	var/dist_travelled = 0
 	///The start_time obtained via world.time for the purposes of tiles moved/tick.
 	var/start_time
+	/// Signed degrees per decisecond for the active throw animation.
+	var/spin_rate = 0
 	///Distance to travel in the X axis/direction.
 	var/dist_x
 	///Distance to travel in the y axis/direction.
@@ -108,17 +110,37 @@ SUBSYSTEM_DEF(throwing)
 	src.callback = callback
 	src.target_zone = target_zone
 
-	if(spins && speed > 0)
-		var/distance = min(maxrange, get_dist(starting_turf, target_turf))
-		if(distance >= 3)
-			thrownthing.SpinAnimation(
-				speed = 2 * distance / speed,
-				loops = 1,
-				clockwise = !(init_dir & WEST) && init_dir != NORTH,
-				segments = 8,
-			)
+	var/distance = spins ? min(maxrange, get_dist(starting_turf, target_turf)) : 0
+	if(distance >= 3 && speed > 0)
+		var/clockwise = !(init_dir & WEST) && init_dir != NORTH
+		if(!isitem(thrownthing))
+			thrownthing.SpinAnimation(speed = 2 * distance / speed, loops = 1, clockwise = clockwise, segments = 8)
+			return
+
+		spin_rate = rand(16, 37) * (clockwise ? 1 : -1)
+		var/step_time = 45 / abs(spin_rate)
+		for(var/i in 1 to 8)
+			var/matrix/frame = matrix(thrownthing.transform)
+			if(i < 8)
+				frame.Turn(45 * i * (clockwise ? 1 : -1))
+			if(i == 1)
+				animate(thrownthing, transform = frame, time = step_time, loop = -1, flags = ANIMATION_PARALLEL, tag = "throw_spin")
+			else
+				animate(transform = frame, time = step_time)
+
+/// Stop before impact callbacks can pick up or rethrow the item.
+/datum/thrownthing/proc/stop_spin()
+	if(!spin_rate || QDELETED(thrownthing))
+		return
+	var/obj/item/item = thrownthing
+	animate(item, tag = "throw_spin", flags = ANIMATION_END_NOW)
+	if(isturf(item.loc))
+		item.throw_rotation = (item.throw_rotation + spin_rate * (world.time - start_time)) % 360
+	spin_rate = 0
+	item.update_transform()
 
 /datum/thrownthing/Destroy()
+	stop_spin()
 	SSthrowing.processing -= thrownthing
 	SSthrowing.currentrun -= thrownthing
 	thrownthing.throwing = null
@@ -213,6 +235,7 @@ SUBSYSTEM_DEF(throwing)
 	if(!thrownthing)
 		return
 
+	stop_spin()
 	thrownthing.throwing = null
 
 	if(!hit)

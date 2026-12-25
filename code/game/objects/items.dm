@@ -192,6 +192,8 @@ GLOBAL_DATUM_INIT(fire_overlay, /mutable_appearance, mutable_appearance('icons/e
 
 	/// Item will be scaled by this factor when on the ground.
 	var/dropshrink = 0
+	/// Ground rotation retained from the last throw until pickup.
+	var/throw_rotation = 0
 
 	var/wlength = WLENGTH_NORMAL		//each weapon length class has its own inherent dodge properties
 	var/wbalance = 0
@@ -487,6 +489,10 @@ GLOBAL_DATUM_INIT(fire_overlay, /mutable_appearance, mutable_appearance('icons/e
 			var/matrix/M = matrix()
 			M.Scale(dropshrink,dropshrink)
 			transform = M
+	if(throw_rotation && isturf(loc))
+		var/matrix/rotation = matrix(transform)
+		rotation.Turn(throw_rotation)
+		transform = rotation
 	if(ismob(loc))
 		if(altgripped)
 			if(gripsprite)
@@ -888,6 +894,9 @@ GLOBAL_DATUM_INIT(fire_overlay, /mutable_appearance, mutable_appearance('icons/e
 /obj/item/proc/pickup(mob/user)
 	SHOULD_CALL_PARENT(TRUE)
 
+	if(throw_rotation)
+		throw_rotation = 0
+		update_transform()
 	SEND_SIGNAL(src, COMSIG_ITEM_PICKUP, user)
 
 	item_flags |= IN_INVENTORY

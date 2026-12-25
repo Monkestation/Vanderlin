@@ -186,8 +186,6 @@
 //................ Spear ............... //
 /obj/item/weapon/polearm/spear
 	name = "spear"
-	/// Rotation from the resting sprite, which points northeast.
-	var/throw_rotation = 0
 	desc = "The humble spear. Use the pointy end."
 	icon_state = "spear"
 	force = DAMAGE_SPEARPLUS
@@ -220,20 +218,9 @@
 	var/dx = flight.target_turf.x - flight.starting_turf.x
 	var/dy = flight.target_turf.y - flight.starting_turf.y
 	if(dx || dy)
+		// The resting sprite points northeast.
 		throw_rotation = delta_to_angle(dx, dy) - 45
 		update_transform()
-
-/obj/item/weapon/polearm/spear/update_transform()
-	. = ..()
-	if(throw_rotation && isturf(loc))
-		var/matrix/rotation = matrix(transform)
-		rotation.Turn(throw_rotation)
-		transform = rotation
-
-/obj/item/weapon/polearm/spear/pickup(mob/user)
-	throw_rotation = 0
-	update_transform()
-	return ..()
 
 /obj/item/weapon/polearm/spear/getonmobprop(tag)
 	. = ..()
