@@ -154,7 +154,7 @@
 	breakouttime = 30 SECONDS
 	slipouttime = 1 MINUTES
 	melting_material = /datum/material/iron
-	melt_amount = 40
+	melt_amount = 33
 	firefuel = null
 	item_weight = 1.2 KILOGRAMS
 	drop_sound = 'sound/foley/dropsound/chain_drop.ogg'

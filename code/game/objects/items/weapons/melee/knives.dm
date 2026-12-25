@@ -798,6 +798,7 @@
 	icon_state = "throwing_bronze"
 	embedding = list("embedded_pain_multiplier" = 3, "embed_chance" = 25, "embedded_fall_chance" = 15)
 	melting_material = /datum/material/bronze
+	melt_amount = 33
 	sellprice = 2
 	item_weight = 75 GRAMS
 

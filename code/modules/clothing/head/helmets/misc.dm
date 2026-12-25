@@ -4,6 +4,7 @@
 	icon_state = "nasal"
 	sellprice = VALUE_STEEL_SMALL_ITEM
 	melting_material = /datum/material/steel
+	melt_amount = 50
 	body_parts_covered = COVERAGE_NASAL
 	max_integrity = INTEGRITY_OLD_STRONGEST
 	item_weight = 2.3 KILOGRAMS
@@ -48,7 +49,7 @@
 	icon_state = "skullcap"
 	sellprice = VALUE_CHEAP_IRON_HELMET
 	melting_material = /datum/material/iron
-	melt_amount = 75
+	melt_amount = 50
 	max_integrity = INTEGRITY_OLD_STRONG
 	item_weight = 1.5 KILOGRAMS
 
