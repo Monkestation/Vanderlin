@@ -4,7 +4,7 @@
 /obj/item/weapon/knife
 	name = "knife"
 	icon = 'icons/roguetown/weapons/32/knives.dmi'
-	icon_state = "huntingknife"
+	icon_state = "combatknife"
 	force = DAMAGE_KNIFE
 	throwforce = DAMAGE_KNIFE
 	wdefense = MEDIOCRE_PARRY
@@ -18,10 +18,10 @@
 	gripsprite = FALSE
 	thrown_bclass = BCLASS_CUT
 	w_class = WEIGHT_CLASS_SMALL
-	parrysound = list('sound/combat/parry/bladed/bladedsmall (1).ogg','sound/combat/parry/bladed/bladedsmall (2).ogg','sound/combat/parry/bladed/bladedsmall (3).ogg')
-	swingsound = list('sound/combat/wooshes/bladed/wooshmed (1).ogg','sound/combat/wooshes/bladed/wooshmed (2).ogg','sound/combat/wooshes/bladed/wooshmed (3).ogg')
+	parrysound = /datum/sound_effect/dagger
+	swingsound = /datum/sound_effect/bladewooshmed
 	associated_skill = /datum/attribute/skill/combat/knives
-	pickup_sound = 'sound/foley/equip/swordsmall2.ogg'
+	pickup_sound = /datum/sound_effect/unsheathe_sword
 	equip_sound = 'sound/foley/dropsound/holster_sword.ogg'
 	drop_sound = 'sound/foley/dropsound/blade_drop.ogg'
 	melting_material = /datum/material/iron
@@ -48,6 +48,24 @@
 			if("onbelt")
 				return list("shrink" = 0.3,"sx" = -2,"sy" = -5,"nx" = 4,"ny" = -5,"wx" = 0,"wy" = -5,"ex" = 2,"ey" = -5,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0)
 
+/obj/item/weapon/knife/interact_with_atom(atom/interacting_with, mob/living/user, list/modifiers)
+	if(isitem(interacting_with))
+		var/obj/item/sharpening = interacting_with
+		if(!sharpening.max_blade_int)
+			return NONE
+		playsound(src, pick('sound/items/sharpen_long1.ogg','sound/items/sharpen_long2.ogg'), 100)
+		user.visible_message("<span class='notice'>[user] sharpens [sharpening]!</span>")
+		sharpening.degrade_bintegrity(0.25)
+		sharpening.add_bintegrity(sharpening.max_blade_int * 0.1, user)
+		if(prob(35))
+			var/datum/effect_system/spark_spread/S = new()
+			var/turf/front = get_step(user,user.dir)
+			S.set_up(1, 1, front)
+			S.start()
+
+		user.changeNext_move(CLICK_CD_FAST)
+
+		return ITEM_INTERACT_SUCCESS
 
 //................ Hunting Knife ............... //
 /obj/item/weapon/knife/hunting
@@ -55,8 +73,8 @@
 	desc = "Loyal companion to hunters and poachers. From humble bone to truest steel, disembowel your prey with glee."
 	icon_state = "huntingknife"
 	force = DAMAGE_DAGGER
-	melting_material = /datum/material/steel
-	max_integrity = INTEGRITY_KNIFE * INTEGRITY_MOD_STEEL
+	melting_material = /datum/material/iron
+	max_integrity = INTEGRITY_KNIFE * INTEGRITY_MOD_IRON
 	melt_amount = 75
 	sellprice = 6
 	item_weight = 150 GRAMS
@@ -75,7 +93,6 @@
 
 /obj/item/weapon/knife/dagger/navaja/attack_self(mob/user)
 	extended = !extended
-	playsound(src, 'sound/blank.ogg', 50, TRUE)
 	if(extended)
 		force = DAMAGE_KNIFE * 2
 		wdefense = MEDIOCRE_PARRY
@@ -150,7 +167,7 @@
 	var/probability = max(0, 50 - (skill_level * 10))
 	if(prob(probability))
 		to_chat(user, span_warning("I ruined some of the materials due to my lack of skill..."))
-		playsound(item, 'sound/foley/cloth_rip.ogg', 50, TRUE)
+		playsound(item, /datum/sound_effect/cloth_rip, 50, TRUE)
 		qdel(item)
 		user.mind.add_sleep_experience(item.sewrepair, GET_MOB_ATTRIBUTE_VALUE(user, STAT_INTELLIGENCE)) //Getting exp for failing
 		return ITEM_INTERACT_SUCCESS
@@ -184,8 +201,8 @@
 	possible_item_intents = list(DAGGER_CUT, CLEAVER_CHOP)
 	force = DAMAGE_KNIFE + 1
 	throwforce = DAMAGE_KNIFE + 6
-	parrysound = list('sound/combat/parry/bladed/bladedmedium (1).ogg','sound/combat/parry/bladed/bladedmedium (2).ogg','sound/combat/parry/bladed/bladedmedium (3).ogg')
-	swingsound = list('sound/combat/wooshes/bladed/wooshmed (1).ogg','sound/combat/wooshes/bladed/wooshmed (2).ogg','sound/combat/wooshes/bladed/wooshmed (3).ogg')
+	parrysound = /datum/sound_effect/sword
+	swingsound = /datum/sound_effect/bladewooshmed
 	slot_flags = ITEM_SLOT_HIP
 	thrown_bclass = BCLASS_CHOP
 	w_class = WEIGHT_CLASS_NORMAL
@@ -241,11 +258,9 @@
 	name = "iron kukri"
 	icon_state = "kukri_iron"
 	desc = "A hefty knife that originated in the south-eastern reaches of Faience. Its design makes it great for chopping through vegetation and other obstacles."
-	force = DAMAGE_DAGGER
-	possible_item_intents = list(DAGGER_CUT, DAGGER_CHOP, DAGGER_THRUST)
 	melting_material = /datum/material/iron
 	item_weight = 250 GRAMS
-	max_integrity = INTEGRITY_DAGGER * INTEGRITY_MOD_STEEL
+	max_integrity = INTEGRITY_DAGGER * INTEGRITY_MOD_IRON
 
 /obj/item/weapon/knife/dagger/njora
 	name = "iron seme"
@@ -320,11 +335,12 @@
 	name = "steel kukri"
 	icon_state = "kukri_steel"
 	desc = "A hefty knife that originated in the south-eastern reaches of Faience. Its design makes it great for chopping through vegetation and other obstacles."
+	melting_material = /datum/material/steel
+	possible_item_intents = list(DAGGER_CUT, DAGGER_CHOP, DAGGER_THRUST)
 	force = DAMAGE_DAGGER + 1
 	wdefense = AVERAGE_PARRY
-	melt_amount = 75
-	item_weight = 270 GRAMS
 	max_integrity = INTEGRITY_DAGGER * INTEGRITY_MOD_STEEL
+	item_weight = 270 GRAMS
 
 /obj/item/weapon/knife/dagger/steel/pestrasickle
 	name = "plaguebringer sickle"
@@ -782,6 +798,7 @@
 	icon_state = "throwing_bronze"
 	embedding = list("embedded_pain_multiplier" = 3, "embed_chance" = 25, "embedded_fall_chance" = 15)
 	melting_material = /datum/material/bronze
+	melt_amount = 33
 	sellprice = 2
 	item_weight = 75 GRAMS
 

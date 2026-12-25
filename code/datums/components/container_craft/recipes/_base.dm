@@ -12,7 +12,7 @@ GLOBAL_LIST_INIT(container_craft_to_singleton, init_container_crafts())
 	return recipes
 
 /datum/container_craft
-	var/name = "GENERIC RECIPE CHANGE THIS"
+	var/name = "Generic Recipe"
 	abstract_type = /datum/container_craft
 
 	var/atom/output
@@ -45,8 +45,8 @@ GLOBAL_LIST_INIT(container_craft_to_singleton, init_container_crafts())
 	var/crafting_time = 0
 	var/craft_priority = TRUE
 
-	///this is literally just for html
-	var/atom/movable/required_container
+	/// Container type or list of container types usable for this recipe
+	var/required_containers
 	var/craft_verb
 	///do we show up in recipe guides
 	var/hides_from_books = FALSE
@@ -77,6 +77,18 @@ GLOBAL_LIST_INIT(container_craft_to_singleton, init_container_crafts())
 	return TRUE
 
 /datum/container_craft/proc/try_craft(obj/item/crafter, list/pathed_items, mob/initiator, datum/callback/on_craft_start, datum/callback/on_craft_failed)
+	if(required_containers)
+		var/container_matches = FALSE
+		if(islist(required_containers))
+			for(var/container_type in required_containers)
+				if(istype(crafter, container_type))
+					container_matches = TRUE
+					break
+		else
+			container_matches = istype(crafter, required_containers)
+		if(!container_matches)
+			return FALSE
+
 	var/highest_multiplier = 0
 
 	// Check reagent requirements

@@ -64,6 +64,7 @@ The pipeline:
 /datum/chatmessage
 	/// The visual element of the chat messsage
 	var/image/message
+	var/runechat_plane = RUNECHAT_PLANE
 	// this is usually a player but can also be an item or structure if an admin possesses one.
 	/// The location in which the message is appearing
 	var/atom/message_loc
@@ -144,6 +145,9 @@ The pipeline:
 		font_size = 7
 		tgt_color = "#adadad"
 
+	if(owner.has_status_effect(/datum/status_effect/grouped/blindness/special))
+		runechat_plane = RUNECHAT_BLIND_PLANE
+
 	if(ishuman(owner))
 		var/mob/living/carbon/human/human_owner = owner
 		switch(human_owner.voice_type)
@@ -204,7 +208,7 @@ The pipeline:
 	owned_by = owner.client
 
 	RegisterSignal(owned_by, COMSIG_QDELETING, PROC_REF(on_parent_qdel))
-	RegisterSignal(owner, COMSIG_MOB_APPLY_DAMAGE, PROC_REF(on_parent_take_damage))
+	RegisterSignal(target, COMSIG_MOB_APPLY_DAMAGE, PROC_REF(on_parent_take_damage))
 
 	// Clip message
 	var/maxlen = owned_by.prefs.read_preference(/datum/preference/numeric/max_chat_length)
@@ -302,7 +306,7 @@ The pipeline:
 
 	// Build message image
 	message = image(loc = message_loc, layer = CHAT_LAYER)
-	message.plane = RUNECHAT_PLANE
+	message.plane = runechat_plane
 	message.appearance_flags = APPEARANCE_UI_IGNORE_ALPHA | KEEP_APART
 	message.alpha = 0
 	message.pixel_y = owner.bound_height * 0.95

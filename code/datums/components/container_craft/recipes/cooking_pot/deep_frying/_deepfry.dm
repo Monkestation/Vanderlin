@@ -11,7 +11,7 @@
 
 /datum/container_craft/cooking/egg_wash
 	abstract_type = /datum/container_craft/cooking/egg_wash
-	required_container = /obj/item/reagent_containers/glass/bowl
+	required_containers = list(/obj/item/reagent_containers/glass/bowl)
 	category = "Deep Frying"
 	required_chem_temp = 0
 	reagent_requirements = list(

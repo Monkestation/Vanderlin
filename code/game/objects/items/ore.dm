@@ -9,6 +9,8 @@
 	melt_amount = 100
 	recipe_quality = SMELTERY_QUALITY_NORMAL
 	var/atom/mill_result // What this ore becomes when milled
+	pickup_sound = /datum/sound_effect/stone_pickup
+	drop_sound = /datum/sound_effect/stone_drop
 
 /obj/item/ore/set_quality(quality)
 	. = ..()
@@ -160,7 +162,7 @@
 	max_integrity = 500
 	resistance_flags = FIRE_PROOF
 	armor_type = /datum/armor/cursedrosa
-	attacked_sound = list('sound/combat/hits/armor/chain_slashed (1).ogg', 'sound/combat/hits/armor/chain_slashed (2).ogg', 'sound/combat/hits/armor/chain_slashed (3).ogg')
+	attacked_sound = /datum/sound_effect/chainslash
 	examine_highlight_type = /datum/examine_highlight/blackbriar
 
 /obj/item/ore/cursedrosa/Initialize(mapload)

@@ -57,7 +57,7 @@
 	resistance_flags = FLAMMABLE
 	max_integrity = 30
 	drop_sound = 'sound/foley/dropsound/paper_drop.ogg'
-	pickup_sound =  'sound/blank.ogg'
+	pickup_sound =  null
 
 
 	var/extra_headers //For additional styling or other js features.
@@ -239,7 +239,6 @@
 	if(rigged && (SSevents.holidays && SSevents.holidays[APRIL_FOOLS]))
 		if(!spam_flag)
 			spam_flag = TRUE
-			playsound(src, 'sound/blank.ogg', 50, TRUE)
 			addtimer(CALLBACK(src, PROC_REF(reset_spamflag)), 20)
 
 /obj/item/paper/proc/addtofield(id, text, links = 0)
@@ -406,7 +405,7 @@
 			else
 				info += t // Oh, he wants to edit to the end of the file, let him.
 				updateinfolinks()
-			playsound(src, 'sound/items/write.ogg', 100, FALSE)
+			playsound(src, /datum/sound_effect/writing_pen, 100, FALSE)
 			format_browse(info_links, usr)
 			update_appearance(UPDATE_ICON_STATE | UPDATE_NAME)
 

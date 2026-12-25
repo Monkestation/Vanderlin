@@ -492,3 +492,34 @@
 		return
 	owner.attributes?.subtract_sheet(/datum/attribute_holder/sheet/job/frail_quirk)
 	return ..()
+
+/datum/attribute_holder/sheet/job/blindness_quirk
+	raw_attribute_list = list(
+		STAT_PERCEPTION = -12,
+		STAT_SPEED = -3,
+		STAT_FORTUNE = -3
+	)
+
+/datum/quirk/vice/blindness
+	name = "Blindness"
+	desc = "You're blind! You were born that way, or lost your sight somehow!"
+	point_value = 10
+	traits_to_add = list(TRAIT_DARKVISION, TRAIT_UNDODGING)
+	incompatible_quirks = list(/datum/quirk/vice/cyclops_left, /datum/quirk/vice/cyclops_right, /datum/quirk/vice/bad_sight)
+
+/datum/quirk/vice/blindness/on_spawn()
+	owner.apply_status_effect(/datum/status_effect/grouped/blindness/special, type)
+	owner.attributes?.add_sheet(/datum/attribute_holder/sheet/job/blindness_quirk)
+	return ..()
+
+/datum/quirk/vice/blindness/after_job_spawn(datum/job/job)
+	. = ..()
+	if(!istype(job, /datum/job/advclass/combat/monk))
+		return
+	owner.add_traits(list(TRAIT_BLINDFIGHTING), "[type]")
+
+/datum/quirk/vice/blindness/on_remove()
+	if(owner)
+		owner.remove_status_effect(/datum/status_effect/grouped/blindness/special, type)
+		owner.attributes?.subtract_sheet(/datum/attribute_holder/sheet/job/blindness_quirk)
+	return ..()

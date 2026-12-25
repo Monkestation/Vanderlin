@@ -27,7 +27,7 @@
 	explosion_block = 20
 	damage_deflection = 10
 	break_sound = 'sound/combat/hits/onstone/stonedeath.ogg'
-	attacked_sound = list('sound/combat/hits/onrock/onrock (1).ogg', 'sound/combat/hits/onrock/onrock (2).ogg', 'sound/combat/hits/onrock/onrock (3).ogg', 'sound/combat/hits/onrock/onrock (4).ogg')
+	attacked_sound = /datum/sound_effect/rockhit
 	neighborlay = "dirtedge"
 
 /turf/closed/mineral/Destroy()

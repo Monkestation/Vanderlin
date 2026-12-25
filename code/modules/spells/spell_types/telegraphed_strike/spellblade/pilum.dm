@@ -6,7 +6,7 @@
 		Toggle arc mode (Shift+G) to arc over allies."
 	button_icon = 'icons/mob/actions/spells/spellblade.dmi'
 	button_icon_state = "azurean_javelin"
-	sound = 'sound/combat/wooshes/bladed/wooshsmall (1).ogg'
+	sound = /datum/sound_effect/bladewooshsmall
 
 	projectile_type = /obj/projectile/energy/pilum
 	projectile_type_arc = /obj/projectile/energy/pilum/arc

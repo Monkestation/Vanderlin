@@ -10,6 +10,11 @@
 	/obj/item/natural/stone,\
 	/obj/item/coin,\
 	/obj/item/gem,\
+	/obj/item/ore/copper,\
+	/obj/item/ore/iron,\
+	/obj/item/ore/tin,\
+	/obj/item/ore/silver,\
+	/obj/item/ore/gold,\
 )
 
 #define DIET_TURF_KOBOLD list(\
@@ -41,7 +46,7 @@
 	Kobolds are a species of stout sea-faring and mountain-dwelling lizardfolk infamous for their skills in trap-making, \
 	their habit of hoarding grandiose amounts of trinkets and artifacts, and their opportunism.\
 	\n\n\
-	They are often in servitude to great beasts such as dragons and giants - trapping their lairs and utilizing pack tactics to dispose of ambitious adventurers and thieves alike. \
+	They are usually found clustered in small isolated tribes, using ambush tactics and traps to ensnare any intruders. \
 	But in their lonesome, Kobolds are generally weak and quick to die, as they noticeably lack the meaningful amount of constitution, strength, and endurance that other species usually have. \
 	\n\n\
 	WARNING: THIS IS A HEAVILY DISCRIMINATED AGAINST CHALLENGE SPECIES WITH ACTIVE SPECIES DETRIMENTS. YOU CAN AND WILL DIE A LOT; PLAY AT YOUR OWN RISK!"
@@ -63,7 +68,7 @@
 
 	changesource_flags = WABBAJACK
 
-	native_language = "Utterances"
+	forced_native_accent = ACCENT_KOBOLD
 
 	limbs_icon_m = 'icons/roguetown/mob/bodies/f/kobold.dmi'
 	limbs_icon_f = 'icons/roguetown/mob/bodies/f/kobold.dmi'
@@ -133,7 +138,6 @@
 
 /datum/species/kobold/on_species_gain(mob/living/carbon/C, datum/species/old_species, datum/preferences/pref_load)
 	. = ..()
-	RegisterSignal(C, COMSIG_MOB_SAY, PROC_REF(handle_speech))
 	if(hungry_hungry_kobold)
 		C.AddComponent(/datum/component/abberant_eater, DIET_KOBOLD, FALSE, DIET_TURF_KOBOLD, _keeps_items = TRUE)
 	C.grant_language(/datum/language/common)
@@ -144,7 +148,6 @@
 	. = ..()
 	if(hungry_hungry_kobold)
 		qdel(GetComponent(/datum/component/abberant_eater))
-	UnregisterSignal(C, COMSIG_MOB_SAY)
 	C.remove_language(/datum/language/common)
 	C.remove_language(/datum/language/kobold)
 
@@ -153,7 +156,6 @@
 
 /datum/species/kobold/after_creation(mob/living/carbon/C)
 	..()
-	C.dna.species.accent_language = C.dna.species.get_accent(native_language, 1)
 
 /datum/species/kobold/spec_life(mob/living/carbon/human/H)
 	. = ..()

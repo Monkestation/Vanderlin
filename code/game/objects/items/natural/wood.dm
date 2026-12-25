@@ -240,6 +240,8 @@
 	smeltresult = /obj/item/fertilizer/ash
 	bundletype = /obj/item/natural/bundle/plank
 	item_weight = 850 GRAMS
+	pickup_sound = 'sound/items/planks/wood_pick_up.ogg'
+	drop_sound = 'sound/items/planks/wood_drop.ogg'
 
 /obj/item/natural/bundle/plank
 	name = "wooden planks"
@@ -264,6 +266,8 @@
 	icon2 = "planks2"
 	icon2step = 10
 	smeltresult = /obj/item/fertilizer/ash
+	pickup_sound = 'sound/items/planks/wood_pick_up.ogg'
+	drop_sound = 'sound/items/planks/wood_drop.ogg'
 
 /obj/item/grown/log/tree/essence
 	name = "essence of lumber"

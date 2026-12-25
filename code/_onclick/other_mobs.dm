@@ -212,7 +212,7 @@
 		dmg = apply_damage(dmg, BRUTE, def_zone, run_armor_check(user.zone_selected, "stab", blade_dulling=BCLASS_BITE), user)
 		if(dmg)
 			affecting.bodypart_attacked_by(BCLASS_BITE, dmg, user, user.zone_selected, crit_message = TRUE, incoming_germ = 50)
-			playsound(src, "smallslash", 100, TRUE, -1)
+			playsound(src, /datum/sound_effect/smallslash, 100, TRUE, -1)
 			if(HAS_TRAIT(user, TRAIT_POISONBITE) && src.reagents)
 				var/poison = GET_MOB_ATTRIBUTE_VALUE(user, STAT_CONSTITUTION)/2
 				src.reagents.add_reagent(/datum/reagent/toxin/venom, poison/2)
@@ -311,7 +311,7 @@
 				if(src.used_intent)
 
 					do_attack_animation(M, visual_effect_icon = ATTACK_EFFECT_KICK, used_item = FALSE, atom_bounce = TRUE)
-					playsound(src, pick(PUNCHWOOSH), 100, FALSE, -1)
+					playsound(src, /datum/sound_effect/punchwoosh, 100, FALSE, -1)
 
 					sleep(src.used_intent.swingdelay)
 					if(QDELETED(src) || QDELETED(M))
@@ -652,6 +652,18 @@
 #define FLIP_DIRECTION_CLOCKWISE 1
 #define FLIP_DIRECTION_ANTICLOCKWISE 0
 
+// https://www.youtube.com/watch?v=WQuL95_ckDo
+/mob/living/proc/check_flippability()
+	. = FALSE
+	if(HAS_TRAIT(src, TRAIT_FLIP_JUMP) || GET_MOB_SKILL_VALUE_OLD(src, /datum/attribute/skill/misc/athletics) > 5)
+		if(sprinted_tiles >= 2)
+			. = TRUE
+
+/mob/living/carbon/check_flippability()
+	. = ..()
+	if(encumbrance > ENCUMBRANCE_LIGHT) // being encumbered... encumbers your ability to flip.
+		return FALSE
+
 /**
  * Jump resolve
  * Args
@@ -667,8 +679,9 @@
 	var/prev_pixel_z = pixel_z
 	var/prev_transform = transform
 
-	if(HAS_TRAIT(src, TRAIT_FLIP_JUMP) || GET_MOB_SKILL_VALUE_OLD(src, /datum/attribute/skill/misc/athletics) > 5)
+	if(check_flippability())
 		do_a_flip = TRUE
+		pass_flags |= PASSMOB
 		if((dir & SOUTH) || (dir & WEST))
 			flip_direction = FLIP_DIRECTION_ANTICLOCKWISE
 
@@ -707,6 +720,8 @@
 
 	if(extra_tile)
 		addtimer(CALLBACK(src, TYPE_PROC_REF(/atom/movable, throw_at), get_step(src, dir), 1, 1, null, FALSE), 0.1 SECONDS)
+
+	pass_flags &= ~PASSMOB
 
 #undef FLIP_DIRECTION_CLOCKWISE
 #undef FLIP_DIRECTION_ANTICLOCKWISE

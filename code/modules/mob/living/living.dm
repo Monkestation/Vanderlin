@@ -142,7 +142,7 @@
 		if(levels <= 2)
 			to_chat(src, span_info("My dexterity allowed me to land on my feet unscathed!"))
 			if(m_intent != MOVE_INTENT_SNEAK) // If we're sneaking, don't make a sound
-				playsound(src, 'sound/foley/bodyfall (1).ogg', 100, FALSE)
+				playsound(src, /datum/sound_effect/bodyfall, 100, FALSE)
 			return . | ZIMPACT_CANCEL_DAMAGE
 	playsound(src, 'sound/foley/zfall.ogg', 100, FALSE)
 	if(!iscarbon(src)) // carbons need to do their own damage calculations based on bodyparts
@@ -313,7 +313,7 @@
 				if(L.apply_damage(15, BRUTE, "chest", L.run_armor_check("chest", "blunt", damage = 10)))
 					playsound = TRUE
 			if(playsound)
-				playsound(src, "genblunt", 100, TRUE)
+				playsound(src, /datum/sound_effect/genblunt, 100, TRUE)
 			if(!instafail)
 				visible_message(span_warning("[src] charges into [L]!"), span_warning("I charge into [L]!"))
 			else
@@ -1554,7 +1554,7 @@
 		attacker.adjust_stamina(rand(5,10))
 
 		log_combat(src, attacker, "counter-attacked grab attempt")
-		playsound(src, "genblunt", 80, TRUE, -1)
+		playsound(src, /datum/sound_effect/genblunt, 80, TRUE, -1)
 
 		// Add grab fatigue to the attacker
 		if(iscarbon(attacker))
@@ -2898,6 +2898,11 @@
 
 	if(. <= UNCONSCIOUS || new_stat >= UNCONSCIOUS)
 		update_body() // to update eyes
+		if(iscarbon(src))
+			var/mob/living/carbon/carbon_owner = src
+			for(var/obj/item/organ/eyes/eye as anything in carbon_owner.eye_organs)
+				if(eye)
+					eye.update_eyelid_state()
 
 	switch(.) //Previous stat.
 		if(CONSCIOUS)
@@ -3250,6 +3255,12 @@
 		become_blind("eyelids")
 	else
 		cure_blind("eyelids")
+
+	if(iscarbon(src))
+		var/mob/living/carbon/carbon_owner = src
+		for(var/obj/item/organ/eyes/eye as anything in carbon_owner.eye_organs)
+			if(eye)
+				eye.update_eyelid_state()
 
 	if(hud_used)
 		var/atom/movable/screen/eye_intent/eyet = locate() in hud_used.static_inventory

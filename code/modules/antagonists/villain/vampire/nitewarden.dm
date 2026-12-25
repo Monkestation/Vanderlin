@@ -90,7 +90,7 @@
 	blade.headshot_link = null
 	blade.flavortext = null
 	blade.flavortext_display = null
-	blade.accent = ACCENT_NONE
+	blade.set_accent(ACCENT_NONE)
 
 	. = ..()
 

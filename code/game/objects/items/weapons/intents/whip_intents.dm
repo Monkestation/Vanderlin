@@ -3,7 +3,7 @@
 	name = "lash"
 	blade_class = BCLASS_LASHING
 	attack_verb = list("lashes", "whips")
-	hitsound = list('sound/combat/hits/blunt/flailhit.ogg')
+	hitsound = /datum/sound_effect/flailhit
 	swingdelay = 2
 	clickcd = 14
 	penfactor = 5
@@ -16,7 +16,7 @@
 
 /datum/intent/whip/lash/metal
 	clickcd = 18
-	hitsound = list('sound/combat/hits/blunt/flailhit.ogg')
+	hitsound = /datum/sound_effect/flailhit
 	penfactor = 15
 
 /datum/intent/whip/lash/cane
@@ -35,8 +35,7 @@
 	name = "cut"
 	blade_class = BCLASS_CUT
 	attack_verb = list("slashes", "lacerates")
-	hitsound = list('sound/combat/hits/bladed/genslash (1).ogg', 'sound/combat/hits/bladed/genslash (2).ogg', 'sound/combat/hits/bladed/genslash (3).ogg')
-	clickcd = 18
+	hitsound = /datum/sound_effect/genslash
 	swingdelay = 1
 	penfactor = 5
 	reach = 2
@@ -50,7 +49,7 @@
 	name = "crack"
 	blade_class = BCLASS_BLUNT
 	attack_verb = list("cracks", "strikes") //something something dwarf fotresss
-	hitsound = list('sound/combat/hits/blunt/flailhit.ogg')
+	hitsound = /datum/sound_effect/flailhit
 	penfactor = 10
 	icon_state = "incrack"
 	canparry = TRUE

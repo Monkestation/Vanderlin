@@ -112,8 +112,8 @@
 	var/datum/language/speaker_language = GLOB.language_datum_instances[language]
 	var/signed = speaker_language?.flags & SIGNLANG
 
-	if(!signed && !can_speak_vocal(message))
-		to_chat(src, span_warning("I can't talk."))
+	if(!signed && !can_speak_vocal(message, TRUE))
+		//feedback happens in the can_speak_vocal proc.
 		return
 
 	var/message_range = 7
@@ -447,14 +447,20 @@
 
 	return TRUE
 
-/mob/living/proc/can_speak_vocal(message) //Check AFTER handling of xeno and ling channels
-	if(HAS_TRAIT(src, TRAIT_MUTE) || HAS_TRAIT(src, TRAIT_BAGGED))
+/mob/living/proc/can_speak_vocal(message, feedback = FALSE) //Check AFTER handling of xeno and ling channels
+	if(HAS_TRAIT(src, TRAIT_MUTE))
+		if(feedback)
+			to_chat(src, span_warning("I can't speak, I am mute!"))
 		return FALSE
 
 	if(is_muzzled())
+		if(feedback)
+			to_chat(src, span_warning("I can't speak, I am muzzled!"))
 		return FALSE
 
 	if(!IsVocal())
+		if(feedback)
+			to_chat(src, span_warning("I can't speak, I am not vocal!"))
 		return FALSE
 
 	return TRUE

@@ -114,7 +114,7 @@
 	opacity = 0
 	light_outer_range = 1
 	break_sound = 'sound/magic/magic_nulled.ogg'
-	attacked_sound = list('sound/combat/hits/onstone/wallhit.ogg', 'sound/combat/hits/onstone/wallhit2.ogg')
+	attacked_sound = /datum/sound_effect/stone_wallhit_short
 	var/datum/action/cooldown/spell/leyline_anchor/parent_spell
 
 /obj/structure/leyline_anchor_tether/Initialize(mapload, datum/action/cooldown/spell/leyline_anchor/spell)

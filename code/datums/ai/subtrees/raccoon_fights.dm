@@ -75,10 +75,10 @@
 
 	if(prob(35))
 		if(prob(50))
-			playsound(target, "smallslash", 100, TRUE, -1)
+			playsound(target, /datum/sound_effect/smallslash, 100, TRUE, -1)
 			target.do_attack_animation(living_pawn, "claw")
 		else
-			playsound(living_pawn, "smallslash", 100, TRUE, -1)
+			playsound(living_pawn, /datum/sound_effect/smallslash, 100, TRUE, -1)
 			living_pawn.do_attack_animation(target, "claw")
 
 	if(!prob(end_battle_chance))

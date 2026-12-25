@@ -32,7 +32,7 @@
 
 /obj/item/clothing/head/helmet/heavy/undivided
 	name = "templar silver sallet"
-	desc = "A silver-plated jousting helm, and symbol of hope worn by the Azurian Sect of The Undivided. Those who don it have sworn to lay down their lyves for the greater good, for no cost is too great to preserve Their will."
+	desc = "A silver jousting helm worn by far distant missionaries of the Ten Undivided, a symbol of unity in distant lands imparts a more impactful message."
 	icon_state = "silversallet"
 	item_state = "silversallet"
 
@@ -397,7 +397,7 @@
 
 /obj/item/clothing/head/helmet/heavy/necked/xylix/Initialize()
 	. = ..()
-	AddComponent(/datum/component/item_equipped_movement_rustle, custom_sounds = list(SFX_JINGLE_BELLS))
+	AddComponent(/datum/component/item_equipped_movement_rustle, custom_sounds = /datum/sound_effect/jingle_bells)
 
 //................ Abyssor Helmet ............. //
 /obj/item/clothing/head/helmet/heavy/necked/abyssor

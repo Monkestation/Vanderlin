@@ -1,6 +1,6 @@
 /datum/container_craft/pan
 	abstract_type = /datum/container_craft/pan
-	required_container = /obj/item/cooking/pan
+	required_containers = list(/obj/item/cooking/pan)
 	crafting_time = 25 SECONDS
 	category = "Pan"
 
@@ -117,6 +117,46 @@
 	output = /obj/item/reagent_containers/food/snacks/fryfish/carp
 	rare_output = /obj/item/reagent_containers/food/snacks/fryfish/carp/rare
 	cooked_smell = /datum/pollutant/food/baked_carp
+
+/datum/container_craft/pan/fish/catfish
+	name = "Fried Catfish"
+	requirements = list(/obj/item/reagent_containers/food/snacks/fish/catfish = 1)
+	output = /obj/item/reagent_containers/food/snacks/fryfish/catfish
+
+/datum/container_craft/pan/fish/lobster
+	name = "Fried Lobster"
+	requirements = list(/obj/item/reagent_containers/food/snacks/fish/lobster = 1)
+	output = /obj/item/reagent_containers/food/snacks/fryfish/lobster
+
+/datum/container_craft/pan/fish/remora
+	name = "Fried Remora"
+	requirements = list(/obj/item/reagent_containers/food/snacks/fish/remora = 1)
+	output = /obj/item/reagent_containers/food/snacks/fryfish/remora
+
+/datum/container_craft/pan/fish/barracuda
+	name = "Fried Barracuda"
+	requirements = list(/obj/item/reagent_containers/food/snacks/fish/barracuda = 1)
+	output = /obj/item/reagent_containers/food/snacks/fryfish/barracuda
+
+/datum/container_craft/pan/fish/feiyu
+	name = "Fried Feiyu"
+	requirements = list(/obj/item/reagent_containers/food/snacks/fish/feiyu = 1)
+	output = /obj/item/reagent_containers/food/snacks/fryfish/feiyu
+
+/datum/container_craft/pan/fish/blue_lobster
+	name = "Fried Blue Lobster"
+	requirements = list(/obj/item/reagent_containers/food/snacks/fish/blue_lobster = 1)
+	output = /obj/item/reagent_containers/food/snacks/fryfish/blue_lobster
+
+/datum/container_craft/pan/squid_slice
+	name = "Fried Squid Slice"
+	requirements = list(/obj/item/reagent_containers/food/snacks/squid_slice = 1)
+	output = /obj/item/reagent_containers/food/snacks/fryfish/sq_slice_cooked
+
+/datum/container_craft/pan/squid_slice/marinated
+	name = "Fried Kalamar"
+	requirements = list(/obj/item/reagent_containers/food/snacks/squid_slice/marinated = 1)
+	output = /obj/item/reagent_containers/food/snacks/fryfish/sq_slice_mar_cooked
 
 /datum/container_craft/pan/roastseeds
 	name = "Roasted Seeds"

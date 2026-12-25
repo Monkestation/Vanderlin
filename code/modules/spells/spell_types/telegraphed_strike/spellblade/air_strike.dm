@@ -9,7 +9,7 @@
 		- Blunt: All force focused on a single target. (45/90 damage)"
 	button_icon = 'icons/mob/actions/spells/spellblade.dmi'
 	button_icon_state = "air_strike"
-	sound = 'sound/combat/wooshes/bladed/wooshsmall (1).ogg'
+	sound = /datum/sound_effect/bladewooshsmall
 	cast_range = 4
 
 	spell_cost = 10
@@ -91,7 +91,7 @@
 	for(var/turf/T in affected_turfs)
 		var/obj/effect/temp_visual/blade_cut/V = new(T)
 		V.dir = facing
-	playsound(affected_turfs[1], pick('sound/combat/wooshes/bladed/wooshsmall (1).ogg', 'sound/combat/wooshes/bladed/wooshsmall (2).ogg'), 80, TRUE)
+	playsound(affected_turfs[1], /datum/sound_effect/bladewooshsmall, 80, TRUE)
 
 	var/hit_count = 0
 	for(var/turf/T in affected_turfs)
@@ -133,7 +133,7 @@
 	for(var/turf/T in affected_turfs)
 		var/obj/effect/temp_visual/blade_burst/V = new(T)
 		V.dir = facing
-	playsound(affected_turfs[1], pick('sound/combat/wooshes/bladed/wooshsmall (1).ogg', 'sound/combat/wooshes/bladed/wooshsmall (2).ogg'), 80, TRUE)
+	playsound(affected_turfs[1], /datum/sound_effect/bladewooshsmall, 80, TRUE)
 
 	var/hit_count = 0
 	for(var/turf/T in affected_turfs)
@@ -170,7 +170,7 @@
 		return
 
 	new /obj/effect/temp_visual/kinetic_blast(origin)
-	playsound(origin, pick('sound/combat/wooshes/bladed/wooshsmall (1).ogg', 'sound/combat/wooshes/bladed/wooshsmall (2).ogg'), 80, TRUE)
+	playsound(origin, /datum/sound_effect/bladewooshsmall, 80, TRUE)
 
 	var/mob/living/victim = null
 	for(var/mob/living/L in origin)

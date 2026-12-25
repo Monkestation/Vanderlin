@@ -1,6 +1,6 @@
 /datum/container_craft/oven
 	abstract_type = /datum/container_craft/oven
-	required_container = /obj/machinery/light/fueled/oven
+	required_containers = list(/obj/machinery/light/fueled/oven)
 	crafting_time = 25 SECONDS
 	category = "Oven"
 	used_skill = /datum/attribute/skill/craft/cooking/baking

@@ -121,8 +121,6 @@
 	possible_ages = list(AGE_IMMORTAL)
 	use_skintones = TRUE
 
-	native_language = "Common"
-
 	limbs_icon_m = 'icons/roguetown/mob/bodies/m/automaton.dmi'
 	limbs_icon_f = 'icons/roguetown/mob/bodies/m/automaton.dmi'
 
@@ -165,7 +163,6 @@
 	C.AddComponent(/datum/component/augmentable)
 	C.AddComponent(/datum/component/damage_shutdown)
 
-	RegisterSignal(C, COMSIG_MOB_SAY, PROC_REF(handle_speech))
 	RegisterSignal(C, COMSIG_MOB_TOGGLE_CMODE, PROC_REF(cmode_changed))
 
 
@@ -181,7 +178,6 @@
 
 	C.remove_movespeed_modifier(MOVESPEED_ID_AUTOMATON)
 
-	UnregisterSignal(C, list(COMSIG_MOB_SAY, COMSIG_MOB_TOGGLE_CMODE))
 	C.remove_language(/datum/language/common)
 
 
@@ -231,6 +227,7 @@
 	return list()
 
 /obj/item/bodypart/head/automaton
+	insert_whitelist = list(/obj/item/organ/brain/automaton)
 	status = BODYPART_ROBOTIC
 	resistance_flags = FIRE_PROOF
 	max_damage = 170
@@ -348,6 +345,7 @@
 /obj/item/organ/brain/automaton
 	name = "soul core"
 	desc = "A crystalline matrix containing a trapped soul, bound in service through dark artifice."
+	insert_whitelist = list(/obj/item/bodypart/head/automaton)
 	icon_state = "soul_core"
 	resistance_flags = FIRE_PROOF
 	zone = BODY_ZONE_CHEST // this means decaps are non-lethal, how quaint

@@ -31,7 +31,6 @@
 	},
 /area/indoors/mountains/anvil/upperkeep)
 "aag" = (
-/obj/effect/decal/cleanable/sigil/E,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/cobblerock/alt,
 /area/indoors/mountains/anvil/upperkeep)
@@ -251,7 +250,6 @@
 /turf/open/floor/grass/yel,
 /area/indoors/town/church/inquisition)
 "aaY" = (
-/obj/effect/decal/cleanable/sigil/NW,
 /obj/effect/decal/cleanable/debris/stone,
 /obj/effect/decal/cleanable/blood/gibs/old,
 /turf/open/floor/herringbone,
@@ -389,7 +387,6 @@
 /area/indoors/mountains/anvil/upperkeep)
 "abB" = (
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/decal/cleanable/sigil/S,
 /obj/effect/decal/cleanable/debris/stone,
 /turf/open/floor/herringbone,
 /area/indoors/mountains/anvil/upperkeep)
@@ -462,7 +459,7 @@
 /turf/open/floor/church/rust,
 /area/indoors/mountains/anvil/keep)
 "abV" = (
-/obj/effect/decal/cleanable/sigil,
+/obj/effect/decal/cleanable/ritual_rune/arcyne/crafting/sigil,
 /obj/effect/decal/cleanable/debris/stone,
 /obj/effect/decal/cleanable/blood/gibs/core,
 /turf/open/floor/cobblerock/alt,
@@ -805,7 +802,6 @@
 /turf/open/floor/herringbone,
 /area/under/mountains/anvil/upper)
 "adG" = (
-/obj/effect/decal/cleanable/sigil/NE,
 /obj/effect/decal/cleanable/debris/stone,
 /turf/open/floor/cobblerock/alt,
 /area/indoors/mountains/anvil/upperkeep)
@@ -917,7 +913,7 @@
 /turf/open/floor/plasteel/maniac,
 /area/under/mountains/anvil/lower)
 "aef" = (
-/obj/effect/decal/cleanable/sigil,
+/obj/effect/decal/cleanable/ritual_rune/arcyne/crafting/sigil,
 /turf/open/floor/herringbone,
 /area/indoors/mountains/anvil/upperkeep)
 "aeg" = (
@@ -999,7 +995,6 @@
 /turf/open/floor/concrete,
 /area/under/mountains/anvil/lower)
 "aez" = (
-/obj/effect/decal/cleanable/sigil/N,
 /obj/effect/decal/cleanable/debris/stone,
 /turf/open/floor/cobblerock/alt,
 /area/indoors/mountains/anvil/upperkeep)
@@ -1468,7 +1463,6 @@
 /area/under/mountains/anvil/upper)
 "agZ" = (
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/decal/cleanable/sigil/SW,
 /turf/open/floor/herringbone,
 /area/indoors/mountains/anvil/upperkeep)
 "ahb" = (
@@ -2029,12 +2023,11 @@
 /turf/open/floor/cobblerock,
 /area/indoors/mountains/anvil/upperkeep)
 "ajE" = (
-/obj/effect/decal/cleanable/sigil/NE,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/herringbone,
 /area/indoors/mountains/anvil/upperkeep)
 "ajF" = (
-/obj/effect/decal/cleanable/sigil,
+/obj/effect/decal/cleanable/ritual_rune/arcyne/crafting/sigil,
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/decal/cleanable/debris/stone,
 /turf/open/floor/cobblerock/alt,
@@ -2202,7 +2195,6 @@
 /turf/open/floor/hexstone,
 /area/indoors/mountains/anvil/keep)
 "akv" = (
-/obj/effect/decal/cleanable/sigil/N,
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/decal/cleanable/debris/stone,
@@ -2663,7 +2655,6 @@
 	},
 /area/indoors/mountains/anvil/upperkeep)
 "amJ" = (
-/obj/effect/decal/cleanable/sigil/W,
 /obj/effect/decal/cleanable/debris/stone,
 /turf/open/floor/herringbone,
 /area/indoors/mountains/anvil/upperkeep)
@@ -2806,7 +2797,6 @@
 /turf/open/floor/herringbone,
 /area/indoors/mountains/anvil/upperkeep)
 "anw" = (
-/obj/effect/decal/cleanable/sigil/NW,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/herringbone,
 /area/indoors/mountains/anvil/upperkeep)
@@ -3206,7 +3196,7 @@
 /obj/structure/table/wood/counter{
 	dir = 1
 	},
-/obj/item/weapon/axe/copper{
+/obj/item/weapon/axe/hatchet/copper{
 	pixel_y = 1;
 	pixel_x = 1
 	},
@@ -3326,7 +3316,6 @@
 /turf/open/floor/church/rust,
 /area/indoors/mountains/anvil/keep)
 "aqf" = (
-/obj/effect/decal/cleanable/sigil/W,
 /turf/open/floor/cobblerock/alt,
 /area/indoors/mountains/anvil/upperkeep)
 "aqg" = (
@@ -3526,7 +3515,6 @@
 /turf/open/floor/plasteel/maniac/damaged,
 /area/under/mountains/anvil/lower)
 "ari" = (
-/obj/effect/decal/cleanable/sigil/E,
 /obj/effect/decal/cleanable/debris/stone,
 /turf/open/floor/herringbone,
 /area/indoors/mountains/anvil/upperkeep)
@@ -3803,7 +3791,7 @@
 /turf/open/floor/cobble/snow,
 /area/outdoors/mountains/anvil/snowyforest)
 "asE" = (
-/obj/effect/decal/cleanable/sigil,
+/obj/effect/decal/cleanable/ritual_rune/arcyne/crafting/sigil,
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/decal/cleanable/blood/gibs/up,
 /turf/open/floor/herringbone,
@@ -3842,7 +3830,6 @@
 /turf/open/floor/tile/diamond/blue,
 /area/under/mountains/anvil/upper)
 "asS" = (
-/obj/effect/decal/cleanable/sigil/NE,
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/decal/cleanable/debris/stone,
 /turf/open/floor/herringbone,
@@ -3862,7 +3849,6 @@
 /turf/open/floor/cobblerock,
 /area/indoors/mountains/anvil/upperkeep)
 "asY" = (
-/obj/effect/decal/cleanable/sigil/NE,
 /obj/effect/decal/cleanable/debris/stone,
 /turf/open/floor/herringbone,
 /area/indoors/mountains/anvil/upperkeep)
@@ -4219,7 +4205,6 @@
 /turf/open/floor/concrete,
 /area/indoors/mountains/anvil/keep)
 "auv" = (
-/obj/effect/decal/cleanable/sigil/NW,
 /obj/effect/decal/cleanable/debris/stone,
 /turf/open/floor/cobblerock/alt,
 /area/indoors/mountains/anvil/upperkeep)
@@ -5688,7 +5673,6 @@
 /turf/open/floor/herringbone,
 /area/indoors/mountains/anvil/upperkeep)
 "aAY" = (
-/obj/effect/decal/cleanable/sigil/NW,
 /obj/effect/decal/cleanable/debris/stone,
 /turf/open/floor/herringbone,
 /area/indoors/mountains/anvil/upperkeep)
@@ -5953,7 +5937,6 @@
 /turf/open/floor/blocks/newstone/alt,
 /area/indoors/mountains/anvil/upperkeep)
 "aCh" = (
-/obj/effect/decal/cleanable/sigil/E,
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/decal/cleanable/debris/stone,
 /turf/open/floor/cobblerock/alt,
@@ -6823,7 +6806,6 @@
 /turf/open/openspace,
 /area/indoors/town/church/inquisition)
 "aGE" = (
-/obj/effect/decal/cleanable/sigil/W,
 /turf/open/floor/herringbone,
 /area/indoors/mountains/anvil/vault)
 "aGG" = (
@@ -7523,7 +7505,6 @@
 /turf/open/floor/carpet/royalblack,
 /area/indoors/town/church/inquisition)
 "aKl" = (
-/obj/effect/decal/cleanable/sigil/N,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/cobblerock/alt,
 /area/indoors/mountains/anvil/upperkeep)
@@ -7695,7 +7676,6 @@
 /turf/open/floor/cobblerock/snow,
 /area/outdoors/mountains/anvil/snowyforest)
 "aLa" = (
-/obj/effect/decal/cleanable/sigil/NE,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/cobblerock/alt,
 /area/indoors/mountains/anvil/upperkeep)
@@ -7851,7 +7831,6 @@
 /turf/open/floor/churchbrick,
 /area/indoors/town/church/inquisition)
 "aLQ" = (
-/obj/effect/decal/cleanable/sigil/W,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/herringbone,
 /area/indoors/mountains/anvil/upperkeep)
@@ -7896,7 +7875,6 @@
 /turf/open/floor/church/purple,
 /area/indoors/town/church/inquisition)
 "aLY" = (
-/obj/effect/decal/cleanable/sigil/SW,
 /turf/open/floor/herringbone,
 /area/indoors/mountains/anvil/vault)
 "aLZ" = (
@@ -8100,10 +8078,10 @@
 /area/indoors/town/church/inquisition)
 "aNe" = (
 /obj/structure/rack,
-/obj/item/weapon/axe/copper{
+/obj/item/weapon/axe/hatchet/copper{
 	pixel_y = -9
 	},
-/obj/item/weapon/axe/copper{
+/obj/item/weapon/axe/hatchet/copper{
 	pixel_y = 1;
 	pixel_x = 1
 	},
@@ -8374,7 +8352,7 @@
 /turf/open/floor/naturalstone,
 /area/under/mountains/anvil/lower)
 "aOo" = (
-/obj/effect/decal/cleanable/sigil,
+/obj/effect/decal/cleanable/ritual_rune/arcyne/crafting/sigil,
 /obj/effect/decal/cleanable/debris/stone,
 /turf/open/floor/herringbone,
 /area/indoors/mountains/anvil/vault)
@@ -8766,7 +8744,6 @@
 /turf/open/floor/cobble,
 /area/indoors/mountains/anvil/keep)
 "aQo" = (
-/obj/effect/decal/cleanable/sigil/SE,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/herringbone,
 /area/indoors/mountains/anvil/upperkeep)
@@ -8782,7 +8759,6 @@
 /turf/open/floor/cobble/snow,
 /area/outdoors/mountains/anvil/snowyforest)
 "aQs" = (
-/obj/effect/decal/cleanable/sigil/SE,
 /obj/effect/decal/cleanable/debris/stone,
 /turf/open/floor/cobblerock/alt,
 /area/indoors/mountains/anvil/upperkeep)
@@ -8877,9 +8853,7 @@
 /turf/open/floor/churchmarble/rust,
 /area/indoors/mountains/anvil/keep)
 "aQR" = (
-/obj/structure/fluff/traveltile/inquisition{
-	name = "To the Vanderlin Grove"
-	},
+/obj/structure/fluff/traveltile/inquisition,
 /turf/open/floor/cobblerock,
 /area/under/mountains/anvil/lower)
 "aQS" = (
@@ -8890,7 +8864,6 @@
 /area/under/mountains/anvil/upper)
 "aQT" = (
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/decal/cleanable/sigil/SW,
 /obj/effect/decal/cleanable/debris/stone,
 /turf/open/floor/herringbone,
 /area/indoors/mountains/anvil/upperkeep)
@@ -9004,7 +8977,6 @@
 /turf/open/floor/cobble,
 /area/indoors/mountains/anvil/keep)
 "aRu" = (
-/obj/effect/decal/cleanable/sigil/N,
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/decal/cleanable/debris/stone,
 /turf/open/floor/cobblerock/alt,
@@ -9506,7 +9478,7 @@
 /turf/open/floor/hexstone,
 /area/indoors/mountains/anvil/keep)
 "aTH" = (
-/obj/effect/decal/cleanable/sigil,
+/obj/effect/decal/cleanable/ritual_rune/arcyne/crafting/sigil,
 /obj/effect/decal/cleanable/debris/stone,
 /turf/open/floor/cobblerock/alt,
 /area/indoors/mountains/anvil/upperkeep)
@@ -9529,7 +9501,6 @@
 /turf/open/floor/cobblerock/alt,
 /area/indoors/mountains/anvil/upperkeep)
 "aTP" = (
-/obj/effect/decal/cleanable/sigil/NW,
 /turf/open/floor/herringbone,
 /area/indoors/mountains/anvil/vault)
 "aTR" = (
@@ -9545,8 +9516,8 @@
 /area/indoors/mountains/anvil/upperkeep)
 "aTU" = (
 /obj/structure/rack,
-/obj/item/weapon/axe/copper,
-/obj/item/weapon/axe/copper{
+/obj/item/weapon/axe/hatchet/copper,
+/obj/item/weapon/axe/hatchet/copper{
 	pixel_y = -9
 	},
 /turf/open/floor/cobble,
@@ -9629,7 +9600,6 @@
 /area/indoors/town/church/inquisition)
 "aUl" = (
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/decal/cleanable/sigil/S,
 /turf/open/floor/herringbone,
 /area/indoors/mountains/anvil/upperkeep)
 "aUm" = (
@@ -9639,7 +9609,7 @@
 /area/indoors/mountains/anvil/keep)
 "aUn" = (
 /obj/structure/rack,
-/obj/item/weapon/axe/copper,
+/obj/item/weapon/axe/hatchet/copper,
 /turf/open/floor/cobble,
 /area/indoors/mountains/anvil/keep)
 "aUo" = (
@@ -9962,7 +9932,6 @@
 /turf/open/floor/cobble,
 /area/indoors/mountains/anvil/vault)
 "aWb" = (
-/obj/effect/decal/cleanable/sigil/SE,
 /turf/open/floor/herringbone,
 /area/indoors/mountains/anvil/upperkeep)
 "aWc" = (
@@ -10001,7 +9970,6 @@
 /turf/open/floor/plasteel/maniac,
 /area/under/mountains/anvil/lower)
 "aWm" = (
-/obj/effect/decal/cleanable/sigil/SE,
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/decal/cleanable/debris/stone,
 /turf/open/floor/herringbone,
@@ -10226,7 +10194,6 @@
 /turf/open/floor/cobble/snow,
 /area/outdoors/mountains/anvil/snowyforest)
 "aXo" = (
-/obj/effect/decal/cleanable/sigil/E,
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/decal/cleanable/debris/stone,
 /turf/open/floor/herringbone,
@@ -10572,7 +10539,6 @@
 /turf/open/floor/cobble/snow,
 /area/under/mountains/anvil/upper)
 "aYN" = (
-/obj/effect/decal/cleanable/sigil/S,
 /turf/open/floor/herringbone,
 /area/indoors/mountains/anvil/vault)
 "aYO" = (
@@ -10670,7 +10636,7 @@
 /turf/open/floor/plasteel/maniac,
 /area/under/mountains/anvil/lower)
 "aZv" = (
-/obj/effect/decal/cleanable/sigil,
+/obj/effect/decal/cleanable/ritual_rune/arcyne/crafting/sigil,
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/decal/cleanable/debris/stone,
 /turf/open/floor/herringbone,
@@ -11630,7 +11596,6 @@
 /turf/open/floor/blocks/newstone/alt,
 /area/indoors/mountains/anvil/upperkeep)
 "eKS" = (
-/obj/effect/decal/cleanable/sigil/E,
 /obj/effect/decal/cleanable/debris/stone,
 /turf/open/floor/herringbone,
 /area/indoors/mountains/anvil/vault)
@@ -11910,13 +11875,6 @@
 /obj/effect/decal/cleanable/blood/gibs/limb,
 /turf/open/floor/cobble,
 /area/indoors/mountains/anvil/upperkeep)
-"gFR" = (
-/obj/structure/fluff/traveltile/inquisition{
-	aportalgoesto = "inq_enter2";
-	aportalid = "inq_exit2"
-	},
-/turf/open/floor/cobblerock,
-/area/under/mountains/anvil/lower)
 "gIj" = (
 /obj/structure/table/stone_small,
 /obj/item/clothing/head/crown/nyle{
@@ -12101,6 +12059,14 @@
 /obj/item/clothing/ring/gold/gemerald,
 /turf/open/floor/herringbone,
 /area/indoors/mountains/anvil/vault)
+"hqL" = (
+/obj/structure/fluff/traveltile/inquisition{
+	aportalgoesto = "inq_enter2";
+	aportalid = "inq_exit2";
+	name = "To the Vanderlin Grove"
+	},
+/turf/open/floor/cobblerock,
+/area/under/mountains/anvil/lower)
 "hqY" = (
 /obj/structure/chair/bench/church/r,
 /obj/effect/decal/cleanable/dirt/dust,
@@ -12312,7 +12278,6 @@
 /turf/open/floor/dirt,
 /area/indoors/mountains/anvil/keep)
 "itM" = (
-/obj/effect/decal/cleanable/sigil/N,
 /obj/effect/decal/cleanable/debris/stone,
 /turf/open/floor/cobblerock/alt,
 /area/indoors/mountains/anvil/vault)
@@ -12434,7 +12399,6 @@
 /turf/open/floor/cobble,
 /area/indoors/mountains/anvil/upperkeep)
 "jgd" = (
-/obj/effect/decal/cleanable/sigil/N,
 /turf/open/floor/cobblerock/alt,
 /area/indoors/mountains/anvil/upperkeep)
 "jie" = (
@@ -12516,7 +12480,6 @@
 /turf/open/floor/cobblerock/alt,
 /area/indoors/mountains/anvil/upperkeep)
 "jCJ" = (
-/obj/effect/decal/cleanable/sigil/W,
 /obj/effect/decal/cleanable/blood/tracks{
 	dir = 10
 	},
@@ -13603,7 +13566,6 @@
 /turf/open/floor/cobble,
 /area/indoors/mountains/anvil/upperkeep)
 "pSL" = (
-/obj/effect/decal/cleanable/sigil/E,
 /obj/effect/decal/cleanable/debris/stone,
 /obj/effect/decal/cleanable/blood/gibs/core,
 /turf/open/floor/cobblerock/alt,
@@ -13718,7 +13680,6 @@
 /turf/open/floor/herringbone,
 /area/indoors/mountains/anvil/vault)
 "qyf" = (
-/obj/effect/decal/cleanable/sigil/E,
 /obj/effect/decal/cleanable/debris/stone,
 /turf/open/floor/cobblerock/alt,
 /area/indoors/mountains/anvil/upperkeep)
@@ -13792,7 +13753,6 @@
 /turf/open/floor/herringbone,
 /area/indoors/town/clocktower)
 "qXg" = (
-/obj/effect/decal/cleanable/sigil/SE,
 /turf/open/floor/herringbone,
 /area/indoors/mountains/anvil/vault)
 "qYf" = (
@@ -13800,7 +13760,6 @@
 /turf/open/floor/tile/masonic/single,
 /area/indoors/mountains/anvil/upperkeep)
 "qZn" = (
-/obj/effect/decal/cleanable/sigil/NE,
 /obj/effect/decal/cleanable/debris/stone,
 /turf/open/floor/herringbone,
 /area/indoors/mountains/anvil/vault)
@@ -14353,7 +14312,6 @@
 	},
 /area/indoors/mountains/anvil/upperkeep)
 "tZk" = (
-/obj/effect/decal/cleanable/sigil/SE,
 /obj/effect/decal/cleanable/debris/stone,
 /turf/open/floor/herringbone,
 /area/indoors/mountains/anvil/upperkeep)
@@ -14639,7 +14597,7 @@
 /turf/open/floor/herringbone,
 /area/indoors/mountains/anvil/upperkeep)
 "voh" = (
-/obj/effect/decal/cleanable/sigil,
+/obj/effect/decal/cleanable/ritual_rune/arcyne/crafting/sigil,
 /obj/effect/decal/cleanable/blood/gibs/torso,
 /turf/open/floor/cobblerock/alt,
 /area/indoors/mountains/anvil/upperkeep)
@@ -14703,7 +14661,6 @@
 	},
 /area/indoors/mountains/anvil/upperkeep)
 "vEe" = (
-/obj/effect/decal/cleanable/sigil/NE,
 /obj/effect/decal/cleanable/debris/stone,
 /obj/effect/decal/cleanable/blood/footprints,
 /turf/open/floor/cobblerock/alt,
@@ -15108,7 +15065,6 @@
 /turf/open/floor/cobble,
 /area/indoors/mountains/anvil/upperkeep)
 "yeU" = (
-/obj/effect/decal/cleanable/sigil/NW,
 /obj/effect/decal/cleanable/debris/stone,
 /obj/effect/decal/cleanable/blood/tracks,
 /turf/open/floor/cobblerock/alt,
@@ -88872,7 +88828,7 @@ ako
 ako
 aXi
 aZR
-aZR
+adi
 aZR
 "}
 (166,1,2) = {"
@@ -89070,11 +89026,11 @@ aIS
 aIS
 aIS
 aZR
-aXi
+ako
 ako
 aXi
 aZR
-aZR
+adi
 aZR
 "}
 (167,1,2) = {"
@@ -89272,11 +89228,11 @@ aer
 aZR
 aZR
 aZR
+aZR
+ako
 aXi
-ako
-ako
 aZR
-aZR
+adi
 aZR
 "}
 (168,1,2) = {"
@@ -89473,12 +89429,12 @@ aer
 aer
 aZR
 adi
+adi
+aZR
+hqL
 aZR
 aZR
-aXi
-gFR
-aZR
-aZR
+adi
 aZR
 "}
 (169,1,2) = {"
@@ -89679,8 +89635,8 @@ adi
 aZR
 aZR
 aZR
-aZR
-aZR
+adi
+adi
 aZR
 "}
 (170,1,2) = {"
@@ -89879,9 +89835,9 @@ adi
 adi
 adi
 adi
-aZR
-aZR
-aZR
+adi
+adi
+adi
 adi
 aZR
 "}
