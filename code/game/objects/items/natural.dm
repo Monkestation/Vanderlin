@@ -15,7 +15,7 @@
 
 	if(istype(tool, /obj/item/natural/bundle))
 		var/obj/item/natural/bundle/B = tool
-		if(!istype(src, B.stacktype))
+		if(!B.can_bundle_item(src))
 			return NONE
 
 		if(item_flags & IN_STORAGE)
@@ -35,7 +35,7 @@
 
 	if(istype(tool, /obj/item/natural))
 		var/obj/item/natural/natural = tool
-		if(!ispath(natural.bundletype, bundletype))
+		if(!bundletype || natural.bundletype != bundletype)
 			return NONE
 
 		if(item_flags & IN_STORAGE)
@@ -88,6 +88,15 @@
 /obj/item/natural/bundle/get_carry_weight(atom/carrier)
 	. = initial(stacktype.item_weight) * amount
 
+/obj/item/natural/bundle/proc/can_bundle_item(obj/item/item)
+	if(!istype(item, stacktype))
+		return FALSE
+	if(istype(item, /obj/item/natural))
+		var/obj/item/natural/natural = item
+		if(natural.bundletype)
+			return istype(src, natural.bundletype)
+	return TRUE
+
 /obj/item/natural/bundle/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
 	if(amount <= 0) //how did you manage to do this
 		qdel(src)
@@ -96,7 +105,7 @@
 	if(user.cmode)
 		return NONE
 
-	if(istype(tool, stacktype))
+	if(can_bundle_item(tool))
 		if(item_flags & IN_STORAGE)
 			return NONE
 
@@ -114,7 +123,7 @@
 			return NONE
 
 		var/obj/item/natural/bundle/B = tool
-		if(!ispath(B.stacktype, stacktype))
+		if(B.stacktype != stacktype)
 			return NONE
 
 		if((amount + B.amount) < maxamount)
@@ -167,13 +176,10 @@
 		if(!do_after(user, 2.5 DECISECONDS, src))
 			return ITEM_INTERACT_BLOCKING
 
-		if(!istype(item, stacktype) && !istype(item, /obj/item/natural/bundle))
-			continue
-
 		if(item.loc != turflocation)
 			continue
 
-		if(istype(item, stacktype))
+		if(can_bundle_item(item))
 			amount++
 			qdel(item)
 		else if(istype(item, /obj/item/natural/bundle))
@@ -190,6 +196,8 @@
 				else
 					amount += B.amount
 					qdel(B)
+		else
+			continue
 		update_bundle()
 
 	return ITEM_INTERACT_SUCCESS
