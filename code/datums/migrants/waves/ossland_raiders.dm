@@ -48,7 +48,8 @@
 	traits = list(
 		TRAIT_HEAVYARMOR,
 		TRAIT_MEDIUMARMOR,
-		TRAIT_FORAGER
+		TRAIT_FORAGER,
+		TRAIT_STEELHEARTED
 	)
 
 	languages = list(/datum/language/gronnic)
@@ -125,10 +126,6 @@
 	gloves = /obj/item/clothing/gloves/chain/gronn
 	belt = /obj/item/storage/belt/leather
 	backl = /obj/item/storage/backpack/satchel
-	backpack_contents = list(
-		/obj/item/needle/thorn = 1,
-		/obj/item/flashlight/flare/torch/lantern = 1,
-	)
 
 /datum/outfit/osslandraider/pre_equip(mob/living/carbon/human/equipped_human, visuals_only)
 	. = ..()
@@ -196,7 +193,9 @@
 	backpack_contents = list(
 		/obj/item/weapon/knife/hunting = 1,
 		/obj/item/rope/chain = 1,
-		/obj/item/storage/belt/pouch/coins/poor = 1
+		/obj/item/storage/belt/pouch/coins/poor = 1,
+		/obj/item/needle/thorn = 1,
+		/obj/item/flashlight/flare/torch/lantern = 1,
 	)
 
 /datum/attribute_holder/sheet/job/osslandraider/ranger
@@ -252,7 +251,9 @@
 	backpack_contents = list(
 		/obj/item/weapon/knife/hunting = 1,
 		/obj/item/rope/chain = 1,
-		/obj/item/storage/belt/pouch/coins/poor = 1
+		/obj/item/storage/belt/pouch/coins/poor = 1,
+		/obj/item/needle/thorn = 1,
+		/obj/item/flashlight/flare/torch/lantern = 1,
 	)
 
 /datum/attribute_holder/sheet/job/osslandraider/reaver
@@ -308,7 +309,9 @@
 	backpack_contents = list(
 		/obj/item/weapon/knife/hunting = 1,
 		/obj/item/rope/chain = 1,
-		/obj/item/storage/belt/pouch/coins/poor = 1
+		/obj/item/storage/belt/pouch/coins/poor = 1,
+		/obj/item/needle/thorn = 1,
+		/obj/item/flashlight/flare/torch/lantern = 1,
 	)
 
 /datum/attribute_holder/sheet/job/osslandraider/ossland_scout
@@ -340,7 +343,7 @@
 	title = "Huskarl Scout"
 	tutorial = "You're a veteran of previous raids, although the lands you approach are still unknown to you. Specialising in fighting with deadly claws, you can take down most opponents in a duel. Although you are a scout, remember to not lose track of where your warband is."
 	outfit = /datum/outfit/osslandraider/ossland_scout
-	category_tags = list(CTAG_OSSLAND)
+	category_tags = list(CTAG_OSSLAND, CTAG_ADVENTURER)
 	allowed_ages = list(AGE_MIDDLEAGED, AGE_OLD, AGE_IMMORTAL)
 	blacklisted_species = list(SPEC_ID_HALFLING, SPEC_ID_KOBOLD, SPEC_ID_KOBOLD_FORMIKRAG, SPEC_ID_HALF_SNOW_ELF, SPEC_ID_SNOW_ELF)
 
@@ -351,6 +354,7 @@
 		TRAIT_MEDIUMARMOR,
 		TRAIT_FORAGER,
 		TRAIT_CLOSECOMBAT,
+		TRAIT_STEELHEARTED
 	)
 	verbs = list(
 		/mob/proc/haltyell
@@ -372,7 +376,9 @@
 	backpack_contents = list(
 		/obj/item/weapon/knife/hunting = 1,
 		/obj/item/rope/chain = 1,
-		/obj/item/storage/belt/pouch/coins/poor = 1
+		/obj/item/storage/belt/pouch/coins/poor = 1,
+		/obj/item/needle/thorn = 1,
+		/obj/item/flashlight/flare/torch/lantern = 1,
 	)
 
 /datum/attribute_holder/sheet/job/osslandraider/ossland_fighter
@@ -413,7 +419,8 @@
 
 	traits = list(
 		TRAIT_MEDIUMARMOR,
-		TRAIT_FORAGER
+		TRAIT_FORAGER,
+		TRAIT_STEELHEARTED
 	)
 	verbs = list(
 		/mob/proc/haltyell
@@ -427,26 +434,19 @@
 	beltl = /obj/item/weapon/sword/short/gronn
 	pants = /obj/item/clothing/pants/trou/leather/splint/gronn
 	armor = /obj/item/clothing/armor/leather/gronn
-	backr = /obj/item/weapon/shield/wood
+	backr = /obj/item/weapon/shield/heater
 	backpack_contents = list(
 		/obj/item/weapon/knife/hunting = 1,
 		/obj/item/rope/chain = 1,
-		/obj/item/storage/belt/pouch/coins/poor = 1
+		/obj/item/storage/belt/pouch/coins/poor = 1,
+		/obj/item/needle/thorn = 1,
+		/obj/item/flashlight/flare/torch/lantern = 1,
 	)
 
 /datum/migrant_role/gothi
 	name = "Gothi"
 	greet_text = "Once a great warrior of Ossland, you partook in many raids before this one. Now, as an old preacher of the Great Hunt, you serve as a spiritual guide and a medic of the warband. You are aware that your time is running out. If you were to fall, you ought to die like a true hunter."
 	migrant_job = /datum/job/advclass/pilgrim/wandering_gothi
-
-/datum/job/migrant/gothi
-	title = "Gothi"
-	tutorial = "Once a great warrior of Ossland, you partook in many raids before this one. Now, as an old preacher of the Great Hunt, you serve as a spiritual guide and a medic of the warband. You are aware that your time is running out. If you were to fall, you ought to die like a true hunter."
-	outfit = /datum/outfit/pilgrim/gothi
-
-	allowed_ages = list(AGE_OLD, AGE_IMMORTAL)
-	allowed_races = RACES_PLAYER_ALL
-	blacklisted_species = list(SPEC_ID_HALFLING, SPEC_ID_KOBOLD, SPEC_ID_KOBOLD_FORMIKRAG, SPEC_ID_HALF_SNOW_ELF, SPEC_ID_SNOW_ELF)
 
 /datum/migrant_wave/ossland_raiders
 	name = "Ossland Raiders"
