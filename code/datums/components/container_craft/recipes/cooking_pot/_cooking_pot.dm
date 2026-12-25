@@ -6,7 +6,7 @@
 		/datum/reagent/water = 25
 	)
 	craft_verb = "cooking "
-	required_container = /obj/item/reagent_containers/glass/bucket/pot
+	required_containers = list(/obj/item/reagent_containers/glass/bucket/pot)
 	var/datum/reagent/created_reagent
 	var/water_conversion = 1
 	var/created_amount = 0
