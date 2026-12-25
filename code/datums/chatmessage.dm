@@ -34,7 +34,7 @@ The pipeline:
 		split it into tokens, and measure its height.
 		If the code needs to yield, the message setup is queued so it doesn’t block the Runechat subsystem.
 
-	4. In a crowd, show the entire message in one image and skip the letter layout.
+	4. For long messages, late starts or crowds, show the entire message in one image and skip the letter layout.
 		Otherwise calculate the layout before spelling starts or reuse it for matching listeners.
 		Measure the tokens, decide which line each one belongs to, account for spaces and HTML,
 		wrap words that don’t fit,
@@ -82,7 +82,11 @@ The pipeline:
 	var/list/remaining_tokens
 	/// Tokens that have already been processed for display.
 	var/list/revealed_tokens = list()
-	/// Busy scenes render all tokens as one fading message.
+	/// Includes time spent preparing the message and waiting in the subsystem queue.
+	var/created_at
+	/// Visible text length excluding markup and the language prefix.
+	var/character_count = 0
+	/// The whole message is displayed as one image.
 	var/compact = FALSE
 	/// Images currently visible to this listener.
 	var/list/letter_images = list()
@@ -134,6 +138,7 @@ The pipeline:
  */
 /datum/chatmessage/New(text, atom/target, mob/owner, datum/language/language, list/extra_classes = list())
 	. = ..()
+	created_at = REALTIMEOFDAY
 	if (!istype(target))
 		CRASH("Invalid target given for chatmessage")
 	if(QDELETED(owner) || !istype(owner) || !owner.client)
@@ -243,6 +248,8 @@ The pipeline:
 	if(text != unprocessed_text)
 		message_tokens = split_text_preserving_html(text)
 
+	character_count = count_visible_characters(message_tokens)
+
 	// Reject whitespace
 	var/static/regex/whitespace = new(@"^\s*$")
 	if (whitespace.Find(text))
@@ -271,35 +278,26 @@ The pipeline:
 		remaining_tokens += split_text_preserving_html(prefixes.Join("&nbsp;"))
 	remaining_tokens += message_tokens
 
-	text = "[prefixes?.Join("&nbsp;")][text]"
+	// Never let a newer message bypass an older queued one.
+	if(!length(SSrunechat.message_queue) && !VERB_SHOULD_YIELD)
+		return create_message_overlay(target, owner)
 
-	// Approximate text height
-	// Note we have to replace HTML encoded metacharacters otherwise MeasureText will return a zero height
-	// BYOND Bug #2563917
-	// Construct text
-	var/complete_text = turn_to_styled(text)
+	SSrunechat.message_queue += CALLBACK(src, PROC_REF(create_message_overlay), target, owner, TRUE)
 
+/datum/chatmessage/proc/create_message_overlay(atom/target, mob/owner, async_spelling = FALSE)
+	if(QDELETED(src) || QDELETED(owned_by) || QDELETED(target) || QDELETED(owner) || owner.client != owned_by)
+		return qdel(src)
+
+	// Measure inside the queue's tick budget. Reuse this markup for compact messages.
+	var/complete_text = turn_to_styled(remaining_tokens.Join())
 	var/mheight
 	WXH_TO_HEIGHT(owned_by.MeasureText(complete_text, null, CHAT_MESSAGE_WIDTH), mheight)
-	if(!VERB_SHOULD_YIELD)
-		return create_message_overlay(mheight, target, owner)
-
-	var/datum/callback/our_callback = CALLBACK(src, PROC_REF(create_message_overlay), mheight, target, owner, TRUE)
-	SSrunechat.message_queue += our_callback
-
-/datum/chatmessage/proc/create_message_overlay(mheight, atom/target, mob/owner, async_spelling = FALSE)
-	if(QDELETED(src) || QDELETED(owned_by))
-		return qdel(src)
-
-	if(!target || QDELETED(target))
-		return qdel(src)
-
 	message_loc = isturf(target) ? target : get_atom_on_turf(target)
 
 	if(HAS_TRAIT(message_loc, TRAIT_SHAKY_SPEECH))
 		source_shake = TRUE
 
-	// Translate any existing messages upwards, apply exponential decay factors to timers
+	// Retire the previous message before displaying the next one.
 	if (owned_by.seen_messages)
 		for(var/datum/chatmessage/m as anything in owned_by.seen_messages[message_loc])
 			m.end_for_new_message(mheight)
@@ -314,8 +312,12 @@ The pipeline:
 	message.maptext_height = mheight
 	message.maptext_x = (CHAT_MESSAGE_WIDTH - owner.bound_width) * -0.5
 	LAZYADDASSOCLIST(owned_by.seen_messages, message_loc, src)
-	if(use_compact_message())
-		return show_compact_message()
+	if(character_count > CHAT_SPELLING_MAX_LENGTH)
+		return show_compact_message(TRUE, complete_text)
+	if(REALTIMEOFDAY - created_at > CHAT_SPELLING_TIMEOUT)
+		return show_compact_message(FALSE, complete_text)
+	if(world.cpu >= CHAT_SPELLING_CPU_LIMIT || use_compact_message())
+		return show_compact_message(TRUE, complete_text)
 
 	// The positioning template has no text of its own. Only send the visible letters.
 	prepare_shared_layout(mheight)
@@ -337,40 +339,59 @@ The pipeline:
 	if(isnull(crowded[key]))
 		var/listeners = 0
 		for(var/mob/living/seer in oview(message_loc))
-			if(seer.client && ++listeners > 4)
+			if(seer.client && ++listeners > CHAT_MESSAGE_ANIMATED_LISTENERS)
 				break
-		crowded[key] = listeners > 4
+		crowded[key] = listeners > CHAT_MESSAGE_ANIMATED_LISTENERS
 	return crowded[key]
 
-/datum/chatmessage/proc/show_compact_message()
+/// Count visible tokens before adding the language icon. An HTML entity counts once.
+/datum/chatmessage/proc/count_visible_characters(list/tokens)
+	var/visible = 0
+	for(var/token in tokens)
+		if(findtext(token, "<") == 1 && findtext(token, ">") && !is_runechat_icon_token(token))
+			continue
+		visible++
+	return visible
+
+/datum/chatmessage/proc/show_compact_message(fade_in = TRUE, complete_text = null)
+	// A stalled reveal may already have sent some letters to this listener.
+	if(length(letter_images))
+		owned_by.images -= letter_images
+		letter_images.Cut()
+		letter_line_numbers.Cut()
+	current_string_index = 0
 	compact = TRUE
-	message.maptext = turn_to_styled(remaining_tokens.Join())
+	message.maptext = complete_text || turn_to_styled(remaining_tokens.Join())
 	letter_images += message
+	if(!fade_in)
+		message.alpha = 255
 	owned_by.images += message
-	animate(message, alpha = 255, time = CHAT_MESSAGE_SPAWN_TIME)
+	if(fade_in)
+		animate(message, alpha = 255, time = CHAT_MESSAGE_SPAWN_TIME)
 
-	// Preserve reading time and punctuation pauses without spawning per-letter animations.
-	var/delay = CHAT_SPELLING_DELAY_WITH_EXCLAIMED_MULTIPLIER
-	for(var/token in remaining_tokens)
-		delay += CHAT_SPELLING_DELAY_WITH_EXCLAIMED_MULTIPLIER + spelling_extra_delays(token) + 0.15 SECONDS
-	end_timer = addtimer(CALLBACK(src, PROC_REF(end_of_life)), delay + 2 SECONDS, TIMER_STOPPABLE)
+	schedule_fade()
 
-/// Keep one layout for matching listeners. Interruptions append text and need private writable arrays.
+/// Reading time begins after the reveal, independent of punctuation or HTML length.
+/datum/chatmessage/proc/schedule_fade()
+	var/read_time = min(CHAT_MESSAGE_MAX_READ_TIME, CHAT_MESSAGE_MIN_READ_TIME + character_count * 0.07 SECONDS)
+	end_timer = addtimer(CALLBACK(src, PROC_REF(end_of_life)), read_time, TIMER_STOPPABLE)
+
+/// Matching listeners share immutable layout data. Appended text uses local offsets.
 /datum/chatmessage/proc/prepare_shared_layout(mheight)
 	var/static/last_tick
 	var/static/last_key
 	var/static/list/last_layout
 	var/key = "[font_size]|[mheight]|[style_classes]|[remaining_tokens.Join()]"
 	if(last_tick == world.time && last_key == key && last_layout)
-		token_pixel_offsets = last_layout[1].Copy()
-		token_line_numbers = last_layout[2].Copy()
-		token_line_width_after = last_layout[3].Copy()
-		layout_line_widths = last_layout[4].Copy()
+		token_pixel_offsets = last_layout[1]
+		token_line_numbers = last_layout[2]
+		token_line_width_after = last_layout[3]
+		layout_line_widths = last_layout[4]
 		return
 
 	prepare_letter_layout()
 	token_width_cache.Cut()
-	last_layout = list(token_pixel_offsets.Copy(), token_line_numbers.Copy(), token_line_width_after.Copy(), layout_line_widths.Copy())
+	last_layout = list(token_pixel_offsets, token_line_numbers, token_line_width_after, layout_line_widths)
 	last_tick = world.time
 	last_key = key
 
@@ -461,37 +482,58 @@ The pipeline:
 	return pauses[character] || 0
 
 /datum/chatmessage/proc/spelling_loop()
-	if(QDELETED(src))
+	if(QDELETED(src) || QDELETED(owned_by) || premature_end)
 		return
+	var/start_time = REALTIMEOFDAY
+	if(start_time - created_at > CHAT_SPELLING_TIMEOUT)
+		return show_compact_message(FALSE)
 
-	var/delay = CHAT_SPELLING_DELAY_WITH_EXCLAIMED_MULTIPLIER
-	var/direction = 1
-
-	for(var/string_index in 1 to length(remaining_tokens))
-		if(QDELETED(src) || premature_end)
-			return
-		var/letter = remaining_tokens[string_index]
-		current_string_index = string_index
-		var/extra_delay = spelling_extra_delays(letter)
-
-		if(isnull(extra_delay))
-			animate_letter_into_existence(letter, direction, FALSE)
+	// Keep normal pacing unless the last letter would finish past the deadline.
+	var/letter_delay = CHAT_SPELLING_DELAY_WITH_EXCLAIMED_MULTIPLIER
+	var/list/delays = list()
+	var/duration = 0
+	var/last_reveal = 0
+	for(var/token in remaining_tokens)
+		last_reveal = duration
+		if(findtext(token, "<") == 1 && findtext(token, ">") && !is_runechat_icon_token(token))
+			delays += 0
 			continue
+		var/extra_delay = spelling_extra_delays(token)
+		var/delay = isnull(extra_delay) ? 0 : letter_delay + extra_delay
+		delays += delay
+		duration += delay
 
-		var/letter_delay = CHAT_SPELLING_DELAY_WITH_EXCLAIMED_MULTIPLIER + extra_delay
-		animate_letter_into_existence(letter, direction, !extra_delay, letter_delay)
-		direction *= -1
-		delay += letter_delay
+	var/budget = CHAT_MESSAGE_MAX_REVEAL_TIME - (start_time - created_at) - CHAT_MESSAGE_LETTER_FADE_TIME - CHAT_MESSAGE_LETTER_MOVE_TIME
+	var/time_scale = last_reveal > budget ? budget / last_reveal : 1
+	// Use elapsed time so multiple letters can appear on the same server tick.
+	var/elapsed = 0
+	var/reveal_at = 0
+	var/direction = 1
+	for(var/string_index in 1 to length(remaining_tokens))
+		var/due = min(budget, reveal_at * time_scale)
+		var/wait_time = due - elapsed
+		if(wait_time > 0)
+			sleep(max(wait_time, world.tick_lag))
+			if(QDELETED(src) || QDELETED(owned_by) || premature_end)
+				return
+			var/now = REALTIMEOFDAY
+			elapsed = now - start_time
+			// Avoid sending a burst of overdue letter animations after a stall.
+			var/overdue = length(letter_images) ? elapsed - due : now - created_at
+			if(overdue > CHAT_SPELLING_TIMEOUT || now - created_at >= CHAT_MESSAGE_MAX_REVEAL_TIME)
+				return show_compact_message(FALSE)
 
-	if(QDELETED(src) || premature_end)
-		return
+		current_string_index = string_index
+		var/delay = delays[string_index]
+		animate_letter_into_existence(remaining_tokens[string_index], direction, delay == letter_delay)
+		if(delay)
+			direction *= -1
+			reveal_at += delay
 
 	current_string_index = 0
-	if(!QDELETED(message))
-		// Prepare for destruction
-		end_timer = addtimer(CALLBACK(src, PROC_REF(end_of_life)), delay + 2 SECONDS, TIMER_STOPPABLE)
+	schedule_fade()
 
-/datum/chatmessage/proc/animate_letter_into_existence(string, direction = 1, audible = TRUE, reveal_delay = 0)
+/datum/chatmessage/proc/animate_letter_into_existence(string, direction = 1, audible = TRUE)
 	var/list/new_images = _add_string(string, direction, audible)
 	var/spawn_offset = get_letter_spawn_offset()
 	for(var/image/letter_image as anything in new_images)
@@ -516,8 +558,6 @@ The pipeline:
 			)
 	if(length(new_images) && (exclaimed || (audible && source_shake)) && !_extra_classes.Find("emote"))
 		do_shift(direction, new_images)
-	if(reveal_delay)
-		sleep(reveal_delay)
 	return new_images
 
 /datum/chatmessage/proc/get_letter_spawn_offset()
@@ -530,6 +570,9 @@ The pipeline:
 		return
 
 	var/list/added_images = list()
+	var/appended_width = 0
+	if(!current_string_index && current_line_number < length(layout_line_widths))
+		appended_width = layout_line_widths[current_line_number + 1]
 	var/list/tokens
 	if(current_string_index || findtext(string, "\\icon") == 1)
 		tokens = list(string)
@@ -537,11 +580,12 @@ The pipeline:
 		tokens = split_text_preserving_html(string)
 	for(var/token in tokens)
 		revealed_tokens += token
-		var/target_token_index = length(revealed_tokens)
-		if(current_string_index && target_token_index <= length(token_line_numbers))
-			while(current_line_number < token_line_numbers[target_token_index])
+		var/pixel_offset
+		if(current_string_index)
+			pixel_offset = token_pixel_offsets[current_string_index]
+			while(current_line_number < token_line_numbers[current_string_index])
 				start_new_line(CHAT_MESSAGE_APPROX_LHEIGHT)
-			current_line_width = token_line_width_after[target_token_index]
+			current_line_width = token_line_width_after[current_string_index]
 		else if(findtext(token, "<") != 1 && token != @"\n" && token != @"\r")
 			if(token == " ")
 				current_line_width += measure_token_width(token, open_html_tags)
@@ -553,23 +597,10 @@ The pipeline:
 					if(current_line_width && current_line_width + token_width > CHAT_MESSAGE_WIDTH)
 						start_new_line(CHAT_MESSAGE_APPROX_LHEIGHT)
 						current_line_width = 0
-					while(length(layout_line_widths) < current_line_number + 1)
-						layout_line_widths += 0
-					var/current_layout_width = layout_line_widths[current_line_number + 1]
-					if(isnull(current_layout_width))
-						current_layout_width = 0
-					current_layout_width = max(current_layout_width, current_line_width + token_width)
-					while(length(token_pixel_offsets) < target_token_index)
-						token_pixel_offsets += 0
-					while(length(token_line_numbers) < target_token_index)
-						token_line_numbers += 0
-					while(length(token_line_width_after) < target_token_index)
-						token_line_width_after += 0
-					token_pixel_offsets[target_token_index] = (CHAT_MESSAGE_WIDTH - current_layout_width) * 0.5 + current_line_width
-					token_line_numbers[target_token_index] = current_line_number
+						appended_width = 0
+					appended_width = max(appended_width, current_line_width + token_width)
+					pixel_offset = (CHAT_MESSAGE_WIDTH - appended_width) * 0.5 + current_line_width
 					current_line_width += token_width
-					layout_line_widths[current_line_number + 1] = max(current_layout_width, current_line_width)
-					token_line_width_after[target_token_index] = current_line_width
 
 		if(findtext(token, "<") == 1 && findtext(token, ">") && !is_runechat_icon_token(token))
 			if(findtext(token, "<br") == 1)
@@ -583,7 +614,7 @@ The pipeline:
 		if(token == @"\n" || token == @"\r" || token == " " || token == "&nbsp;")
 			continue
 
-		var/image/letter_image = create_letter_image(target_token_index, token)
+		var/image/letter_image = create_letter_image(pixel_offset, token)
 		if(letter_image)
 			added_images += letter_image
 
@@ -1045,15 +1076,7 @@ The pipeline:
 
 	var/extra_font_style = _extra_classes.Find("god_zizo") ? "font-weight:bold;" : ""
 	var/measurement_text = {"<span style='font-size:[font_size]pt;font-family:"Pterra";-dm-text-outline:1px #0005;[extra_font_style]' class='[style_classes]'>[text]"}
-	for(var/index = length(active_html_tags), index > 0, index--)
-		var/open_tag = active_html_tags[index]
-		var/tag_end = findtext(open_tag, ">")
-		var/tag_name = copytext(open_tag, 2, tag_end)
-		var/tag_space = findtext(tag_name, " ")
-		if(tag_space)
-			tag_name = copytext(tag_name, 1, tag_space)
-		measurement_text += "</[tag_name]>"
-	measurement_text += "</span>"
+	measurement_text = finish_markup(measurement_text, active_html_tags) + "</span>"
 
 	var/measurement = owned_by.MeasureText(measurement_text, null)
 	var/width_end = findtext(measurement, "x")
@@ -1076,15 +1099,7 @@ The pipeline:
 
 	var/extra_font_style = _extra_classes.Find("god_zizo") ? "font-weight:bold;" : ""
 	var/measurement_text = {"<span style='font-size:[font_size]pt;font-family:"Pterra";[extra_font_style]' class='[style_classes]'>[active_html_tags.Join()][token]"}
-	for(var/index = length(active_html_tags), index > 0, index--)
-		var/open_tag = active_html_tags[index]
-		var/tag_end = findtext(open_tag, ">")
-		var/tag_name = copytext(open_tag, 2, tag_end)
-		var/tag_space = findtext(tag_name, " ")
-		if(tag_space)
-			tag_name = copytext(tag_name, 1, tag_space)
-		measurement_text += "</[tag_name]>"
-	measurement_text += "</span>"
+	measurement_text = finish_markup(measurement_text, active_html_tags) + "</span>"
 
 	var/measurement
 	if(isnull(max_width))
@@ -1101,7 +1116,7 @@ The pipeline:
 		token_width_cache[cache_key] = max(1, round(font_size * 0.6))
 	return token_width_cache[cache_key]
 
-/datum/chatmessage/proc/create_letter_image(target_token_index, token)
+/datum/chatmessage/proc/create_letter_image(pixel_offset, token)
 	next_letter_layer += CHAT_LAYER_Z_STEP
 	var/image/letter_image = image(loc = message_loc, layer = next_letter_layer)
 	letter_image.alpha = 0
@@ -1112,7 +1127,7 @@ The pipeline:
 	letter_image.maptext = get_letter_maptext(token, open_html_tags)
 	letter_image.maptext_height = message.maptext_height
 	letter_image.maptext_width = CHAT_MESSAGE_WIDTH
-	letter_image.maptext_x = message.maptext_x + token_pixel_offsets[target_token_index]
+	letter_image.maptext_x = message.maptext_x + pixel_offset
 
 	letter_images += letter_image
 	letter_line_numbers[letter_image] = current_line_number
@@ -1121,6 +1136,9 @@ The pipeline:
 
 /datum/chatmessage/proc/get_letter_maptext(token, list/active_html_tags)
 	var/render_text = length(active_html_tags) ? active_html_tags.Join() + token : token
+	return styled_maptext(finish_markup(render_text, active_html_tags))
+
+/datum/chatmessage/proc/finish_markup(render_text, list/active_html_tags)
 	for(var/close_index = length(active_html_tags), close_index > 0, close_index--)
 		var/open_tag = active_html_tags[close_index]
 		var/tag_end = findtext(open_tag, ">")
@@ -1130,6 +1148,9 @@ The pipeline:
 			tag_name = copytext(tag_name, 1, tag_space)
 		render_text += "</[tag_name]>"
 
+	return render_text
+
+/datum/chatmessage/proc/styled_maptext(render_text)
 	var/extra_font_style = _extra_classes.Find("god_zizo") ? "font-weight:bold;" : ""
 	return {"<span style='font-size:[font_size]pt;font-family:"Pterra";color:[tgt_color];-dm-text-outline: 1px #0005;[extra_font_style]' class='maptext [style_classes]'>[render_text]</span>"}
 
@@ -1144,7 +1165,7 @@ The pipeline:
 		end_timer = TIMER_ID_NULL
 
 	current_string_index = 0
-	if(!compact && !ends_with_ellipsis())
+	if(!compact && length(letter_images) && !ends_with_ellipsis())
 		var/list/ellipsis_images = _add_string("...", 1, FALSE)
 		for(var/image/ellipsis_image as anything in ellipsis_images)
 			ellipsis_image.pixel_y -= get_letter_spawn_offset()
