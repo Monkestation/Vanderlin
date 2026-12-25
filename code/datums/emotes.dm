@@ -295,6 +295,8 @@
 			return FALSE
 		if(iscarbon(user))
 			var/mob/living/carbon/loud_mouth = user
+			if(!muzzle_ignore && (!loud_mouth.can_speak_vocal()))
+				return FALSE
 			if(!HAS_TRAIT(loud_mouth, TRAIT_NO_ORGAN_PROCESS) && loud_mouth.dna?.species?.organs[ORGAN_SLOT_TONGUE]) // we dont need a tongue to speak
 				if(!loud_mouth.getorganslot(ORGAN_SLOT_TONGUE))
 					return FALSE
