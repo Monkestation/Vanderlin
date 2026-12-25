@@ -342,7 +342,7 @@
 	desc = "A knightly steel mask that both conceals and protects the face. Usually paired with a bascinet."
 	max_integrity = 300
 	melting_material = /datum/material/steel
-	melt_amount = 100
+	melt_amount = 50
 
 /obj/item/clothing/face/facemask/steel/steppe
 	name = "steppe war mask"

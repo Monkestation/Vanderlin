@@ -6,6 +6,9 @@
 \---------------*/
 /obj/item/clothing/neck/goldamulet
 	name = "gold amulet"
+	smeltresult = null
+	melting_material = /datum/material/gold
+	melt_amount = 50
 	icon_state = "amuletg"
 	slot_flags = ITEM_SLOT_NECK
 	equip_sound = 'sound/foley/equip/cloak_equip.ogg'
@@ -16,6 +19,9 @@
 
 /obj/item/clothing/neck/silveramulet
 	name = "silver amulet"
+	smeltresult = null
+	melting_material = /datum/material/silver
+	melt_amount = 50
 	icon_state = "amulets"
 	slot_flags = ITEM_SLOT_NECK | ITEM_SLOT_WRISTS // It needs this or else it is less useful than a psycross
 	equip_sound = 'sound/foley/equip/cloak_equip.ogg'
