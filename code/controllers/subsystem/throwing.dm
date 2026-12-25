@@ -88,8 +88,6 @@ SUBSYSTEM_DEF(throwing)
 	var/delayed_time = 0
 	///The last world.time value stored when the thrownthing was moving.
 	var/last_move = 0
-	///If the object spins while in the air.
-	var/spins = FALSE
 
 /datum/thrownthing/New(atom/movable/thrownthing, target, init_dir, maxrange, speed, thrower, diagonals_first, force, gentle, callback, target_zone, spins = FALSE)
 	. = ..()
@@ -110,34 +108,15 @@ SUBSYSTEM_DEF(throwing)
 	src.callback = callback
 	src.target_zone = target_zone
 
-	var/dist = get_dist(get_turf(thrownthing), get_turf(target))
-	if(spins && dist >= 3)
-		var/time_to_land = 0.5 SECONDS
-		var/_clockwise = TRUE
-
-		if(target)
-			time_to_land = (dist * 2) / speed
-			var/direction = get_dir(get_turf(thrownthing), get_turf(target))
-
-			switch(direction)
-				if(SOUTHWEST)
-					_clockwise = FALSE
-				if(WEST)
-					_clockwise = FALSE
-				if(NORTHWEST)
-					_clockwise = FALSE
-				if(NORTH)
-					_clockwise = FALSE
-
-
-		thrownthing.SpinAnimation(,
-		speed = time_to_land,
-		loops = 1,
-		clockwise = _clockwise,
-		segments = 3,
-		parallel = TRUE,
-		randomize = TRUE,
-		)
+	if(spins && speed > 0)
+		var/distance = min(maxrange, get_dist(starting_turf, target_turf))
+		if(distance >= 3)
+			thrownthing.SpinAnimation(
+				speed = 2 * distance / speed,
+				loops = 1,
+				clockwise = !(init_dir & WEST) && init_dir != NORTH,
+				segments = 8,
+			)
 
 /datum/thrownthing/Destroy()
 	SSthrowing.processing -= thrownthing
