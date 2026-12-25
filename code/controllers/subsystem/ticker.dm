@@ -62,15 +62,8 @@ SUBSYSTEM_DEF(ticker)
 
 	var/amt_ready = 0 // Total count of players that are ready
 	var/amt_ready_needed = 1 // Total count of players that are needed ready to start the game
-	var/cached_readied_player_maptext
-	var/cached_readied_player_maptext_y = 230
-	var/readied_player_page = 1
-	var/cached_readied_player_page_count = 1
-	var/cached_actor_list_markup
-	var/cached_actor_list_count = 0
-	var/cached_actor_list_maptext_y = 230
-	var/actor_list_page = 1
-	var/cached_actor_list_page_count = 1
+	var/list/cached_readied_players
+	var/list/cached_actors
 
 	var/round_start_time = 0
 	var/round_start_irl = 0
@@ -268,7 +261,7 @@ SUBSYSTEM_DEF(ticker)
 	if(!picker_job_order)
 		picker_job_order = list()
 		for(var/list/category in get_job_preference_picker_categories())
-			picker_job_order += category["jobs"]
+			picker_job_order |= category["jobs"]
 
 	var/list/readied_names_by_job = list()
 	var/list/unlisted_readied_names = list()
@@ -288,35 +281,24 @@ SUBSYSTEM_DEF(ticker)
 				continue
 
 			readied_job_title = job_title
-			var/datum/job/job
-			if(job_title in SSjob.name_occupations)
-				job = SSjob.name_occupations[job_title]
-			if(job)
-				var/list/selected_titles
-				var/list/alt_job_selections = player.client.prefs.alt_job_selections
-				if(alt_job_selections && (job_title in alt_job_selections))
-					selected_titles = alt_job_selections[job_title]
-				if(selected_titles && ("title" in selected_titles))
-					readied_job = selected_titles["title"]
-				else
-					readied_job = player.client.prefs.get_job_display_name(job)
+			var/datum/job/job = SSjob.name_occupations[job_title]
+			var/list/selected_titles = player.client.prefs.alt_job_selections?[job_title]
+			var/alt_title = islist(selected_titles) ? selected_titles["title"] : null
+			if(istext(alt_title) && length(alt_title))
+				readied_job = alt_title
 			else
-				readied_job = job_title
+				readied_job = job ? player.client.prefs.get_job_display_name(job) : job_title
 			break
 
-		var/list/player_entries = list("[html_encode(player_name)] - [html_encode(readied_job)]")
-		/*
-		for(var/i in 1 to 14)
-			player_entries += "tester[i] - tester_job[i]"
-		*/
+		var/entry = "[player_name] - [readied_job]"
 		if(readied_job_title in picker_job_order)
 			var/list/player_job_entries = readied_names_by_job[readied_job_title]
 			if(!player_job_entries)
 				player_job_entries = list()
 				readied_names_by_job[readied_job_title] = player_job_entries
-			player_job_entries += player_entries
+			player_job_entries += entry
 		else
-			unlisted_readied_names += player_entries
+			unlisted_readied_names += entry
 
 	for(var/job_title in picker_job_order)
 		var/list/ordered_job_entries = readied_names_by_job[job_title]
@@ -324,65 +306,15 @@ SUBSYSTEM_DEF(ticker)
 			readied_names += ordered_job_entries
 	readied_names += unlisted_readied_names
 
-	var/visible_rows = 18
-	cached_readied_player_page_count = max(CEILING(length(readied_names) / visible_rows, 1), 1)
-	readied_player_page = min(readied_player_page, cached_readied_player_page_count)
-	var/first_entry_index = ((readied_player_page - 1) * visible_rows) + 1
-	var/visible_row_count = length(readied_names) ? min(length(readied_names) - first_entry_index + 1, visible_rows) : 1
-	cached_readied_player_maptext_y = 230 - ((visible_row_count - 1) * 11)
-	var/list/visible_entries = list()
-	if(!length(readied_names))
-		visible_entries += "<span style='display: inline-block; width: 440px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 5pt; line-height: 10px;'>No puppetmasters.</span>"
-	else
-		for(var/row in 1 to visible_row_count)
-			var/entry_text = readied_names[first_entry_index + row - 1]
-			visible_entries += "<span style='display: inline-block; width: 440px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 5pt; line-height: 10px;'>[entry_text]</span>"
-	var/readied_list = visible_entries.Join("<br>")
-	var/countdown = current_state == GAME_STATE_SETTING_UP ? "Opening the curtains..." : DisplayTimeText(GetTimeLeft())
-	cached_readied_player_maptext = MAPTEXT("<span style='font-size: 8pt; color: #b8b4b4; text-shadow: 1px 1px 1px #000000;'><b>Puppetmasters in the theatre:</b> [GLOB.clients.len]<br><b>Scenario:</b> [html_encode(SSmapping.config.map_name)]<br><b>Theatre opens in:</b> [countdown]<br><br><b>Readied puppetmasters ([length(readied_names)]):</b><br>[readied_list]</span>")
-
-/datum/controller/subsystem/ticker/proc/change_lobby_page(page_direction)
-	if(current_state >= GAME_STATE_PLAYING)
-		if(cached_actor_list_page_count <= 1)
-			return FALSE
-		actor_list_page += page_direction
-		if(actor_list_page > cached_actor_list_page_count)
-			actor_list_page = 1
-		else if(actor_list_page < 1)
-			actor_list_page = cached_actor_list_page_count
-		refresh_actor_list_cache()
-		return TRUE
-
-	if(cached_readied_player_page_count <= 1)
-		return FALSE
-	readied_player_page += page_direction
-	if(readied_player_page > cached_readied_player_page_count)
-		readied_player_page = 1
-	else if(readied_player_page < 1)
-		readied_player_page = cached_readied_player_page_count
-	refresh_readied_player_cache()
-	return TRUE
+	cached_readied_players = readied_names
 
 /datum/controller/subsystem/ticker/proc/refresh_actor_list_cache()
 	var/list/actor_entries = list()
 	for(var/actor_id in GLOB.actors_list)
-		actor_entries += replacetext(GLOB.actors_list[actor_id], "<BR>", "")
-
-	cached_actor_list_count = length(actor_entries)
-	var/visible_rows = 18
-	cached_actor_list_page_count = max(CEILING(cached_actor_list_count / visible_rows, 1), 1)
-	actor_list_page = min(actor_list_page, cached_actor_list_page_count)
-	var/first_entry_index = ((actor_list_page - 1) * visible_rows) + 1
-	var/visible_row_count = cached_actor_list_count ? min(cached_actor_list_count - first_entry_index + 1, visible_rows) : 1
-	cached_actor_list_maptext_y = 230 - ((visible_row_count - 1) * 10)
-	var/list/visible_entries = list()
-	if(!cached_actor_list_count)
-		visible_entries += "<span style='display: inline-block; width: 440px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 5pt; line-height: 10px;'>No actors.</span>"
-	else
-		for(var/row in 1 to visible_row_count)
-			var/actor_entry = actor_entries[first_entry_index + row - 1]
-			visible_entries += "<span style='display: inline-block; width: 440px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 5pt; line-height: 10px;'>[actor_entry]</span>"
-	cached_actor_list_markup = visible_entries.Join("<br>")
+		var/entry = GLOB.actors_list[actor_id]
+		if(istext(entry) && length(entry))
+			actor_entries += replacetext(entry, "<BR>", "")
+	cached_actors = actor_entries
 
 /datum/controller/subsystem/ticker/proc/readying_update_scale_job()
 

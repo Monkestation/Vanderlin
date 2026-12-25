@@ -1,9 +1,7 @@
 #define LOBBY_SCREEN_SLIDE_DURATION 1.25 SECONDS
 #define MOVE_AMOUNT 400
 
-/proc/populate_actors()
-	for(var/i in 1 to 40)
-		GLOB.actors_list += "bla bla as meow meow<BR>"
+#define LOBBY_LIST_HEIGHT 198
 
 /datum/hud/new_player
 	///Whether the menu is currently on the client's screen or not
@@ -70,19 +68,25 @@
 		flick("[setup_button.base_icon_state]_enabled", setup_button)
 		setup_button.set_button_status(TRUE)
 
-	update_page_arrows()
+	refresh_menu()
 
-/datum/hud/new_player/proc/update_page_arrows()
-	for(var/atom/movable/screen/lobby/button/arrows/page_arrow in static_inventory)
-		page_arrow.update_page_button_visibility()
+/datum/hud/new_player/proc/refresh_menu()
+	if(!menu_hud_status || !istype(mymob, /mob/dead/new_player))
+		return
+	var/mob/dead/new_player/player = mymob
+	var/atom/movable/screen/lobby/button/ready/ready_button = locate() in static_inventory
+	ready_button?.sync_readiness(player)
+	var/atom/movable/screen/lobby/right_chassis/right_chassis_screen/panel = locate() in static_inventory
+	panel?.update_display()
 
 /datum/hud/new_player/proc/toggle_right_chassis(datum/source)
 	SIGNAL_HANDLER
 	right_chassis_collapsed = !right_chassis_collapsed
-	for(var/atom/movable/screen/lobby/right_chassis/panel as anything in static_inventory)
+	for(var/atom/movable/screen/lobby/right_chassis/panel in static_inventory)
 		panel.animate_right_chassis_panel(right_chassis_collapsed)
-	for(var/atom/movable/screen/lobby/button/arrows/page_arrow as anything in static_inventory)
+	for(var/atom/movable/screen/lobby/button/arrows/page_arrow in static_inventory)
 		page_arrow.animate_right_chassis_panel(right_chassis_collapsed)
+	refresh_menu()
 	if(!right_chassis_collapsed)
 		addtimer(CALLBACK(src, PROC_REF(everybody_shakes)), 0.6 SECONDS)
 
@@ -226,61 +230,139 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/lobby)
 	layer = LOBBY_BACKGROUND_LAYER - 0.1
 	screen_loc = "WEST:139,TOP:6"
 
+/atom/movable/screen/lobby_roster_row
+	icon = null
+	appearance_flags = RESET_COLOR | NO_CLIENT_COLOR | PIXEL_SCALE
+	vis_flags = VIS_INHERIT_PLANE | VIS_INHERIT_LAYER
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	maptext_x = 10
+	maptext_width = 261
+	maptext_height = 12
+
 /atom/movable/screen/lobby/right_chassis/right_chassis_screen
 	icon = 'icons/hud/lobby/right_chassis_screen.dmi'
 	icon_state = "right_chassis_screen"
 	layer = LOBBY_BELOW_MENU_LAYER
 	screen_loc = "WEST:170,TOP:-32"
 	maptext_width = 450
-	maptext_height = 280
+	maptext_height = 70
 	maptext_x = 10
-	maptext_y = 230
+	maptext_y = 241
 	click_sound = 'sound/lobby/glass_chink.ogg'
-	var/refresh_timer
+	var/current_page = 1
+	var/page_count = 1
+	var/showing_actors = FALSE
+	var/list/displayed_rows
+	var/list/roster_rows = list()
+	var/list/preview_entries
+	var/preview_actors = FALSE
+
+/atom/movable/screen/lobby/right_chassis/right_chassis_screen/Destroy(force)
+	QDEL_LIST(roster_rows)
+	return ..()
+
+/atom/movable/screen/lobby/right_chassis/right_chassis_screen/proc/set_preview_count(count, actors = FALSE)
+	count = clamp(floor(count), 0, 1000)
+	preview_actors = actors && count > 0
+	preview_entries = list()
+	var/static/list/roles = list("Serf", "Town Guard", "Apprentice Blacksmith", "No role")
+	for(var/i in 1 to count)
+		var/role = roles[1 + ((i - 1) % length(roles))]
+		if(actors)
+			preview_entries += "Test Actor [i] as [role]"
+		else if(i == 1)
+			preview_entries += "Kimberly - No role"
+		else
+			preview_entries += "Test Puppetmaster [i] - [role]"
+	current_page = 1
+	update_display()
 
 /atom/movable/screen/lobby/right_chassis/right_chassis_screen/Initialize(mapload, datum/hud/hud_owner)
 	. = ..()
 	RegisterSignal(SSdcs, COMSIG_GLOB_PLAYER_READY_TOGGLE, PROC_REF(update_ready_players))
-	RegisterSignal(SSticker, COMSIG_TICKER_ROUND_STARTING, PROC_REF(show_actors_list))
 	update_display()
-	refresh_timer = addtimer(CALLBACK(src, PROC_REF(update_display)), 1 SECONDS, TIMER_LOOP | TIMER_STOPPABLE)
-
-/atom/movable/screen/lobby/right_chassis/right_chassis_screen/Destroy(force)
-	if(refresh_timer)
-		deltimer(refresh_timer)
-	return ..()
-
-/atom/movable/screen/lobby/right_chassis/right_chassis_screen/proc/update_display()
-	if(SSticker.current_state >= GAME_STATE_PLAYING)
-		render_actors_list()
-		return
-
-	render_ready_players()
 
 /atom/movable/screen/lobby/right_chassis/right_chassis_screen/proc/update_ready_players(datum/source)
 	SIGNAL_HANDLER
 	update_display()
 
-/atom/movable/screen/lobby/right_chassis/right_chassis_screen/proc/show_actors_list(datum/source, round_start_time)
-	SIGNAL_HANDLER
-	render_actors_list()
+/atom/movable/screen/lobby/right_chassis/right_chassis_screen/proc/update_display(page_direction = 0)
+	if(QDELETED(hud))
+		return
 
-/atom/movable/screen/lobby/right_chassis/right_chassis_screen/proc/render_ready_players()
-	if(isnull(SSticker.cached_readied_player_maptext))
-		SSticker.refresh_readied_player_cache()
-	maptext_y = SSticker.cached_readied_player_maptext_y
-	maptext = SSticker.cached_readied_player_maptext
-	var/datum/hud/new_player/our_hud = hud
-	our_hud.update_page_arrows()
+	var/round_started = SSticker.current_state >= GAME_STATE_PLAYING
+	var/actors_active = round_started || preview_actors
+	if(showing_actors != actors_active)
+		showing_actors = actors_active
+		displayed_rows = null
+		current_page = 1
+		page_direction = 0
 
-/atom/movable/screen/lobby/right_chassis/right_chassis_screen/proc/render_actors_list()
-	if(isnull(SSticker.cached_actor_list_markup))
-		SSticker.refresh_actor_list_cache()
-	maptext_y = SSticker.cached_actor_list_maptext_y
-	var/datum/hud/new_player/our_hud = hud
-	our_hud.update_page_arrows()
-	var/round_duration = DisplayTimeText(world.time - SSticker.round_start_time)
-	maptext = MAPTEXT("<span style='font-size: 8pt; color: #b8b4b4; text-shadow: 1px 1px 1px #000000;'><b>Puppetmasters in the theatre:</b> [GLOB.clients.len]<br><b>Scenario:</b> [html_encode(SSmapping.config.map_name)]<br><b>Play duration:</b> [round_duration]<br><b>Actors([SSticker.cached_actor_list_count]):</b><br>[SSticker.cached_actor_list_markup]</span>")
+	var/list/entries
+	var/time_label
+	var/list_label
+	if(showing_actors)
+		if(!preview_actors)
+			preview_entries = null
+		if(round_started && isnull(SSticker.cached_actors))
+			SSticker.refresh_actor_list_cache()
+		entries = round_started ? SSticker.cached_actors : list()
+		if(preview_actors)
+			entries = entries + preview_entries
+		time_label = round_started ? "<b>Play duration:</b> [DisplayTimeText(world.time - SSticker.round_start_time)]" : "<b>Actors list preview</b>"
+		list_label = "Actors ([length(entries)]):"
+	else
+		if(isnull(SSticker.cached_readied_players))
+			SSticker.refresh_readied_player_cache()
+		entries = SSticker.cached_readied_players
+		if(length(preview_entries))
+			entries = entries + preview_entries
+		var/countdown = SSticker.current_state == GAME_STATE_SETTING_UP ? "Opening the curtains..." : DisplayTimeText(SSticker.GetTimeLeft())
+		time_label = "<b>Theatre opens in:</b> [countdown]"
+		list_label = length(entries) ? "Readied puppetmasters ([length(entries)]):" : "No puppetmasters"
+
+	var/scenario = SSmapping.config?.map_name || "Unknown"
+	maptext = MAPTEXT("<span style='font-size: 8pt; color: #b8b4b4; text-shadow: 1px 1px 1px #000000;'><b>Puppetmasters backstage:</b> [length(GLOB.clients)]<br><b>Scenario:</b> [html_encode(scenario)]<br>[time_label]<br><br><b>[list_label]</b></span>")
+	render_page(entries, page_direction)
+
+	for(var/atom/movable/screen/lobby/button/arrows/page_arrow in hud.static_inventory)
+		page_arrow.update_page_button_visibility(src)
+
+/atom/movable/screen/lobby/right_chassis/right_chassis_screen/proc/render_page(list/entries, page_direction = 0)
+	var/row_spacing = 11
+	var/rows_per_page = floor(LOBBY_LIST_HEIGHT / row_spacing)
+	page_count = max(1, CEILING(length(entries) / rows_per_page, 1))
+	current_page = clamp(current_page, 1, page_count)
+	if(page_direction)
+		current_page = WRAP(current_page + page_direction, 1, page_count + 1)
+
+	var/first = (current_page - 1) * rows_per_page + 1
+	var/list/rows = entries.Copy(first, min(first + rows_per_page, length(entries) + 1))
+	if(!length(rows) && showing_actors)
+		rows += "No actors."
+	if(compare_list(rows, displayed_rows))
+		return
+
+	displayed_rows = rows
+	while(length(roster_rows) > length(rows))
+		var/atom/movable/screen/lobby_roster_row/unused = roster_rows[length(roster_rows)]
+		roster_rows.len--
+		vis_contents -= unused
+		qdel(unused)
+	var/static/regex/line_breaks = regex(@"[\r\n\t]+", "g")
+	for(var/i in 1 to length(rows))
+		var/entry = line_breaks.Replace(rows[i], " ")
+		if(length_char(entry) > 80)
+			entry = "[copytext_char(entry, 1, 78)]..."
+		var/atom/movable/screen/lobby_roster_row/row
+		if(i > length(roster_rows))
+			row = new()
+			roster_rows += row
+			vis_contents += row
+		else
+			row = roster_rows[i]
+		row.maptext_y = maptext_y - row.maptext_height - (i - 1) * row_spacing
+		row.maptext = MAPTEXT("<span style='font-size: 7.25pt; color: #b8b4b4; text-shadow: 1px 1px 1px #000000; vertical-align: top; text-overflow: ellipsis;'>[html_encode(entry)]</span>")
 
 /atom/movable/screen/lobby/proc/animate_right_chassis_panel(collapsed)
 	var/matrix/panel_transform = matrix().Scale(panel_scale, panel_scale)
@@ -318,13 +400,8 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/lobby)
 
 	return TRUE
 
-/atom/movable/screen/lobby/button/MouseEntered(location, control, params)
-	. = ..()
-	if(!enabled)
-		return
-
 /atom/movable/screen/lobby/button/MouseEntered(location,control,params)
-	if(!usr.client)
+	if(!usr?.client || !enabled)
 		return
 
 	. = ..()
@@ -407,6 +484,7 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/lobby)
 	else
 		expand_menu()
 	our_hud.menu_hud_status = !our_hud.menu_hud_status
+	our_hud.refresh_menu()
 
 	//re-enable clicking the button when the shutter animation finishes
 	//we use sleep here so it can work during game setup, as addtimer would not work until the game would finish setting up
@@ -458,8 +536,6 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/lobby)
 	icon = 'icons/hud/lobby/ready_button.dmi'
 	icon_state = "not_ready"
 	base_icon_state = "not_ready"
-	///Whether we are readied up for the round or not
-	var/ready = FALSE
 
 /atom/movable/screen/lobby/button/ready/Initialize(mapload, datum/hud/hud_owner)
 	. = ..()
@@ -484,19 +560,25 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/lobby)
 	UnregisterSignal(SSticker, COMSIG_TICKER_ERROR_SETTING_UP)
 	RegisterSignal(SSticker, COMSIG_TICKER_ENTER_SETTING_UP, PROC_REF(hide_ready_button))
 
+/atom/movable/screen/lobby/button/ready/proc/sync_readiness(mob/dead/new_player/player)
+	var/state = player.ready == PLAYER_READY_TO_PLAY ? "ready" : "not_ready"
+	if(base_icon_state == state)
+		return
+	base_icon_state = state
+	update_appearance(UPDATE_ICON)
+
 /atom/movable/screen/lobby/button/ready/Click(location, control, params)
 	. = ..()
-	if(!.)
+	if(!. || SSticker.current_state > GAME_STATE_PREGAME)
 		return
 	var/mob/dead/new_player/new_player = hud.mymob
-	ready = !ready
-	if(ready)
-		new_player.ready = PLAYER_READY_TO_PLAY
-		base_icon_state = "ready"
-	else
+	if(new_player.ready == PLAYER_READY_TO_PLAY)
+		if(SSticker.job_change_locked)
+			return
 		new_player.ready = PLAYER_NOT_READY
-		base_icon_state = "not_ready"
-	update_appearance(UPDATE_ICON)
+	else
+		new_player.ready = PLAYER_READY_TO_PLAY
+	sync_readiness(new_player)
 	SEND_SIGNAL(hud, COMSIG_HUD_PLAYER_READY_TOGGLE)
 	SEND_GLOBAL_SIGNAL(COMSIG_GLOB_PLAYER_READY_TOGGLE)
 
@@ -665,28 +747,17 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/lobby)
 	transform = matrix().Scale(panel_scale, panel_scale)
 	set_button_status(FALSE)
 
-/atom/movable/screen/lobby/button/arrows/proc/update_page_button_visibility()
-	var/actors_list_active = SSticker.current_state >= GAME_STATE_PLAYING
-	var/page_count = actors_list_active ? SSticker.cached_actor_list_page_count : SSticker.cached_readied_player_page_count
-	var/current_page = actors_list_active ? SSticker.actor_list_page : SSticker.readied_player_page
+/atom/movable/screen/lobby/button/arrows/proc/update_page_button_visibility(atom/movable/screen/lobby/right_chassis/right_chassis_screen/panel)
 	var/datum/hud/new_player/our_hud = hud
-	var/show_button = our_hud.menu_hud_status && page_count > 1
+	var/show_button = our_hud.menu_hud_status && !our_hud.right_chassis_collapsed && panel.page_count > 1
 	set_button_status(show_button)
 	alpha = show_button ? 200 : 0
-	name = "[actors_list_active ? "Actors" : "Readied puppetmasters"] page ([current_page]/[page_count])"
-
-/atom/movable/screen/lobby/button/arrows/proc/render_active_page()
-	var/atom/movable/screen/lobby/right_chassis/right_chassis_screen/actors_screen = locate(/atom/movable/screen/lobby/right_chassis/right_chassis_screen) in hud.static_inventory
-	if(SSticker.current_state >= GAME_STATE_PLAYING)
-		if(actors_screen)
-			actors_screen.render_actors_list()
-	else if(actors_screen)
-		actors_screen.render_ready_players()
+	mouse_opacity = show_button ? initial(mouse_opacity) : MOUSE_OPACITY_TRANSPARENT
+	name = "[initial(name)] ([panel.current_page]/[panel.page_count])"
 
 /atom/movable/screen/lobby/button/arrows/proc/change_page(page_direction)
-	if(!SSticker.change_lobby_page(page_direction))
-		return
-	render_active_page()
+	var/atom/movable/screen/lobby/right_chassis/right_chassis_screen/panel = locate() in hud.static_inventory
+	panel?.update_display(page_direction)
 
 /atom/movable/screen/lobby/button/arrows/left_arrow
 	name = "Previous page"
@@ -714,15 +785,12 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/lobby)
 	maptext_y = 6
 	always_available = TRUE
 
-/atom/movable/screen/lobby/button/arrows/right_arrow/update_page_button_visibility()
+/atom/movable/screen/lobby/button/arrows/right_arrow/update_page_button_visibility(atom/movable/screen/lobby/right_chassis/right_chassis_screen/panel)
 	. = ..()
-	var/actors_list_active = SSticker.current_state >= GAME_STATE_PLAYING
-	var/page_count = actors_list_active ? SSticker.cached_actor_list_page_count : SSticker.cached_readied_player_page_count
-	var/current_page = actors_list_active ? SSticker.actor_list_page : SSticker.readied_player_page
-	if(page_count <= 1)
+	if(panel.page_count <= 1)
 		maptext = null
 		return
-	maptext = MAPTEXT("<span style='font-size: 10pt; color: #b8b4b4;'>[current_page]/[page_count]</span>")
+	maptext = MAPTEXT("<span style='font-size: 10pt; color: #b8b4b4;'>[panel.current_page]/[panel.page_count]</span>")
 
 /atom/movable/screen/lobby/button/arrows/right_arrow/Click(location, control, params)
 	. = ..()
@@ -730,6 +798,7 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/lobby)
 		return
 	change_page(1)
 
+#undef LOBBY_LIST_HEIGHT
 #undef LOBBY_SCREEN_SLIDE_DURATION
 #undef MOVE_AMOUNT
 #undef BUTTONS_WEST_OFFSET

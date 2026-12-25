@@ -237,6 +237,8 @@ GLOBAL_PROTECT(admin_verbs_debug)
 	/client/proc/cmd_clear_smart_asset_cache,
 	/client/proc/select_job_pack_debug,
 	/client/proc/debug_shake,
+	/client/proc/debug_ready_list,
+	/client/proc/debug_actors_list,
 )
 GLOBAL_LIST_INIT(admin_verbs_possess, list(/proc/possess, GLOBAL_PROC_REF(release)))
 GLOBAL_PROTECT(admin_verbs_possess)
@@ -303,6 +305,8 @@ GLOBAL_LIST_INIT(admin_verbs_hideable, list(
 	/client/proc/toggle_combo_hud,
 	/client/proc/debug_huds,
 	/client/proc/debug_shake,
+	/client/proc/debug_ready_list,
+	/client/proc/debug_actors_list,
 	))
 GLOBAL_PROTECT(admin_verbs_hideable)
 
@@ -972,6 +976,39 @@ GLOBAL_PROTECT(admin_verbs_hideable)
 	set category = "GameMaster"
 	set name = "Show All Families"
 	to_chat(src, "<span class='interface'>TBA.</span>")
+
+/client/proc/debug_ready_list()
+	set name = "Stress Test Ready List"
+	set category = "Debug"
+	set desc = "Preview extra ready players on your lobby panel. Enter zero to clear them."
+
+	debug_lobby_list(FALSE)
+
+/client/proc/debug_actors_list()
+	set name = "Stress Test Actors List"
+	set category = "Debug"
+	set desc = "Preview extra actors on your lobby panel, even before round start. Enter zero to clear them."
+
+	debug_lobby_list(TRUE)
+
+/client/proc/debug_lobby_list(actors)
+	if(!check_rights_for(src, R_DEBUG))
+		return
+	if(!istype(mob?.hud_used, /datum/hud/new_player))
+		to_chat(src, span_warning("Return to the lobby to test the list."))
+		return
+	if(!actors && SSticker.current_state > GAME_STATE_PREGAME)
+		to_chat(src, span_warning("Return to the pregame lobby to test the ready list."))
+		return
+	var/atom/movable/screen/lobby/right_chassis/right_chassis_screen/panel = locate() in mob.hud_used.static_inventory
+	if(!panel)
+		return
+	var/title = actors ? "Stress Test Actors List" : "Stress Test Ready List"
+	var/previous_count = actors == panel.preview_actors ? length(panel.preview_entries) : 0
+	var/count = input(mob, "How many simulated entries should appear on your panel? Enter 0 to clear (maximum 1000).", title, previous_count) as null|num
+	if(isnull(count) || QDELETED(panel) || (!actors && SSticker.current_state > GAME_STATE_PREGAME) || !check_rights_for(src, R_DEBUG))
+		return
+	panel.set_preview_count(count, actors)
 
 /client/proc/tracy_next_round()
 	set name = "Toggle Tracy Next Round"
