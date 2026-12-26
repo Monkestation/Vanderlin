@@ -183,14 +183,12 @@
 	name = "fancy jacket"
 	desc = "My, so modern -- so elegant. Which fine hands sewed this?"
 	icon_state = "fancyjacket"
-	icon = 'icons/roguetown/clothing/shirts.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/shirts.dmi'
 	sleeved = 'icons/roguetown/clothing/onmob/helpers/sleeves_shirts.dmi'
+	detail_tag = "_detail"
 	body_parts_covered = CHEST|GROIN|ARMS|VITALS
-	boobed = FALSE
-	flags_inv = HIDEBOOB
 	r_sleeve_status = SLEEVE_NORMAL
 	l_sleeve_status = SLEEVE_NORMAL
+	slot_flags = ITEM_SLOT_SHIRT|ITEM_SLOT_ARMOR
 
 
 /obj/item/clothing/shirt/explorer

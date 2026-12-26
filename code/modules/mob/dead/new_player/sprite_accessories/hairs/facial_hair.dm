@@ -27,6 +27,12 @@
 	gender = MALE
 	specuse = list(SPEC_ID_HUMEN, SPEC_ID_DWARF, SPEC_ID_ELF, SPEC_ID_AASIMAR, SPEC_ID_TIEFLING, SPEC_ID_HALF_ORC, SPEC_ID_RAKSHARI, SPEC_ID_TRITON)
 
+/datum/sprite_accessory/hair/facial/stubble
+	name = "Stubble"
+	icon_state = "facial_stubble"
+	gender = MALE
+	specuse = list(SPEC_ID_HUMEN, SPEC_ID_DWARF, SPEC_ID_ELF, SPEC_ID_AASIMAR, SPEC_ID_TIEFLING, SPEC_ID_HALF_ORC, SPEC_ID_RAKSHARI, SPEC_ID_TRITON)
+
 /datum/sprite_accessory/hair/facial/brew
 	name = "Brew"
 	icon_state = "facial_moonshiner"
