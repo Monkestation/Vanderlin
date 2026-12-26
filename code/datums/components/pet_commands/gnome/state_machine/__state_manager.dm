@@ -52,7 +52,7 @@
 
 	// Movement handling, same as original
 	if(last_movement_target)
-		if(get_dist(pawn, last_movement_target) > 1)
+		if(pawn.z != last_movement_target.z || get_dist(pawn, last_movement_target) > 1)
 			if(controller.ai_movement.moving_controllers[controller] != last_movement_target)
 				controller.ai_movement.start_moving_towards(controller, last_movement_target)
 			return TRUE

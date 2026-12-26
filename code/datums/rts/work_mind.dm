@@ -9,6 +9,7 @@
 	var/work_speed = 10
 	///our worker walk speed
 	var/walkspeed = 5
+	var/next_nav_step = 0
 	///100 is default
 	var/maximum_stamina = 100
 	var/current_stamina = 100
@@ -294,21 +295,27 @@
 	if(!movement_target)
 		return
 
-	if(next_recalc < world.time)
+	if(world.time < next_nav_step || worker.CanReach(movement_target))
+		return
+	if(next_recalc < world.time || !length(current_path))
+		var/atom/requested_target = movement_target
 		enhanced_pathfinding()
+		if(QDELETED(worker) || movement_target != requested_target || QDELETED(requested_target))
+			return
 		next_recalc = world.time + 2 SECONDS
-	if(!length(current_path) && !worker.CanReach(movement_target))
-		enhanced_pathfinding()
-		if(!length(current_path))
-			current_task.stop_work("no path")
-	if(length(current_path) >= 3)
-		walk_to(worker, current_path[3],0, get_effective_walkspeed())
-		current_path -= current_path[3]
-		current_path -= current_path[2]
-		current_path -= current_path[1]
-	else
-		walk_to(worker, current_path[length(current_path)],0, get_effective_walkspeed())
-		current_path = list()
+	if(!length(current_path))
+		current_task?.stop_work("no path")
+		return
+	next_nav_step = world.time + get_effective_walkspeed()
+	worker.follow_nav_path(current_path)
+
+/datum/worker_mind/proc/pursue_target(atom/target)
+	if(world.time < next_nav_step)
+		return
+	next_nav_step = world.time + get_effective_walkspeed()
+	var/list/route = get_path_to(worker, target, TYPE_PROC_REF(/turf, Heuristic_cardinal_3d), 33, 250, 1)
+	if(!QDELETED(worker) && !QDELETED(target) && attack_mode?.current_target == target)
+		worker.follow_nav_path(route)
 
 /datum/worker_mind/proc/start_task()
 	current_task.start_working(worker)
@@ -376,6 +383,8 @@
 
 /datum/worker_mind/proc/set_movement_target(atom/target)
 	var/old_target = movement_target
+	if(old_target != target)
+		current_path = list()
 	walk(worker, 0)
 	movement_target = target
 	SEND_SIGNAL(src, COMSIG_WORKER_MOVEMENT_SET, old_target, target)
@@ -437,11 +446,11 @@
 	if(attack_mode)
 		if(attack_mode.current_target)
 			if(!attack_mode.can_attack_target())
-				walk_to(worker, attack_mode.current_target, 1, get_effective_walkspeed())
+				pursue_target(attack_mode.current_target)
 			return
 		else if(attack_mode.find_targets())
 			if(!attack_mode.can_attack_target())
-				walk_to(worker, attack_mode.current_target, 1, get_effective_walkspeed())
+				pursue_target(attack_mode.current_target)
 				return
 
 	if(check_paused_state())
@@ -489,6 +498,10 @@
 	if(!movement_target)
 		return
 
-	current_path = get_path_to(worker, get_turf(movement_target),
+	var/atom/requested_target = movement_target
+	var/list/route = get_path_to(worker, get_turf(requested_target),
 		TYPE_PROC_REF(/turf, Heuristic_cardinal_3d), 32 + 1, 250, 1)
+	if(requested_target != movement_target || QDELETED(requested_target))
+		return
+	current_path = route
 	SEND_SIGNAL(src, COMSIG_AI_PATH_GENERATED, current_path)

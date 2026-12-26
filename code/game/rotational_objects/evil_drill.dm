@@ -46,8 +46,8 @@
 
 /obj/structure/drill/proc/set_turf_weight(turf/new_turf, turf/old_turf)
 	if(old_turf)
-		old_turf.path_weight -= 300
-	new_turf.path_weight += 300
+		old_turf.adjust_nav_weight(-300)
+	new_turf.adjust_nav_weight(300)
 
 /obj/structure/drill/set_rotations_per_minute(speed)
 	. = ..()
