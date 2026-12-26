@@ -26,7 +26,7 @@
 			A show of the continual worship and veneration of the Great Hunt in Ossland."
 	icon = 'icons/roguetown/weapons/32/fists_claws.dmi'
 	icon_state = "ironclaws"
-	parrysound = list('sound/combat/parry/bladed/bladedthin (1).ogg', 'sound/combat/parry/bladed/bladedthin (2).ogg', 'sound/combat/parry/bladed/bladedthin (3).ogg')
+	parrysound = /datum/sound_effect/rapier
 	force = DAMAGE_KATAR + 5
 	throwforce = DAMAGE_KATAR - 3
 	wbalance = DODGE_CHANCE_NORMAL
@@ -38,9 +38,9 @@
 
 	slot_flags = ITEM_SLOT_HIP
 	thrown_bclass = BCLASS_CUT
-	swingsound = list('sound/combat/wooshes/bladed/wooshmed (1).ogg','sound/combat/wooshes/bladed/wooshmed (2).ogg','sound/combat/wooshes/bladed/wooshmed (3).ogg')
+	swingsound = /datum/sound_effect/bladewooshmed
 	associated_skill = /datum/attribute/skill/combat/unarmed
-	pickup_sound = 'sound/foley/equip/swordsmall2.ogg'
+	pickup_sound = /datum/sound_effect/unsheathe_sword
 	melting_material = /datum/material/iron
 	melt_amount = 100
 	anvilrepair = /datum/attribute/skill/craft/weaponsmithing
@@ -128,7 +128,7 @@
 	attack_verb = list("lunges")
 	animname = "stab"
 	blade_class = BCLASS_STAB
-	hitsound = list('sound/combat/hits/bladed/genstab (1).ogg', 'sound/combat/hits/bladed/genstab (2).ogg', 'sound/combat/hits/bladed/genstab (3).ogg')
+	hitsound = /datum/sound_effect/genstab
 	swingdelay = 3
 	penfactor = 20
 	misscost = 4
@@ -145,7 +145,7 @@
 	attack_verb = list("cuts", "slashes")
 	animname = "cut"
 	blade_class = BCLASS_CUT
-	hitsound = list('sound/combat/hits/bladed/smallslash (1).ogg', 'sound/combat/hits/bladed/smallslash (2).ogg', 'sound/combat/hits/bladed/smallslash (3).ogg')
+	hitsound = /datum/sound_effect/smallslash
 	item_damage_type = "slash"
 	misscost = 4
 	penfactor = AP_AXE_CHOP
@@ -166,7 +166,7 @@
 	clickcd = 16
 	damfactor = 1.1
 	no_early_release = TRUE
-	hitsound = list('sound/combat/hits/bladed/genslash (1).ogg', 'sound/combat/hits/bladed/genslash (2).ogg', 'sound/combat/hits/bladed/genslash (3).ogg')
+	hitsound = /datum/sound_effect/genslash
 	item_damage_type = "slash"
 	misscost = 8
 
@@ -187,7 +187,7 @@
 	gripped_intents = list(/datum/intent/mace/strike, /datum/intent/mace/smash, /datum/intent/effect/daze, /datum/intent/effect/hobble)
 	minstr = 12
 
-	swingsound = BLUNTWOOSH_HUGE
+	swingsound = /datum/sound_effect/bluntwooshhuge
 	slot_flags = null //No.
 	bigboy = TRUE
 	gripsprite = TRUE
@@ -200,7 +200,7 @@
 	icon_state = "incrack"//Temp. Just so it's easy to differentiate.
 	attack_verb = list("hobbles")
 	animname = "strike"
-	hitsound = list('sound/combat/hits/blunt/shovel_hit3.ogg')
+	hitsound = /datum/sound_effect/shovel_hit
 	swingdelay = 6
 	damfactor = 0.8
 	penfactor = AP_CLUB_STRIKE

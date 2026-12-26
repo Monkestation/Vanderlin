@@ -8,7 +8,7 @@
 	///The sign that will greet the customers
 	var/sign_type
 	///Sound used when item sold/bought
-	var/sell_sound = 'sound/blank.ogg'
+	var/sell_sound = null
 	///The currency name
 	var/currency_name = "zennies"
 	///Which types of supply packs can we use here

@@ -13,7 +13,7 @@
 	var/do_sound = FALSE
 	equip_sound = 'sound/foley/equip/equip_armor_plate.ogg'
 	drop_sound = 'sound/foley/dropsound/armor_drop.ogg'
-	pickup_sound = "rustle"
+	pickup_sound = /datum/sound_effect/rummaging
 	break_sound = 'sound/foley/breaksound.ogg'
 	anvilrepair = /datum/attribute/skill/craft/armor_repair
 	melting_material = /datum/material/steel
@@ -34,7 +34,7 @@
 
 /obj/item/clothing/pants/platelegs/Initialize()
 	. = ..()
-	AddComponent(/datum/component/item_equipped_movement_rustle, custom_sounds = SFX_PLATE_STEP)
+	AddComponent(/datum/component/item_equipped_movement_rustle, custom_sounds = /datum/sound_effect/plate_step)
 
 /obj/item/clothing/pants/platelegs/iron
 	name = "iron plated chausses"

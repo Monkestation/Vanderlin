@@ -16,7 +16,7 @@
 	max_blade_int = 100
 	associated_skill = /datum/attribute/skill/combat/polearms
 	drop_sound = 'sound/foley/dropsound/wooden_drop.ogg'
-	parrysound = list('sound/combat/parry/wood/parrywood (1).ogg', 'sound/combat/parry/wood/parrywood (2).ogg', 'sound/combat/parry/wood/parrywood (3).ogg')
+	parrysound = /datum/sound_effect/parrywood
 	thrown_bclass = BCLASS_STAB
 	grid_height = 96
 	grid_width = 64
@@ -451,7 +451,7 @@
 	throwforce = DAMAGE_SPEAR_WIELD
 	max_blade_int = 70
 	melting_material = /datum/material/copper
-	melt_amount = 75
+	melt_amount = 50
 	sellprice = 15
 	throw_speed = 3
 	embedding = list("embedded_pain_multiplier" = 4, "embed_chance" = 50, "embedded_fall_chance" = 0, "embedded_ignore_throwspeed_threshold" = 1)
@@ -476,7 +476,6 @@
 	force = DAMAGE_SPEAR - 1
 	force_wielded = DAMAGE_SPEAR + 3
 	melting_material = /datum/material/iron
-	melt_amount = 75
 	throwforce = DAMAGE_SPEAR_WIELD + 5
 	max_blade_int = 80
 	throw_speed = 4
@@ -489,7 +488,6 @@
 	icon = 'icons/roguetown/weapons/ammo.dmi'
 	icon_state = "javelin"
 	melting_material = /datum/material/steel
-	melt_amount = 75
 	throwforce = DAMAGE_SPEAR_WIELD + 10
 	gripsprite = FALSE
 	force = DAMAGE_SPEAR
@@ -508,7 +506,6 @@
 	force = DAMAGE_SPEAR
 	force_wielded = DAMAGE_SPEAR + 3
 	melting_material = /datum/material/silver
-	melt_amount = 75
 	throwforce = DAMAGE_SPEAR_WIELD + 8
 	max_blade_int = 100
 	throw_speed = 4
@@ -686,7 +683,7 @@
 	desc = "A mighty halberd capable of cutting down the heretical with remarkable ease, be it effigy, man, or beast."
 	icon = 'icons/roguetown/weapons/64/psydonite.dmi'
 	icon_state = "psyhalberd"
-	swingsound = BLADEWOOSH_MED
+	swingsound = /datum/sound_effect/bladewooshmed
 	axe_cut = 10
 	resistance_flags = FIRE_PROOF
 	smeltresult = /obj/item/ingot/silverblessed
@@ -736,7 +733,7 @@
 	gripped_intents = list(AXE_CUT, AXE_GRTCHOP, SPEAR_THRUST)
 	max_blade_int = 200
 
-	swingsound = BLADEWOOSH_MED
+	swingsound = /datum/sound_effect/bladewooshmed
 	axe_cut = 10
 	melting_material = /datum/material/iron
 	melt_amount = 140
@@ -756,7 +753,7 @@
 	gripped_intents = list(AXE_CUT, AXE_GRTCHOP)
 
 	bigboy = TRUE
-	parrysound = list('sound/combat/parry/wood/parrywood (1).ogg', 'sound/combat/parry/wood/parrywood (2).ogg', 'sound/combat/parry/wood/parrywood (3).ogg')
+	parrysound = /datum/sound_effect/parrywood
 	resistance_flags = FLAMMABLE // Weapon made mostly of wood
 	associated_skill = /datum/attribute/skill/combat/axesmaces //It's ultimately a massive axe
 	axe_cut = 15
@@ -809,7 +806,7 @@
 	gripped_intents = list(AXE_CUT, AXE_GRTCHOP, AXE_THRUST, PICK_INTENT)
 
 	bigboy = TRUE
-	parrysound = list('sound/combat/parry/wood/parrywood (1).ogg', 'sound/combat/parry/wood/parrywood (2).ogg', 'sound/combat/parry/wood/parrywood (3).ogg')
+	parrysound = /datum/sound_effect/parrywood
 	resistance_flags = FLAMMABLE // Weapon made mostly of wood
 	associated_skill = /datum/attribute/skill/combat/axesmaces
 	axe_cut = 15

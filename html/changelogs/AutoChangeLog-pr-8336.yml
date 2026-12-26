@@ -1,0 +1,4 @@
+author: "grungussuss"
+delete-after: True
+changes:
+  - qol: "being unable to speak now tells you why"

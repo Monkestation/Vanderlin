@@ -3,7 +3,7 @@
 	desc = "A pair of shaped lenses, worn with a bridge over the nose."
 	icon_state = "glasses"
 	w_class = WEIGHT_CLASS_SMALL
-	break_sound = "glassbreak"
+	break_sound = /datum/sound_effect/glassbreak
 	attacked_sound = 'sound/combat/hits/onglass/glasshit.ogg'
 	sellprice = 15
 	max_integrity = 20
@@ -25,7 +25,7 @@
 	name = "golden spectacles"
 	desc = "A pair of shaped lenses, worn with a bridge over the nose. The frame of this one is golden."
 	icon_state = "goggles"
-	break_sound = "glassbreak"
+	break_sound = /datum/sound_effect/glassbreak
 	attacked_sound = 'sound/combat/hits/onglass/glasshit.ogg'
 	sellprice = 40
 	max_integrity = 35
@@ -153,8 +153,8 @@
 	desc = "A brown sack with eyeholes cut into it."
 	icon_state = "sackmask"
 	blocksound = SOFTHIT
-	break_sound = 'sound/foley/cloth_rip.ogg'
-	drop_sound = 'sound/foley/dropsound/cloth_drop.ogg'
+	break_sound = /datum/sound_effect/cloth_rip
+	drop_sound = /datum/sound_effect/cloth_drop
 	max_integrity = 200
 	prevent_crits = list(BCLASS_BLUNT)
 	slot_flags = ITEM_SLOT_HEAD|ITEM_SLOT_MASK
@@ -181,8 +181,8 @@
 	desc = "The mechanisms inside hum in a strange, mechanical unison - Glowing Gems radiate a dull light outwards, piercing the dark. You have a feeling that this mask has seen things you wouldn't believe."
 	icon_state = "antiqmask"
 	blocksound = SOFTHIT
-	break_sound = 'sound/foley/cloth_rip.ogg'
-	drop_sound = 'sound/foley/dropsound/cloth_drop.ogg'
+	break_sound = /datum/sound_effect/cloth_rip
+	drop_sound = /datum/sound_effect/cloth_drop
 	max_integrity = 400 // Respect the drip.
 	sellprice = 300 // Strange foreign device, BOY do I want to sell the shit outta THAT.
 	prevent_crits = list(BCLASS_BLUNT)

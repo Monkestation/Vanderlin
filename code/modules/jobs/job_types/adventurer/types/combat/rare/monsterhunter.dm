@@ -22,7 +22,6 @@
 /datum/job/advclass/combat/monster_hunter
 	title = "Monster Hunter"
 	tutorial = "Monster Hunters dedicate their lives to the eradication of the varied evils infesting Psydonia. They know the vile sorcery of the necromancer, the insidious nature of the cultist and monstrousness of vampires and werevolfs. They also know how best to end them."
-	allowed_races = RACES_PLAYER_NONEXOTIC
 	outfit = /datum/outfit/monster_hunter
 	total_positions = 2
 	category_tags = list(CTAG_ADVENTURER)

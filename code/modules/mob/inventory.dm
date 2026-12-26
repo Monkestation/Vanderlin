@@ -166,6 +166,11 @@
 		held_items[hand_index] = null
 		return FALSE
 	if(I.possible_item_intents)
+		// Start the new item on its first action without changing the saved unarmed intent.
+		if(hand_index == LEFT_HANDS)
+			l_index = 1
+		else if(hand_index == RIGHT_HANDS)
+			r_index = 1
 		update_a_intents()
 	if(I.pulledby)
 		I.pulledby.stop_pulling()

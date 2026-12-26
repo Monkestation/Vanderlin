@@ -14,13 +14,20 @@
 
 /datum/preference/text/ooc_notes/handle_link(datum/preferences/prefs, mob/user)
 	to_chat(user, span_notice("["<span class='bold'>Do not put anything NSFW here. This feature is for stuff that wouldn't fit in the flavortext.</span>"]"))
-	var/new_ooc_notes = input(user, "Input your OOC preferences:", "OOC notes", prefs.read_preference(/datum/preference/text/ooc_notes)) as message|null
+	var/new_ooc_notes = tgui_input_text(
+		user,
+		message = "Input your OOC preferences:",
+		title = "OOC notes",
+		default = prefs.read_preference(/datum/preference/text/ooc_notes),
+		max_length = maximum_value_length,
+		multiline = TRUE,
+		encode = FALSE
+	)
 	if(new_ooc_notes == null)
 		return
 	if(new_ooc_notes == "")
 		prefs.write_preference(/datum/preference/text/ooc_notes, null)
 		prefs.write_preference(/datum/preference/text/ooc_notes_display, null)
-		prefs.update_menu_data(user)
 		return
 	prefs.write_preference(/datum/preference/text/ooc_notes, new_ooc_notes)
 

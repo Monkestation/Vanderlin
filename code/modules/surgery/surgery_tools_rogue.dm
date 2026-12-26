@@ -36,9 +36,11 @@
 	icon_state = "scalpel"
 	possible_item_intents = list(DAGGER_CUT, DAGGER_THRUST)
 	slot_flags = ITEM_SLOT_HIP|ITEM_SLOT_MOUTH
-	parrysound = list('sound/combat/parry/bladed/bladedsmall (1).ogg','sound/combat/parry/bladed/bladedsmall (2).ogg','sound/combat/parry/bladed/bladedsmall (3).ogg')
-	swingsound = list('sound/combat/wooshes/bladed/wooshsmall (1).ogg','sound/combat/wooshes/bladed/wooshsmall (2).ogg','sound/combat/wooshes/bladed/wooshsmall (3).ogg')
-	pickup_sound = 'sound/foley/equip/swordsmall2.ogg'
+	parrysound = /datum/sound_effect/dagger
+
+
+	swingsound = /datum/sound_effect/bladewooshsmall
+	pickup_sound = /datum/sound_effect/unsheathe_sword
 	tool_behaviour = TOOL_SCALPEL
 
 /obj/item/weapon/surgery/saw
@@ -52,9 +54,9 @@
 	armor_penetration = 0
 	possible_item_intents = list(DAGGER_CUT, DAGGER_CHOP)
 	slot_flags = ITEM_SLOT_HIP
-	parrysound = list('sound/combat/parry/bladed/bladedmedium (1).ogg','sound/combat/parry/bladed/bladedmedium (2).ogg','sound/combat/parry/bladed/bladedmedium (3).ogg')
-	swingsound = list('sound/combat/wooshes/bladed/wooshmed (1).ogg','sound/combat/wooshes/bladed/wooshmed (2).ogg','sound/combat/wooshes/bladed/wooshmed (3).ogg')
-	pickup_sound = 'sound/foley/equip/swordsmall2.ogg'
+	parrysound = /datum/sound_effect/sword
+	swingsound = /datum/sound_effect/bladewooshmed
+	pickup_sound = /datum/sound_effect/unsheathe_sword
 	w_class = WEIGHT_CLASS_NORMAL
 	thrown_bclass = BCLASS_CHOP
 	tool_behaviour = TOOL_SAW
@@ -65,9 +67,9 @@
 	icon_state = "forceps"
 	possible_item_intents = list(INTENT_USE)
 	slot_flags = ITEM_SLOT_HIP|ITEM_SLOT_MOUTH
-	parrysound = list('sound/combat/parry/bladed/bladedsmall (1).ogg','sound/combat/parry/bladed/bladedsmall (2).ogg','sound/combat/parry/bladed/bladedsmall (3).ogg')
-	swingsound = list('sound/combat/wooshes/bladed/wooshsmall (1).ogg','sound/combat/wooshes/bladed/wooshsmall (2).ogg','sound/combat/wooshes/bladed/wooshsmall (3).ogg')
-	pickup_sound = 'sound/foley/equip/swordsmall2.ogg'
+	parrysound = /datum/sound_effect/dagger
+	swingsound = /datum/sound_effect/bladewooshsmall
+	pickup_sound = /datum/sound_effect/unsheathe_sword
 	tool_behaviour = TOOL_HEMOSTAT
 	sharpness = IS_BLUNT
 
@@ -77,9 +79,9 @@
 	icon_state = "speculum"
 	possible_item_intents = list(INTENT_USE)
 	slot_flags = ITEM_SLOT_HIP
-	parrysound = list('sound/combat/parry/bladed/bladedsmall (1).ogg','sound/combat/parry/bladed/bladedsmall (2).ogg','sound/combat/parry/bladed/bladedsmall (3).ogg')
-	swingsound = list('sound/combat/wooshes/bladed/wooshsmall (1).ogg','sound/combat/wooshes/bladed/wooshsmall (2).ogg','sound/combat/wooshes/bladed/wooshsmall (3).ogg')
-	pickup_sound = 'sound/foley/equip/swordsmall2.ogg'
+	parrysound = /datum/sound_effect/dagger
+	swingsound = /datum/sound_effect/bladewooshsmall
+	pickup_sound = /datum/sound_effect/unsheathe_sword
 	w_class = WEIGHT_CLASS_NORMAL
 	thrown_bclass = BCLASS_BLUNT
 	tool_behaviour = TOOL_RETRACTOR
@@ -91,9 +93,9 @@
 	icon_state = "bonesetter"
 	possible_item_intents = list(INTENT_USE)
 	slot_flags = ITEM_SLOT_HIP|ITEM_SLOT_MOUTH
-	parrysound = list('sound/combat/parry/bladed/bladedsmall (1).ogg','sound/combat/parry/bladed/bladedsmall (2).ogg','sound/combat/parry/bladed/bladedsmall (3).ogg')
-	swingsound = list('sound/combat/wooshes/bladed/wooshsmall (1).ogg','sound/combat/wooshes/bladed/wooshsmall (2).ogg','sound/combat/wooshes/bladed/wooshsmall (3).ogg')
-	pickup_sound = 'sound/foley/equip/swordsmall2.ogg'
+	parrysound = /datum/sound_effect/dagger
+	swingsound = /datum/sound_effect/bladewooshsmall
+	pickup_sound = /datum/sound_effect/unsheathe_sword
 	tool_behaviour = TOOL_BONESETTER
 	sharpness = IS_BLUNT
 
@@ -107,7 +109,7 @@
 	possible_item_intents = list(INTENT_USE, MACE_STRIKE, MACE_SMASH)
 	slot_flags = ITEM_SLOT_HIP
 	parrysound = list('sound/combat/parry/parrygen.ogg')
-	swingsound = BLUNTWOOSH_MED
+	swingsound = /datum/sound_effect/bluntwooshmed
 
 	associated_skill = /datum/attribute/skill/combat/axesmaces
 	sharpness = IS_BLUNT
@@ -215,7 +217,7 @@
 	possible_item_intents = list(INTENT_USE, MACE_STRIKE, MACE_SMASH)
 	slot_flags = ITEM_SLOT_HIP
 	parrysound = list('sound/combat/parry/parrygen.ogg')
-	swingsound = BLUNTWOOSH_MED
+	swingsound = /datum/sound_effect/bluntwooshmed
 	associated_skill = /datum/attribute/skill/combat/axesmaces
 	sharpness = IS_BLUNT
 	w_class = WEIGHT_CLASS_NORMAL

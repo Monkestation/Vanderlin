@@ -11,6 +11,18 @@ runs:
         source dependencies.sh
         echo "BYOND_MAJOR=$BYOND_MAJOR" >> $GITHUB_ENV
         echo "BYOND_MINOR=$BYOND_MINOR" >> $GITHUB_ENV
+    # BYOND 516.1689 links against 32-bit libcurl, which isn't in the BYOND cache.
+    - name: Install BYOND runtime dependencies
+      shell: bash
+      run: |
+        source /etc/os-release
+        curl_package=libcurl4t64
+        if [[ "$VERSION_ID" == "22.04" ]]; then
+          curl_package=libcurl4
+        fi
+        sudo dpkg --add-architecture i386
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends "$curl_package:i386"
     # The use of `actions/cache/restore` and `actions/cache/save` here is deliberate, as we want to
     # save the BYOND install to a cache as early as possible. If we used just `actions/cache`, it
     # would only attempt to save the cache at the end of a job. This ensures that if a workflow run

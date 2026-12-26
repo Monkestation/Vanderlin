@@ -365,12 +365,10 @@
 	if(M.used_intent.type == INTENT_DISARM) //Always drop item in hand, if no item, get stunned instead.
 		var/obj/item/I = get_active_held_item()
 		if(I && dropItemToGround(I, silent = FALSE))
-			playsound(src, 'sound/blank.ogg', 25, TRUE, -1)
 			visible_message("<span class='danger'>[M] disarmed [src]!</span>", \
 							"<span class='danger'>[M] disarmed you!</span>", "<span class='hear'>I hear aggressive shuffling!</span>", null, M)
 			to_chat(M, "<span class='danger'>I disarm [src]!</span>")
 		else if(!M.client || prob(5)) // only natural monkeys get to stun reliably, (they only do it occasionaly)
-			playsound(src, 'sound/blank.ogg', 25, TRUE, -1)
 			if(HAS_TRAIT(src, TRAIT_FLOORED) && !IsParalyzed())
 				Paralyze(40)
 				log_combat(M, src, "pinned")
@@ -670,7 +668,7 @@
 
 	return ..()
 
-/mob/living/carbon/human/proc/check_for_injuries(mob/user = src, advanced = FALSE, silent = FALSE, additional = FALSE, show_reagents = FALSE)
+/mob/living/carbon/human/proc/check_for_injuries(mob/user = src, advanced = FALSE, silent = FALSE, additional = FALSE, show_reagents = FALSE, show_infection = FALSE)
 	var/list/examination = list("<span class='info'>ø ------------ ø")
 	var/m1
 	var/deep_examination = advanced
@@ -731,6 +729,41 @@
 		examination += bodypart.check_for_injuries(user, deep_examination)
 		all_untreated |= bodypart.get_injury_types()
 
+	var/list/organ_status = list()
+	for(var/obj/item/organ/organ as anything in internal_organs)
+		if(!organ)
+			continue
+		if(show_infection && organ.germ_level >= INFECTION_LEVEL_ONE)
+			organ_status += span_infection("[capitalize(organ.name)] ([parse_zone(organ.current_zone)]): infected")
+		if(istype(organ, /obj/item/organ/artery))
+			continue
+		if(organ.damage <= 0 && !CHECK_BITFIELD(organ.organ_flags, ORGAN_FAILING|ORGAN_DESTROYED|ORGAN_NECROTIC|ORGAN_CUT_AWAY))
+			continue
+		organ_status += "[capitalize(organ.name)]: damaged ([round(organ.damage, 1)]/[organ.maxHealth])"
+
+	var/list/organ_wounds = list()
+	for(var/obj/item/bodypart/bodypart as anything in bodyparts)
+		for(var/datum/wound/wound as anything in bodypart.wounds)
+			if(length(wound.organ_efficiency_reduction))
+				organ_wounds |= wound.name
+	for(var/datum/wound/wound as anything in get_wounds())
+		if(!istype(wound, /datum/wound/facial))
+			continue
+		var/datum/wound/facial/facial_wound = wound
+		if(istype(facial_wound, /datum/wound/facial/ears) || istype(facial_wound, /datum/wound/facial/eyes) || istype(facial_wound, /datum/wound/facial/tongue))
+			organ_wounds |= facial_wound.name
+
+	var/organ_summary = "<details><summary>Organs</summary>"
+	if(!length(organ_status) && !length(organ_wounds))
+		organ_summary += "Organs are healthy."
+	else
+		for(var/status_line in organ_status)
+			organ_summary += "[status_line]\n"
+		if(length(organ_wounds))
+			organ_summary += "Wounds: [english_list(organ_wounds)]"
+	organ_summary += "</details>"
+	examination += organ_summary
+
 	if(length(all_untreated))
 		var/list/mechanics_result = list()
 		for(var/wound_type in all_untreated)
@@ -758,6 +791,9 @@
 
 		examination += result.Join()
 
+	if(show_infection)
+		examination += get_infection_report()
+
 	if(additional)
 		examination += span_info(span_green("[getToxLoss()] TOXIN"))
 		examination += span_info(span_blue("[getOxyLoss()] OXYGEN"))
@@ -774,6 +810,40 @@
 	if(!silent)
 		to_chat(user, examination.Join("\n"))
 	return examination
+
+/mob/living/carbon/human/proc/get_infection_report()
+	var/list/sites = list()
+	var/total_germs = 0
+	for(var/obj/item/bodypart/part as anything in bodyparts)
+		if(part.germ_level > 0)
+			total_germs += part.germ_level
+			sites += format_germ_level(capitalize(part.name), part.germ_level)
+		for(var/datum/injury/injury as anything in part.injuries)
+			if(injury.germ_level <= 0)
+				continue
+			total_germs += injury.germ_level
+			sites += format_germ_level("[capitalize(part.name)] ([injury.get_desc() || "injury"])", injury.germ_level)
+
+	for(var/obj/item/organ/organ as anything in internal_organs)
+		if(!organ || organ.germ_level <= 0)
+			continue
+		var/side = ""
+		if(organ.side == LEFT_SIDE)
+			side = "left "
+		else if(organ.side == RIGHT_SIDE)
+			side = "right "
+		total_germs += organ.germ_level
+		sites += format_germ_level("[capitalize(parse_zone(organ.current_zone))] ([side][organ.name])", organ.germ_level)
+
+	if(!length(sites))
+		return "Total germs: 0"
+	return "<b>Total germs: [round(total_germs, 0.01)]</b>\n[sites.Join("\n")]"
+
+/mob/living/carbon/human/proc/format_germ_level(site, level)
+	var/reading = "[site]: [round(level, 0.01)]"
+	if(level >= INFECTION_LEVEL_ONE)
+		return span_infection("[reading] (infected)")
+	return reading
 
 /mob/living/carbon/human/proc/check_limb_for_injuries(mob/user = src, choice = BODY_ZONE_CHEST, advanced = FALSE, silent = FALSE)
 	choice = check_zone(choice)

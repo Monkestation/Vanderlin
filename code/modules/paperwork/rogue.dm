@@ -180,7 +180,7 @@
 							signedjob = user.mind.assigned_role.get_informed_title(user)
 							user.visible_message(span_notice("[user] signs [src]."), span_notice("I sign [src]."))
 							update_appearance(UPDATE_ICON_STATE)
-							playsound(src, 'sound/items/write.ogg', 100, FALSE)
+							playsound(src, /datum/sound_effect/writing_pen, 100, FALSE)
 							rebuild_info()
 
 /obj/item/paper/scroll/cargo/proc/rebuild_info()
@@ -488,7 +488,7 @@
 			signee = user.real_name
 			signeejob = user.mind.assigned_role.get_informed_title(user)
 			visible_message(span_warning("[user] writes [user.p_their()] name on [src]."))
-			playsound(src, 'sound/items/write.ogg', 100, FALSE)
+			playsound(src, /datum/sound_effect/writing_pen, 100, FALSE)
 			return
 
 /obj/item/frumentarii
@@ -586,7 +586,7 @@
 
 			GLOB.ex_court_agents -= reattachChoice
 			GLOB.court_agents += reattachChoice
-			playsound(src, 'sound/items/write.ogg', 50, FALSE, -4, ignore_walls = FALSE)
+			playsound(src, /datum/sound_effect/writing_pen, 50, FALSE, -4, ignore_walls = FALSE)
 			return ITEM_INTERACT_SUCCESS
 
 		if("Sever")
@@ -600,7 +600,7 @@
 
 			GLOB.court_agents -= severChoice
 			GLOB.ex_court_agents += severChoice
-			playsound(src, 'sound/items/write.ogg', 50, FALSE, -4, ignore_walls = FALSE)
+			playsound(src, /datum/sound_effect/writing_pen, 50, FALSE, -4, ignore_walls = FALSE)
 			return ITEM_INTERACT_SUCCESS
 
 /obj/item/paper/scroll/keep_plans
@@ -749,18 +749,20 @@
 	else
 		. += span_info("This mail slip has not been signed.")
 
-/obj/item/mail_slip/attackby(obj/item/P, mob/living/carbon/human/user, list/modifiers)
-	if(istype(P, /obj/item/natural/thorn) || istype(P, /obj/item/natural/feather))
-		if(!signed)
-			if(user.real_name == recipient)
-				signed = TRUE
-				to_chat(user, span_notice("You sign the slip."))
-				playsound(src, 'sound/items/write.ogg', 50, FALSE)
-				return
-			else
-				to_chat(user, span_warning("This slip isn't meant for me."))
-				return
-	return ..()
+/obj/item/mail_slip/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
+	if(!istype(tool, /obj/item/natural/thorn) && !istype(tool, /obj/item/natural/feather))
+		return NONE
+	if(signed)
+		to_chat(user, span_warning("This slip is already signed."))
+		return NONE
+	if(user.real_name != recipient)
+		to_chat(user, span_warning("This slip isn't meant for me."))
+		return ITEM_INTERACT_BLOCKING
+
+	signed = TRUE
+	to_chat(user, span_notice("You sign the slip."))
+	playsound(src, /datum/sound_effect/writing_pen, 50, FALSE)
+	return ITEM_INTERACT_SUCCESS
 
 /obj/item/mail
 	name = "mail"
@@ -847,18 +849,24 @@
 			user.put_in_hands(I)
 		qdel(src)
 
-/obj/item/mail/attackby(obj/item/P, mob/living/carbon/human/user, list/modifiers)
-	if(istype(P, /obj/item/natural/thorn) || istype(P, /obj/item/natural/feather))
-		if(!signed)
-			if(user.real_name == recipient)
-				signed = TRUE
-				to_chat(user, span_notice("You sign the slip on the mail."))
-				playsound(src, 'sound/foley/paper_ripped.ogg', 60, FALSE)
-				return
-			else
-				to_chat(user, span_warning("This mail isn't meant for me."))
-				return
-	..()
+/obj/item/mail/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
+	if(!istype(tool, /obj/item/natural/thorn) && !istype(tool, /obj/item/natural/feather))
+		return NONE
+	if(signed)
+		to_chat(user, span_warning("This mail's slip is already signed."))
+		return NONE
+	if(!slip_attached)
+		to_chat(user, span_warning("This mail's slip is ripped off."))
+		return NONE
+
+	if(user.real_name != recipient)
+		to_chat(user, span_warning("This mail isn't meant for me."))
+		return ITEM_INTERACT_BLOCKING
+
+	signed = TRUE
+	to_chat(user, span_notice("You sign the slip on the mail."))
+	playsound(src, /datum/sound_effect/writing_pen, 50, FALSE)
+	return ITEM_INTERACT_SUCCESS
 
 /obj/item/mail/generic
 	possible_contents = list(
