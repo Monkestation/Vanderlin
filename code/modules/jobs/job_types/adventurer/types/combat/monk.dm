@@ -71,33 +71,32 @@
 
 	switch(H.patron?.type)
 		if(/datum/patron/divine/astrata)
-			neck = /obj/item/clothing/neck/psycross/silver/divine/astrata,
+			neck = /obj/item/clothing/neck/psycross/silver/divine/astrata
 			armor = /obj/item/clothing/shirt/robe/astrata
 		if(/datum/patron/divine/necra) // Necra acolytes are now gravetenders
-			neck = /obj/item/clothing/neck/psycross/silver/divine/necra,
+			neck = /obj/item/clothing/neck/psycross/silver/divine/necra
 			armor = /obj/item/clothing/shirt/robe/necra
 		if(/datum/patron/divine/eora)
-			neck = /obj/item/clothing/neck/psycross/silver/divine/eora,
+			neck = /obj/item/clothing/neck/psycross/silver/divine/eora
 			armor = /obj/item/clothing/shirt/robe/eora
 		if(/datum/patron/divine/noc)
-			neck = /obj/item/clothing/neck/psycross/silver/divine/noc,
+			neck = /obj/item/clothing/neck/psycross/silver/divine/noc
 			armor = /obj/item/clothing/shirt/robe/noc
 		if(/datum/patron/divine/pestra)
-			neck = /obj/item/clothing/neck/psycross/silver/divine/pestra,
+			neck = /obj/item/clothing/neck/psycross/silver/divine/pestra
 			armor = /obj/item/clothing/shirt/robe/pestra
 		if(/datum/patron/divine/dendor)
-			neck = /obj/item/clothing/neck/psycross/silver/divine/dendor,
+			neck = /obj/item/clothing/neck/psycross/silver/divine/dendor
 			armor = /obj/item/clothing/shirt/robe/dendor
 		if(/datum/patron/divine/abyssor)
-			neck = /obj/item/clothing/neck/psycross/silver/divine/abyssor,
+			neck = /obj/item/clothing/neck/psycross/silver/divine/abyssor
 			armor = /obj/item/clothing/shirt/robe/abyssor
 		if(/datum/patron/divine/ravox)
-			neck = /obj/item/clothing/neck/psycross/silver/divine/ravox,
-			armor = /obj/item/clothing/shirt/robe/ravox
+			neck = /obj/item/clothing/neck/psycross/silver/divine/ravox
+			armor = /obj/item/clothing/shirt/robe
 		if(/datum/patron/divine/xylix)
-			neck = /obj/item/clothing/neck/psycross/silver/divine/xylix,
-			armor= /obj/item/clothing/shirt/robe/xylix
+			neck = /obj/item/clothing/neck/psycross/silver/divine/xylix
+			armor= /obj/item/clothing/shirt/robe/colored/purple
 		if(/datum/patron/divine/malum)
-			neck = /obj/item/clothing/neck/psycross/silver/divine/malum,
+			neck = /obj/item/clothing/neck/psycross/silver/divine/malum
 			armor = /obj/item/clothing/shirt/robe/malum
-
