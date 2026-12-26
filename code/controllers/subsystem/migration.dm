@@ -416,6 +416,8 @@ SUBSYSTEM_DEF(migrants)
 			to_chat(player, span_warning("Wrong species. Your prioritized role only allows [migrant_job.allowed_races.Join(", ")]."))
 			can_join = FALSE
 
+	player_species_id_job = prefs.pref_species.id
+
 	if(length(migrant_job.blacklisted_species) && (player_species_id_job in migrant_job.blacklisted_species))
 		if(!(player.has_triumph_buy(TRIUMPH_BUY_RACE_ALL)))
 			to_chat(player, span_warning("Wrong species. Your prioritized role disallows [migrant_job.blacklisted_species.Join(", ")]."))

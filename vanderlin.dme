@@ -1555,6 +1555,7 @@
 #include "code\datums\migrants\waves\jestertroupe.dm"
 #include "code\datums\migrants\waves\magic_school_expedition.dm"
 #include "code\datums\migrants\waves\nomad_migration.dm"
+#include "code\datums\migrants\waves\ossland_raiders.dm"
 #include "code\datums\migrants\waves\prisoner_wave.dm"
 #include "code\datums\migrants\waves\ratcatcher.dm"
 #include "code\datums\migrants\waves\returning_bannermen.dm"
