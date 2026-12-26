@@ -56,11 +56,11 @@ Actual Adjacent procs :
 /proc/HeapPathWeightCompare(list/a, list/b)
 	return b[TOTAL_COST_F] - a[TOTAL_COST_F]
 
-/proc/get_path_to(atom/movable/requester, end, dist, maxnodes, maxnodedepth = 30, mintargetdist, adjacent = /turf/proc/reachableTurftest, id = null, turf/exclude = null, simulated_only = TRUE, check_z_levels = TRUE)
+/proc/get_path_to(atom/movable/requester, atom/end, dist, maxnodes, maxnodedepth = 30, mintargetdist, adjacent = /turf/proc/reachableTurftest, id = null, turf/exclude = null, simulated_only = TRUE, check_z_levels = TRUE)
 	var/l = SSpathfinder.mobs.getfree(requester)
 	while (!l)
 		stoplag(3)
-		if(QDELETED(requester)) // check if we've stopped existing, since we slept
+		if(QDELETED(requester) || QDELETED(end)) // check if we've stopped existing, since we slept
 			return list() // no path, we got deleted
 		l = SSpathfinder.mobs.getfree(requester)
 	var/list/path = AStar(requester, end, dist, maxnodes, maxnodedepth, mintargetdist, adjacent, id, exclude, simulated_only, check_z_levels)
@@ -77,10 +77,15 @@ Actual Adjacent procs :
 		return FALSE
 	if (start == end)
 		return FALSE
-	if (maxnodes && start.Distance3D(end) > maxnodes)
+	if(maxnodes && start.z == end.z && start.Distance3D(end) > maxnodes + 2 * mintargetdist)
 		return FALSE
 	if(maxnodes)
 		maxnodedepth = maxnodes
+
+	if(SSpathfinder.nav_library && start.z == end.z && adjacent == /turf/proc/reachableTurftest && dist == /turf/proc/Heuristic_cardinal_3d)
+		var/list/native_path = native_nav_path(requester, start, end, maxnodedepth, mintargetdist, id, exclude)
+		if(islist(native_path))
+			return native_path
 
 	var/list/open = list()  // Binary sorted list of nodes (lowest weight at end for easy Pop)
 	var/list/openc = new()  // turf -> node mapping for nodes in open list
@@ -108,7 +113,7 @@ Actual Adjacent procs :
 		var/closeenough = FALSE
 		if (!check_z_levels || cur_turf.z == end.z)
 			if (mintargetdist)
-				closeenough = cur_turf.Distance3D(end) <= mintargetdist
+				closeenough = cur_turf.z == end.z ? get_dist(cur_turf, end) <= mintargetdist : cur_turf.Distance3D(end) <= mintargetdist
 			else
 				closeenough = cur_turf.Distance3D(end) < 1
 
@@ -120,7 +125,7 @@ Actual Adjacent procs :
 				prev = prev[PREV_NODE]
 			break
 
-		if(maxnodedepth && (cur[NODE_TURN] > maxnodedepth))
+		if(maxnodedepth && (cur[NODE_TURN] >= maxnodedepth))
 			CHECK_TICK
 			continue
 
@@ -128,11 +133,7 @@ Actual Adjacent procs :
 			if(!(cur[BLOCKED_FROM] & dir_to_check))
 				continue
 
-			var/turf/T = get_step(cur_turf, dir_to_check)
-
-			var/obj/structure/stairs/source_stairs = locate(/obj/structure/stairs) in cur_turf
-			if(source_stairs)
-				T = source_stairs.get_transit_destination(dir_to_check)
+			var/turf/T = cur_turf.nav_destination(dir_to_check)
 
 			if(!T || T == exclude)
 				continue
@@ -141,7 +142,7 @@ Actual Adjacent procs :
 			if(closed[T] & reverse)
 				continue
 
-			if(!call(cur_turf, adjacent)(requester, T, id))
+			if(!call(cur_turf, adjacent)(requester, T, id, simulated_only, check_z_levels))
 				closed[T] |= reverse
 				continue
 
@@ -184,11 +185,11 @@ Actual Adjacent procs :
  * Useful for wave defense etc, where a point might be behind unbroken obstacles -
  * mobs should still path as close as possible instead of giving up entirely.
  */
-/proc/get_path_to_closest_approach(atom/movable/requester, end, dist, maxnodes, maxnodedepth = 30, mintargetdist, adjacent = /turf/proc/reachableTurftest, id = null, turf/exclude = null, simulated_only = TRUE, check_z_levels = TRUE)
+/proc/get_path_to_closest_approach(atom/movable/requester, atom/end, dist, maxnodes, maxnodedepth = 30, mintargetdist, adjacent = /turf/proc/reachableTurftest, id = null, turf/exclude = null, simulated_only = TRUE, check_z_levels = TRUE)
 	var/l = SSpathfinder.mobs.getfree(requester)
 	while (!l)
 		stoplag(3)
-		if(QDELETED(requester))
+		if(QDELETED(requester) || QDELETED(end))
 			return list()
 		l = SSpathfinder.mobs.getfree(requester)
 	var/list/path = AStarClosestApproach(requester, end, dist, maxnodes, maxnodedepth, mintargetdist, adjacent, id, exclude, simulated_only, check_z_levels)
@@ -205,7 +206,7 @@ Actual Adjacent procs :
 		return FALSE
 	if (start == end)
 		return FALSE
-	if (maxnodes && start.Distance3D(end) > maxnodes)
+	if(maxnodes && start.z == end.z && start.Distance3D(end) > maxnodes + 2 * mintargetdist)
 		return FALSE
 	if(maxnodes)
 		maxnodedepth = maxnodes
@@ -240,7 +241,7 @@ Actual Adjacent procs :
 		var/closeenough = FALSE
 		if (!check_z_levels || cur_turf.z == end.z)
 			if (mintargetdist)
-				closeenough = cur_turf.Distance3D(end) <= mintargetdist
+				closeenough = cur_turf.z == end.z ? get_dist(cur_turf, end) <= mintargetdist : cur_turf.Distance3D(end) <= mintargetdist
 			else
 				closeenough = cur_turf.Distance3D(end) < 1
 
@@ -252,7 +253,7 @@ Actual Adjacent procs :
 				prev = prev[PREV_NODE]
 			break
 
-		if(maxnodedepth && (cur[NODE_TURN] > maxnodedepth))
+		if(maxnodedepth && (cur[NODE_TURN] >= maxnodedepth))
 			CHECK_TICK
 			continue
 
@@ -260,11 +261,7 @@ Actual Adjacent procs :
 			if(!(cur[BLOCKED_FROM] & dir_to_check))
 				continue
 
-			var/turf/T = get_step(cur_turf, dir_to_check)
-
-			var/obj/structure/stairs/source_stairs = locate(/obj/structure/stairs) in cur_turf
-			if(source_stairs)
-				T = source_stairs.get_transit_destination(dir_to_check)
+			var/turf/T = cur_turf.nav_destination(dir_to_check)
 
 			if(!T || T == exclude)
 				continue
@@ -273,7 +270,7 @@ Actual Adjacent procs :
 			if(closed[T] & reverse)
 				continue
 
-			if(!call(cur_turf, adjacent)(requester, T, id))
+			if(!call(cur_turf, adjacent)(requester, T, id, simulated_only, check_z_levels))
 				closed[T] |= reverse
 				// Even though we can't traverse INTO T, T itself might be closer to `end`
 				// than anything we can actually reach - but we can't path onto it, so

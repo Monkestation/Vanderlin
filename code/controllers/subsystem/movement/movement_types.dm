@@ -307,6 +307,11 @@
 	if(!.)
 		return
 	var/atom/old_loc = moving.loc
+	if(isliving(moving))
+		var/list/route = get_path_to(moving, target, TYPE_PROC_REF(/turf, Heuristic_cardinal_3d), max(30, get_dist_3d(moving, target) + 5), 30, distance)
+		if(QDELETED(moving))
+			return MOVELOOP_FAILURE
+		return moving.follow_nav_path(route) ? MOVELOOP_SUCCESS : MOVELOOP_FAILURE
 	var/turf/next = get_step_to(moving, target)
 	moving.Move(next, get_dir(moving, next), FALSE, !(flags & MOVEMENT_LOOP_NO_DIR_UPDATE))
 	return old_loc != moving?.loc ? MOVELOOP_SUCCESS : MOVELOOP_FAILURE

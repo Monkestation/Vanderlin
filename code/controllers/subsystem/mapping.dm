@@ -205,6 +205,8 @@ SUBSYSTEM_DEF(mapping)
 	for(var/datum/parsed_map/pm as anything in parsed_maps)
 		if(!pm.load(1, 1, start_z + parsed_maps[pm], no_changeturf = TRUE, new_z = TRUE))
 			errorList |= pm.original_path
+		else
+			SSpathfinder.load_navmap(pm.original_path, start_z + parsed_maps[pm])
 
 	log_game("Loaded [name] in [(REALTIMEOFDAY - start_time)/10]s!")
 
