@@ -223,7 +223,7 @@
 		if(!I.anchored && power >= 20)
 			var/throw_range = rand(round(power/20), round(power/10))
 			var/turf/throw_at = get_ranged_target_turf(I, throw_dir, throw_range)
-			INVOKE_ASYNC(I, TYPE_PROC_REF(/atom/movable, throw_at), throw_at, throw_range, 4)
+			INVOKE_ASYNC(I, TYPE_PROC_REF(/atom/movable, throw_at), throw_at, throw_range, 4, spinny = TRUE)
 
 	var/reflected = FALSE
 

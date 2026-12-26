@@ -72,6 +72,10 @@
 	SEND_SIGNAL(src, COMSIG_LIVING_POST_UPDATE_TRANSFORM, resize, lying_angle, is_opposite_angle)
 	return TRUE
 
+/// Rotation already inherited by overlays attached to this mob.
+/mob/living/proc/get_sprite_rotation()
+	return rotate_on_lying ? lying_angle : 0
+
 /// Calculates how far vertically the mob's transform should translate according to its size (1 being "default")
 /mob/living/proc/get_transform_translation_size(value)
 	return (value - 1) * 16

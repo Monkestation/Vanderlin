@@ -186,6 +186,9 @@
 //................ Spear ............... //
 /obj/item/weapon/polearm/spear
 	name = "spear"
+	throw_sprite_angle = 45
+	embed_tip_offset = 21
+	embedding = list("embed_chance" = 100, "embedded_fall_chance" = 0)
 	desc = "The humble spear. Use the pointy end."
 	icon_state = "spear"
 	force = DAMAGE_SPEARPLUS
@@ -208,6 +211,19 @@
 /obj/item/weapon/polearm/spear/Initialize(mapload)
 	. = ..()
 	AddComponent(/datum/component/twirlable)
+	flags_1 |= NO_SPIN_ON_THROW_1
+	RegisterSignal(src, COMSIG_MOVABLE_POST_THROW, PROC_REF(aim_throw))
+
+/obj/item/weapon/polearm/spear/proc/aim_throw(obj/item/source, datum/thrownthing/flight)
+	SIGNAL_HANDLER
+	if(!flight.starting_turf || !flight.target_turf)
+		return
+	var/dx = flight.target_turf.x - flight.starting_turf.x
+	var/dy = flight.target_turf.y - flight.starting_turf.y
+	if(dx || dy)
+		// The resting sprite points northeast.
+		throw_rotation = delta_to_angle(dx, dy) - throw_sprite_angle
+		update_transform()
 
 /obj/item/weapon/polearm/spear/getonmobprop(tag)
 	. = ..()

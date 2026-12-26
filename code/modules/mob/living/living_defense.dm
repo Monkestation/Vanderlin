@@ -81,7 +81,15 @@
 	if(!prob(P.accuracy + P.bonus_accuracy)) //if your accuracy check fails, you wont hit your intended target
 		def_zone = ran_zone(BODY_ZONE_CHEST, 65)//Hits a random part of the body, geared towards the chest
 
-	var/armor = run_armor_check(def_zone, P.flag, "", "",P.armor_penetration, damage = P.damage)
+	// A thrown blade must get through edge protection. Blunt damage alone cannot embed it.
+	var/list/split = P.uses_visible_embedding() ? list() : null
+	var/armor = run_armor_check(def_zone, P.flag, "", "", P.armor_penetration, damage = P.damage, split_output = split)
+	if(split)
+		P.def_zone = def_zone
+		armor = max(0, P.damage - split[DAMAGE_TYPED] - split[DAMAGE_BLUNT])
+		if(split[DAMAGE_TYPED] <= 0)
+			P.embedchance = 0
+			P.woundclass = BCLASS_BLUNT
 
 	next_attack_msg.Cut()
 

@@ -3,6 +3,7 @@
 	baseturfs = /turf/open/floor/dirt/road
 	wallclimb = TRUE
 	explosion_block = 10
+	embed_protection = 30
 	damage_deflection = 0
 
 	smoothing_flags = NONE
