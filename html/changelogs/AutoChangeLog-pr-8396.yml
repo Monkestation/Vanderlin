@@ -1,0 +1,4 @@
+author: "grungussuss"
+delete-after: True
+changes:
+  - qol: "made picking up an item set your intent to that item's first intent."

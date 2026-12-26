@@ -1,0 +1,4 @@
+author: "ta3754859-max"
+delete-after: True
+changes:
+  - bugfix: "Fixes runechat stuttering when client character is damaged"

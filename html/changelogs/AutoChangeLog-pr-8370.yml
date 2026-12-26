@@ -1,0 +1,4 @@
+author: "ta3754859-max"
+delete-after: True
+changes:
+  - rscadd: "Knives (and daggers) can be used to sharpen weapons similliary to stones (but their max sharpness cost was reduced to -1/4)"

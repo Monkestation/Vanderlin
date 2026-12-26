@@ -91,6 +91,15 @@
 			LAZYADD(clients_shown, mob_client)
 
 			mob_client.images += fov_image
+			if(living_mob.has_status_effect(/datum/status_effect/grouped/blindness/special))
+				var/image/fov_image/blindness_fov_image = new()
+				blindness_fov_image.loc = anchor_point
+				blindness_fov_image.icon_state = icon_state
+				blindness_fov_image.dir = dir
+				blindness_fov_image.plane = RUNECHAT_BLIND_PLANE
+				blindness_fov_image.transform = fov_image.transform
+				blindness_fov_image.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+				flick_overlay(blindness_fov_image, list(mob_client), time)
 			//when added as an image mutable_appearances act identically. we just make it an MA becuase theyre faster to change appearance
 
 		if(clients_shown)

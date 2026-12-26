@@ -37,9 +37,6 @@
 		qdel(src)
 		return 0
 
-	if(prob(5))
-		playsound(src, 'sound/blank.ogg', 100, TRUE)
-
 	for(var/obj/O in target)
 		if(prob(20) && !(resistance_flags & UNACIDABLE))
 			if(O.acid_level < acid_level*0.3)
@@ -61,5 +58,4 @@
 			var/acid_used = min(acid_level*0.05, 20)
 			if(L.acid_act(10, acid_used, "feet"))
 				acid_level = max(0, acid_level - acid_used*10)
-				playsound(L, 'sound/blank.ogg', 50, TRUE)
 				to_chat(L, "<span class='danger'>[src] burns you!</span>")

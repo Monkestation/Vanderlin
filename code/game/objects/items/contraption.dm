@@ -278,7 +278,7 @@
 /obj/proc/popcorn_smelt()
 	var/turf/T = get_turf(src)
 	moveToNullspace()
-	playsound(T, pick('sound/combat/hits/burn (1).ogg','sound/combat/hits/burn (2).ogg'), 50)
+	playsound(T, /datum/sound_effect/burn, 50)
 	addtimer(CALLBACK(src, PROC_REF(popcorn_smelt_result), T), rand(10, 40))
 
 /obj/proc/popcorn_smelt_result(turf)
@@ -317,7 +317,7 @@
 /obj/item/contraption/smelter/proc/smelt_part2(obj/O, mob/living/user)
 	var/skill = GET_MOB_SKILL_VALUE_OLD(user, /datum/attribute/skill/craft/engineering)
 	var/turf/turf = get_turf(O)
-	playsound(O, pick('sound/combat/hits/burn (1).ogg','sound/combat/hits/burn (2).ogg'), 100)
+	playsound(O, /datum/sound_effect/burn, 100)
 	O.moveToNullspace()
 	if(misfire_chance && prob(max(0, misfire_chance - user.stat_roll(STAT_FORTUNE,2,10) - skill)))
 		misfire(O, user)

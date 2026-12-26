@@ -1,0 +1,4 @@
+author: "grungussuss"
+delete-after: True
+changes:
+  - admin: "admin health scan now shows more information on infection"

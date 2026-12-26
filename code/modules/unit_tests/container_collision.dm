@@ -15,8 +15,18 @@
 
 /proc/container_craft_recipes_do_conflict(datum/container_craft/r1, datum/container_craft/r2)
 	// Check if they require different containers - no conflict if so
-	if(r1.required_container != r2.required_container)
-		return FALSE
+	if(r1.required_containers || r2.required_containers)
+		if(!r1.required_containers || !r2.required_containers)
+			return FALSE
+		var/list/r1_containers = islist(r1.required_containers) ? r1.required_containers : list(r1.required_containers)
+		var/list/r2_containers = islist(r2.required_containers) ? r2.required_containers : list(r2.required_containers)
+		var/shared_container = FALSE
+		for(var/r1_container in r1_containers)
+			if(r1_container in r2_containers)
+				shared_container = TRUE
+				break
+		if(!shared_container)
+			return FALSE
 
 	// Check isolation craft requirements - if both are isolation crafts, they could conflict
 	if(r1.isolation_craft != r2.isolation_craft)

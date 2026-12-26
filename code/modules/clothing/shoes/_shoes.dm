@@ -9,10 +9,10 @@
 	sleevetype = "leg"
 	bloody_icon_state = "shoeblood"
 
-	equip_sound = 'sound/foley/equip/cloak_equip.ogg'
-	pickup_sound = 'sound/foley/equip/cloak_take_off.ogg'
-	break_sound = 'sound/foley/cloth_rip.ogg'
-	drop_sound = 'sound/foley/dropsound/cloth_drop.ogg'
+	pickup_sound = 'sound/items/shoes/sneakers_pickup1.ogg'
+	drop_sound = 'sound/items/shoes/sneakers_drop1.ogg'
+	equip_sound = 'sound/items/shoes/sneakers_equip1.ogg'
+	break_sound = /datum/sound_effect/cloth_rip
 
 	body_parts_covered = FEET
 	slot_flags = ITEM_SLOT_SHOES
@@ -59,7 +59,6 @@
 		user.visible_message("<span class='suicide'>[user] is bashing [user.p_their()] own head in with [src]! Ain't that a kick in the head?</span>")
 		for(var/i = 0, i < 3, i++)
 			sleep(3)
-			playsound(user, 'sound/blank.ogg', 50, TRUE)
 		return(BRUTELOSS)
 
 /obj/item/clothing/shoes/equipped(mob/living/carbon/user, slot)

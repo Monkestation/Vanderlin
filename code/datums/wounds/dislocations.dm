@@ -8,7 +8,7 @@
 		"The %BODYPART is wrenched out of its socket!",
 		"The %BODYPART is dislocated!",
 	)
-	sound_effect = "fracturedry"
+	sound_effect = /datum/sound_effect/fracturedry
 	whp = 40
 	woundpain = 20
 	splint_suppression = TRUE

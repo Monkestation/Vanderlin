@@ -6,23 +6,10 @@ GLOBAL_VAR_INIT(year_integer, text2num(year)) // = 2013???
 	if(href_list["task"] == "view_flavor_text" && (isobserver(usr) || usr.can_perform_action(src, NEED_LIGHT)))
 		if(!ismob(usr))
 			return
-		var/mob/user = usr
-		var/list/dat = list()
-		if(headshot_link)
-			dat += "<br>"
-			dat += ("<div align='center'><img src='[headshot_link]' width='325px' height='325px'></div>")
-		if(flavortext)
-			dat += "<div align='left' style='line-height: 1.2;'>[flavortext_display]</div>"
-		if(ooc_notes)
-			dat += "<br>"
-			dat += "<div align='center'><b>OOC notes</b></div>"
-			dat += "<div align='left' style='line-height: 1.2;'>[ooc_notes_display]</div>"
-		if(ooc_extra)
-			dat += "[ooc_extra]"
-		var/datum/browser/popup = new(user, "[src]", "<center>[src]</center>", 480, 700)
-
-		popup.set_content(dat.Join())
-		popup.open(FALSE)
+		var/datum/examine_panel_source/mob/panel_source = new(src)
+		var/datum/examine_panel/mob_examine_panel = new(panel_source)
+		mob_examine_panel.viewing = usr
+		mob_examine_panel.ui_interact(usr)
 		return
 
 	if(href_list["inspect_limb"] && (isobserver(usr) || usr.can_perform_action(src, FORBID_TELEKINESIS_REACH)))
