@@ -360,6 +360,34 @@
 	specuse = list(SPEC_ID_TIEFLING)
 	color_key_defaults = list(KEY_SKIN_COLOR)
 
+/datum/sprite_accessory/tail/tiefling/curl
+	icon = 'icons/roguetown/mob/bodies/attachments.dmi'
+	name = "TieftailCurl"
+	icon_state = "tieftailcurl"
+	specuse = list(SPEC_ID_TIEFLING)
+	color_key_defaults = list(KEY_SKIN_COLOR)
+
+/datum/sprite_accessory/tail/tiefling/straight
+	icon = 'icons/roguetown/mob/bodies/attachments.dmi'
+	name = "TieftailStraight"
+	icon_state = "tieftailstraight"
+	specuse = list(SPEC_ID_TIEFLING)
+	color_key_defaults = list(KEY_SKIN_COLOR)
+
+/datum/sprite_accessory/tail/tiefling/pointer
+	icon = 'icons/roguetown/mob/bodies/attachments.dmi'
+	name = "TieftailPointer"
+	icon_state = "tieftailpointer"
+	specuse = list(SPEC_ID_TIEFLING)
+	color_key_defaults = list(KEY_SKIN_COLOR)
+
+/datum/sprite_accessory/tail/tiefling/crooked
+	icon = 'icons/roguetown/mob/bodies/attachments.dmi'
+	name = "TieftailCrooked"
+	icon_state = "tieftailcrooked"
+	specuse = list(SPEC_ID_TIEFLING)
+	color_key_defaults = list(KEY_SKIN_COLOR)
+
 /datum/sprite_accessory/tail/tiefling/spear
 	icon = 'icons/roguetown/mob/bodies/attachments.dmi'
 	name = "TieftailSpear"

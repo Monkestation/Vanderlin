@@ -168,6 +168,7 @@
 		"Zanguine" = SKIN_COLOR_ZANGUINE, // - (Dark violet)
 		"Ash" = SKIN_COLOR_ASH, // - (Pale blue)
 		"Arlenneth" = SKIN_COLOR_ARLENNETH, // - (Lavender blue)
+		"Saffira" = SKIN_COLOR_SAFFIRA, // - (Sapphire Blue)
 	))
 
 	return skin_colors

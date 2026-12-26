@@ -23,7 +23,11 @@
 		/datum/sprite_accessory/tail/tiefling,
 		/datum/sprite_accessory/tail/tiefling/heart,
 		/datum/sprite_accessory/tail/tiefling/spear,
-		/datum/sprite_accessory/tail/tiefling/drake
+		/datum/sprite_accessory/tail/tiefling/drake,
+		/datum/sprite_accessory/tail/tiefling/curl,
+		/datum/sprite_accessory/tail/tiefling/straight,
+		/datum/sprite_accessory/tail/tiefling/pointer,
+		/datum/sprite_accessory/tail/tiefling/crooked,
 		)
 
 /datum/customizer/organ/tail/demihuman

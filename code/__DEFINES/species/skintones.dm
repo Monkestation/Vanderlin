@@ -93,6 +93,7 @@
 #define SKIN_COLOR_ASTURIAS	"a23737" //Clay red
 #define SKIN_COLOR_VAQUERO	"a74a4a" //Earthly red
 #define SKIN_COLOR_ARLENNETH "9197C5" //Lavendar blue
+#define SKIN_COLOR_SAFFIRA "332E81" //Sapphire blue
 
 //KOBOLD SKIN TONES
 #define SKIN_COLOR_EMBERHIDE "8B3A2F"//White - Pale
