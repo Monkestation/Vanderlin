@@ -481,6 +481,7 @@ GLOBAL_LIST_INIT(roleplay_readme, file2list("strings/rt/Lore_Primer.txt"))
 
 	if(humanc)
 		try_apply_character_post_equipment(humanc, client)
+		SSticker.try_assign_regent_if_no_monarch(list(humanc))
 
 	if(humanc?.mind)
 		SSrelations.try_late_join_rival(humanc.mind)

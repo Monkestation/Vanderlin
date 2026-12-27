@@ -489,25 +489,33 @@ GLOBAL_LIST_EMPTY(agent_rings)
 
 /// Appoints a regent to the throne
 /obj/structure/fake_machine/titan/proc/appoint_regent(mob/living/carbon/human/user)
-	if(user != SSticker.rulermob)
-		say("You are not the true ruler!")
+	if(user != SSticker.rulermob && user != SSticker.regent_mob)
+		say("Only the monarch or regent may appoint a regent!")
 		playsound(src, 'sound/misc/machineno.ogg', 100, FALSE, -1)
 		return FALSE
-	if(SSticker.regent_mob)
+	if(user == SSticker.rulermob && SSticker.regent_mob)
 		var/mob/living/carbon/human/regent = SSticker.regent_mob
 		priority_announce("[regent.real_name] is no longer regent.", "[user.real_name], The [user.get_role_title()] Decrees", 'sound/misc/alert.ogg', "Captain")
 		SSticker.regent_mob = null
 		return TRUE
-	var/list/mob/living/carbon/possible_mobs = orange(2, src)
-	if(!possible_mobs)
+	var/list/possible_mobs = list()
+	for(var/mob/living/carbon/human/candidate in orange(2, src))
+		if(candidate != user && candidate != SSticker.rulermob && candidate.stat != DEAD)
+			possible_mobs += candidate
+	if(!length(possible_mobs))
 		playsound(src, 'sound/misc/machineno.ogg', 100, FALSE, -1)
 		say("No one around!")
 		return
-	var/mob/living/carbon/new_regent = input(user, "Who will rule when you sleep?", src, null) as null|mob in possible_mobs - user
-	if(isnull(new_regent) || !Adjacent(user))
-		return
-	priority_announce("[new_regent.real_name] has been appointed regent.", "[user.real_name], The [user.get_role_title()] Decrees", 'sound/misc/alert.ogg', "Captain")
+	var/mob/living/carbon/human/previous_regent = SSticker.regent_mob
+	var/mob/living/carbon/human/new_regent = input(user, "Who shall serve as the new regent?", src, null) as null|mob in possible_mobs
+	if(QDELETED(new_regent) || new_regent.stat == DEAD || new_regent == SSticker.rulermob || !(new_regent in orange(2, src)))
+		return FALSE
+	if(SSticker.regent_mob != previous_regent || (user != SSticker.rulermob && user != SSticker.regent_mob) || !Adjacent(user) || !perform_check(user))
+		return FALSE
+	var/announcement_title = "[user.real_name], The [user.get_role_title()] Decrees"
 	SSticker.regent_mob = new_regent
+	priority_announce("[new_regent.real_name] has been appointed regent.", announcement_title, 'sound/misc/alert.ogg', "Captain")
+	return TRUE
 
 /obj/structure/fake_machine/titan/proc/silence_plebs(mob/living/carbon/human/user)
 	playsound(src, 'sound/magic/invoke_general.ogg', 40, TRUE)
