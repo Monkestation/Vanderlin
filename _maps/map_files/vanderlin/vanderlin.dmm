@@ -1115,10 +1115,6 @@
 "adm" = (
 /turf/open/water/hotspring,
 /area/under/cave)
-"adn" = (
-/obj/structure/fluff/traveltile/fast/vanderlin/basin_forest,
-/turf/open/floor/cobble,
-/area/outdoors/basin)
 "ado" = (
 /obj/structure/bookcase/random{
 	pixel_y = 18;
@@ -1127,10 +1123,6 @@
 /obj/structure/carpet/red,
 /turf/open/floor/herringbone,
 /area/indoors/town/noble_manor/red)
-"adp" = (
-/obj/structure/fluff/traveltile/fast/vanderlin/basin_forest,
-/turf/open/floor/cobblerock,
-/area/outdoors/basin)
 "ads" = (
 /obj/structure/carpet,
 /turf/open/floor/ruinedwood/chevron,
@@ -10496,6 +10488,10 @@
 "dNT" = (
 /turf/open/floor/carpet/lord/right,
 /area/indoors/town/keep/halls/w)
+"dNW" = (
+/obj/structure/fluff/traveltile/fast/vanderlin/basin_forest,
+/turf/open/floor/cobble,
+/area/outdoors/basin)
 "dOn" = (
 /turf/open/floor/concrete,
 /area/indoors/town/keep/basement)
@@ -61342,6 +61338,10 @@
 /obj/item/weapon/shovel/small,
 /turf/open/floor/dirt/road,
 /area/outdoors/exposed/church/graveyard)
+"xGy" = (
+/obj/structure/fluff/traveltile/fast/vanderlin/basin_forest,
+/turf/open/floor/cobblerock,
+/area/outdoors/basin)
 "xGI" = (
 /obj/structure/flora/grass{
 	icon_state = "grass2"
@@ -119803,7 +119803,7 @@ obk
 obk
 obk
 bcK
-oLF
+rqE
 rvF
 rvF
 rvF
@@ -120005,7 +120005,7 @@ obk
 obk
 obk
 bcK
-oLF
+rqE
 rvF
 rvF
 rvF
@@ -120208,7 +120208,7 @@ obk
 obk
 oJp
 bcK
-oLF
+rqE
 rvF
 rvF
 rvF
@@ -120410,7 +120410,7 @@ obk
 obk
 oJp
 oJp
-oLF
+rqE
 rvF
 rvF
 rvF
@@ -120638,7 +120638,7 @@ qXw
 bcK
 bcK
 bcK
-oLF
+rqE
 qFx
 qFx
 qFx
@@ -121041,7 +121041,7 @@ qXw
 sCS
 oLF
 bcK
-oLF
+rqE
 rqE
 qFx
 qFx
@@ -122635,8 +122635,8 @@ obk
 oJp
 rvF
 oLF
-oLF
-oLF
+rqE
+rqE
 bcK
 bcK
 rvF
@@ -123462,7 +123462,7 @@ rvF
 rvF
 rvF
 rqE
-oLF
+rqE
 rvF
 rvF
 bcK
@@ -123664,8 +123664,8 @@ rvF
 rvF
 oLF
 oLF
-oLF
-oLF
+rqE
+rqE
 bcK
 bcK
 qFx
@@ -124471,11 +124471,11 @@ rvF
 rvF
 oLF
 oLF
-rqE
-rqE
 oLF
 oLF
-rqE
+oLF
+oLF
+oLF
 oLF
 oLF
 bcK
@@ -124666,16 +124666,16 @@ rvF
 rvF
 pho
 oLF
-rqE
-rqE
+oLF
+oLF
 oLF
 rvF
 rvF
 rvF
-rqE
 oLF
 oLF
-rqE
+oLF
+oLF
 oLF
 oLF
 oLF
@@ -124870,12 +124870,12 @@ khW
 vDN
 vDN
 vDN
-rqE
+oLF
 rvF
 rvF
 rvF
 oLF
-rqE
+oLF
 vDN
 vDN
 vDN
@@ -125073,10 +125073,10 @@ wvm
 gdc
 vDN
 vDN
-rqE
+oLF
 rvF
 rvF
-cxJ
+rvF
 oLF
 vDN
 vqO
@@ -125275,7 +125275,7 @@ eVP
 gdc
 vqO
 vDN
-rqE
+oLF
 rvF
 rvF
 rvF
@@ -125481,7 +125481,7 @@ rvF
 rvF
 rvF
 rvF
-rqE
+oLF
 vDN
 voQ
 voQ
@@ -154585,7 +154585,7 @@ ibK
 nDW
 nDW
 nDW
-adn
+dNW
 rrW
 "}
 (55,1,3) = {"
@@ -154787,7 +154787,7 @@ nDW
 xBL
 nDW
 nDW
-adp
+xGy
 rrW
 "}
 (56,1,3) = {"
@@ -154989,7 +154989,7 @@ nDW
 nDW
 nDW
 xBL
-adp
+xGy
 rrW
 "}
 (57,1,3) = {"

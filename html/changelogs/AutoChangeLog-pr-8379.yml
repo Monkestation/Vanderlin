@@ -1,0 +1,4 @@
+author: "NotDeirun"
+delete-after: True
+changes:
+  - bugfix: "Made the normal tent door buildable."
