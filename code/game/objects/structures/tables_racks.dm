@@ -178,10 +178,8 @@
 	if(tool.item_flags & ABSTRACT)
 		return NONE
 
-	if(!user.temporarilyRemoveItemFromInventory(tool))
-		return NONE
-
-	if(!user.transferItemToLoc(tool, drop_location(), silent = FALSE))
+	// Transfer once so dropped() runs only once, with the landing sound deferred.
+	if(!user.transferItemToLoc(tool, drop_location(), silent = TRUE))
 		return NONE
 
 	if(istype(tool, /obj/item/tablecloth))
@@ -195,12 +193,25 @@
 		icon_x = ICON_SIZE_X / 2
 		icon_y = ICON_SIZE_Y / 2
 
-	tool.pixel_x = tool.base_pixel_x + CLAMP(icon_x - 16, -(world.icon_size / 2), world.icon_size / 2)
-	tool.pixel_y = tool.base_pixel_y + CLAMP(icon_y - 16, -(world.icon_size / 2), world.icon_size / 2)
+	var/target_x = tool.base_pixel_x + CLAMP(icon_x - 16, -(world.icon_size / 2), world.icon_size / 2)
+	var/target_y = tool.base_pixel_y + CLAMP(icon_y - 16, -(world.icon_size / 2), world.icon_size / 2)
+	var/placement_time = 0.3 SECONDS
+	var/matrix/normal_transform = tool.transform
+	var/normal_alpha = tool.alpha
+	tool.pixel_x = tool.base_pixel_x + (user.x - x) * world.icon_size + user.pixel_x
+	tool.pixel_y = tool.base_pixel_y + (user.y - y) * world.icon_size + user.pixel_y
+	tool.transform = matrix(normal_transform).Scale(0.25)
+	tool.alpha = 0
+	animate(tool, pixel_x = target_x, pixel_y = target_y, transform = normal_transform, alpha = normal_alpha, time = placement_time, easing = SINE_EASING | EASE_OUT)
+	if(tool.drop_sound)
+		addtimer(CALLBACK(src, PROC_REF(play_placement_sound), tool.drop_sound), placement_time)
 
 	after_added_effects(tool, user)
 
 	return ITEM_INTERACT_SUCCESS
+
+/obj/structure/table/proc/play_placement_sound(drop_sound)
+	playsound(src, drop_sound, DROP_SOUND_VOLUME, TRUE, ignore_walls = FALSE)
 
 /obj/structure/table/proc/try_add_tablecloth(mob/living/user, obj/item/tablecloth/cloth)
 	if(!istype(cloth, /obj/item/tablecloth))
