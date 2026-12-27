@@ -381,7 +381,7 @@
 	. = ..()
 	AddComponent(\
 		/datum/component/squeak,\
-		list('sound/foley/plantcross1.ogg','sound/foley/plantcross2.ogg','sound/foley/plantcross3.ogg','sound/foley/plantcross4.ogg'),\
+		/datum/sound_effect/plantcross,\
 		100,\
 		extrarange = SHORT_RANGE_SOUND_EXTRARANGE,\
 	)

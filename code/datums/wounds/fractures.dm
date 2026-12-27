@@ -8,7 +8,7 @@
 		"The %BODYPART is mauled!",
 		"The bone snaps through the skin!",
 	)
-	sound_effect = "wetbreak"
+	sound_effect = /datum/sound_effect/wetbreak
 	whp = 40
 	woundpain = 30
 	mob_overlay = "frac"
@@ -104,7 +104,7 @@
 		"The skull is broken!",
 		"The skull caves in!",
 	)
-	sound_effect = "headcrush"
+	sound_effect = /datum/sound_effect/headcrush
 	whp = 80
 	bleed_rate = 3
 	clotting_threshold = 0.3

@@ -309,8 +309,8 @@
 	base_icon_state = "grass"
 	layer = BELOW_OBJ_LAYER
 	num_random_icons = 6
-	attacked_sound = "plantcross"
-	destroy_sound = "plantcross"
+	attacked_sound = /datum/sound_effect/plantcross
+	destroy_sound = /datum/sound_effect/plantcross
 	max_integrity = 5
 	debris = list(/obj/item/natural/fibers = 2)
 	/// base % to find any useful thing in the bush, gets modded by perception
@@ -366,7 +366,7 @@
 /obj/structure/flora/grass/proc/start_search_loop(mob/living/user)
 	while(!QDELETED(src) && !QDELETED(user))
 		user.changeNext_move(CLICK_CD_MELEE)
-		playsound(src, "plantcross", 80, FALSE, -1)
+		playsound(src, /datum/sound_effect/plantcross, 80, FALSE, -1)
 
 		if(!length(looty))
 			if(world.time > res_replenish)
@@ -694,7 +694,7 @@
 /obj/structure/flora/grass/thorn_bush/attack_hand(mob/living/user)
 	var/mob/living/L = user
 	user.changeNext_move(CLICK_CD_MELEE)
-	playsound(src, "plantcross", 80, FALSE, -1)
+	playsound(src, /datum/sound_effect/plantcross, 80, FALSE, -1)
 	prob2findstuff = prob2findstuff + ( GET_MOB_ATTRIBUTE_VALUE(user, STAT_PERCEPTION) * 4 )
 	user.visible_message(span_smallnotice("[user] searches through [src]."))
 
@@ -837,7 +837,7 @@
 /obj/structure/flora/grass/bush_meagre/attack_hand(mob/living/user)
 	var/mob/living/L = user
 	user.changeNext_move(CLICK_CD_MELEE)
-	playsound(src, "plantcross", 80, FALSE, -1)
+	playsound(src, /datum/sound_effect/plantcross, 80, FALSE, -1)
 	prob2findstuff = prob2findstuff + ( GET_MOB_ATTRIBUTE_VALUE(user, STAT_PERCEPTION) * 4 )
 	prob2findgoodie = prob2findgoodie + ( GET_MOB_ATTRIBUTE_VALUE(user, STAT_FORTUNE) * 2 ) + ( GET_MOB_ATTRIBUTE_VALUE(user, STAT_PERCEPTION) * 2 )
 	luckydouble = ( GET_MOB_ATTRIBUTE_VALUE(user, STAT_FORTUNE) * 2 )

@@ -69,7 +69,7 @@
 
 	var/static/list/gear = list(
 		"Retribution (Rapier)",
-		"Daybreak (Whip)",
+		"Daebreak (Whip)",
 		"Sanctum (Halberd)",
 		"Remembrance (Long Sword)",
 	)

@@ -11,8 +11,8 @@
 	climbable = TRUE
 	climb_time = 10 //real fast, because let's be honest stepping into or onto a crate is easy
 	climb_stun = 0 //climbing onto crates isn't hard, guys
-	open_sound = 'sound/blank.ogg'
-	close_sound = 'sound/blank.ogg'
+	open_sound = null
+	close_sound = null
 	open_sound_volume = 35
 	close_sound_volume = 50
 	drag_slowdown = 0
@@ -45,8 +45,8 @@
 	max_integrity = 70
 	icon = 'icons/roguetown/misc/structure.dmi'
 	material_drop_amount = 5
-	open_sound = 'sound/blank.ogg'
-	close_sound = 'sound/blank.ogg'
+	open_sound = null
+	close_sound = null
 	open_sound_volume = 25
 	close_sound_volume = 50
 	dense_when_open = FALSE
@@ -136,7 +136,7 @@
 	max_integrity = 70
 	icon = 'icons/roguetown/misc/structure.dmi'
 	material_drop_amount = 5
-	open_sound = 'sound/blank.ogg'
-	close_sound = 'sound/blank.ogg'
+	open_sound = null
+	close_sound = null
 	open_sound_volume = 25
 	close_sound_volume = 50

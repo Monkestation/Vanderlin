@@ -9,7 +9,7 @@
 	damage_deflection = 3
 	rotation_structure = TRUE
 	blade_dulling = DULLING_BASHCHOP
-	attacked_sound = list('sound/combat/hits/onmetal/grille (1).ogg', 'sound/combat/hits/onmetal/grille (2).ogg', 'sound/combat/hits/onmetal/grille (3).ogg')
+	attacked_sound = /datum/sound_effect/grille
 	smeltresult = /obj/item/ingot/bronze
 	obj_flags = CAN_BE_HIT
 	initialize_dirs = CONN_DIR_FORWARD

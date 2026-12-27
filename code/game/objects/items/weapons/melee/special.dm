@@ -16,7 +16,7 @@
 	slot_flags = ITEM_SLOT_HIP
 	resistance_flags = FIRE_PROOF|LAVA_PROOF|ACID_PROOF // Nigh indestructible due to how important it is
 	associated_skill = /datum/attribute/skill/combat/axesmaces
-	swingsound = BLUNTWOOSH_MED
+	swingsound = /datum/sound_effect/bluntwooshmed
 	blade_dulling = DULLING_BASHCHOP
 	COOLDOWN_DECLARE(scepter)
 
@@ -330,18 +330,18 @@
 	var/obj/item/weapon/mace/stunmace/I = get_master_item()
 	if(I)
 		if(I.on)
-			hitsound = list('sound/items/stunmace_hit (1).ogg','sound/items/stunmace_hit (2).ogg')
+			hitsound = /datum/sound_effect/stunmace_hit
 		else
-			hitsound = list('sound/combat/hits/blunt/metalblunt (1).ogg', 'sound/combat/hits/blunt/metalblunt (2).ogg', 'sound/combat/hits/blunt/metalblunt (3).ogg')
+			hitsound = /datum/sound_effect/metalblunt
 	. = ..()
 
 /datum/intent/mace/smash/stunner/afterchange()
 	var/obj/item/weapon/mace/stunmace/I = get_master_mob()
 	if(I)
 		if(I.on)
-			hitsound = list('sound/items/stunmace_hit (1).ogg','sound/items/stunmace_hit (2).ogg')
+			hitsound = /datum/sound_effect/stunmace_hit
 		else
-			hitsound = list('sound/combat/hits/blunt/metalblunt (1).ogg', 'sound/combat/hits/blunt/metalblunt (2).ogg', 'sound/combat/hits/blunt/metalblunt (3).ogg')
+			hitsound = /datum/sound_effect/metalblunt
 	. = ..()
 
 /obj/item/weapon/mace/stunmace/Initialize()
@@ -423,7 +423,7 @@
 	attack_verb = list("cuts", "slashes")
 	animname = "cut"
 	blade_class = BCLASS_CUT
-	hitsound = list('sound/combat/hits/bladed/smallslash (1).ogg', 'sound/combat/hits/bladed/smallslash (2).ogg', 'sound/combat/hits/bladed/smallslash (3).ogg')
+	hitsound = /datum/sound_effect/smallslash
 	penfactor = 5
 	damfactor = 1.1
 	clickcd = 10
@@ -437,7 +437,7 @@
 	attack_verb = list("thrusts")
 	animname = "stab"
 	blade_class = BCLASS_STAB
-	hitsound = list('sound/combat/hits/bladed/genstab (1).ogg', 'sound/combat/hits/bladed/genstab (2).ogg', 'sound/combat/hits/bladed/genstab (3).ogg')
+	hitsound = /datum/sound_effect/smallslash
 	penfactor = 30
 	misscost = 3
 	clickcd = 10
@@ -460,10 +460,12 @@
 	gripsprite = FALSE
 	w_class = WEIGHT_CLASS_SMALL
 	slot_flags = ITEM_SLOT_HIP
-	parrysound = list('sound/combat/parry/bladed/bladedsmall (1).ogg','sound/combat/parry/bladed/bladedsmall (2).ogg','sound/combat/parry/bladed/bladedsmall (3).ogg')
-	swingsound = list('sound/combat/wooshes/bladed/wooshsmall (1).ogg','sound/combat/wooshes/bladed/wooshsmall (2).ogg','sound/combat/wooshes/bladed/wooshsmall (3).ogg')
+	parrysound = /datum/sound_effect/dagger
+	swingsound = /datum/sound_effect/bladewooshsmall
 	associated_skill = /datum/attribute/skill/combat/unarmed
-	pickup_sound = 'sound/foley/equip/swordsmall2.ogg'
+	pickup_sound = /datum/sound_effect/unsheathe_sword
+
+
 	thrown_bclass = BCLASS_CUT
 	melting_material = /datum/material/steel
 	melt_amount = 100
@@ -521,7 +523,7 @@
 	name = "punch"
 	blade_class = BCLASS_BLUNT
 	attack_verb = list("punches", "clocks")
-	hitsound = list('sound/combat/hits/punch/punch_hard (1).ogg', 'sound/combat/hits/punch/punch_hard (2).ogg', 'sound/combat/hits/punch/punch_hard (3).ogg')
+	hitsound = /datum/sound_effect/punch
 	penfactor = AP_CLUB_STRIKE
 	icon_state = "inpunch"
 	misscost = 5
@@ -531,7 +533,7 @@
 	name = "smash"
 	blade_class = BCLASS_SMASH
 	attack_verb = list("smashes")
-	hitsound = list('sound/combat/hits/punch/punch_hard (1).ogg', 'sound/combat/hits/punch/punch_hard (2).ogg', 'sound/combat/hits/punch/punch_hard (3).ogg')
+	hitsound = /datum/sound_effect/punch
 	damfactor = 1.1
 	penfactor = AP_CLUB_STRIKE
 	clickcd = 14
@@ -555,9 +557,9 @@
 	gripsprite = FALSE
 	w_class = WEIGHT_CLASS_SMALL
 	slot_flags = ITEM_SLOT_HIP
-	parrysound = list('sound/combat/parry/pugilism/unarmparry (1).ogg','sound/combat/parry/pugilism/unarmparry (2).ogg','sound/combat/parry/pugilism/unarmparry (3).ogg')
+	parrysound = /datum/sound_effect/unarmparry
 	sharpness = IS_BLUNT
-	swingsound = list('sound/combat/wooshes/punch/punchwoosh (1).ogg','sound/combat/wooshes/punch/punchwoosh (2).ogg','sound/combat/wooshes/punch/punchwoosh (3).ogg')
+	swingsound = /datum/sound_effect/punchwoosh
 	associated_skill = /datum/attribute/skill/combat/unarmed
 	anvilrepair = /datum/attribute/skill/craft/weapon_repair
 	melting_material = /datum/material/steel

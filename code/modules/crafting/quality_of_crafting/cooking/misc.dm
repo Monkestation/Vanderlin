@@ -142,6 +142,7 @@
 	crafting_sound = 'sound/foley/dropsound/food_drop.ogg'
 	crafting_message = "stuff a wiener"
 	extra_chance = 100
+	blacklisted_paths = list(/obj/item/reagent_containers/food/snacks/meat/mince/beef/mett)
 
 /datum/repeatable_crafting_recipe/cooking/pestranstick
 	name = "Pestran Stick"
@@ -158,6 +159,21 @@
 	crafting_sound = 'sound/foley/dropsound/food_drop.ogg'
 	crafting_message = "skewer the butter"
 	extra_chance = 100
+
+/datum/repeatable_crafting_recipe/cooking/squid_slice_marination
+	name = "Sunreed-Powder-Coated Squid Slice"
+	requirements = list(
+		/obj/item/reagent_containers/food/snacks/squid_slice = 1,
+		/obj/item/reagent_containers/powder/sunreed_flour = 1,
+	)
+	required_table = TRUE
+	attacked_atom = /obj/item/reagent_containers/powder/sunreed_flour
+	starting_atom = /obj/item/reagent_containers/food/snacks/squid_slice
+	output = /obj/item/reagent_containers/food/snacks/squid_slice/marinated
+	craft_time = 3 SECONDS
+	crafting_message = "coat the squid slice in sunreed powder"
+	extra_chance = 100
+	allow_inverse_start = TRUE
 
 /datum/repeatable_crafting_recipe/cooking/twoegg
 	name = "Twin Eggs"
@@ -335,6 +351,9 @@
 	crafting_sound = 'sound/foley/dropsound/food_drop.ogg'
 	crafting_message = "curing the ollies with salt"
 	extra_chance = 100
+
+/datum/repeatable_crafting_recipe/tallow
+	abstract_type = /datum/repeatable_crafting_recipe/tallow
 
 // Redtallow can be crafted using visceras (rendered from animal sinew)
 /datum/repeatable_crafting_recipe/tallow/red

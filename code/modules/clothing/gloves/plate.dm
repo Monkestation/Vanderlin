@@ -9,7 +9,7 @@
 	body_parts_covered = ARMS|HANDS
 	blade_dulling = DULLING_BASH
 	equip_sound = 'sound/foley/equip/equip_armor_plate.ogg'
-	pickup_sound = "rustle"
+	pickup_sound = /datum/sound_effect/rummaging
 	break_sound = 'sound/foley/breaksound.ogg'
 	drop_sound = 'sound/foley/dropsound/armor_drop.ogg'
 	anvilrepair = /datum/attribute/skill/craft/armor_repair

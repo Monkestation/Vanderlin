@@ -1,0 +1,5 @@
+author: "grungussuss"
+delete-after: True
+changes:
+  - rscadd: "Made some sfx have variants"
+  - refactor: "refactored the sfx code."

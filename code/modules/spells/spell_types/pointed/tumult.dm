@@ -53,7 +53,7 @@
 	icon = 'icons/obj/flora/rocks.dmi'
 	icon_state = "basalt1"
 	break_sound = 'sound/combat/hits/onstone/stonedeath.ogg'
-	attacked_sound = list('sound/combat/hits/onstone/wallhit.ogg', 'sound/combat/hits/onstone/wallhit2.ogg', 'sound/combat/hits/onstone/wallhit3.ogg')
+	attacked_sound = /datum/sound_effect/stone_wallhit
 	density = TRUE
 	opacity = TRUE
 	max_integrity = 300
@@ -70,7 +70,7 @@
 	icon = 'icons/obj/flora/rocks.dmi'
 	icon_state = "basalt1"
 	break_sound = 'sound/combat/hits/onstone/stonedeath.ogg'
-	attacked_sound = list('sound/combat/hits/onstone/wallhit.ogg', 'sound/combat/hits/onstone/wallhit2.ogg', 'sound/combat/hits/onstone/wallhit3.ogg')
+	attacked_sound = /datum/sound_effect/stone_wallhit
 	density = TRUE
 	opacity = TRUE
 	max_integrity = 150

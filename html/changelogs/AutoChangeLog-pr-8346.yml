@@ -1,0 +1,4 @@
+author: "grungussuss"
+delete-after: True
+changes:
+  - rscdel: "Removed the delay when picking up items."

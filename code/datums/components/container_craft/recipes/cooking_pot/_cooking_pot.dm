@@ -6,7 +6,7 @@
 		/datum/reagent/water = 25
 	)
 	craft_verb = "cooking "
-	required_container = /obj/item/reagent_containers/glass/bucket/pot
+	required_containers = list(/obj/item/reagent_containers/glass/bucket/pot)
 	var/datum/reagent/created_reagent
 	var/water_conversion = 1
 	var/created_amount = 0
@@ -61,7 +61,7 @@
 			if(finished_smell)
 				pot_turf.pollute_turf(finished_smell, pollute_amount)
 			initiator.nobles_seen_servant_work()
-		playsound(pot_turf, "bubbles", 30, TRUE)
+		playsound(pot_turf, /datum/sound_effect/bubbles, 30, TRUE)
 	else if(created_reagent)
 		var/turf/pot_turf = get_turf(crafter)
 		var/calculated_quality = calculate_reagent_quality(crafter, initiator, removing_items)
@@ -80,7 +80,7 @@
 			if(finished_smell)
 				pot_turf.pollute_turf(finished_smell, pollute_amount)
 			initiator.nobles_seen_servant_work()
-		playsound(pot_turf, "bubbles", 30, TRUE)
+		playsound(pot_turf, /datum/sound_effect/bubbles, 30, TRUE)
 
 	else
 		..()

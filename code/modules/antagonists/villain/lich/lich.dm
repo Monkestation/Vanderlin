@@ -70,7 +70,7 @@
 		/datum/action/cooldown/spell/undirected/arcyne_eye,
 		/datum/action/cooldown/spell/undirected/command_undead,
 		/datum/action/cooldown/spell/strengthen_undead,
-		/datum/action/cooldown/spell/raise_undead,
+		/datum/action/cooldown/spell/raise_undead/lich,
 		/datum/action/cooldown/spell/diagnose,
 		/datum/action/cooldown/spell/eyebite,
 		/datum/action/cooldown/spell/control_undead

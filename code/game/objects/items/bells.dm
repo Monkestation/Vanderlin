@@ -138,10 +138,10 @@
 	icon_state =  "jingle_bells"
 	throwforce = 5
 	dropshrink = 0.5
-	pickup_sound = SFX_JINGLE_BELLS
-	drop_sound = SFX_JINGLE_BELLS
+	pickup_sound = /datum/sound_effect/jingle_bells
+	drop_sound = /datum/sound_effect/jingle_bells
 	item_weight = 100 GRAMS
 
 /obj/item/jingle_bells/Initialize()
 	. = ..()
-	AddComponent(/datum/component/item_equipped_movement_rustle, custom_sounds = list(SFX_JINGLE_BELLS))
+	AddComponent(/datum/component/item_equipped_movement_rustle, custom_sounds = list(/datum/sound_effect/jingle_bells))

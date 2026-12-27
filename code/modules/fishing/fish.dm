@@ -248,7 +248,6 @@ GLOBAL_LIST_INIT(fish_compatible_fluid_types, list(
 
 /obj/item/reagent_containers/food/snacks/fish/Initialize(mapload, apply_qualities = TRUE)
 	. = ..()
-	base_icon_state = icon_state
 
 	if(fish_flags & FISH_DO_FLOP_ANIM)
 		RegisterSignal(src, COMSIG_ATOM_TEMPORARY_ANIMATION_START, PROC_REF(on_temp_animation))
@@ -260,6 +259,7 @@ GLOBAL_LIST_INIT(fish_compatible_fluid_types, list(
 	RegisterSignal(src, SIGNAL_REMOVETRAIT(TRAIT_FISH_STASIS), PROC_REF(exit_stasis))
 
 	set_rarity_stats()
+	base_icon_state = icon_state
 
 	//stops new fish from being able to reproduce right away.
 	breeding_wait = world.time + (breeding_timeout * NEW_FISH_BREEDING_TIMEOUT_MULT)
@@ -552,8 +552,8 @@ GLOBAL_LIST_INIT(fish_compatible_fluid_types, list(
 
 ///Reset weapon-related variables of this items and recalculates those values based on the fish weight and size.
 /obj/item/reagent_containers/food/snacks/fish/proc/update_fish_force()
-	if(force >= 15 && hitsound == SFX_ALT_FISH_SLAP)
-		hitsound = SFX_DEFAULT_FISH_SLAP
+	if(force >= 15 && hitsound == /datum/sound_effect/alt_fish_slap)
+		hitsound = /datum/sound_effect/default_fish_slap
 	force = initial(force)
 	throwforce = initial(throwforce)
 	throw_range = initial(throw_range)
@@ -586,8 +586,8 @@ GLOBAL_LIST_INIT(fish_compatible_fluid_types, list(
 
 	throwforce = force
 
-	if(force >=15 && hitsound == SFX_DEFAULT_FISH_SLAP) // don't override special attack sounds
-		hitsound = SFX_ALT_FISH_SLAP // do more damage - do heavier slap sound
+	if(force >=15 && hitsound == /datum/sound_effect/default_fish_slap) // don't override special attack sounds
+		hitsound = /datum/sound_effect/alt_fish_slap // do more damage - do heavier slap sound
 
 /obj/item/reagent_containers/food/snacks/fish/proc/apply_traits()
 	var/list/potential_spontaneous_traits = GLOB.spontaneous_fish_traits[type]
@@ -1057,7 +1057,8 @@ GLOBAL_LIST_INIT(fish_compatible_fluid_types, list(
 	average_size *= rarity_mod
 	average_weight *= rarity_mod
 	sellprice *= rarity_mod
-	icon_state = "[initial(icon_state)][rarity_state]"
+	var/rarity_icon_state = "[initial(icon_state)][rarity_state]"
+	icon_state = icon_exists(icon, rarity_icon_state) ? rarity_icon_state : initial(icon_state)
 
 #undef FISH_SAD
 #undef FISH_VERY_HAPPY
@@ -1159,6 +1160,160 @@ GLOBAL_LIST_INIT(fish_compatible_fluid_types, list(
 	)
 	fish_traits = list(/datum/fish_trait/vegan, /datum/fish_trait/yucky)
 
+/obj/item/reagent_containers/food/snacks/fish/catfish
+	name = "catfish"
+	desc = "A common freshwater fish with wide mouth and scaleless skin."
+	icon_state = "catfish"
+	fish_id = "catfish"
+	average_size = 150
+	average_weight = 14000
+	required_fluid_type = FISH_FLUID_FRESHWATER
+	fishing_difficulty_modifier = 20
+	fish_movement_type = /datum/fish_movement/plunger
+	sellprice = 20
+
+/obj/item/reagent_containers/food/snacks/fish/lobster
+	name = "lobster"
+	desc = "They saw a rock, but it wasn't a rock, it was a lobster!"
+	icon_state = "lobster"
+	fish_id = "lobster"
+	average_size = 20
+	average_weight = 1500
+	required_fluid_type = FISH_FLUID_SALTWATER
+	fishing_difficulty_modifier = 10
+	fish_movement_type = /datum/fish_movement/slow
+	sellprice = 20
+
+/obj/item/reagent_containers/food/snacks/fish/squid
+	name = "squid"
+	desc = "Disgusting looking saltwater creature with ink sacs, but its delicious."
+	icon_state = "squid"
+	fish_id = "squid"
+	average_size = 10
+	average_weight = 500
+	required_fluid_type = FISH_FLUID_SALTWATER
+	fishing_difficulty_modifier = 10
+	fish_movement_type = /datum/fish_movement/slow
+	sellprice = 20
+	slice_path = /obj/item/reagent_containers/food/snacks/squid_slice
+	slices_num = 6
+	slice_bclass = BCLASS_CUT
+	slice_batch = FALSE
+	slice_sound = TRUE
+
+/obj/item/reagent_containers/food/snacks/squid_slice
+	name = "squid slice"
+	desc = "A raw slice of squid."
+	icon = 'icons/roguetown/misc/fish.dmi'
+	icon_state = "squid_slice"
+	foodtype = RAW | MEAT
+	nutrition = RAWMEAT_NUTRITION * SLICED_MOD
+	eat_effect = /datum/status_effect/debuff/uncookedfood
+	tastes = list("squid" = 1)
+	bitesize = 1
+	item_weight = 85 GRAMS
+
+/obj/item/reagent_containers/food/snacks/squid_slice/marinated
+	name = "sunreed-powder-coated squid slice"
+	desc = "A squid slice coated in sunreed powder."
+	icon_state = "sq_slice marined"
+
+/obj/item/reagent_containers/food/snacks/fish/remora
+	name = "remora"
+	desc = "A small, flat fish that attaches to larger marine animals, try on yourself if you want!."
+	icon_state = "remora"
+	fish_id = "remora"
+	possible_item_intents = list(/datum/intent/food, /datum/intent/use)
+	average_size = 50
+	average_weight = 700
+	required_fluid_type = FISH_FLUID_SALTWATER
+	fishing_difficulty_modifier = 10
+	fish_movement_type = /datum/fish_movement/slow
+	sellprice = 20
+	embedding = list(
+		"embed_chance" = 100,
+		"embedded_unsafe_removal_time" = 0,
+		"embedded_pain_chance" = 0,
+		"embedded_fall_chance" = 0,
+		"embedded_bloodloss" = 0,
+		"embedded_ignore_throwspeed_threshold" = TRUE,
+	)
+
+/obj/item/reagent_containers/food/snacks/fish/remora/interact_with_atom(atom/interacting_with, mob/living/user, list/modifiers)
+	if(!ishuman(interacting_with))
+		return ..()
+
+	var/mob/living/carbon/human/H = interacting_with
+	var/target_zone = check_zone(user.zone_selected)
+	var/obj/item/bodypart/affecting = H.get_bodypart(target_zone)
+	if(!affecting)
+		return ITEM_INTERACT_BLOCKING
+
+	if(!get_location_accessible(H, target_zone))
+		to_chat(user, span_warning("Something is in the way."))
+		return ITEM_INTERACT_BLOCKING
+
+	var/used_time = (7 SECONDS - (GET_MOB_SKILL_VALUE_OLD(H, /datum/attribute/skill/misc/medicine) * 1 SECONDS)) / 2
+	if(!do_after(user, used_time, H))
+		return ITEM_INTERACT_BLOCKING
+
+	if(!affecting.add_embedded_object(src, silent = TRUE, crit_message = FALSE))
+		to_chat(user, span_warning("The remora cannot attach there."))
+		return ITEM_INTERACT_BLOCKING
+
+	if(H == user)
+		user.visible_message(
+			span_notice("[user] lets [src] cling to [user.p_their()] [affecting]."),
+			span_notice("I let [src] cling to my [affecting].")
+		)
+	else
+		user.visible_message(
+			span_notice("[user] lets [src] cling to [H]'s [affecting]."),
+			span_notice("I let [src] cling to [H]'s [affecting].")
+		)
+
+	return ITEM_INTERACT_SUCCESS
+
+/obj/item/reagent_containers/food/snacks/fish/barracuda
+	name = "barracuda"
+	desc = "Fast saltwater predator with sharp fangs."
+	icon_state = "barracuda"
+	fish_id = "barracuda"
+	average_size = 120
+	average_weight = 30000
+	required_fluid_type = FISH_FLUID_SALTWATER
+	fishing_difficulty_modifier = 30
+	fish_movement_type = /datum/fish_movement/plunger
+	sellprice = 50
+
+/obj/item/reagent_containers/food/snacks/fish/feiyu
+	name = "feiyu"
+	desc = "weird fish with wings, some say they are blessed by Eora."
+	icon_state = "exocoetidae"
+	fish_id = "exocoetidae"
+	average_size = 20
+	average_weight = 1000
+	required_fluid_type = FISH_FLUID_SALTWATER
+	fishing_difficulty_modifier = 10
+	fish_movement_type = /datum/fish_movement/plunger
+	sellprice = 20
+
+/obj/item/reagent_containers/food/snacks/fish/blue_lobster
+	name = "blue lobster"
+	desc = "This is unreal! a blue lobster, no one thinks they are real, some thinks they represent anger of Abyssor."
+	icon_state = "blue_lobster"
+	fish_id = "blue_lobster"
+	average_size = 20
+	average_weight = 1500
+	required_fluid_type = FISH_FLUID_SALTWATER
+	fishing_difficulty_modifier = 10
+	fish_movement_type = /datum/fish_movement/plunger
+	sellprice = 2000
+	favorite_bait = list(
+		list( /obj/item/natural/worms/leech/abyssoid,
+		),
+	)
+
 /obj/item/reagent_containers/food/snacks/fryfish
 	icon = 'icons/roguetown/misc/fish.dmi'
 	trash = null
@@ -1197,6 +1352,64 @@ GLOBAL_LIST_INIT(fish_compatible_fluid_types, list(
 	icon_state = "shrimpcooked"
 	name = "cooked shrimp"
 	tastes = list("shrimp" = 1)
+
+/obj/item/reagent_containers/food/snacks/fryfish/catfish
+	icon_state = "catfishcooked"
+	name = "cooked catfish"
+	tastes = list("catfish" = 1)
+
+/obj/item/reagent_containers/food/snacks/fryfish/lobster
+	icon_state = "lobstercooked"
+	name = "cooked lobster"
+	desc = "Rich, tender lobster with a delicate savory flavor."
+	faretype = FARE_FINE
+	tastes = list("tender lobster" = 1, "sweet sea-brine" = 1)
+
+/obj/item/reagent_containers/food/snacks/fryfish/remora
+	icon_state = "thinfishcooked"
+	name = "cooked remora"
+	tastes = list("remora" = 1)
+
+/obj/item/reagent_containers/food/snacks/fryfish/barracuda
+	icon_state = "barracudacooked"
+	name = "cooked barracuda"
+	tastes = list("barracuda" = 1)
+
+/obj/item/reagent_containers/food/snacks/fryfish/feiyu
+	icon_state = "thinfishcooked"
+	name = "cooked feiyu"
+	tastes = list("feiyu" = 1)
+
+/obj/item/reagent_containers/food/snacks/fryfish/blue_lobster
+	icon_state = "lobstercooked"
+	name = "cooked blue lobster"
+	desc = "A rare blue lobster, tender and delicately sweet, fit for a noble's table."
+	faretype = FARE_LAVISH
+	tastes = list("delicate blue lobster" = 1, "sweet sea-brine" = 1)
+
+/obj/item/reagent_containers/food/snacks/fryfish/sq_slice_cooked
+	name = "cooked squid slice"
+	desc = "Tender squid with a delicate, savory sweetness fit for a noble's table."
+	icon_state = "sq_slice_cooked"
+	foodtype = MEAT
+	nutrition = RAWMEAT_NUTRITION * COOK_MOD * SLICED_MOD
+	eat_effect = null
+	faretype = FARE_LAVISH
+	tastes = list("tender squid" = 1, "sweet sea-brine" = 1)
+	bitesize = 1
+	item_weight = 85 GRAMS
+
+/obj/item/reagent_containers/food/snacks/fryfish/sq_slice_mar_cooked
+	name = "kalamar slice"
+	desc = "Tender squid beneath a crisp, golden sunreed crust, fit for a noble's table."
+	icon_state = "sq_slice_mar_cooked"
+	foodtype = MEAT
+	nutrition = RAWMEAT_NUTRITION * COOK_MOD * SLICED_MOD
+	eat_effect = null
+	faretype = FARE_LAVISH
+	tastes = list("tender squid" = 1, "golden sunreed crust" = 1)
+	bitesize = 1
+	item_weight = 85 GRAMS
 
 /obj/item/reagent_containers/food/snacks/fryfish/carp/rare
 	eat_effect = list(/datum/status_effect/buff/foodbuff, /datum/status_effect/buff/blessed)

@@ -50,7 +50,7 @@
 			if(!do_after(user, self_delay, M))
 				return ITEM_INTERACT_BLOCKING
 		to_chat(M, "<span class='notice'>I [apply_method] [src].</span>")
-		playsound(src, "sound/misc/pillpop.ogg", 100, TRUE)
+		playsound(src, /datum/sound_effect/pillpop, 100, TRUE)
 
 	else
 		M.visible_message("<span class='danger'>[user] attempts to force [M] to [apply_method] [src].</span>", \
@@ -59,7 +59,7 @@
 			return ITEM_INTERACT_BLOCKING
 		M.visible_message("<span class='danger'>[user] forces [M] to [apply_method] [src].</span>", \
 							"<span class='danger'>[user] forces you to [apply_method] [src].</span>")
-		playsound(src, "sound/misc/pillpop.ogg", 100, TRUE)
+		playsound(src, /datum/sound_effect/pillpop, 100, TRUE)
 
 	if(icon_state == "pill4" && prob(5)) //you take the red pill - you stay in Wonderland, and I show you how deep the rabbit hole goes
 		addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(to_chat), M, "<span class='notice'>[pick(strings(REDPILL_FILE, "redpill_questions"))]</span>"), 50)

@@ -1,11 +1,11 @@
 /datum/looping_sound/reverse_bear_trap
-	mid_sounds = list('sound/blank.ogg')
+	mid_sounds = list(null)
 	mid_length = 3.5
 	volume = 25
 
 
 /datum/looping_sound/reverse_bear_trap_beep
-	mid_sounds = list('sound/blank.ogg')
+	mid_sounds = list(null)
 	mid_length = 60
 	volume = 10
 
@@ -32,7 +32,7 @@
 	sound_group = /datum/sound_group/fire_loop
 
 /datum/looping_sound/boiling
-	mid_sounds = list('sound/foley/bubb (1).ogg','sound/foley/bubb (2).ogg','sound/foley/bubb (3).ogg','sound/foley/bubb (4).ogg','sound/foley/bubb (5).ogg')
+	mid_sounds = /datum/sound_effect/bubbles
 	mid_length = 3 SECONDS
 	volume = 30
 	falloff_exponent = SOUND_FALLOFF_EXPONENT / 2

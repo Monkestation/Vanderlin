@@ -23,7 +23,7 @@
 	butcher_results = list(/obj/item/reagent_containers/food/snacks/meat/mince/beef= 1)
 	pass_flags = PASSTABLE
 	faction = list(FACTION_NEUTRAL)
-	attack_sound = 'sound/blank.ogg'
+	attack_sound = null
 	obj_damage = 0
 	environment_smash = ENVIRONMENT_SMASH_NONE
 	ventcrawler = VENTCRAWLER_ALWAYS

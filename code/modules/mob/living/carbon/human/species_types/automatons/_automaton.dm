@@ -227,6 +227,7 @@
 	return list()
 
 /obj/item/bodypart/head/automaton
+	insert_whitelist = list(/obj/item/organ/brain/automaton)
 	status = BODYPART_ROBOTIC
 	resistance_flags = FIRE_PROOF
 	max_damage = 170
@@ -344,6 +345,7 @@
 /obj/item/organ/brain/automaton
 	name = "soul core"
 	desc = "A crystalline matrix containing a trapped soul, bound in service through dark artifice."
+	insert_whitelist = list(/obj/item/bodypart/head/automaton)
 	icon_state = "soul_core"
 	resistance_flags = FIRE_PROOF
 	zone = BODY_ZONE_CHEST // this means decaps are non-lethal, how quaint

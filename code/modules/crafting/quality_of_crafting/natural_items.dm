@@ -79,6 +79,7 @@
 	crafting_message = "starts to braid some rope"
 	skillcraft = /datum/attribute/skill/craft/traps
 	craftdiff = 1
+	subtypes_allowed = FALSE
 
 /datum/repeatable_crafting_recipe/survival/woodenbucket
 	name = "wooden bucket"

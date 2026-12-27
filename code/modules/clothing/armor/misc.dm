@@ -67,7 +67,7 @@
 
 /obj/item/clothing/armor/brigandine/Initialize()
 	. = ..()
-	AddComponent(/datum/component/item_equipped_movement_rustle, custom_sounds = SFX_PLATE_COAT_STEP)
+	AddComponent(/datum/component/item_equipped_movement_rustle, custom_sounds = /datum/sound_effect/plate_coat_step)
 
 /obj/item/clothing/armor/brigandine/haraate
 	name = "hansimhae cuirass"
@@ -100,7 +100,7 @@
 
 /obj/item/clothing/armor/brigandine/abyssor/Initialize()
 	. = ..()
-	AddComponent(/datum/component/item_equipped_movement_rustle, custom_sounds = SFX_PLATE_COAT_STEP)
+	AddComponent(/datum/component/item_equipped_movement_rustle, custom_sounds = /datum/sound_effect/plate_coat_step)
 
 /obj/item/clothing/armor/brigandine/captain
 	name = "captain's brigandine"
@@ -129,7 +129,7 @@
 
 /obj/item/clothing/armor/brigandine/captain/Initialize()
 	. = ..()
-	AddComponent(/datum/component/item_equipped_movement_rustle, custom_sounds = SFX_PLATE_COAT_STEP)
+	AddComponent(/datum/component/item_equipped_movement_rustle, custom_sounds = /datum/sound_effect/plate_coat_step)
 
 //................ Coat of Plate ............... //
 /obj/item/clothing/armor/brigandine/coatplates

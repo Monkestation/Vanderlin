@@ -211,7 +211,7 @@
 	var/mob/living/target = interacting_with
 	if(target.stat == DEAD)
 		target.visible_message(span_danger("[user] smacks [target]'s lifeless corpse with [src]."))
-		playsound(src, "punch", 25, TRUE, -1)
+		playsound(src, /datum/sound_effect/punch, 25, TRUE, -1)
 		return
 
 	if(user == target)
@@ -229,7 +229,7 @@
 
 	allowed_readers += target
 
-	playsound(src, "punch", 25, TRUE, -1)
+	playsound(src, /datum/sound_effect/punch, 25, TRUE, -1)
 
 /obj/item/spellbook/proc/recoil(mob/user)
 	user.visible_message(span_warning("[src] shoots out a spark of angry, arcyne energy at [user]!"))

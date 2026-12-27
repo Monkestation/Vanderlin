@@ -6,9 +6,9 @@
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/neck.dmi'
 	bloody_icon_state = "bodyblood"
 
-	equip_sound = "rustle"
-	pickup_sound = "rustle"
-	break_sound = 'sound/foley/cloth_rip.ogg'
+	equip_sound = /datum/sound_effect/rummaging
+	pickup_sound = /datum/sound_effect/rummaging
+	break_sound = /datum/sound_effect/cloth_rip
 	drop_sound = 'sound/foley/dropsound/gen_drop.ogg'
 
 	body_parts_covered = NECK

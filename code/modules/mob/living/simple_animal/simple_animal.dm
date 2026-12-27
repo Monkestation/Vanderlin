@@ -79,7 +79,7 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 	var/attack_verb_continuous = "attacks"
 	///Attacking verb in present simple tense.
 	var/attack_verb_simple = "attack"
-	var/attack_sound = PUNCHWOOSH
+	var/attack_sound = /datum/sound_effect/punchwoosh
 	///Attacking, but without damage, verb in present continuous tense.
 	var/friendly_verb_continuous = "nuzzles"
 	///Attacking, but without damage, verb in present simple tense.
@@ -1026,7 +1026,7 @@ GLOBAL_VAR_INIT(farm_animals, FALSE)
 /mob/living/simple_animal/proc/poop()
 	if(pooptype)
 		if(isturf(loc))
-			playsound(src, "fart", 50, TRUE)
+			playsound(src, /datum/sound_effect/fart, 50, TRUE)
 			new pooptype(loc)
 
 /mob/living/simple_animal/proc/handle_habitation(obj/structure/home)

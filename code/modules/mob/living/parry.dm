@@ -315,7 +315,7 @@
 			to_chat(src, span_warning("I'm too tired to parry!"))
 			return FALSE
 		if(W)
-			playsound(src, pick(W.parrysound), 100, FALSE)
+			playsound(src, W.parrysound, 100, FALSE)
 
 		if(istype(rmb_intent, /datum/rmb_intent/riposte))
 			src.visible_message("<span class='boldwarning'><b>[src]</b> ripostes [user] with [W]!</span>")
@@ -332,7 +332,7 @@
 	else
 		// Non-human parry (simpler)
 		if(W)
-			playsound(src, pick(W.parrysound), 100, FALSE)
+			playsound(src, W.parrysound, 100, FALSE)
 
 	if(!(!src.mind || !user.mind))
 		log_defense(src, user, "parried", defending_item, attacking_item, "INTENT:[uppertext(user.used_intent.name)]")

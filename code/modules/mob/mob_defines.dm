@@ -250,7 +250,7 @@
 	var/candodge = FALSE
 
 	var/dodge_sound = 'sound/combat/dodge.ogg'
-	var/parry_sound = "unarmparry"
+	var/parry_sound = /datum/sound_effect/unarmparry
 
 	var/dodgecd = FALSE
 

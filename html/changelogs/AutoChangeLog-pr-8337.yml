@@ -1,0 +1,9 @@
+author: "Banditwithdrugs"
+delete-after: True
+changes:
+  - balance: "Opera Hood no longer protects the neck, but it's durability was increased."
+  - balance: "Opera Visage now reflects the fact it is made of silver, and grants the same protection as an iron mask."
+  - balance: "Paladin's cuirass was replaced with a half plate, the chain gloves replaced with plate gloves and it's hauberk and jack chains removed."
+  - rscadd: "Paladins now spawn with a scabbard"
+  - rscadd: "Paladins no longer spawn with generic tabard but fitting cloaks to their patron if it is in the game or the generic patron's order surcoat."
+  - balance: "Eoran Templar and Paladin now have an iron gorget with the removal of their mask's neck protection.\n:cl:\n<!-- Both :cl:'s are required for the changelog to work! You can put your name to the right of the first :cl: if you want to overwrite your GitHub username as author ingame. -->\n<!-- You can use multiple of the same prefix (they're only used for the icon ingame) and delete the unneeded ones. Despite some of the tags, changelogs should generally represent how a player might be affected by the changes rather than a summary of the PR's contents. -->\n## Pre-Merge Checklist\n<!-- Don't bother filling these in while creating your Pull Request, just click the checkboxes after the Pull Request is opened and you are redirected to the page. -->\n- [ ] You tested this on a local server.\n- [ ] This code did not runtime during testing.\n- [ ] You documented all of your changes.\n<!-- Neither the compiler nor workflow checks are perfect at detecting runtimes and errors. It is important to test your code/feature/fix locally. -->"

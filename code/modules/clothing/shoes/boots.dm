@@ -40,7 +40,7 @@
 	clothing_flags = CANT_SLEEP_IN
 	anvilrepair = /datum/attribute/skill/craft/armor_repair
 	resistance_flags = FIRE_PROOF
-	pickup_sound = "rustle"
+	pickup_sound = /datum/sound_effect/rummaging
 	equip_sound = 'sound/foley/equip/equip_armor_plate.ogg'
 	drop_sound = 'sound/foley/dropsound/armor_drop.ogg'
 	break_sound = 'sound/foley/breaksound.ogg'
@@ -199,7 +199,7 @@
 
 /obj/item/clothing/shoes/boots/leather/advanced/watch/Initialize()
 	. = ..()
-	AddComponent(/datum/component/squeak, custom_sounds = list(SFX_WATCH_BOOT_STEP))
+	AddComponent(/datum/component/squeak, custom_sounds = list(/datum/sound_effect/watch_boot_step))
 
 /obj/item/clothing/shoes/boots/leather/masterwork
 	name = "masterwork leather boots"
@@ -285,8 +285,8 @@
 	dyeable = TRUE
 	resistance_flags = FIRE_PROOF
 	blade_dulling = DULLING_BASHCHOP
-	break_sound = 'sound/foley/cloth_rip.ogg'
-	drop_sound = 'sound/foley/dropsound/cloth_drop.ogg'
+	break_sound = /datum/sound_effect/cloth_rip
+	drop_sound = /datum/sound_effect/cloth_drop
 	armor_type = /datum/armor/boots/leather
 	body_parts_covered = FEET | LEGS
 	salvage_result = /obj/item/natural/cloth
@@ -319,7 +319,7 @@
 
 /obj/item/clothing/shoes/boots/armor/inhumen/Initialize()
 	. = ..()
-	AddComponent(/datum/component/squeak, custom_sounds = list(SFX_EVIL_BOOT_STEP))
+	AddComponent(/datum/component/squeak, custom_sounds = /datum/sound_effect/evil_boot_step)
 
 /obj/item/clothing/shoes/boots/armor/inhumen/zizo
 	name = "avantyne boots"

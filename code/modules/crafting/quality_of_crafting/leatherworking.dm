@@ -1145,7 +1145,7 @@
 				/obj/item/natural/fibers/sinew = 1)
 	craftdiff = 4
 
-/datum/repeatable_crafting_recipe/leather/fur_pants/advanced
+/datum/repeatable_crafting_recipe/leather/fur_pants_advanced
 	name = "hardened fur trousers"
 	output = /obj/item/clothing/pants/trou/leather/furpants/advanced
 	requirements = list(/obj/item/natural/fur = 2,
@@ -1175,7 +1175,7 @@
 	craftdiff = 5
 	category = "Special Leather"
 
-/datum/repeatable_crafting_recipe/leather/standalone/hunterboots/masterwork
+/datum/repeatable_crafting_recipe/leather/standalone/hunterboots_masterwork
 	name = "masterwork hunting boots"
 	output = /obj/item/clothing/shoes/boots/hunter/masterwork
 	attacked_atom = /obj/item/clothing/shoes/boots/hunter

@@ -465,7 +465,7 @@
 	if(!COOLDOWN_FINISHED(src, transmit_cooldown))
 		to_chat(user, span_warning("It is too soon to send another message! You need to wait [COOLDOWN_TIMELEFT(src, transmit_cooldown)/10]s!"))
 		return
-	if(!user.can_speak_vocal())
+	if(!user.can_speak_vocal(null, TRUE))
 		to_chat(user, span_warning("You cannot communicate with your ring whilst unable to speak!"))
 		return
 

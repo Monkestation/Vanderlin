@@ -81,7 +81,7 @@
 	max_integrity = 100
 	blade_dulling = DULLING_BASHCHOP
 	destroy_sound = 'sound/combat/hits/onwood/destroyfurniture.ogg'
-	attacked_sound = "woodimpact"
+	attacked_sound = /datum/sound_effect/woodimpact
 	metalizer_result = /obj/item/cooking/pan
 
 /obj/structure/chair/stool/handle_layer()
@@ -124,12 +124,12 @@
 	force = 15
 	throwforce = 10
 	throw_range = 3
-	hitsound = 'sound/blank.ogg'
+	hitsound = null
 	hit_reaction_chance = 50
 	obj_flags = CAN_BE_HIT
 	max_integrity = 100
 	destroy_sound = 'sound/combat/hits/onwood/destroyfurniture.ogg'
-	attacked_sound = "woodimpact"
+	attacked_sound = /datum/sound_effect/woodimpact
 	sleepy = 0.1
 	var/break_chance = 23 //Likely hood of smashing the chair.
 	var/obj/structure/chair/origin_type = /obj/structure/chair/wood/alt

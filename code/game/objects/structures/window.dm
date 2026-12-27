@@ -16,7 +16,7 @@
 	climb_time = 20
 	climb_offset = 10
 	attacked_sound = 'sound/combat/hits/onglass/glasshit.ogg'
-	break_sound = "glassbreak"
+	break_sound = /datum/sound_effect/glassbreak
 	destroy_sound = 'sound/combat/hits/onwood/destroywalldoor.ogg'
 	clawable = FALSE
 
@@ -231,7 +231,7 @@
 
 /obj/structure/window/atom_break(damage_flag, silent)
 	if(!obj_broken)
-		attacked_sound = list('sound/combat/hits/onwood/woodimpact (1).ogg','sound/combat/hits/onwood/woodimpact (2).ogg')
+		attacked_sound = /datum/sound_effect/woodimpact
 		new /obj/item/natural/glass/shard (get_turf(src))
 		climbable = TRUE
 	..()

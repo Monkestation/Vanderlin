@@ -14,6 +14,7 @@
 
 /datum/job/sweeper
 	title = JOB_SWEEPER
+	alt_titles = list("Custodian", "Trashman")
 	tutorial = "You are the local sweeper and cleaner, the one who takes care of the rot and refuse."
 
 	department_flag = PEASANTS

@@ -23,7 +23,7 @@
 	pickup_sound = 'sound/foley/equip/equip_armor_chain.ogg'
 	drop_sound = 'sound/foley/dropsound/chain_drop.ogg'
 	equip_sound = 'sound/foley/equip/equip_armor_chain.ogg'
-	swingsound = BLUNTWOOSH_MED
+	swingsound = /datum/sound_effect/bluntwooshmed
 	sellprice = 20
 
 	grid_width = 32

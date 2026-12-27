@@ -985,6 +985,7 @@
 	created_item = /obj/item/weapon/knuckles/silver
 
 /datum/anvil_recipe/weapons/psy
+	abstract_type = /datum/anvil_recipe/weapons/psy
 	required_material = /obj/item/ingot/silverblessed
 
 // --------------- Truesilver --------------------

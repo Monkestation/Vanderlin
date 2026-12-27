@@ -13,6 +13,8 @@
 	var/accessory_type
 	/// Color list string for complex overlay generation through sprite accessory.
 	var/accessory_colors
+	/// Shared choice that supplied this organ's accessory.
+	var/datum/customizer_choice/organ/customizer_choice
 	/// Whether the bodypart organ overlay is an emissive blocker
 	var/bodypart_emissive_blocker = TRUE
 	/// Type of organ DNA that this organ will create.
@@ -109,6 +111,8 @@
 /obj/item/organ/proc/build_colors_for_accessory(list/source_key_list)
 	if(!accessory_type)
 		return
+	if(accessory_colors && customizer_choice?.allows_accessory_color_customization)
+		return
 	var/datum/sprite_accessory/accessory = SPRITE_ACCESSORY(accessory_type)
 	if(!accessory)
 		return
@@ -136,6 +140,7 @@
 	if(accessory_type)
 		organ_dna?.accessory_type = accessory_type
 		organ_dna.accessory_colors = accessory_colors
+		organ_dna.customizer_choice = customizer_choice
 
 /obj/item/organ/proc/update_accessory_colors()
 	return
@@ -175,6 +180,7 @@
 
 	// Sprite accessory (and its colors)
 	if(accessory_type)
+		copy.customizer_choice = customizer_choice
 		copy.set_accessory_type(accessory_type, accessory_colors)
 
 	if(copy_damage)

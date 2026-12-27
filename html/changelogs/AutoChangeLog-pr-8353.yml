@@ -1,0 +1,5 @@
+author: "grungussuss"
+delete-after: True
+changes:
+  - rscadd: "Hollowkin can now meow."
+  - bugfix: "fixed Rakshari being unable to meow."

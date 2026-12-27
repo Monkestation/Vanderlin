@@ -32,7 +32,7 @@
 	name = "chisel"
 	icon_state = "inchisel"
 	attack_verb = list("chisels")
-	hitsound = list('sound/combat/hits/pick/genpick (1).ogg', 'sound/combat/hits/pick/genpick (2).ogg')
+	hitsound = /datum/sound_effect/genpick
 	blade_class = null
 	no_attack = TRUE
 	noaa = TRUE

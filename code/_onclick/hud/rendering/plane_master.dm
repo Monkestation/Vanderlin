@@ -332,3 +332,7 @@
 	appearance_flags = PLANE_MASTER
 	blend_mode = BLEND_OVERLAY
 	render_relay_plane = RENDER_PLANE_NON_GAME
+
+/atom/movable/screen/plane_master/runechat/blindness
+	name = "blind runechat plane master"
+	plane = RUNECHAT_BLIND_PLANE

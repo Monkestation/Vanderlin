@@ -4,7 +4,7 @@
 /obj/item/weapon/axe
 	icon = 'icons/roguetown/weapons/32/axes_picks.dmi'
 	item_state = "axe"
-	parrysound = "parrywood"
+	parrysound = /datum/sound_effect/parrywood
 	force = DAMAGE_AXE
 	force_wielded = DAMAGE_AXE_WIELD
 	wdefense = AVERAGE_PARRY
@@ -14,8 +14,8 @@
 	slot_flags = ITEM_SLOT_HIP|ITEM_SLOT_BACK
 	wlength = WLENGTH_NORMAL
 
-	parrysound = "parrywood"
-	swingsound = BLADEWOOSH_MED
+	parrysound = /datum/sound_effect/parrywood
+	swingsound = /datum/sound_effect/bladewooshmed
 	associated_skill = /datum/attribute/skill/combat/axesmaces
 	resistance_flags = FLAMMABLE // Weapon made mostly of wood
 	axe_cut = 10	// bonus damage to trees
@@ -67,7 +67,7 @@
 	max_blade_int = 300
 	max_integrity = INTEGRITY_BATTLEAXE * INTEGRITY_MOD_STEEL
 
-	parrysound = "sword"
+	parrysound = /datum/sound_effect/sword
 	drop_sound = 'sound/foley/dropsound/armor_drop.ogg'
 	smeltresult = null
 	melting_material = /datum/material/steel
@@ -107,7 +107,7 @@
 	max_blade_int = 200
 	max_integrity = INTEGRITY_AXE * INTEGRITY_MOD_IRON
 
-	parrysound = "sword"
+	parrysound = /datum/sound_effect/sword
 	drop_sound = 'sound/foley/dropsound/armor_drop.ogg'
 
 	sellprice = 20
@@ -163,7 +163,7 @@
 	max_integrity = INTEGRITY_AXE * INTEGRITY_MOD_BRONZE
 
 	melting_material = /datum/material/bronze
-	parrysound = "sword"
+	parrysound = /datum/sound_effect/sword
 	drop_sound = 'sound/foley/dropsound/armor_drop.ogg'
 
 	sellprice = 20
@@ -192,7 +192,7 @@
 	resistance_flags = FIRE_PROOF //So the blessing doesn't fuck up
 	smeltresult = /obj/item/ingot/silverblessed
 	melting_material = /datum/material/silver
-	parrysound = "sword"
+	parrysound = /datum/sound_effect/sword
 	drop_sound = 'sound/foley/dropsound/armor_drop.ogg'
 	sellprice = 60
 	item_weight = 1.3 KILOGRAMS
@@ -236,8 +236,8 @@
 	melt_amount = 175
 	sharpness = IS_SHARP
 	resistance_flags = FIRE_PROOF
-	parrysound = list('sound/combat/parry/wood/parrywood (1).ogg', 'sound/combat/parry/wood/parrywood (2).ogg', 'sound/combat/parry/wood/parrywood (3).ogg')
-	swingsound = BLADEWOOSH_MED
+	parrysound = /datum/sound_effect/parrywood
+	swingsound = /datum/sound_effect/bladewooshmed
 	sellprice = 50
 	pickmult = 1.2 // It's a pick...
 	axe_cut = 15 // ...and an Axe!
@@ -441,6 +441,8 @@
 	max_integrity = INTEGRITY_AXE * INTEGRITY_MOD_COPPER
 	smeltresult = /obj/item/ingot/copper
 	melting_material = /datum/material/copper
+	melt_amount = 150
+	pickup_sound = /datum/sound_effect/rummaging
 	sellprice = 15
 	item_weight = 700 GRAMS
 
@@ -474,7 +476,7 @@
 	max_blade_int = 100
 	max_integrity = INTEGRITY_AXE * INTEGRITY_MOD_IMPROV
 	smeltresult = /obj/item/fertilizer/ash
-	pickup_sound = 'sound/foley/equip/rummaging-03.ogg'
+	pickup_sound = /datum/sound_effect/rummaging
 	item_weight = 900 GRAMS
 
 /obj/item/weapon/axe/boneaxe/getonmobprop(tag)
@@ -500,7 +502,7 @@
 	max_blade_int = 150
 	max_integrity = INTEGRITY_AXE * INTEGRITY_MOD_IMPROV * INTEGRITY_SPECIAL_BONUS
 	smeltresult = /obj/item/fertilizer/ash
-	pickup_sound = 'sound/foley/equip/rummaging-03.ogg'
+	pickup_sound = /datum/sound_effect/rummaging
 	item_weight = 900 GRAMS
 
 /obj/item/weapon/axe/trollboneaxe/getonmobprop(tag)

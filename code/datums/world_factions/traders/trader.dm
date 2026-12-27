@@ -27,7 +27,7 @@
 	/// Whether this trader needs to return to boat
 	var/returning_to_boat = FALSE
 	///Sound used when item sold/bought
-	var/sell_sound = 'sound/blank.ogg'
+	var/sell_sound = null
 	///The currency name
 	var/currency_name = "zennies"
 	///The spawner we use to create our look

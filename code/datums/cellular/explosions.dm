@@ -353,9 +353,9 @@ as having entered the turf.
 		playsound(epicenter, pick('sound/misc/explode/explosionfar (1).ogg','sound/misc/explode/explosionfar (2).ogg','sound/misc/explode/explosionfar (3).ogg'), 100, 1, round(power^2,1))
 
 		if(power >= 300) //Make BIG BOOMS
-			playsound(epicenter, "bigboom", 80, 1, max(round(power,1),7))
+			playsound(epicenter, /datum/sound_effect/bigboom, 80, 1, max(round(power,1),7))
 		else
-			playsound(epicenter, "explosion", 90, 1, max(round(power,1),7))
+			playsound(epicenter, /datum/sound_effect/explosion, 90, 1, max(round(power,1),7))
 		if(power > EXPLOSION_MAX_POWER)
 			log_explosion("[explosion_source] exploded with force of [power]. Overriding to capacity of [EXPLOSION_MAX_POWER].")
 			power = EXPLOSION_MAX_POWER

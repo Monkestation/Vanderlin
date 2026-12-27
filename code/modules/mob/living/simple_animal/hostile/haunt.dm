@@ -4,7 +4,7 @@
 	attack_verb = list("cuts", "slashes")
 	animname = "slash"
 	blade_class = BCLASS_CHOP
-	hitsound = list('sound/combat/hits/bladed/genchop (1).ogg', 'sound/combat/hits/bladed/genchop (2).ogg', 'sound/combat/hits/bladed/genchop (3).ogg')
+	hitsound = /datum/sound_effect/genchop
 	chargetime = 0
 	penfactor = 10
 	swingdelay = 3
@@ -38,9 +38,9 @@
 	obj_damage = 1
 	melee_damage_lower = 15
 	melee_damage_upper = 20
-	attack_sound = 'sound/combat/wooshes/bladed/wooshmed (1).ogg'
+	attack_sound = /datum/sound_effect/bladewooshmed
 	dodge_sound = 'sound/combat/dodge.ogg'
-	parry_sound = "sword"
+	parry_sound = /datum/sound_effect/sword
 	d_intent = INTENT_PARRY
 	speak_emote = list("growls")
 	limb_destroyer = 1

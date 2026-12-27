@@ -322,8 +322,8 @@
 	base_icon_state = "shroud"
 	density = FALSE
 	mob_storage_capacity = 1
-	open_sound = 'sound/blank.ogg'
-	close_sound = 'sound/blank.ogg'
+	open_sound = null
+	close_sound = null
 	open_sound_volume = 15
 	close_sound_volume = 15
 	integrity_failure = 0

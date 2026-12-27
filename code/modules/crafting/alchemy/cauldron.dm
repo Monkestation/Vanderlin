@@ -162,7 +162,7 @@
 	brewing = 0
 	lastuser = WEAKREF(user)
 	update_appearance(UPDATE_OVERLAYS)
-	playsound(src, "bubbles", 100, TRUE)
+	playsound(src, /datum/sound_effect/bubbles, 100, TRUE)
 	return ITEM_INTERACT_SUCCESS
 
 /obj/machinery/light/fueled/cauldron/item_interaction_secondary(mob/living/user, obj/item/tool, list/modifiers)
@@ -328,7 +328,7 @@
 				brewing++
 				update_appearance(UPDATE_OVERLAYS)
 				if(prob(10))
-					playsound(src, "bubbles", 100, FALSE)
+					playsound(src, /datum/sound_effect/bubbles, 100, FALSE)
 		else if(brewing == 20)
 			var/list/recipe_result = find_matching_recipe_with_batches()
 			if(recipe_result)
@@ -365,7 +365,7 @@
 					var/amt2raise = GET_MOB_ATTRIBUTE_VALUE(L, STAT_INTELLIGENCE) * 2 * batch_count
 					L.adjust_experience(/datum/attribute/skill/craft/alchemy, amt2raise * boon, FALSE)
 
-				playsound(src, "bubbles", 100, TRUE)
+				playsound(src, /datum/sound_effect/bubbles, 100, TRUE)
 				playsound(src, 'sound/misc/smelter_fin.ogg', 30, FALSE)
 				brewing = 21
 				update_appearance(UPDATE_OVERLAYS)

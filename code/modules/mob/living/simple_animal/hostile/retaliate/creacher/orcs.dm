@@ -26,7 +26,7 @@
 	base_intents = list(/datum/intent/simple/axe)
 	attack_verb_continuous = "hacks"
 	attack_verb_simple = "hack"
-	attack_sound = 'sound/blank.ogg'
+	attack_sound = null
 	canparry = TRUE
 	d_intent = INTENT_PARRY
 	animal_type = /datum/blood_type/human/corrupted/orc
@@ -98,7 +98,7 @@
 	armor_penetration = 35
 	attack_verb_continuous = list("stabs", "slashes", "skewers")
 	attack_verb_simple = "stab"
-	attack_sound = 'sound/blank.ogg'
+	attack_sound = null
 	loot = list(/obj/effect/mob_spawn/corpse/orc/savage,
 			/obj/item/weapon/polearm/spear/bonespear,
 			/obj/effect/decal/cleanable/blood)

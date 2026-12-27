@@ -421,7 +421,7 @@
 		M.bloody_hands--
 		M.update_inv_gloves()
 		new /obj/effect/decal/cleanable/ritual_rune/arcyne/crafting/sigil(src)
-		playsound(M, 'sound/items/write.ogg', 100)
+		playsound(M, /datum/sound_effect/writing_pen, 100)
 
 
 /mob/living/carbon/human/proc/draw_sigil()

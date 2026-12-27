@@ -8,8 +8,7 @@
 	max_integrity = 100
 	layer = ABOVE_OPEN_TURF_LAYER
 	obj_flags = CAN_BE_HIT | BLOCK_Z_OUT_DOWN | BLOCK_Z_IN_UP
-	attacked_sound = list('sound/combat/hits/onwood/woodimpact (1).ogg','sound/combat/hits/onwood/woodimpact (2).ogg')
-
+	attacked_sound = /datum/sound_effect/woodimpact
 	/// Remember initial sprite
 	var/base_icon
 

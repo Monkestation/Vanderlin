@@ -585,12 +585,16 @@
 					/obj/item/alch/herb/matricaria = 2)
 	output = /obj/item/clothing/head/flowercrown/matricaria
 
+/datum/repeatable_crafting_recipe/sewing/neck
+	abstract_type = /datum/repeatable_crafting_recipe/sewing/neck
+	craftdiff = 1
+	category = "Neck"
+
 /datum/repeatable_crafting_recipe/sewing/neck/scarf
 	name = "woolen scarf"
 	output = /obj/item/clothing/neck/scarf
 	requirements = list(/obj/item/natural/cloth = 3)
 	craftdiff = 1
-	category = "Neck"
 
 /*.............. recipes requiring skill 2 ..............*/
 /datum/repeatable_crafting_recipe/sewing/gambeson
@@ -1310,14 +1314,17 @@
 	craftdiff = 3
 	category = "Belt"
 
-/datum/repeatable_crafting_recipe/sewing/shoes/boots/winter
+/datum/repeatable_crafting_recipe/sewing/shoes
+	abstract_type = /datum/repeatable_crafting_recipe/sewing/shoes
+	category = "Shoes"
+
+/datum/repeatable_crafting_recipe/sewing/shoes/winter
 	name = "winter boots"
 	requirements = list(
 		/obj/item/natural/hide = 1,
 		/obj/item/natural/cloth = 1,
 	)
 	output = /obj/item/clothing/shoes/boots/winter
-	category = "Shoes"
 	craftdiff = 3
 
 /datum/repeatable_crafting_recipe/sewing/wizhat/winter
@@ -1343,7 +1350,7 @@
 	category = "Pants"
 
 /* .............. recipes requiring skill 4 ..............*/
-/datum/repeatable_crafting_recipe/sewing/shirt/sweater
+/datum/repeatable_crafting_recipe/sewing/sweater
 	name = "rockhill sweater"
 	output = /obj/item/clothing/shirt/sweater
 	requirements = list(
@@ -1364,7 +1371,7 @@
 	craftdiff = 4
 	category = "Cloak"
 
-/datum/repeatable_crafting_recipe/sewing/head/winter
+/datum/repeatable_crafting_recipe/sewing/winter
 	name = "winter hood"
 	requirements = list(
 		/obj/item/natural/cloth = 1,

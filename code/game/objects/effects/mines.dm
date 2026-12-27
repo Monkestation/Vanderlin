@@ -60,7 +60,7 @@
 
 /obj/effect/mine/sound
 	name = "honkblaster 1000"
-	var/sound = 'sound/blank.ogg'
+	var/sound = null
 
 /obj/effect/mine/sound/mineEffect(mob/victim)
 	playsound(src, sound, 100, TRUE)
@@ -68,7 +68,7 @@
 
 /obj/effect/mine/sound/bwoink
 	name = "bwoink mine"
-	sound = 'sound/blank.ogg'
+	sound = null
 
 /obj/effect/mine/pickup
 	name = "pickup"

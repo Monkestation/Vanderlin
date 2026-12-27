@@ -167,7 +167,7 @@ GLOBAL_LIST_INIT(astral_projections, list())
 				A.dir = dir
 				for(var/mob/M in dview(world.view, loc, INVISIBILITY_MAXIMUM))
 					if (M.client)
-						M.playsound_local(loc, get_sfx("disappear_sound"), 75, 0, -2)
+						M.playsound_local(loc, /datum/sound_effect/disappear_sound, 75, 0, -2)
 			anchor.key = key
 			to_chat(anchor, span_notice("You reconnect with your body.") )
 			anchor.ajourn = null
@@ -194,7 +194,7 @@ GLOBAL_LIST_INIT(astral_projections, list())
 					A.dir = dir
 					for(var/mob/M in dview(world.view, loc, INVISIBILITY_MAXIMUM))
 						if (M.client)
-							M.playsound_local(loc, get_sfx("disappear_sound"), 75, 0, -2)
+							M.playsound_local(loc, /datum/sound_effect/disappear_sound, 75, 0, -2)
 				anchor.key = key
 				to_chat(anchor, span_notice("You reconnect with your body.") )
 				anchor.ajourn = null

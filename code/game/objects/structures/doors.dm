@@ -15,7 +15,7 @@
 	damage_deflection = 10
 	CanAtmosPass = ATMOS_PASS_DENSITY
 	break_sound = 'sound/combat/hits/onwood/destroywalldoor.ogg'
-	attacked_sound = list('sound/combat/hits/onwood/woodimpact (1).ogg', 'sound/combat/hits/onwood/woodimpact (2).ogg')
+	attacked_sound = /datum/sound_effect/woodimpact
 	lock = /datum/lock/key
 	can_add_lock = TRUE
 	clawable = FALSE
@@ -118,13 +118,13 @@
 	if(obj_broken || switching_states)
 		return
 	if(door_opened)
-		playsound(src, pick(attacked_sound), 100)
+		playsound(src, attacked_sound, 100)
 		user.visible_message(span_warning("[user] kicks [src] shut!"), \
 			span_notice("I kick [src] shut!"))
 		force_closed()
 		return
 	if(!locked())
-		playsound(src, pick(attacked_sound), 100)
+		playsound(src, attacked_sound, 100)
 		user.visible_message(span_warning("[user] kicks [src] open!"), \
 			span_notice("I kick [src] open!"))
 		force_open(user)
@@ -132,18 +132,18 @@
 	if(isliving(user))
 		var/mob/living/L = user
 		if(GET_MOB_ATTRIBUTE_VALUE(L, STAT_STRENGTH) < initial(kickthresh))
-			playsound(src, pick(attacked_sound), 100)
+			playsound(src, attacked_sound, 100)
 			user.visible_message(span_warning("[user] kicks [src]! It's not effective."), \
 			span_notice("I kick [src]! It's not effective."))
 			return
 		if((prob(GET_MOB_ATTRIBUTE_VALUE(L, STAT_STRENGTH) * 0.5) || kickthresh-- == 0))
-			playsound(src, pick(attacked_sound), 100)
+			playsound(src, attacked_sound, 100)
 			user.visible_message(span_warning("[user] kicks open [src]!"), \
 				span_notice("I kick open [src]!"))
 			unlock()
 			force_open(user)
 			return
-		playsound(src, pick(attacked_sound), 100)
+		playsound(src, attacked_sound, 100)
 		user.visible_message(span_warning("[user] kicks [src]!"), \
 			span_notice("I kick [src]!"))
 
@@ -254,7 +254,7 @@
 				user.visible_message(span_warning("[user] bashes into [src]!"))
 				take_damage(200, BRUTE, BCLASS_BLUNT, TRUE)
 			else
-				playsound(src, 'sound/combat/hits/onwood/woodimpact (1).ogg', 100)
+				playsound(src, /datum/sound_effect/woodimpact, 100)
 				force_open(AM)
 				user.visible_message(span_warning("[user] smashes through [src]!"))
 			return
@@ -263,7 +263,7 @@
 				user.visible_message(span_warning("The deadite bashes into [src]!"))
 				take_damage(50, BRUTE, BCLASS_BLUNT, TRUE)
 			else
-				playsound(src, 'sound/combat/hits/onwood/woodimpact (1).ogg', 90)
+				playsound(src, /datum/sound_effect/woodimpact, 90)
 				force_open(AM)
 				user.visible_message(span_warning("The deadite smashes through [src]!"))
 			return
@@ -469,7 +469,7 @@
 	lock_sound = 'sound/foley/lockmetal.ogg'
 	unlock_sound = 'sound/foley/lockmetal.ogg'
 	rattle_sound = 'sound/foley/lockrattlemetal.ogg'
-	attacked_sound = list("sound/combat/hits/onmetal/metalimpact (1).ogg", "sound/combat/hits/onmetal/metalimpact (2).ogg")
+	attacked_sound = /datum/sound_effect/metalimpact
 	broken_repair = /obj/item/ingot/iron
 	metalizer_result = null
 
@@ -523,7 +523,7 @@
 	lock_sound = 'sound/foley/lockmetal.ogg'
 	unlock_sound = 'sound/foley/lockmetal.ogg'
 	rattle_sound = 'sound/foley/lockrattlemetal.ogg'
-	attacked_sound = list("sound/combat/hits/onmetal/metalimpact (1).ogg", "sound/combat/hits/onmetal/metalimpact (2).ogg")
+	attacked_sound = /datum/sound_effect/metalimpact
 	repair_thresholds = list(/obj/item/ingot/iron = 1)
 	broken_repair = /obj/item/ingot/iron
 	repair_skill = /datum/attribute/skill/craft/blacksmithing

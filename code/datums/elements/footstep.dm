@@ -41,7 +41,7 @@
 		if(FOOTSTEP_MOB_METAL)
 			footstep_sounds = GLOB.metalfootstep
 		if(FOOTSTEP_MOB_SLIME)
-			footstep_sounds = 'sound/blank.ogg'
+			footstep_sounds = null
 	RegisterSignal(target, COMSIG_MOVABLE_MOVED, PROC_REF(play_simplestep))
 	steps_for_living[target] = 0
 

@@ -1,0 +1,5 @@
+author: "Savemanul"
+delete-after: True
+changes:
+  - rscadd: "Added more fish to ocean."
+  - bugfix: "fixed fish icons not showing."

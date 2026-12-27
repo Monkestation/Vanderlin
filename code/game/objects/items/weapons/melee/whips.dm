@@ -21,7 +21,7 @@
 	associated_skill = /datum/attribute/skill/combat/whipsflails
 	anvilrepair = /datum/attribute/skill/craft/tanning
 	resistance_flags = FLAMMABLE // Fully made of leather
-	swingsound = WHIPWOOSH
+	swingsound = /datum/sound_effect/whipwhoosh
 	sellprice = 30
 	grid_width = 32
 	grid_height = 64

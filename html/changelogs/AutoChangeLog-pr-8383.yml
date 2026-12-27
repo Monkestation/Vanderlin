@@ -1,0 +1,4 @@
+author: "ModDownloading"
+delete-after: True
+changes:
+  - rscadd: "Clinic Apprentices now have Sewing skill (10 for children, 20 for everyone else)."
