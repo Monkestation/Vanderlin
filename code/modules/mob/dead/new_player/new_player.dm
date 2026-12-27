@@ -136,8 +136,8 @@ GLOBAL_LIST_INIT(roleplay_readme, file2list("strings/rt/Lore_Primer.txt"))
 	var/mob/dead/new_player/chosen_hand
 	COOLDOWN_DECLARE(hand_invite_cooldown)
 
-/mob/dead/new_player/verb/choose_hand()
 	set name = "Choose Hand"
+/mob/dead/new_player/verb/invite_bro_hand()
 	set category = "OOC"
 	set desc = "Invite a player to be your Hand if you roll Monarch."
 
