@@ -267,12 +267,17 @@ SUBSYSTEM_DEF(job)
 	HandleFeedbackGathering()
 
 	JobDebug("DO, Running Head Check")
-	do_required_jobs()
+	var/mob/dead/new_player/monarch = do_required_jobs()
 	JobDebug("DO, Head Check end")
 
 	JobDebug("DO, Running Standard Check")
 
 	var/list/shuffledoccupations = shuffle(joinable_occupations)
+	if(!monarch)
+		var/lord_index = shuffledoccupations.Find(GetJobType(/datum/job/lord))
+		var/hand_index = shuffledoccupations.Find(GetJobType(/datum/job/hand))
+		if(hand_index && lord_index > hand_index)
+			shuffledoccupations.Swap(lord_index, hand_index)
 
 	for(var/level in level_order)
 		for(var/datum/job/job in shuffledoccupations)
@@ -312,8 +317,11 @@ SUBSYSTEM_DEF(job)
 					if(best_weight > 0)
 						pool[player] = best_weight
 
+			var/mob/dead/new_player/preferred_hand
+			if(istype(job, /datum/job/hand) && monarch?.chosen_hand?.client)
+				preferred_hand = monarch.chosen_hand
 			while(length(pool) && ((job.current_positions < job.spawn_positions) || job.spawn_positions == -1))
-				var/mob/dead/new_player/picked = pickweight(pool)
+				var/mob/dead/new_player/picked = (preferred_hand in pool) ? preferred_hand : pickweight(pool)
 				var/weight_value = pool[picked]
 				pool -= picked
 
@@ -349,6 +357,8 @@ SUBSYSTEM_DEF(job)
 						break
 
 				if(assigned)
+					if(is_lord_job(job))
+						monarch = picked
 					unassigned -= picked
 
 
@@ -364,7 +374,7 @@ SUBSYSTEM_DEF(job)
 
 
 /datum/controller/subsystem/job/proc/do_required_jobs()
-	var/amt_picked = 0
+	var/mob/dead/new_player/monarch
 	var/list/require = list(/datum/job/lord, /datum/job/merchant)
 
 	for(var/job_type in require)
@@ -409,7 +419,8 @@ SUBSYSTEM_DEF(job)
 				JobDebug("Required job single-char: Player [picked], Job [job.title], Weight [weight_value]")
 				if(AssignRole(picked, job))
 					unassigned -= picked
-					amt_picked++
+					if(is_lord_job(job))
+						monarch = picked
 			else
 				for(var/char_idx in 1 to length(picked.multi_ready_characters))
 					var/list/char_data = picked.multi_ready_characters[char_idx]
@@ -423,10 +434,11 @@ SUBSYSTEM_DEF(job)
 					if(AssignRole(picked, job))
 						picked.finalize_multi_ready_character()
 						unassigned -= picked
-						amt_picked++
+						if(is_lord_job(job))
+							monarch = picked
 					break
 
-	return amt_picked
+	return monarch
 
 
 /datum/controller/subsystem/job/proc/GiveRandomJob(mob/dead/new_player/player)
