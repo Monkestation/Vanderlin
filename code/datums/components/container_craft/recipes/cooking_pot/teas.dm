@@ -106,12 +106,12 @@
 	name = "Golden Calendula Tea"
 	crafting_time = 30 SECONDS
 	created_reagent = /datum/reagent/consumable/golden_calendula_tea
-	requirements = list(list(/obj/item/alch/herb/calendula = 1, /obj/item/alch/herb/mentha = 1, /obj/item/reagent_containers/food/snacks/spiderhoney = 1))
+	requirements = list(/obj/item/alch/herb/calendula = 1, /obj/item/alch/herb/mentha = 1, /obj/item/reagent_containers/food/snacks/spiderhoney = 1)
 	finished_smell = /datum/pollutant/food/teas
 
 /datum/container_craft/cooking/tea/soothing_valerian_tea
 	name = "Soothing Valerian Tea"
 	crafting_time = 30 SECONDS
 	created_reagent = /datum/reagent/consumable/soothing_valerian_tea
-	requirements = list(list(/obj/item/alch/herb/valeriana = 1, /obj/item/alch/herb/hypericum = 1, /obj/item/reagent_containers/food/snacks/spiderhoney = 1))
+	requirements = list(/obj/item/alch/herb/valeriana = 1, /obj/item/alch/herb/hypericum = 1, /obj/item/reagent_containers/food/snacks/spiderhoney = 1)
 	finished_smell = /datum/pollutant/food/teas
