@@ -16,6 +16,8 @@
 	var/sheet_type = null
 	var/sheet_amount = 2
 
+	/// Minimum projectile armor penetration needed to lodge in this surface.
+	var/embed_protection = INFINITY
 	var/list/dent_decals
 
 /turf/closed/wall/get_explosion_resistance()

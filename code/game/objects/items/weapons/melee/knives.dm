@@ -769,6 +769,8 @@
 
 /obj/item/weapon/knife/throwingknife
 	name = "iron tossblade"
+	throw_sprite_angle = 115
+	embed_tip_offset = 9
 	desc = "A tossblade forged from iron."
 	icon_state = "throw_knifei"
 	force = DAMAGE_DAGGER

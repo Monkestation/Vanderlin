@@ -123,6 +123,8 @@
 	var/obj/item/bodypart/BP = get_bodypart(check_zone(def_zone))
 	if(!BP)
 		return FALSE
+	if(P.uses_visible_embedding())
+		return prob(P.embedchance) && BP.add_embedded_object(P.dropped, silent = FALSE, crit_message = TRUE)
 	var/newdam = P.damage * (100-blocked)/100
 	if(newdam <= 8)
 		return FALSE

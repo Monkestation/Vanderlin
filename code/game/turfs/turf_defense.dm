@@ -10,5 +10,9 @@
 /turf/bullet_act(obj/projectile/P)
 	. = ..()
 	if(. != BULLET_ACT_FORCE_PIERCE)
+		if(iswallturf(src))
+			var/turf/closed/wall/wall = src
+			if(wall.try_embed_projectile(P))
+				return BULLET_ACT_HIT
 		P.handle_drop()
 		return BULLET_ACT_HIT
