@@ -80,7 +80,9 @@
 	return ITEM_INTERACT_SUCCESS
 
 /obj/item/ammo_casing/throw_impact(atom/hit_atom, datum/thrownthing/throwingdatum)
-	bounce_away(FALSE, NONE)
+	// Arrows, bolts and darts should keep their impact angle instead of tumbling like spent casings.
+	if(isnull(throw_sprite_angle))
+		bounce_away(FALSE, NONE)
 	return ..()
 
 /obj/item/ammo_casing/proc/bounce_away(still_warm = FALSE, bounce_delay = 3)

@@ -182,10 +182,11 @@
 				stored_wounds += wound //store for later when the limb is reattached
 		wounds = stored_wounds
 
-	var/mob/living/carbon/phantom_owner = update_owner(null) // so we can still refer to the guy who lost their limb after said limb forgets 'em
-
+	// Removal needs the wearer to clear overlays and drop the original item.
 	for(var/obj/item/embedded in embedded_objects)
 		remove_embedded_object(embedded)
+
+	var/mob/living/carbon/phantom_owner = update_owner(null) // so we can still refer to the guy who lost their limb after said limb forgets 'em
 
 	for(var/datum/injury/injury as anything in injuries)
 		injury.remove_from_mob()

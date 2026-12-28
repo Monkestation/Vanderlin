@@ -9,6 +9,8 @@
 
 	// Things you might plausibly want to follow
 	if(ismovableatom(clicked_atom))
+		if(orbiting?.parent == clicked_atom)
+			return
 		ManualFollow(clicked_atom)
 
 	// Otherwise jump

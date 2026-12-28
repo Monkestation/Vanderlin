@@ -48,7 +48,8 @@
 
 	if(reagents && loaded_projectile.reagents)
 		reagents.trans_to(loaded_projectile, reagents.total_volume, transfered_by = user) //For chemical darts/bullets
-		qdel(reagents)
+		if(!embed_tip_offset || !loaded_projectile.ammo_type)
+			qdel(reagents)
 
 /obj/item/ammo_casing/proc/throw_proj(atom/target, turf/targloc, mob/living/user, list/modifiers, spread, atom/fired_from)
 	var/turf/curloc = get_turf(fired_from)
@@ -70,8 +71,15 @@
 	if(!direct_target)
 		loaded_projectile.preparePixelProjectile(target, isnull(user) ? src : user, modifiers, spread)
 
-	loaded_projectile.fire(null, direct_target)
+	var/obj/projectile/shot = loaded_projectile
 	loaded_projectile = null
+	if(embed_tip_offset && shot.ammo_type)
+		// Point-blank shots skip preparePixelProjectile and are still inside this casing.
+		if(shot.loc == src)
+			shot.forceMove(curloc)
+		shot.dropped = src
+		forceMove(shot)
+	shot.fire(null, direct_target)
 
 	return TRUE
 
