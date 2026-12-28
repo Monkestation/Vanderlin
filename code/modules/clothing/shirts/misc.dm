@@ -185,6 +185,8 @@
 	icon_state = "fancyjacket"
 	sleeved = 'icons/roguetown/clothing/onmob/helpers/sleeves_shirts.dmi'
 	detail_tag = "_detail"
+	color = "#FFFFFF"
+	detail_color = "#FFFFFF"
 	body_parts_covered = CHEST|GROIN|ARMS|VITALS
 	r_sleeve_status = SLEEVE_NORMAL
 	l_sleeve_status = SLEEVE_NORMAL
