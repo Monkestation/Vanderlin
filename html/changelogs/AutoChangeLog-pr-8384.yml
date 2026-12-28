@@ -1,0 +1,4 @@
+author: "Tilk1"
+delete-after: True
+changes:
+  - bugfix: "Fixes character setup window being cut off on smaller screens"

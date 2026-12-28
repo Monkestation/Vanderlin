@@ -4,6 +4,8 @@
 	projectile_type = /obj/projectile/bullet/reusable/dart
 	icon = 'icons/roguetown/weapons/ammo.dmi'
 	icon_state = "dart"
+	throw_sprite_angle = 135
+	embed_tip_offset = 9
 	caliber = "dart"
 	dropshrink = 0.9
 	max_integrity = 10

@@ -3,6 +3,8 @@
 	desc = "A fletched projectile, with simple plumes and metal tip."
 	icon = 'icons/roguetown/weapons/ammo.dmi'
 	icon_state = "arrow"
+	throw_sprite_angle = 45
+	embed_tip_offset = 16
 	possible_item_intents = list(DAGGER_THRUST)
 	force = DAMAGE_KNIFE - 2
 	dropshrink = 0.8

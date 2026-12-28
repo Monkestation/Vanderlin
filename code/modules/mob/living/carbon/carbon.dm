@@ -212,6 +212,7 @@
 	var/used_sound
 	var/turf/start_T = get_turf(loc) //Get the start and target tile for the descriptors
 	var/turf/end_T = get_turf(target)
+	var/spin_it = FALSE
 
 	if(I)
 		if(istype(I, /obj/item/grabbing))
@@ -257,6 +258,7 @@
 				old.release()
 				used_sound = I.swingsound
 			else
+				spin_it = TRUE
 				dropItemToGround(I, silent = TRUE)
 
 			if(HAS_TRAIT(src, TRAIT_PACIFISM) && I.throwforce)
@@ -272,7 +274,11 @@
 		visible_message("<span class='danger'>[src] throws [thrown_thing].</span>", \
 						"<span class='danger'>I toss [thrown_thing].</span>")
 		log_message("has thrown [thrown_thing]", LOG_ATTACK)
-		thrown_thing.safe_throw_at(end_T, thrown_range, thrown_speed, src, null, null, null, move_force)
+		var/obj/item/weapon/weapon = thrown_thing
+		if(spin_it && istype(weapon) && !isnull(weapon.throw_sprite_angle) && end_T && start_T != end_T && start_T.z == end_T.z)
+			weapon.launch_throw(src, target)
+		else
+			thrown_thing.safe_throw_at(end_T, thrown_range, thrown_speed, src, spin_it, null, null, move_force, spinny = spin_it)
 		if(!used_sound)
 			used_sound = /datum/sound_effect/punchwoosh
 		playsound(src, used_sound, 60, FALSE)

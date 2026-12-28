@@ -129,6 +129,13 @@ GLOBAL_DATUM_INIT(fire_overlay, /mutable_appearance, mutable_appearance('icons/e
 
 	var/datum/embedding_behavior/embedding
 	var/is_embedded = FALSE
+	/// Clockwise angle of the resting sprite's point. Null uses ordinary throwing.
+	var/throw_sprite_angle
+	/// Distance in pixels from the sprite center to the point buried in the limb.
+	var/embed_tip_offset
+	var/obj/effect/embedded_projectile/embed_visual
+	/// Incoming angle relative to the victim's facing at impact.
+	var/embed_angle
 
 	var/flags_cover = 0 //for flags such as GLASSESCOVERSEYES
 	var/heat = 0
@@ -192,6 +199,8 @@ GLOBAL_DATUM_INIT(fire_overlay, /mutable_appearance, mutable_appearance('icons/e
 
 	/// Item will be scaled by this factor when on the ground.
 	var/dropshrink = 0
+	/// Ground rotation retained from the last throw until pickup.
+	var/throw_rotation = 0
 
 	var/wlength = WLENGTH_NORMAL		//each weapon length class has its own inherent dodge properties
 	var/wbalance = 0
@@ -487,6 +496,10 @@ GLOBAL_DATUM_INIT(fire_overlay, /mutable_appearance, mutable_appearance('icons/e
 			var/matrix/M = matrix()
 			M.Scale(dropshrink,dropshrink)
 			transform = M
+	if(throw_rotation && isturf(loc))
+		var/matrix/rotation = matrix(transform)
+		rotation.Turn(throw_rotation)
+		transform = rotation
 	if(ismob(loc))
 		if(altgripped)
 			if(gripsprite)
@@ -888,6 +901,9 @@ GLOBAL_DATUM_INIT(fire_overlay, /mutable_appearance, mutable_appearance('icons/e
 /obj/item/proc/pickup(mob/user)
 	SHOULD_CALL_PARENT(TRUE)
 
+	if(throw_rotation)
+		throw_rotation = 0
+		update_transform()
 	SEND_SIGNAL(src, COMSIG_ITEM_PICKUP, user)
 
 	item_flags |= IN_INVENTORY
@@ -1116,12 +1132,12 @@ GLOBAL_DATUM_INIT(fire_overlay, /mutable_appearance, mutable_appearance('icons/e
 			playsound(src, drop_sound, YEET_SOUND_VOLUME, TRUE, ignore_walls = FALSE)
 		return hit_atom.hitby(src, 0, itempush, throwingdatum=throwingdatum, damage_type = src.damage_type)
 
-/obj/item/throw_at(atom/target, range, speed, mob/thrower, spin=1, diagonals_first = 0, datum/callback/callback, force, gentle = FALSE)
+/obj/item/throw_at(atom/target, range, speed, mob/thrower, spin=1, diagonals_first = 0, datum/callback/callback, force, gentle = FALSE, spinny = FALSE)
 	if(HAS_TRAIT(src, TRAIT_NODROP))
 		return
 	thrownby = WEAKREF(thrower)
 	callback = CALLBACK(src, PROC_REF(after_throw), callback) //replace their callback with our own
-	. = ..(target, range, speed, thrower, spin, diagonals_first, callback, force)
+	. = ..(target, range, speed, thrower, spin, diagonals_first, callback, force, gentle, spinny)
 
 
 /obj/item/proc/after_throw(datum/callback/callback)
@@ -1420,15 +1436,30 @@ GLOBAL_DATUM_INIT(fire_overlay, /mutable_appearance, mutable_appearance('icons/e
 			dropped(M, TRUE)
 	return ..()
 
-/obj/item/throw_at(atom/target, range, speed, mob/thrower, spin=TRUE, diagonals_first = FALSE, datum/callback/callback, force, gentle = FALSE)
+/obj/item/throw_at(atom/target, range, speed, mob/thrower, spin=TRUE, diagonals_first = FALSE, datum/callback/callback, force, gentle = FALSE, spinny = FALSE)
 	if(HAS_TRAIT(src, TRAIT_NODROP))
 		return
 	return ..()
 
 /obj/item/proc/embedded(atom/embedded_target, obj/item/bodypart/part)
-	return
+	if(isnull(throw_sprite_angle) || !isliving(embedded_target))
+		return
+	var/mob/living/victim = embedded_target
+	// Convert the incoming world angle once. The mob rotates the limb and shaft together afterwards.
+	embed_angle = throw_rotation + throw_sprite_angle - dir2angle(victim.dir) - victim.get_sprite_rotation()
+	embed_visual = new(null, src, victim)
+	victim.vis_contents += embed_visual
+	RegisterSignal(victim, COMSIG_ATOM_DIR_CHANGE, PROC_REF(turn_embedded_weapon))
+	RegisterSignal(victim, COMSIG_LIVING_POST_UPDATE_TRANSFORM, PROC_REF(refresh_embedded_pose))
+	update_embed_visual(victim.dir)
 
 /obj/item/proc/unembedded(mob/living/owner)
+	if(embed_visual)
+		if(owner)
+			UnregisterSignal(owner, list(COMSIG_ATOM_DIR_CHANGE, COMSIG_LIVING_POST_UPDATE_TRANSFORM))
+			owner.vis_contents -= embed_visual
+		QDEL_NULL(embed_visual)
+		embed_angle = null
 	if(item_flags & DROPDEL && !QDELETED(src))
 		qdel(src)
 		return TRUE
