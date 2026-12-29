@@ -47,6 +47,9 @@
 
 	triumph_cost_permanent = 75
 
+/datum/loadout_item/boots
+	abstract_type = /datum/loadout_item/boots
+
 /datum/loadout_item/boots/winter
 	name = "Winter Boots"
 	item_path = /obj/item/clothing/shoes/boots/winter
