@@ -8,7 +8,7 @@
 
 	equip_sound = /datum/sound_effect/rummaging
 	pickup_sound = /datum/sound_effect/rummaging
-	break_sound = 'sound/foley/cloth_rip.ogg'
+	break_sound = /datum/sound_effect/cloth_rip
 	drop_sound = 'sound/foley/dropsound/gen_drop.ogg'
 
 	body_parts_covered = NECK

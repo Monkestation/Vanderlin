@@ -84,7 +84,7 @@
 
 /obj/item/child_toy/soft_toy
 	abstract_type = /obj/item/child_toy/soft_toy
-	drop_sound = 'sound/foley/dropsound/cloth_drop.ogg'
+	drop_sound = /datum/sound_effect/cloth_drop
 	item_weight = 100 GRAMS
 	hugable = TRUE
 

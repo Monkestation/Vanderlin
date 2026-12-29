@@ -1,4 +1,77 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aaa" = (
+/obj/effect/decal/borderfall{
+	dir = 1
+	},
+/turf/open/water/swamp/deep,
+/area/outdoors/bog/witch)
+"aab" = (
+/obj/structure/fluff/railing/wood{
+	dir = 2
+	},
+/obj/structure/fluff/railing/wood{
+	dir = 4
+	},
+/obj/structure/fluff/railing/wood{
+	dir = 8
+	},
+/obj/machinery/light/fueled/firebowl/blackfire,
+/turf/open/floor/ruinedwood/alt,
+/area/outdoors/bog/witch)
+"aac" = (
+/obj/structure/fluff/railing/wood{
+	dir = 2
+	},
+/obj/structure/fluff/railing/wood{
+	dir = 8
+	},
+/turf/open/floor/ruinedwood/alt,
+/area/outdoors/bog/witch)
+"aad" = (
+/turf/open/floor/ruinedwood/darker,
+/area/outdoors/bog/witch)
+"aae" = (
+/obj/structure/fluff/railing/wood{
+	dir = 2
+	},
+/obj/structure/fluff/railing/wood{
+	dir = 4
+	},
+/turf/open/floor/ruinedwood/alt,
+/area/outdoors/bog/witch)
+"aaf" = (
+/obj/structure/fluff/railing/wood{
+	dir = 8
+	},
+/turf/open/floor/ruinedwood/alt,
+/area/outdoors/bog/witch)
+"aag" = (
+/obj/structure/fluff/traveltile/bog_gallowband{
+	name = "To the Plains"
+	},
+/turf/open/floor/ruinedwood/darker,
+/area/outdoors/bog/witch)
+"aah" = (
+/turf/open/floor/ruinedwood/alt,
+/area/outdoors/bog/witch)
+"aai" = (
+/obj/structure/fluff/railing/wood{
+	dir = 1
+	},
+/obj/structure/fluff/railing/wood{
+	dir = 8
+	},
+/turf/open/floor/ruinedwood/alt,
+/area/outdoors/bog/witch)
+"aaj" = (
+/obj/structure/fluff/railing/wood{
+	dir = 1
+	},
+/obj/structure/fluff/railing/wood{
+	dir = 4
+	},
+/turf/open/floor/ruinedwood/alt,
+/area/outdoors/bog/witch)
 "aak" = (
 /obj/structure/fluff/walldeco/church/line{
 	dir = 4
@@ -8,6 +81,19 @@
 	color = "#314C5D"
 	},
 /area/under/tomb/indoors/magic)
+"aal" = (
+/obj/structure/fluff/railing/wood{
+	dir = 1
+	},
+/obj/structure/fluff/railing/wood{
+	dir = 8
+	},
+/obj/structure/fluff/railing/wood{
+	dir = 4
+	},
+/obj/machinery/light/fueled/firebowl/blackfire,
+/turf/open/floor/ruinedwood/alt,
+/area/outdoors/bog/witch)
 "aar" = (
 /obj/structure/flora/grass/water/reeds,
 /turf/open/water/ocean,
@@ -14102,11 +14188,6 @@
 /obj/structure/fluff/walldeco/vinez/red,
 /turf/closed/wall/mineral/craftstone,
 /area/indoors/shelter/bog/lich)
-"mCL" = (
-/obj/structure/flora/grass/water,
-/obj/structure/flora/grass/water/reeds,
-/turf/open/water/swamp/deep,
-/area/outdoors/bog/witch)
 "mDz" = (
 /obj/structure/flora/tree/burnt,
 /obj/structure/flora/grass/water/reeds,
@@ -41694,13 +41775,13 @@ cJo
 cJo
 cJo
 cJo
-nuG
 neZ
-nuG
-nuG
 neZ
-vSz
-vSz
+neZ
+neZ
+neZ
+neZ
+neZ
 rLh
 wKK
 wKK
@@ -41896,13 +41977,13 @@ cJo
 yfu
 cJo
 cJo
-nuG
 neZ
 neZ
+aai
+aaf
+aac
+aaa
 neZ
-nuG
-mCL
-nuG
 jsZ
 rLh
 wKK
@@ -42098,13 +42179,13 @@ yfu
 yfu
 cJo
 gmP
-nuG
-nuG
 neZ
-nuG
-nuG
-neZ
-neZ
+aal
+aad
+aag
+aad
+aab
+aaa
 wKK
 uKN
 wKK
@@ -42300,13 +42381,13 @@ yfu
 cJo
 cJo
 cJo
-nuG
-nuG
-neZ
-nuG
 neZ
 neZ
-vSz
+aaj
+aah
+aae
+aaa
+neZ
 rLh
 wKK
 uKN
@@ -42503,11 +42584,11 @@ cJo
 cJo
 yfu
 neZ
-bKe
-bKe
-bKe
-fGz
-bKe
+neZ
+neZ
+ybv
+neZ
+neZ
 neZ
 rLh
 rLh
@@ -42707,7 +42788,7 @@ vSz
 neZ
 ePU
 paY
-cwA
+ybv
 ePU
 bdk
 neZ

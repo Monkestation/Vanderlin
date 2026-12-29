@@ -15,7 +15,7 @@
 	category = "Structures"
 	build_time = 3 SECONDS
 
-/datum/blueprint_recipe/structure/tentdoor
+/datum/blueprint_recipe/structure/tentdoor/blue
 	name = "Blue Tent Door"
 	desc = "A tent door structure."
 	result_type = /obj/structure/tentdoor

@@ -754,7 +754,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	var/mob/living/carbon/human/human_target = target
 	if(QDELETED(human_target))
 		return FALSE
-	human_target.check_for_injuries(mob, TRUE, FALSE, TRUE, TRUE)
+	human_target.check_for_injuries(mob, advanced = TRUE, additional = TRUE, show_reagents = TRUE, show_infection = TRUE)
 	log_admin("[key_name(usr)] admin-scanned the health of [key_name(target)]")
 	message_admins("[key_name_admin(usr)] admin-scanned the health of [key_name_admin(target)]")
 	return TRUE
