@@ -5,6 +5,12 @@
 	ui_category = "Miscellaneous"
 	triumph_cost_permanent = 0
 
+/datum/loadout_item/tarot_deck
+	name = "Tarot Deck"
+	item_path = /obj/item/toy/cards/deck/tarot
+	ui_category = "Miscellaneous"
+	triumph_cost_permanent = 25
+
 /datum/loadout_item/rosa_bouquet
 	name = "Rosa Bouquet"
 	item_path = /obj/item/bouquet/rosa
