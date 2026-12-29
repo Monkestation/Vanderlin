@@ -3,6 +3,8 @@
 	desc = "A small and sturdy bolt, with simple plume and metal tip, alongside a groove to load onto a crossbow."
 	icon = 'icons/roguetown/weapons/ammo.dmi'
 	icon_state = "bolt"
+	throw_sprite_angle = 135
+	embed_tip_offset = 12
 	projectile_type = /obj/projectile/bullet/reusable/bolt
 	possible_item_intents = list(DAGGER_THRUST)
 	caliber = "bolt"
@@ -44,6 +46,18 @@
 	. = ..()
 	RemoveElement(/datum/element/tipped_item)
 	qdel(reagents)
+
+/obj/item/ammo_casing/caseless/bolt/bonesinew
+	name = "bone bolt"
+	desc = "A bolt made from bone and wood, heldfast by tight sinew fiber."
+	icon_state = "bonebolt"
+	projectile_type = /obj/projectile/bullet/reusable/bolt/bonesinew
+
+/obj/item/ammo_casing/caseless/bolt/broadhead
+	name = "broadhead bolt"
+	desc = "A bolt with a broad head, meant for hunting- Or killing those without armor."
+	icon_state = "ibroadbolt"
+	projectile_type = /obj/projectile/bullet/reusable/bolt/broadhead
 
 /obj/item/ammo_casing/caseless/bolt/holy
 	name = "sunderbolt"

@@ -510,7 +510,7 @@
 	damage_deflection = 10
 	max_integrity = 800
 	break_sound = 'sound/combat/hits/onstone/stonedeath.ogg'
-	attacked_sound = list('sound/combat/hits/onstone/wallhit.ogg', 'sound/combat/hits/onstone/wallhit2.ogg', 'sound/combat/hits/onstone/wallhit3.ogg')
+	attacked_sound = /datum/sound_effect/stone_wallhit
 
 /turf/open/floor/greenstone/atom_destruction(damage_flag)
 	. = ..()
@@ -548,7 +548,7 @@
 	damage_deflection = 10
 	max_integrity = 800
 	break_sound = 'sound/combat/hits/onstone/stonedeath.ogg'
-	attacked_sound = list('sound/combat/hits/onstone/wallhit.ogg', 'sound/combat/hits/onstone/wallhit2.ogg', 'sound/combat/hits/onstone/wallhit3.ogg')
+	attacked_sound = /datum/sound_effect/stone_wallhit
 
 /turf/open/floor/hexstone/Initialize()
 	. = ..()
@@ -572,7 +572,7 @@
 	damage_deflection = 10
 	max_integrity = 800
 	break_sound = 'sound/combat/hits/onstone/stonedeath.ogg'
-	attacked_sound = list('sound/combat/hits/onstone/wallhit.ogg', 'sound/combat/hits/onstone/wallhit2.ogg', 'sound/combat/hits/onstone/wallhit3.ogg')
+	attacked_sound = /datum/sound_effect/stone_wallhit
 	shine = SHINE_SHINY
 
 /turf/open/floor/churchmarble/Initialize()
@@ -594,7 +594,7 @@
 	damage_deflection = 10
 	max_integrity = 800
 	break_sound = 'sound/combat/hits/onstone/stonedeath.ogg'
-	attacked_sound = list('sound/combat/hits/onstone/wallhit.ogg', 'sound/combat/hits/onstone/wallhit2.ogg', 'sound/combat/hits/onstone/wallhit3.ogg')
+	attacked_sound = /datum/sound_effect/stone_wallhit
 
 /turf/open/floor/church/atom_destruction(damage_flag)
 	. = ..()
@@ -615,7 +615,7 @@
 	damage_deflection = 10
 	max_integrity = 800
 	break_sound = 'sound/combat/hits/onstone/stonedeath.ogg'
-	attacked_sound = list('sound/combat/hits/onstone/wallhit.ogg', 'sound/combat/hits/onstone/wallhit2.ogg', 'sound/combat/hits/onstone/wallhit3.ogg')
+	attacked_sound = /datum/sound_effect/stone_wallhit
 
 /turf/open/floor/churchbrick/atom_destruction(damage_flag)
 	. = ..()
@@ -636,7 +636,7 @@
 	damage_deflection = 10
 	max_integrity = 800
 	break_sound = 'sound/combat/hits/onstone/stonedeath.ogg'
-	attacked_sound = list('sound/combat/hits/onstone/wallhit.ogg', 'sound/combat/hits/onstone/wallhit2.ogg', 'sound/combat/hits/onstone/wallhit3.ogg')
+	attacked_sound = /datum/sound_effect/stone_wallhit
 
 /turf/open/floor/churchrough/atom_destruction(damage_flag)
 	. = ..()
@@ -724,7 +724,7 @@
 	damage_deflection = 10
 	max_integrity = 800
 	break_sound = 'sound/combat/hits/onstone/stonedeath.ogg'
-	attacked_sound = list('sound/combat/hits/onstone/wallhit.ogg', 'sound/combat/hits/onstone/wallhit2.ogg', 'sound/combat/hits/onstone/wallhit3.ogg')
+	attacked_sound = /datum/sound_effect/stone_wallhit
 
 /turf/open/floor/herringbone/atom_destruction(damage_flag)
 	. = ..()
@@ -932,7 +932,7 @@
 	damage_deflection = 10
 	max_integrity = 1200
 	break_sound = 'sound/combat/hits/onstone/stonedeath.ogg'
-	attacked_sound = list('sound/combat/hits/onstone/wallhit.ogg', 'sound/combat/hits/onstone/wallhit2.ogg', 'sound/combat/hits/onstone/wallhit3.ogg')
+	attacked_sound = /datum/sound_effect/stone_wallhit
 
 /turf/open/floor/concrete/atom_destruction(damage_flag)
 	. = ..()
@@ -954,7 +954,7 @@
 	heavyfootstep = FOOTSTEP_GENERIC_HEAVY
 	damage_deflection = 16
 	max_integrity = 1400
-	attacked_sound = list('sound/combat/hits/onmetal/grille (1).ogg', 'sound/combat/hits/onmetal/grille (2).ogg', 'sound/combat/hits/onmetal/grille (3).ogg')
+	attacked_sound = /datum/sound_effect/grille
 	flags_1 = CONDUCT_1
 
 /turf/open/floor/metal/alt
@@ -1063,7 +1063,7 @@
 	damage_deflection = 6
 	max_integrity = 600
 	break_sound = 'sound/combat/hits/onwood/destroywalldoor.ogg'
-	attacked_sound = list('sound/combat/hits/onwood/fence_hit1.ogg','sound/combat/hits/onwood/fence_hit2.ogg','sound/combat/hits/onwood/fence_hit3.ogg')
+	attacked_sound = /datum/sound_effect/fencehit
 
 /turf/open/floor/twig/platform
 	name = "twig platform"
@@ -1071,7 +1071,7 @@
 	damage_deflection = 4
 	max_integrity = 150
 	break_sound = 'sound/combat/hits/onwood/destroywalldoor.ogg'
-	attacked_sound = list('sound/combat/hits/onwood/fence_hit1.ogg','sound/combat/hits/onwood/fence_hit2.ogg','sound/combat/hits/onwood/fence_hit3.ogg')
+	attacked_sound = /datum/sound_effect/fencehit
 
 /turf/open/floor/blocks/platform
 	name = "stone platform"
@@ -1079,7 +1079,7 @@
 	damage_deflection = 8
 	max_integrity = 800
 	break_sound = 'sound/combat/hits/onstone/stonedeath.ogg'
-	attacked_sound = list('sound/combat/hits/onstone/wallhit.ogg', 'sound/combat/hits/onstone/wallhit2.ogg', 'sound/combat/hits/onstone/wallhit3.ogg')
+	attacked_sound = /datum/sound_effect/stone_wallhit
 
 
 /turf/open/glass

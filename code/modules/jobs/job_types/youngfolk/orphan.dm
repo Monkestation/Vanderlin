@@ -205,8 +205,8 @@
 
 /datum/job/advclass/orphanadv/sscamp
 	title= "Skilled Scamp"
-	tutorial = "The matron has always told you you were her smartest scone, \
-	and you prove her right each day with your diligent, industrious ways.  The \
+	tutorial = "The matron has always told you you were their smartest scone, \
+	and you prove them right each day with your diligent, industrious ways.  The \
 	other children may be stronger, and more well-read, but you have a knack for \
 	getting tasks done that you know they envy.  With your trusty knife and your \
 	freshly-washed tunic, you are ready to go out and start learning a trade that will \

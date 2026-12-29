@@ -98,7 +98,7 @@ GLOBAL_LIST_INIT(footstep, list(
 		'sound/foley/watermove (1).ogg',
 		'sound/foley/watermove (2).ogg'), 100, FALSE),
 	FOOTSTEP_LAVA = list(list(
-		'sound/blank.ogg'), 100, 0),
+		null), 100, 0),
 	FOOTSTEP_STONE = list(list(
 		'sound/foley/footsteps/FTROC_A1.ogg',
 		'sound/foley/footsteps/FTROC_A2.ogg',
@@ -134,9 +134,7 @@ GLOBAL_LIST_INIT(barefootstep, list(
 		'sound/foley/watermove (1).ogg',
 		'sound/foley/watermove (2).ogg'), 100, FALSE),
 	FOOTSTEP_LAVA = list(list(
-		'sound/blank.ogg',
-		'sound/blank.ogg',
-		'sound/blank.ogg'), 100, 0),
+		null), 100, 0),
 	FOOTSTEP_MUD = list(list(
 		'sound/foley/footsteps/FTMUD (1).ogg',
 		'sound/foley/footsteps/FTMUD (2).ogg',
@@ -154,22 +152,22 @@ GLOBAL_LIST_INIT(barefootstep, list(
 //claw footsteps lists
 GLOBAL_LIST_INIT(clawfootstep, list(
 	FOOTSTEP_WOOD_CLAW = list(list(
-		'sound/blank.ogg'), 90, 1),
+		null), 90, 1),
 	FOOTSTEP_HARD_CLAW = list(list(
-		'sound/blank.ogg'), 90, 1),
+		null), 90, 1),
 	FOOTSTEP_CARPET_BAREFOOT = list(list(
-		'sound/blank.ogg'), 25, -2),
+		null), 25, -2),
 	FOOTSTEP_SAND = list(list(
-		'sound/blank.ogg'), 25, 0),
+		null), 25, 0),
 	FOOTSTEP_GRASS = list(list(
-		'sound/blank.ogg'), 25, 0),
+		null), 25, 0),
 	FOOTSTEP_WATER = list(list(
 		'sound/foley/waterenter.ogg'), 40, FALSE),
 	FOOTSTEP_SHALLOW = list(list(
 		'sound/foley/watermove (1).ogg',
 		'sound/foley/watermove (2).ogg'), 100, FALSE),
 	FOOTSTEP_LAVA = list(list(
-		'sound/blank.ogg'), 50, 0),
+		null), 50, 0),
 ))
 
 //heavy footsteps list
@@ -185,7 +183,7 @@ GLOBAL_LIST_INIT(heavyfootstep, list(
 		'sound/foley/watermove (1).ogg',
 		'sound/foley/watermove (2).ogg'), 100, FALSE),
 	FOOTSTEP_LAVA = list(list(
-		'sound/blank.ogg'), 100, 0),
+		null), 100, 0),
 	FOOTSTEP_MUD = list(list(
 		'sound/foley/footsteps/FTMUD (1).ogg',
 		'sound/foley/footsteps/FTMUD (2).ogg',
@@ -195,19 +193,13 @@ GLOBAL_LIST_INIT(heavyfootstep, list(
 ))
 
 GLOBAL_LIST_INIT(metalfootstep, list(
-	FOOTSTEP_GENERIC_HEAVY = list(list(
-		'sound/foley/footsteps/armor/powerarmor (1).ogg',
-		'sound/foley/footsteps/armor/powerarmor (2).ogg',
-		'sound/foley/footsteps/armor/powerarmor (3).ogg',), 100, 0),
+	FOOTSTEP_GENERIC_HEAVY = list(/datum/sound_effect/power_armor_step, 100, 0),
 	FOOTSTEP_WATER = list(list(
 		'sound/foley/waterenter.ogg'), 40, FALSE),
 	FOOTSTEP_SHALLOW = list(list(
 		'sound/foley/watermove (1).ogg',
 		'sound/foley/watermove (2).ogg'), 100, FALSE),
 	FOOTSTEP_LAVA = list(list(
-		'sound/blank.ogg'), 100, 0),
-	FOOTSTEP_MUD = list(list(
-		'sound/foley/footsteps/armor/powerarmor (1).ogg',
-		'sound/foley/footsteps/armor/powerarmor (2).ogg',
-		'sound/foley/footsteps/armor/powerarmor (3).ogg',), 100, 0),
+		null), 100, 0),
+	FOOTSTEP_MUD = list(/datum/sound_effect/power_armor_step, 100, 0),
 ))

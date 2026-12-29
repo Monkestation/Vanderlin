@@ -182,10 +182,11 @@
 				stored_wounds += wound //store for later when the limb is reattached
 		wounds = stored_wounds
 
-	var/mob/living/carbon/phantom_owner = update_owner(null) // so we can still refer to the guy who lost their limb after said limb forgets 'em
-
+	// Removal needs the wearer to clear overlays and drop the original item.
 	for(var/obj/item/embedded in embedded_objects)
 		remove_embedded_object(embedded)
+
+	var/mob/living/carbon/phantom_owner = update_owner(null) // so we can still refer to the guy who lost their limb after said limb forgets 'em
 
 	for(var/datum/injury/injury as anything in injuries)
 		injury.remove_from_mob()
@@ -225,7 +226,13 @@
 		if(side == LEFT_SIDE)
 			head.eyes_left = src
 
-	return ..()
+	. = ..()
+	if(istype(head) && ishuman(owner))
+		register_head_wound_signal(head)
+	// mob_insert redraws before bodypart_insert moves the eye into the head and I don't want touch that rn
+	if(istype(head) && ishuman(owner) && !(owner.status_flags & BUILDING_ORGANS))
+		var/mob/living/carbon/human/human_owner = owner
+		human_owner.update_body_parts(TRUE)
 
 /obj/item/organ/ears/on_bodypart_insert(obj/item/bodypart/head/head)
 	if(istype(head))
@@ -239,6 +246,7 @@
 
 /obj/item/organ/eyes/on_bodypart_remove(obj/item/bodypart/head/head)
 	if(istype(head))
+		unregister_head_wound_signal()
 		if(side == RIGHT_SIDE)
 			head.eyes_right = null
 		if(side == LEFT_SIDE)

@@ -178,6 +178,7 @@ Temporary Items
 
 #Visual studio stuff
 *.vscode/*
+!.vscode/settings.json
 /tools/MapAtmosFixer/MapAtmosFixer/obj/*
 /tools/MapAtmosFixer/MapAtmosFixer/bin/*
 /tools/CreditsTool/bin/*
@@ -261,3 +262,4 @@ rust_g64.dll
 /tools/Tgstation.DiscordDiscussions/bin/*
 /tools/Tgstation.DiscordDiscussions/obj/*
 /tools/Tgstation.DiscordDiscussions/Properties/launchSettings.json
+!/libnavmap_pathfinder.so

@@ -21,7 +21,13 @@
 	piercing = 20
 	fire = 0
 	acid = 0
-
+/datum/armor/skin/absolver
+	blunt= 30
+	slash = 50
+	stab = 50
+	piercing = 20
+	fire = 0
+	acid = 0
 /datum/armor/skin/infernal
 	blunt = 30
 	slash = 30

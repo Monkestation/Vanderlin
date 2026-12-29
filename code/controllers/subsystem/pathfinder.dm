@@ -6,41 +6,35 @@ SUBSYSTEM_DEF(pathfinder)
 	var/datum/flowcache/circuits
 
 /datum/controller/subsystem/pathfinder/Initialize()
+	init_nav_library()
 	mobs = new(10)
 	circuits = new(3)
 	return ..()
 
+/// Each search owns a timer ID, so a late completion cannot free a reused slot.
 /datum/flowcache
-	var/lcount
-	var/run
-	var/free
 	var/list/flow
 
-/datum/flowcache/New(n)
+/datum/flowcache/New(capacity)
 	. = ..()
-	lcount = n
-	run = 0
-	free = 1
-	flow = new/list(lcount)
+	flow = new/list(capacity)
 
-/datum/flowcache/proc/getfree(atom/M)
-	if(run < lcount)
-		run += 1
-		while(flow[free])
-			CHECK_TICK
-			free = (free % lcount) + 1
-		var/t = addtimer(CALLBACK(src, TYPE_PROC_REF(/datum/flowcache, toolong), free), 150, TIMER_STOPPABLE)
-		flow[free] = t
-		flow[t] = M
-		return free
-	else
-		return 0
+/datum/flowcache/proc/getfree(atom/requester)
+	for(var/slot in 1 to length(flow))
+		if(flow[slot])
+			continue
+		var/timer_id = addtimer(CALLBACK(src, PROC_REF(toolong), slot, requester), 15 SECONDS, TIMER_STOPPABLE)
+		flow[slot] = timer_id
+		return timer_id
+	return null
 
-/datum/flowcache/proc/toolong(l)
-	log_game("Pathfinder route took longer than 150 ticks, src bot [flow[flow[l]]]")
-	found(l)
+/datum/flowcache/proc/toolong(slot, atom/requester)
+	flow[slot] = null
+	log_game("Pathfinder route took longer than 15 seconds for [requester]")
 
-/datum/flowcache/proc/found(l)
-	deltimer(flow[l])
-	flow[l] = null
-	run -= 1
+/datum/flowcache/proc/found(timer_id)
+	var/slot = flow.Find(timer_id)
+	if(!slot)
+		return
+	flow[slot] = null
+	deltimer(timer_id)

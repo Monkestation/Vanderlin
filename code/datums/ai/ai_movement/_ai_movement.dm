@@ -17,7 +17,7 @@
 	moving_controllers[controller] = current_movement_target
 
 /datum/ai_movement/proc/stop_moving_towards(datum/ai_controller/controller)
-	controller.pathing_attempts = 0
+	controller.reset_movement_path()
 	moving_controllers -= controller
 	if(!length(moving_controllers) && requires_processing)
 		STOP_PROCESSING(SSai_movement, src)

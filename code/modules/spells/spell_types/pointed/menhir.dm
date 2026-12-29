@@ -125,7 +125,7 @@
 /datum/action/cooldown/spell/menhir/proc/do_drop(mob/living/carbon/human/H, turf/target)
 	new /obj/effect/temp_visual/trap/geomancy(target)
 	target.visible_message(span_boldwarning("A shadow spreads over [target] - a boulder plummets from the sky!"))
-	playsound(target, 'sound/combat/wooshes/blunt/wooshhuge (2).ogg', 60, TRUE)
+	playsound(target, /datum/sound_effect/bluntwooshhuge, 60, TRUE)
 	addtimer(CALLBACK(src, PROC_REF(drop_fall), target, H), drop_telegraph_time)
 
 /datum/action/cooldown/spell/menhir/proc/drop_fall(turf/target, mob/living/carbon/human/H)

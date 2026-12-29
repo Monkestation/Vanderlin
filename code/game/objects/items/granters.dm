@@ -11,7 +11,6 @@
 	var/used = FALSE //only really matters if oneuse but it might be nice to know if someone's used it for admin investigations perhaps
 
 /obj/item/book/granter/proc/turn_page(mob/user)
-	playsound(user, pick('sound/blank.ogg'), 30, TRUE)
 	if(do_after(user, 5 SECONDS))
 		if(remarks.len)
 			to_chat(user, "<span class='notice'>[pick(remarks)]</span>")
@@ -145,7 +144,6 @@
 	icon = 'icons/roguetown/items/misc.dmi'
 	oneuse = TRUE
 	drop_sound = 'sound/foley/dropsound/paper_drop.ogg'
-	pickup_sound =  'sound/blank.ogg'
 
 /obj/item/book/granter/spell/magick/onlearned(mob/living/carbon/user)
 	..()
@@ -197,6 +195,13 @@
 	icon_state = "scrollpurple"
 	remarks = list("Pallium nihilum..", "Occultare veritatem..", "Veritatem removan menor..")
 
+/obj/item/book/granter/spell/magick/cabbit
+	name = "Scroll of Cabbit Form"
+	spell =  /datum/action/cooldown/spell/undirected/shapeshift/cabbit
+	spellname = "cabbit form"
+	icon_state = "scrollpurple"
+	remarks = list("Corpore induere...", "Cabbit..", "Res amabilis..")
+
 //scroll for giving the reader a spell point, this should be dungeon loot
 /obj/item/book/granter/spell_points
 	name = "Arcyne Insight"
@@ -204,7 +209,7 @@
 	icon = 'icons/roguetown/items/misc.dmi'
 	oneuse = TRUE
 	drop_sound = 'sound/foley/dropsound/paper_drop.ogg'
-	pickup_sound =  'sound/blank.ogg'
+	pickup_sound =  null
 	var/is_technique_scroll = FALSE
 
 /obj/item/book/granter/spell_points/on_reading_finished(mob/living/user)

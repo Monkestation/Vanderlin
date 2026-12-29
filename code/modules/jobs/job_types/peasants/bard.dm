@@ -22,7 +22,7 @@
 
 /datum/job/bard
 	title = JOB_BARD
-	alt_titles = list("Carouser", "Piper", "Flutist", "Guitarist", "Fiddler", "Drummer")
+	alt_titles = list("Carouser", "Piper", "Flutist", "Guitarist", "Fiddler", "Drummer", "Pianist")
 	tutorial = "Bards make up one of the largest populations of registered adventurers in Vanderlin, \
 	mostly because they are the last ones in a party to die. \
 	Their wish is to experience the greatest adventures of the age and write amazing songs \

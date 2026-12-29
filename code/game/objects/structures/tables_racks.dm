@@ -32,12 +32,12 @@
 	max_integrity = 100
 	integrity_failure = 0.33
 	destroy_sound = 'sound/combat/hits/onwood/destroyfurniture.ogg'
-	attacked_sound = list('sound/combat/hits/onwood/woodimpact (1).ogg','sound/combat/hits/onwood/woodimpact (2).ogg')
+	attacked_sound = /datum/sound_effect/woodimpact
 	blade_dulling = DULLING_BASHCHOP
 
 /obj/structure/table/Initialize()
 	. = ..()
-	AddElement(/datum/element/footstep_override, priority = STEP_SOUND_TABLE_PRIORITY)
+	AddElement(/datum/element/footstep_override, priority = STEP_SOUND_TABLE_PRIORITY, footstep = FOOTSTEP_OLDWOOD, barefootstep = FOOTSTEP_HARD_BAREFOOT, land_sound = 'sound/foley/jumpland/woodland.ogg')
 
 /obj/structure/table/update_icon()
 	. = ..()
@@ -121,7 +121,7 @@
 	pushed_mob.apply_damage(40, STAMINA)
 	if(user.mind?.martial_art.smashes_tables && user.mind?.martial_art.can_use(user))
 		deconstruct(FALSE)
-	playsound(pushed_mob, "sound/effects/tableslam.ogg", 90, TRUE)
+	playsound(pushed_mob, /datum/sound_effect/tableslam, 90, TRUE)
 	pushed_mob.visible_message("<span class='danger'>[user] slams [pushed_mob] onto \the [src]!</span>", \
 								"<span class='danger'>[user] slams you onto \the [src]!</span>")
 	log_combat(user, pushed_mob, "tabled", null, "onto [src]")
@@ -133,7 +133,7 @@
 	take_damage(50)
 	if(user.mind?.martial_art.smashes_tables && user.mind?.martial_art.can_use(user))
 		deconstruct(FALSE)
-	playsound(pushed_mob, "sound/effects/tableheadsmash.ogg", 90, TRUE)
+	playsound(pushed_mob, /datum/sound_effect/tableheadsmash, 90, TRUE)
 	pushed_mob.visible_message("<span class='danger'>[user] smashes [pushed_mob]'s head against \the [src]!</span>",
 								"<span class='danger'>[user] smashes your head against \the [src]</span>")
 	log_combat(user, pushed_mob, "head slammed", null, "against [src]")
@@ -160,33 +160,6 @@
 
 	return ITEM_INTERACT_SUCCESS
 
-/obj/structure/table/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
-	if(user.cmode)
-		return NONE
-
-	if(tool.item_flags & ABSTRACT)
-		return NONE
-
-	if(!user.temporarilyRemoveItemFromInventory(tool))
-		return NONE
-
-	if(!user.transferItemToLoc(tool, drop_location(), silent = FALSE))
-		return NONE
-
-	var/icon_x = text2num(LAZYACCESS(modifiers, ICON_X))
-	var/icon_y = text2num(LAZYACCESS(modifiers, ICON_Y))
-	// Center the icon where the user clicked. Or the center of the thing
-	if(!icon_x || !icon_y)
-		icon_x = ICON_SIZE_X / 2
-		icon_y = ICON_SIZE_Y / 2
-
-	tool.pixel_x = tool.base_pixel_x + CLAMP(icon_x - 16, -(world.icon_size / 2), world.icon_size / 2)
-	tool.pixel_y = tool.base_pixel_y + CLAMP(icon_y - 16, -(world.icon_size / 2), world.icon_size / 2)
-
-	after_added_effects(tool, user)
-
-	return ITEM_INTERACT_SUCCESS
-
 /obj/structure/table/atom_deconstruct(disassembled)
 	. = ..()
 	var/turf/target_turf = get_turf(src)
@@ -197,6 +170,75 @@
 		new frame(target_turf)
 	else if(framestack)
 		new framestack(get_turf(src), framestackamount)
+
+/obj/structure/table/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
+	if(user.cmode)
+		return NONE
+
+	if(tool.item_flags & ABSTRACT)
+		return NONE
+
+	// Transfer once so dropped() runs only once, with the landing sound deferred.
+	if(!user.transferItemToLoc(tool, drop_location(), silent = TRUE))
+		return NONE
+
+	if(istype(tool, /obj/item/tablecloth))
+		if(try_add_tablecloth(user,tool))
+			return NONE
+
+	var/icon_x = text2num(LAZYACCESS(modifiers, ICON_X))
+	var/icon_y = text2num(LAZYACCESS(modifiers, ICON_Y))
+	// Center the icon where the user clicked. Or the center of the thing
+	if(!icon_x || !icon_y)
+		icon_x = ICON_SIZE_X / 2
+		icon_y = ICON_SIZE_Y / 2
+
+	var/target_x = tool.base_pixel_x + CLAMP(icon_x - 16, -(world.icon_size / 2), world.icon_size / 2)
+	var/target_y = tool.base_pixel_y + CLAMP(icon_y - 16, -(world.icon_size / 2), world.icon_size / 2)
+	var/placement_time = 0.3 SECONDS
+	var/matrix/normal_transform = tool.transform
+	var/normal_alpha = tool.alpha
+	tool.pixel_x = tool.base_pixel_x + (user.x - x) * world.icon_size + user.pixel_x
+	tool.pixel_y = tool.base_pixel_y + (user.y - y) * world.icon_size + user.pixel_y
+	tool.transform = matrix(normal_transform).Scale(0.25)
+	tool.alpha = 0
+	animate(tool, pixel_x = target_x, pixel_y = target_y, transform = normal_transform, alpha = normal_alpha, time = placement_time, easing = SINE_EASING | EASE_OUT)
+	if(tool.drop_sound)
+		addtimer(CALLBACK(src, PROC_REF(play_placement_sound), tool.drop_sound), placement_time)
+
+	after_added_effects(tool, user)
+
+	return ITEM_INTERACT_SUCCESS
+
+/obj/structure/table/proc/play_placement_sound(drop_sound)
+	playsound(src, drop_sound, DROP_SOUND_VOLUME, TRUE, ignore_walls = FALSE)
+
+/obj/structure/table/proc/try_add_tablecloth(mob/living/user, obj/item/tablecloth/cloth)
+	if(!istype(cloth, /obj/item/tablecloth))
+		return FALSE
+	if(locate(/obj/item/tablecloth) in src)
+		balloon_alert(user, "already has tablecloth!")
+		return FALSE
+	if(!user.transferItemToLoc(cloth, src))
+		return FALSE
+
+	vis_contents += cloth
+	cloth.vis_flags |= (VIS_INHERIT_PLANE|VIS_INHERIT_LAYER)
+	return TRUE
+
+/obj/structure/table/proc/remove_tablecloth()
+	var/obj/item/tablecloth/cloth = locate(/obj/item/tablecloth) in src
+	if(!cloth)
+		return FALSE
+	cloth.forceMove(get_turf(src))
+
+	vis_contents -= cloth
+	cloth.vis_flags &= (VIS_INHERIT_PLANE|VIS_INHERIT_LAYER)
+
+/obj/structure/table/examine(mob/user)
+	. = ..()
+	if(locate(/obj/item/tablecloth) in src)
+		. += span_info("The table has a tablecloth on it, you can remove it by interacting with it using your hand.")
 
 /*
  * Wooden tables
@@ -449,7 +491,7 @@
 	pass_flags_self = LETPASSTHROW|PASSTABLE
 	max_integrity = 40
 	destroy_sound = 'sound/combat/hits/onwood/destroyfurniture.ogg'
-	attacked_sound = list('sound/combat/hits/onwood/woodimpact (1).ogg','sound/combat/hits/onwood/woodimpact (2).ogg')
+	attacked_sound = /datum/sound_effect/woodimpact
 	blade_dulling = DULLING_BASHCHOP
 
 /obj/structure/rack/CanAStarPass(ID, dir, requester)

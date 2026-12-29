@@ -321,6 +321,7 @@
 
 /datum/action/cooldown/spell/healing/greater
 	name = "Miracle"
+	desc = "Regenerate blood and heal wounds with great efficiency. This burns and stuns the undead."
 	button_icon_state = "astrata"
 
 	charge_required = TRUE

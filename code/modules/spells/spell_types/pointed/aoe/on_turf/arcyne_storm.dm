@@ -23,7 +23,7 @@
 
 /datum/action/cooldown/spell/aoe/on_turf/arcyne_storm/proc/apply_damage(turf/victim)
 	new /obj/effect/temp_visual/arcyne_storm(victim)
-	playsound(victim, "genslash", 40, TRUE)
+	playsound(victim, /datum/sound_effect/genslash, 40, TRUE)
 	for(var/mob/living/L in victim.contents)
 		L.adjustBruteLoss(round(7 * spell_magnitude_modifier), damage_type = BCLASS_CUT)
 		to_chat(L, span_userdanger("I'm cut by an arcyne force!"))

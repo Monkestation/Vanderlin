@@ -6,11 +6,13 @@
 	item_state = "blackboots"
 	armor_type = /datum/armor/boots
 	sellprice = 10
-	salvage_result = /obj/item/natural/hide/cured
-	salvage_amount = 1
 	max_integrity = INTEGRITY_OLD_STANDARD
 	wetable = FALSE
 	abstract_type = /obj/item/clothing/shoes/boots
+	sewrepair = /datum/attribute/skill/craft/tanning/patching
+	salvage_result = /obj/item/natural/hide/cured
+	salvage_amount = 1
+	fiber_salvage = FALSE
 
 /obj/item/clothing/shoes/boots/darkboots
 	name = "dark boots"
@@ -38,7 +40,7 @@
 	clothing_flags = CANT_SLEEP_IN
 	anvilrepair = /datum/attribute/skill/craft/armor_repair
 	resistance_flags = FIRE_PROOF
-	pickup_sound = "rustle"
+	pickup_sound = /datum/sound_effect/rummaging
 	equip_sound = 'sound/foley/equip/equip_armor_plate.ogg'
 	drop_sound = 'sound/foley/dropsound/armor_drop.ogg'
 	break_sound = 'sound/foley/breaksound.ogg'
@@ -188,16 +190,16 @@
 	wetable = FALSE
 
 /obj/item/clothing/shoes/boots/leather/advanced/watch
-	name = "watch boots"
+	name = "marching boots"
 	color = "#d5c2aa"
-	desc = "These boots are reinforced with iron padding, designed not just for protection but for presence, announcing the approach of the city watch long before they're seen."
+	desc = "These boots are reinforced with iron padding, designed not just for protection but for presence, announcing the approach of the soldiers long before they're seen."
 	icon_state = "blackboots"
 	item_state = "blackboots"
 	wetable = FALSE
 
 /obj/item/clothing/shoes/boots/leather/advanced/watch/Initialize()
 	. = ..()
-	AddComponent(/datum/component/squeak, custom_sounds = list(SFX_WATCH_BOOT_STEP))
+	AddComponent(/datum/component/squeak, custom_sounds = list(/datum/sound_effect/watch_boot_step))
 
 /obj/item/clothing/shoes/boots/leather/masterwork
 	name = "masterwork leather boots"
@@ -211,8 +213,8 @@
 	. = ..()
 	filters += filter(type="drop_shadow", x=0, y=0, size=0.5, offset=1, color=rgb(218, 165, 32))
 
-/obj/item/clothing/shoes/boots/furlinedboots
-	name = "fur lined boots"
+/obj/item/clothing/shoes/boots/furboots
+	name = "fur boots"
 	desc = "Leather boots lined with fur."
 	gender = PLURAL
 	icon_state = "furlinedboots"
@@ -226,21 +228,21 @@
 	min_cold_protection_temperature = -20
 	wetable = FALSE
 
-/obj/item/clothing/shoes/boots/furlinedboots/advanced
-	name = "hardened fur lined boots"
+/obj/item/clothing/shoes/boots/furboots/advanced
+	name = "hardened fur boots"
 	desc = "Boots lined with fur, and protected with hardened, expertly tanned leather."
 	max_integrity = INTEGRITY_OLD_STRONG
 	prevent_crits = ALL_EXCEPT_CHOP_AND_STAB
 	armor_type = /datum/armor/boots/leather/advanced
 
-/obj/item/clothing/shoes/boots/furlinedboots/masterwork
-	name = "masterwork fur lined boots"
+/obj/item/clothing/shoes/boots/furboots/masterwork
+	name = "masterwork fur boots"
 	desc = "Boots lined with thick fur, and protected with hardened, masterfully tanned leather made by only the best."
 	max_integrity = INTEGRITY_OLD_STRONG + 100
 	prevent_crits = ALL_EXCEPT_STAB
 	armor_type = /datum/armor/boots/leather/master
 
-/obj/item/clothing/shoes/boots/furlinedboots/masterwork/Initialize()
+/obj/item/clothing/shoes/boots/furboots/masterwork/Initialize()
 	. = ..()
 	filters += filter(type="drop_shadow", x=0, y=0, size=0.5, offset=1, color=rgb(218, 165, 32))
 
@@ -272,6 +274,25 @@
 	salvage_amount = 1
 	item_weight = 125 GRAMS
 
+/obj/item/clothing/shoes/boots/footbandages
+	name = "bandage footwraps"
+	desc = "Thickly-woven bandages that've been wrapped around the feet. Doesn't do much for hurting others, but its better than going bare."
+	icon_state = "footwraps"
+	item_state = "footwraps"
+	is_barefoot = TRUE
+	prevent_crits = list(BCLASS_CUT, BCLASS_STAB, BCLASS_BLUNT)
+	sewrepair = /datum/attribute/skill/misc/sewing/mending
+	dyeable = TRUE
+	resistance_flags = FIRE_PROOF
+	blade_dulling = DULLING_BASHCHOP
+	break_sound = /datum/sound_effect/cloth_rip
+	drop_sound = /datum/sound_effect/cloth_drop
+	armor_type = /datum/armor/boots/leather
+	body_parts_covered = FEET | LEGS
+	salvage_result = /obj/item/natural/cloth
+	salvage_amount = 1
+	item_weight = 225 GRAMS
+
 /obj/item/clothing/shoes/boots/armor/silver
 	name = "silver boots"
 	desc = "Finely forged boots made out of silver."
@@ -283,7 +304,7 @@
 
 /obj/item/clothing/shoes/boots/armor/silver/Initialize(mapload)
 	. = ..()
-	enchant(/datum/enchantment/silver)
+	enchant(/datum/enchantment/on_hit/silver)
 
 //............... Evil Boots ............... //
 /obj/item/clothing/shoes/boots/armor/inhumen
@@ -298,16 +319,16 @@
 
 /obj/item/clothing/shoes/boots/armor/inhumen/Initialize()
 	. = ..()
-	AddComponent(/datum/component/squeak, custom_sounds = list(SFX_EVIL_BOOT_STEP))
+	AddComponent(/datum/component/squeak, custom_sounds = /datum/sound_effect/evil_boot_step)
 
 /obj/item/clothing/shoes/boots/armor/inhumen/zizo
-	name = "darksteel boots"
+	name = "avantyne boots"
 	desc = "Plate boots. Called forth from the edge of what should be known. In Her name."
 	icon_state = "zizoboots"
 	item_state = "zizoboots"
 	melting_material = /datum/material/avantyne
 	melt_amount = 100
-	max_integrity = INTEGRITY_OLD_STRONGEST * INTEGRITY_MOD_DARKSTEEL
+	max_integrity = INTEGRITY_OLD_STRONGEST * INTEGRITY_MOD_AVANTYNE
 
 /obj/item/clothing/shoes/boots/armor/inhumen/matthios
 	name = "gilded boots"
@@ -418,3 +439,16 @@
 /obj/item/clothing/shoes/boots/rosa/ten
 	name = "stately shoes"
 	icon_state = "rosashoes10"
+
+/obj/item/clothing/shoes/boots/winter
+	name = "winter boots"
+	desc = "A warm, fur covered pair of boots to keep out the cold and keep all your toes."
+	gender = PLURAL
+	dyeable = TRUE
+	icon_state = "winter_boots"
+	item_state = "winter_boots"
+	detail_tag = "_detail"
+	detail_color = "#FFFFFF"
+	salvage_result = /obj/item/natural/fur
+	salvage_amount = 1
+	wetable = TRUE

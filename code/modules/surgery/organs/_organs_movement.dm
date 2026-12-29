@@ -91,6 +91,7 @@
 /obj/item/organ/proc/on_mob_insert(mob/living/carbon/organ_owner, special = FALSE, movement_flags)
 	SHOULD_CALL_PARENT(TRUE)
 
+	STOP_PROCESSING(SSobj, src)
 
 	for(var/datum/action/action as anything in actions)
 		action.Grant(organ_owner)
@@ -141,8 +142,6 @@
 
 	if(organ_flags & ORGAN_LIMB_SUPPORTER)
 		limb.update_limb_efficiency()
-
-	STOP_PROCESSING(SSobj, src)
 
 /*
  * Remove the organ from the select mob.
@@ -199,9 +198,6 @@
 
 	organ_owner.update_organ_requirements()
 
-	// In cases where it's removed by non-surgical means
-	organ_flags |= ORGAN_CUT_AWAY
-
 	START_PROCESSING(SSobj, src)
 
 /// Called to remove an organ from a limb. Do not put any mob operations here (except the bodypart_getter at the start)
@@ -217,6 +213,8 @@
 	// The true movement is here
 	moveToNullspace()
 	bodypart_owner = null
+	if(!owner)
+		organ_flags |= ORGAN_CUT_AWAY
 
 	if(!isnull(limb))
 		on_bodypart_remove(limb)

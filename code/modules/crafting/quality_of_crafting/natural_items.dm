@@ -79,6 +79,7 @@
 	crafting_message = "starts to braid some rope"
 	skillcraft = /datum/attribute/skill/craft/traps
 	craftdiff = 1
+	subtypes_allowed = FALSE
 
 /datum/repeatable_crafting_recipe/survival/woodenbucket
 	name = "wooden bucket"
@@ -318,7 +319,7 @@
 	)
 	starting_atom = /obj/item/needle
 	attacked_atom = /obj/item/natural/cloth
-	output = /obj/item/clothing/head/sack
+	output = /obj/item/clothing/head/inqarticles/blackbag/civilian
 	craftdiff = 1
 	skillcraft = /datum/attribute/skill/misc/sewing
 	subtypes_allowed = TRUE

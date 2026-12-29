@@ -3,6 +3,8 @@
 	desc = "A fletched projectile, with simple plumes and metal tip."
 	icon = 'icons/roguetown/weapons/ammo.dmi'
 	icon_state = "arrow"
+	throw_sprite_angle = 45
+	embed_tip_offset = 16
 	possible_item_intents = list(DAGGER_THRUST)
 	force = DAMAGE_KNIFE - 2
 	dropshrink = 0.8
@@ -17,6 +19,13 @@
 /obj/item/ammo_casing/caseless/arrow/Initialize(mapload, ...)
 	. = ..()
 	AddElement(/datum/element/tipped_item, _max_reagents = 2, _dip_amount = 2, _attack_injects = FALSE)
+
+/obj/item/ammo_casing/caseless/arrow/broadhead
+	name = "broadhead arrow"
+	desc = "A fletched projectile, with simple plumes and a broad metal tip."
+	icon_state = "ibroadarrow"
+	projectile_type = /obj/projectile/bullet/reusable/arrow/broadhead
+
 
 /obj/item/ammo_casing/caseless/arrow/stone
 	name = "stone arrow"

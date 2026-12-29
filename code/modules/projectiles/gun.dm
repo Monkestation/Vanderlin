@@ -42,13 +42,13 @@
 	var/obj/item/ammo_casing/chambered = null
 
 	/// Shooting shound
-	var/fire_sound = 'sound/blank.ogg'
+	var/fire_sound = null
 	/// If playsound has vary
 	var/vary_fire_sound = TRUE
 	/// Base volume of shooting
 	var/fire_sound_volume = 50
 	/// Sound when fired without a bullet
-	var/dry_fire_sound = 'sound/blank.ogg'
+	var/dry_fire_sound = null
 	/// Volume of shooting without a bullet
 	var/dry_fire_sound_volume = 30
 

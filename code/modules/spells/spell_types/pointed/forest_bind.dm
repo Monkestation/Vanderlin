@@ -2,7 +2,7 @@
 	name = "Forest Bind"
 	desc = "The woods arise to grasp the target."
 	button_icon_state = "entangle"
-	sound = "plantcross"
+	sound = /datum/sound_effect/plantcross
 	self_cast_possible = FALSE
 
 	cast_range = 7

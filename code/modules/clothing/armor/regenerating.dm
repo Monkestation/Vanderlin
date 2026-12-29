@@ -63,8 +63,8 @@
 	icon = 'icons/effects/effects.dmi'
 	icon_state = "barriershimmer"
 	color = "#ada588"
-	break_sound = 'sound/foley/cloth_rip.ogg'
-	drop_sound = 'sound/foley/dropsound/cloth_drop.ogg'
+	break_sound = /datum/sound_effect/cloth_rip
+	drop_sound = /datum/sound_effect/cloth_drop
 
 	resistance_flags = FIRE_PROOF
 	body_parts_covered = COVERAGE_FULL
@@ -102,6 +102,16 @@
 	prevent_crits = list(BCLASS_CUT, BCLASS_BLUNT)
 	max_integrity = 300
 	repair_time = 20 SECONDS
+
+/obj/item/clothing/armor/regenerating/skin/absolver
+	name = "Absolver Skin"
+	desc = "Your devotion to Psydon has not gone unrewarded. Silver sigils of the All-Father mark your body, may you ENDURE for those who cannot."
+	color = "#C4C4C4"
+	armor_type = /datum/armor/skin/absolver
+	prevent_crits = list(BCLASS_CUT, BCLASS_BLUNT)
+	max_integrity = 300
+	repair_time = 20 SECONDS
+
 
 /obj/item/clothing/armor/regenerating/skin/easttats
 	name = "bouhoi bujeog tattoos"

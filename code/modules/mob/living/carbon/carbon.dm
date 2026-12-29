@@ -152,7 +152,7 @@
 			if(prob(20))
 				emote("scream") // lifeweb reference ?? xd
 			take_bodypart_damage(10,check_armor = TRUE)
-			playsound(src,"genblunt",100,TRUE)
+			playsound(src,/datum/sound_effect/genblunt,100,TRUE)
 
 	if(iscarbon(hit_atom) && hit_atom != src)
 		var/mob/living/carbon/victim = hit_atom
@@ -165,7 +165,8 @@
 				victim.CombatKnockdown(30)
 			visible_message("<span class='danger'>[src] crashes into [victim]!",\
 				"<span class='danger'>I violently crash into [victim]!</span>")
-		playsound(src, "genblunt", 100, TRUE)
+			CombatKnockdown(1.5 SECONDS)
+		playsound(src, /datum/sound_effect/genblunt, 100, TRUE)
 
 //Throwing stuff
 /mob/living/carbon/proc/toggle_throw_mode()
@@ -211,6 +212,7 @@
 	var/used_sound
 	var/turf/start_T = get_turf(loc) //Get the start and target tile for the descriptors
 	var/turf/end_T = get_turf(target)
+	var/spin_it = FALSE
 
 	if(I)
 		if(istype(I, /obj/item/grabbing))
@@ -254,8 +256,9 @@
 				var/obj/item/mob_holder/old = thrown_thing
 				thrown_thing = thrown_thing:held_mob
 				old.release()
-				used_sound = pick(I.swingsound)
+				used_sound = I.swingsound
 			else
+				spin_it = TRUE
 				dropItemToGround(I, silent = TRUE)
 
 			if(HAS_TRAIT(src, TRAIT_PACIFISM) && I.throwforce)
@@ -271,9 +274,13 @@
 		visible_message("<span class='danger'>[src] throws [thrown_thing].</span>", \
 						"<span class='danger'>I toss [thrown_thing].</span>")
 		log_message("has thrown [thrown_thing]", LOG_ATTACK)
-		thrown_thing.safe_throw_at(end_T, thrown_range, thrown_speed, src, null, null, null, move_force)
+		var/obj/item/weapon/weapon = thrown_thing
+		if(spin_it && istype(weapon) && !isnull(weapon.throw_sprite_angle) && end_T && start_T != end_T && start_T.z == end_T.z)
+			weapon.launch_throw(src, target)
+		else
+			thrown_thing.safe_throw_at(end_T, thrown_range, thrown_speed, src, spin_it, null, null, move_force, spinny = spin_it)
 		if(!used_sound)
-			used_sound = pick(PUNCHWOOSH)
+			used_sound = /datum/sound_effect/punchwoosh
 		playsound(src, used_sound, 60, FALSE)
 
 /mob/living/carbon/proc/canBeHandcuffed()
@@ -608,6 +615,7 @@
 	else
 		if(!CAN_HAVE_BLOOD(src))
 			return TRUE
+		src.adjust_blood_volume(-20)
 		if(message)
 			visible_message("<span class='danger'>[src] coughs up blood!</span>", "<span class='danger'>I cough up blood!</span>")
 
@@ -1124,7 +1132,6 @@
 	return ..()
 
 /mob/living/carbon/fully_heal(heal_flags = HEAL_ALL)
-
 	spill_embedded_objects()
 
 	if(heal_flags & HEAL_ADMIN) //reset rot on admin revives
@@ -1159,7 +1166,13 @@
 	drunkenness = 0
 	update_eyes()
 
-	return ..()
+	// A wound on another bodypart can paralyze this limb until the parent removes it.
+	if((heal_flags & HEAL_ADMIN) && (heal_flags & HEAL_LIMBS))
+		for(var/obj/item/bodypart/bodypart as anything in bodyparts)
+			if(bodypart.can_be_disabled && bodypart.bodypart_disabled)
+				bodypart.update_disabled()
+
+	. = ..()
 
 /mob/living/carbon/can_be_revived()
 	. = ..()
@@ -1444,20 +1457,30 @@
 	else
 		set_lying_angle(new_lying_angle)
 
-/mob/living/carbon/can_speak_vocal()
+/mob/living/carbon/can_speak_vocal(message, feedback = FALSE)
 	. = ..()
 	if(!.)
 		return
 	if(mouth?.muteinmouth)
+		if(feedback)
+			to_chat(src, span_warning("The [mouth] is preventing me from speaking!"))
 		return FALSE
 	for(var/obj/item/grabbing/grab in grabbedby)
 		if(grab.sublimb_grabbed == BODY_ZONE_PRECISE_MOUTH)
+			if(feedback)
+				to_chat(src, span_warning("I can't speak, Someone is holding my mouth shut!"))
 			return FALSE
 	if(istype(loc, /turf/open/water) && body_position == LYING_DOWN)
+		if(feedback)
+			to_chat(src, span_warning("I can't speak, I'm underwater!"))
 		return FALSE
 	if(has_status_effect(/datum/status_effect/debuff/blood_choke))
+		if(feedback)
+			to_chat(src, span_warning("I can't speak, I am choking on my own blood!"))
 		return FALSE
 	if(has_status_effect(/datum/status_effect/debuff/silenced))
+		if(feedback)
+			to_chat(src, span_warning("I can't speak, I am silenced!"))
 		return FALSE
 
 /mob/living/carbon/proc/try_skin_burn(reaction_volume)

@@ -6,6 +6,10 @@ GLOBAL_DATUM_INIT(fire_overlay, /mutable_appearance, mutable_appearance('icons/e
 /obj/item
 	name = "item"
 	var/examine_name = null
+	/// Types this item may accept for insertion.
+	var/list/insert_whitelist
+	/// Types this item forbids for insertion.
+	var/list/insert_blacklist
 	icon = 'icons/obj/items_and_weapons.dmi'
 	pass_flags_self = PASSITEM
 	pass_flags = PASSTABLE
@@ -50,7 +54,7 @@ GLOBAL_DATUM_INIT(fire_overlay, /mutable_appearance, mutable_appearance('icons/e
 
 	var/misc_flags = NONE
 
-	var/list/hitsound
+	var/hitsound
 	///Played when the item is used, for example tools
 	var/usesound
 	// Sound used when this item, when thrown, hits a mob.
@@ -58,7 +62,7 @@ GLOBAL_DATUM_INIT(fire_overlay, /mutable_appearance, mutable_appearance('icons/e
 	///Sound used when equipping the item into a valid slot
 	var/equip_sound = null
 	///Sound used when picking the item up (putting it on your hands)
-	var/pickup_sound = "rustle"
+	var/pickup_sound = /datum/sound_effect/rummaging
 	///Sound used when dropping the item, or when it's thrown.
 	var/drop_sound = 'sound/foley/dropsound/gen_drop.ogg'
 	///Whether or not we use stealthy audio levels for this item's attack sounds
@@ -66,8 +70,8 @@ GLOBAL_DATUM_INIT(fire_overlay, /mutable_appearance, mutable_appearance('icons/e
 
 	// Sound used when being placed on a table
 	var/place_sound = 'sound/foley/dropsound/gen_drop.ogg'
-	var/list/swingsound = PUNCHWOOSH
-	var/list/parrysound = "parrywood"
+	var/swingsound = /datum/sound_effect/punchwoosh
+	var/parrysound = /datum/sound_effect/parrywood
 	var/w_class = WEIGHT_CLASS_NORMAL
 	var/slot_flags = 0		//This is used to determine on which slots an item can fit.
 	var/obj/item/master = null
@@ -125,6 +129,13 @@ GLOBAL_DATUM_INIT(fire_overlay, /mutable_appearance, mutable_appearance('icons/e
 
 	var/datum/embedding_behavior/embedding
 	var/is_embedded = FALSE
+	/// Clockwise angle of the resting sprite's point. Null uses ordinary throwing.
+	var/throw_sprite_angle
+	/// Distance in pixels from the sprite center to the point buried in the limb.
+	var/embed_tip_offset
+	var/obj/effect/embedded_projectile/embed_visual
+	/// Incoming angle relative to the victim's facing at impact.
+	var/embed_angle
 
 	var/flags_cover = 0 //for flags such as GLASSESCOVERSEYES
 	var/heat = 0
@@ -188,6 +199,8 @@ GLOBAL_DATUM_INIT(fire_overlay, /mutable_appearance, mutable_appearance('icons/e
 
 	/// Item will be scaled by this factor when on the ground.
 	var/dropshrink = 0
+	/// Ground rotation retained from the last throw until pickup.
+	var/throw_rotation = 0
 
 	var/wlength = WLENGTH_NORMAL		//each weapon length class has its own inherent dodge properties
 	var/wbalance = 0
@@ -369,9 +382,9 @@ GLOBAL_DATUM_INIT(fire_overlay, /mutable_appearance, mutable_appearance('icons/e
 
 	if(!hitsound)
 		if(damtype == "fire")
-			hitsound = list('sound/blank.ogg')
+			hitsound = null
 		if(damtype == "brute")
-			hitsound = list("swing_hit")
+			hitsound = /datum/sound_effect/swing_hit
 
 	if (!embedding)
 		embedding = getEmbeddingBehavior()
@@ -483,6 +496,10 @@ GLOBAL_DATUM_INIT(fire_overlay, /mutable_appearance, mutable_appearance('icons/e
 			var/matrix/M = matrix()
 			M.Scale(dropshrink,dropshrink)
 			transform = M
+	if(throw_rotation && isturf(loc))
+		var/matrix/rotation = matrix(transform)
+		rotation.Turn(throw_rotation)
+		transform = rotation
 	if(ismob(loc))
 		if(altgripped)
 			if(gripsprite)
@@ -763,14 +780,6 @@ GLOBAL_DATUM_INIT(fire_overlay, /mutable_appearance, mutable_appearance('icons/e
 		if(SEND_SIGNAL(loc, COMSIG_STORAGE_BLOCK_USER_TAKE, src, user, TRUE))
 			return
 
-	if(!ontable() && isturf(loc))
-		if(stored_in)
-			if(!do_after(user, 3 DECISECONDS, stored_in))
-				return
-		else
-			if(!do_after(user, 3 DECISECONDS, src))
-				return
-
 	//If the item is in a storage item, take it out
 	var/outside_storage = !(item_flags & IN_STORAGE)
 	var/turf/storage_turf
@@ -892,6 +901,9 @@ GLOBAL_DATUM_INIT(fire_overlay, /mutable_appearance, mutable_appearance('icons/e
 /obj/item/proc/pickup(mob/user)
 	SHOULD_CALL_PARENT(TRUE)
 
+	if(throw_rotation)
+		throw_rotation = 0
+		update_transform()
 	SEND_SIGNAL(src, COMSIG_ITEM_PICKUP, user)
 
 	item_flags |= IN_INVENTORY
@@ -1114,22 +1126,18 @@ GLOBAL_DATUM_INIT(fire_overlay, /mutable_appearance, mutable_appearance('icons/e
 				if (mob_throw_hit_sound)
 					playsound(hit_atom, mob_throw_hit_sound, volume, TRUE, -1)
 				else if(hitsound)
-					playsound(hit_atom, pick(hitsound), volume, TRUE, -1)
-				else
-					playsound(hit_atom, 'sound/blank.ogg',volume, TRUE, -1)
-			else
-				playsound(hit_atom, 'sound/blank.ogg', 1, volume, -1)
+					playsound(hit_atom, hitsound, volume, TRUE, -1)
 
 		else
 			playsound(src, drop_sound, YEET_SOUND_VOLUME, TRUE, ignore_walls = FALSE)
 		return hit_atom.hitby(src, 0, itempush, throwingdatum=throwingdatum, damage_type = src.damage_type)
 
-/obj/item/throw_at(atom/target, range, speed, mob/thrower, spin=1, diagonals_first = 0, datum/callback/callback, force, gentle = FALSE)
+/obj/item/throw_at(atom/target, range, speed, mob/thrower, spin=1, diagonals_first = 0, datum/callback/callback, force, gentle = FALSE, spinny = FALSE)
 	if(HAS_TRAIT(src, TRAIT_NODROP))
 		return
 	thrownby = WEAKREF(thrower)
 	callback = CALLBACK(src, PROC_REF(after_throw), callback) //replace their callback with our own
-	. = ..(target, range, speed, thrower, spin, diagonals_first, callback, force)
+	. = ..(target, range, speed, thrower, spin, diagonals_first, callback, force, gentle, spinny)
 
 
 /obj/item/proc/after_throw(datum/callback/callback)
@@ -1428,15 +1436,30 @@ GLOBAL_DATUM_INIT(fire_overlay, /mutable_appearance, mutable_appearance('icons/e
 			dropped(M, TRUE)
 	return ..()
 
-/obj/item/throw_at(atom/target, range, speed, mob/thrower, spin=TRUE, diagonals_first = FALSE, datum/callback/callback, force, gentle = FALSE)
+/obj/item/throw_at(atom/target, range, speed, mob/thrower, spin=TRUE, diagonals_first = FALSE, datum/callback/callback, force, gentle = FALSE, spinny = FALSE)
 	if(HAS_TRAIT(src, TRAIT_NODROP))
 		return
 	return ..()
 
 /obj/item/proc/embedded(atom/embedded_target, obj/item/bodypart/part)
-	return
+	if(isnull(throw_sprite_angle) || !isliving(embedded_target))
+		return
+	var/mob/living/victim = embedded_target
+	// Convert the incoming world angle once. The mob rotates the limb and shaft together afterwards.
+	embed_angle = throw_rotation + throw_sprite_angle - dir2angle(victim.dir) - victim.get_sprite_rotation()
+	embed_visual = new(null, src, victim)
+	victim.vis_contents += embed_visual
+	RegisterSignal(victim, COMSIG_ATOM_DIR_CHANGE, PROC_REF(turn_embedded_weapon))
+	RegisterSignal(victim, COMSIG_LIVING_POST_UPDATE_TRANSFORM, PROC_REF(refresh_embedded_pose))
+	update_embed_visual(victim.dir)
 
 /obj/item/proc/unembedded(mob/living/owner)
+	if(embed_visual)
+		if(owner)
+			UnregisterSignal(owner, list(COMSIG_ATOM_DIR_CHANGE, COMSIG_LIVING_POST_UPDATE_TRANSFORM))
+			owner.vis_contents -= embed_visual
+		QDEL_NULL(embed_visual)
+		embed_angle = null
 	if(item_flags & DROPDEL && !QDELETED(src))
 		qdel(src)
 		return TRUE

@@ -266,8 +266,8 @@
 	beltr = /obj/item/weapon/pick/paxe
 	beltl = /obj/item/flashlight/flare/torch/lantern
 	backl = /obj/item/storage/backpack/backpack
+	neck = /obj/item/storage/belt/pouch/coins/mid
 	backpack_contents = list(
-		/obj/item/storage/belt/pouch/coins/mid = 1,
 		/obj/item/weapon/knife/hunting = 1,
 		/obj/item/storage/keyring/master_of_crafts_and_labor = 1,
 		/obj/item/weapon/hammer/steel = 1
@@ -393,11 +393,11 @@
 		if(/datum/patron/divine/eora)
 			ADD_TRAIT(spawned, TRAIT_BEAUTIFUL, TRAIT_GENERIC)
 			ADD_TRAIT(spawned, TRAIT_EMPATH, TRAIT_GENERIC)
-			REMOVE_TRAIT(spawned, TRAIT_VIRGIN, JOB_TRAIT)
 			spawned.attributes?.add_sheet(/datum/attribute_holder/sheet/job/town_elder/hearth_acolyte/patron/eora)
 			spawned.cmode_music = 'sound/music/cmode/church/CombatEora.ogg'
 		if(/datum/patron/divine/noc)
 			var/language = pickweight(list("Dwarvish" = 1, "Elvish" = 1, "Hellspeak" = 1, "Zaladin" = 1, "Orcish" = 1,))
+			ADD_TRAIT(spawned, TRAIT_VIRGIN, JOB_TRAIT)
 			switch(language)
 				if("Dwarvish")
 					spawned.grant_language(/datum/language/dwarvish)

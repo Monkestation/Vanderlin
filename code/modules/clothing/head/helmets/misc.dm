@@ -4,6 +4,7 @@
 	icon_state = "nasal"
 	sellprice = VALUE_STEEL_SMALL_ITEM
 	melting_material = /datum/material/steel
+	melt_amount = 50
 	body_parts_covered = COVERAGE_NASAL
 	max_integrity = INTEGRITY_OLD_STRONGEST
 	item_weight = 2.3 KILOGRAMS
@@ -48,7 +49,7 @@
 	icon_state = "skullcap"
 	sellprice = VALUE_CHEAP_IRON_HELMET
 	melting_material = /datum/material/iron
-	melt_amount = 75
+	melt_amount = 50
 	max_integrity = INTEGRITY_OLD_STRONG
 	item_weight = 1.5 KILOGRAMS
 
@@ -251,7 +252,7 @@
 	flags_inv = HIDEEARS|HIDEHAIR
 	equip_sound = 'sound/foley/equip/cloak_equip.ogg'
 	pickup_sound = 'sound/foley/equip/cloak_take_off.ogg'
-	break_sound = 'sound/foley/cloth_rip.ogg'
+	break_sound = /datum/sound_effect/cloth_rip
 	blocksound = CHAINHIT
 	resistance_flags = FIRE_PROOF
 
@@ -268,7 +269,7 @@
 	flags_inv = HIDEEARS|HIDEHAIR
 	equip_sound = 'sound/foley/equip/cloak_equip.ogg'
 	pickup_sound = 'sound/foley/equip/cloak_take_off.ogg'
-	break_sound = 'sound/foley/cloth_rip.ogg'
+	break_sound = /datum/sound_effect/cloth_rip
 	blocksound = CHAINHIT
 	resistance_flags = FIRE_PROOF
 
@@ -396,7 +397,7 @@
 
 /obj/item/clothing/head/helmet/visored/AdjustClothes(mob/user)
 	if(loc == user)
-		playsound(user, "sound/items/visor.ogg", 100, TRUE, -1)
+		playsound(user, /datum/sound_effect/visor, 100, TRUE, -1)
 		if(adjustable == CAN_CADJUST)
 			adjustable = CADJUSTED
 			icon_state = "[initial(icon_state)][raise_state]"
@@ -512,7 +513,7 @@
 
 /obj/item/clothing/head/helmet/visored/knight/owl/lunar/Initialize()
 	. = ..()
-	enchant(/datum/enchantment/silver)
+	enchant(/datum/enchantment/on_hit/silver)
 
 /obj/item/clothing/head/helmet/visored/knight/aalloy
 	name = "decrepit bascinet"
@@ -618,7 +619,7 @@
 
 /obj/item/clothing/head/helmet/watchmen/lt
 	name = "town watch lieutenant helmet"
-	desc = "An old helmet of iron, offers great visibility and suits well. This one have a feather on top, informing everybody, that wearer is a leader of city watch."
+	desc = "An old helmet of iron, offers great visibility and suits well. This one has a feather on top, informing everybody that the wearer is a leader of the city watch."
 	icon_state = "watchhelm_feather"
 	detail_tag = "_detail"
 	detail_color = CLOTHING_WHITE
@@ -652,7 +653,7 @@
 
 /obj/item/clothing/head/helmet/townbarbute
 	name = "town watchman barbute"
-	desc = "An old helmet of iron, it has the colours of your lord, you fight for him."
+	desc = "An old helmet of iron, it has the colours of your lord, you fight for them."
 	icon_state = "watchbuta"
 
 	body_parts_covered = COVERAGE_HEAD_NOSE
@@ -670,7 +671,7 @@
 
 /obj/item/clothing/head/helmet/sargebarbute
 	name = "elegant barbute"
-	desc = "An elaborated helmet of steel, it has the colours of your lord and you are a leader in his defense."
+	desc = "An elaborated helmet of steel, it has the colours of your lord and you are a leader in their defense."
 	icon_state = "sargebuta"
 
 	body_parts_covered = COVERAGE_HEAD_NOSE
@@ -705,8 +706,8 @@
 //................. Zizo Barbute .............. //
 
 /obj/item/clothing/head/helmet/visored/zizo
-	name = "darksteel barbute"
-	desc = "A darksteel barbute. This one has an adjustable visor. Called forth from the edge of what should be known. In Her name."
+	name = "avantyne barbute"
+	desc = "An avantyne barbute. This one has an adjustable visor. Called forth from the edge of what should be known. In Her name."
 	icon_state = "zizobarbute"
 	icon = 'icons/roguetown/clothing/special/evilarmor.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/evilarmor.dmi'
@@ -714,7 +715,7 @@
 	melting_material = /datum/material/avantyne
 	melt_amount = 100
 	item_weight = 3.7 KILOGRAMS
-	max_integrity = INTEGRITY_OLD_STRONGEST * INTEGRITY_MOD_DARKSTEEL
+	max_integrity = INTEGRITY_OLD_STRONGEST * INTEGRITY_MOD_AVANTYNE
 
 //................. Silver Bascinet .............. //
 
@@ -733,7 +734,7 @@
 
 /obj/item/clothing/head/helmet/visored/silver/Initialize(mapload)
 	. = ..()
-	enchant(/datum/enchantment/silver)
+	enchant(/datum/enchantment/on_hit/silver)
 
 /obj/item/clothing/head/helmet/visored/silver/armet
 	name = "silver armet"
@@ -742,7 +743,7 @@
 
 /obj/item/clothing/head/helmet/visored/silver/armet/Initialize(mapload)
 	. = ..()
-	enchant(/datum/enchantment/silver)
+	enchant(/datum/enchantment/on_hit/silver)
 
 //............... Feldshers Cage ............... //
 /obj/item/clothing/head/helmet/feld

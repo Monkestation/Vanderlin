@@ -159,7 +159,7 @@ GLOBAL_LIST_EMPTY(broodmother_base_holes)
 	destination.linked_hole = field_hole
 
 	caster.visible_message(span_danger("[caster] tears open a hole in the ground!"))
-	playsound(cast_turf, "genblunt", 60, TRUE)
+	playsound(cast_turf, /datum/sound_effect/genblunt, 60, TRUE)
 
 	if(!length(GLOB.broodmother_base_holes))
 		to_chat(caster, span_warning("You feel the last of your tunnels seal shut for good."))

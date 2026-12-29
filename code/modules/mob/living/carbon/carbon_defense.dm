@@ -123,6 +123,8 @@
 	var/obj/item/bodypart/BP = get_bodypart(check_zone(def_zone))
 	if(!BP)
 		return FALSE
+	if(P.uses_visible_embedding())
+		return prob(P.embedchance) && BP.add_embedded_object(P.dropped, silent = FALSE, crit_message = TRUE)
 	var/newdam = P.damage * (100-blocked)/100
 	if(newdam <= 8)
 		return FALSE
@@ -268,6 +270,8 @@
 	SEND_SIGNAL(I, COMSIG_ITEM_ATTACK_ZONE, src, user, affecting)
 
 	I.funny_attack_effects(src, user)
+
+	got_attacked_effects(I, user)
 
 	var/statforce = get_complex_damage(I, user)
 
@@ -425,7 +429,6 @@
 	AdjustImmobilized(-60)
 	set_resting(FALSE)
 
-	playsound(src, 'sound/blank.ogg', 50, TRUE, -1)
 
 	if(!getorganslot(ORGAN_SLOT_BRAIN) || HAS_TRAIT(src, TRAIT_CRITICAL_CONDITION) || (HAS_TRAIT(src, TRAIT_FAKEDEATH)))
 		return

@@ -180,7 +180,8 @@
 	name = "mask (Eora)"
 	output = /obj/item/clothing/face/operavisage
 	requirements = list(/obj/item/ingot/silver = 1,
-				/obj/item/natural/silk = 4)
+				/obj/item/natural/silk = 4,
+				/obj/item/natural/cloth = 2)
 	craftdiff = 3
 	category = "Hat"
 

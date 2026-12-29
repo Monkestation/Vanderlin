@@ -13,6 +13,8 @@ SUBSYSTEM_DEF(role_class_handler)
 	runlevels = RUNLEVEL_LOBBY|RUNLEVEL_GAME|RUNLEVEL_SETUP
 	flags = SS_NO_FIRE
 
+	theatrical_msg = "Deciding what to wear..."
+
 	/**
 	 *	a list of datums dedicated to helping handle a class selection session
 	 *	ex: class_select_handlers[ckey] = /datum/class_select_handler
@@ -87,6 +89,7 @@ SUBSYSTEM_DEF(role_class_handler)
 		if(!class_select.linked_client) // this ref will disappear if they disconnect neways probably, as its a client
 			class_select.linked_client = H.client // Thus we just give it back to them
 		class_select.second_step() // And give them a second dose of something they already dosed on
+		return
 	else
 		class_select = new()
 	class_select.linked_client = H.client

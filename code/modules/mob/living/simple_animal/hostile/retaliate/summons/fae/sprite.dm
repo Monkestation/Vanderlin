@@ -41,7 +41,7 @@
 	del_on_deaggro = 44 SECONDS
 	retreat_health = 0.3
 
-	attack_sound = list('sound/foley/plantcross1.ogg','sound/foley/plantcross2.ogg','sound/foley/plantcross3.ogg','sound/foley/plantcross4.ogg')
+	attack_sound = /datum/sound_effect/plantcross
 	attack_verb_continuous = "jabs"
 	attack_verb_simple = "jab"
 	dodgetime = 60

@@ -22,7 +22,7 @@
 	var/datum/outfit/outfit
 	// How long until we respawn them after their death.
 	var/respawn_time = 50
-	var/respawn_sound = 'sound/blank.ogg'
+	var/respawn_sound = null
 
 /obj/structure/life_candle/Initialize(mapload, ...)
 	. = ..()

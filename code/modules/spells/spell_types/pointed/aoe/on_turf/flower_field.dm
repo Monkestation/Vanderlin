@@ -76,8 +76,8 @@
 	icon = 'icons/roguetown/misc/foliage.dmi'
 	icon_state = ""
 	dir = SOUTH
-	attacked_sound = "plantcross"
-	destroy_sound = "plantcross"
+	attacked_sound = /datum/sound_effect/plantcross
+	destroy_sound = /datum/sound_effect/plantcross
 	layer = ABOVE_NORMAL_TURF_LAYER
 	max_integrity = 25
 	blade_dulling = DULLING_CUT
@@ -96,7 +96,7 @@
 			return
 		if (L.m_intent == MOVE_INTENT_SNEAK)
 			return
-		playsound(src, "plantcross", 90, FALSE, -1)
+		playsound(src, /datum/sound_effect/plantcross, 90, FALSE, -1)
 		var/oldx = pixel_x
 		animate(src, pixel_x = oldx + 1, time = 0.5)
 		animate(pixel_x = oldx - 1, time = 0.5)
@@ -105,7 +105,7 @@
 
 
 /obj/structure/flora/field/proc/flower_decay()
-	playsound(src, "plantcross", 100, FALSE)
+	playsound(src, /datum/sound_effect/plantcross, 100, FALSE)
 	icon_state = "leaf_dying"
 	QDEL_IN(src, 1 SECONDS)
 

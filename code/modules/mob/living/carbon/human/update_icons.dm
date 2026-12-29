@@ -1649,6 +1649,10 @@ generate/load female uniform sprites matching all previously decided variables
 			. += feature.accessory_type
 			. += feature.accessory_colors
 
+	for(var/obj/item/organ/organ as anything in internal_organs)
+		if(organ.visible_organ && organ.accessory_type && organ.customizer_choice?.allows_accessory_color_customization)
+			. += "[organ.slot]-[organ.side]-[organ.accessory_type]-[organ.accessory_colors]"
+
 	if(HAS_TRAIT(src, TRAIT_HUSK))
 		. += "husk"
 	return jointext(., "-")
@@ -1679,6 +1683,9 @@ generate/load female uniform sprites matching all previously decided variables
 	icon_render_key = generate_icon_render_key()
 	if(oldkey == icon_render_key && !redraw)
 		return
+
+	for(var/obj/item/organ/eyes/eye as anything in eye_organs)
+		eye?.update_eyelid_state()
 
 	remove_overlay(BODYPARTS_LAYER)
 

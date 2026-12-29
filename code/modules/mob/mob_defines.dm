@@ -250,7 +250,7 @@
 	var/candodge = FALSE
 
 	var/dodge_sound = 'sound/combat/dodge.ogg'
-	var/parry_sound = "unarmparry"
+	var/parry_sound = /datum/sound_effect/unarmparry
 
 	var/dodgecd = FALSE
 
@@ -287,7 +287,6 @@
 
 	var/obj/effect/spell_rune/spell_rune
 	var/datum/intent/curplaying
-	var/accent = ACCENT_DEFAULT
 	var/cmode_timer
 	var/monitor_key
 

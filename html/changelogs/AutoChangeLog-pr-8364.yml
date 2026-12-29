@@ -1,0 +1,4 @@
+author: "DustanHache"
+delete-after: True
+changes:
+  - bugfix: "Silver nosechains bought by the merchants are now actually silver and not solid gold. The Goldface restockers and merchants involved have been arrested for false advertising."

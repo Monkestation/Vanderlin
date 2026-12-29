@@ -30,7 +30,9 @@
 	to_chat(owner, "<span class='purple'>Your fae senses reach out to detect what they're carrying...</span>")
 	for(var/obj/item/item in total_list)
 		if(item)
-			if(SSenchantment.has_enchantment(item, /datum/enchantment/silver))
+			if(SSenchantment.has_enchantment(item, /datum/enchantment/on_hit/truesilver))
+				to_chat(owner, "- <span class='danger'>[item.name]</span>")
+			else if(SSenchantment.has_enchantment(item, /datum/enchantment/on_hit/silver))
 				to_chat(owner, "- <span class='danger'>[item.name]</span>")
 			else if(SSenchantment.has_any_enchantment(item))
 				to_chat(owner, "- <span class='nicegreen'>[item.name]</span>")
@@ -127,7 +129,7 @@
 		if(CONSCIOUS)
 			. += "<span class='boldannounce'>[src] seems to be active!</span>"
 
-/obj/item/clothing/face/goblin_mask/throw_at(atom/target, range, speed, mob/thrower, spin = FALSE, diagonals_first = FALSE, datum/callback/callback, force = MOVE_FORCE_STRONG, gentle = FALSE) //If this returns FALSE then callback will not be called.
+/obj/item/clothing/face/goblin_mask/throw_at(atom/target, range, speed, mob/thrower, spin = FALSE, diagonals_first = FALSE, datum/callback/callback, force = MOVE_FORCE_STRONG, gentle = FALSE, spinny = FALSE) //If this returns FALSE then callback will not be called.
 	. = ..()
 	if(!.)
 		return

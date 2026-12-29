@@ -1,4 +1,4 @@
-
+GLOBAL_LIST_EMPTY(theatrical_messages_posted)
 
 /datum/controller/subsystem
 	// Metadata; you should define these.
@@ -56,6 +56,9 @@
 	var/processing_flag = PROCESSING_DEFAULT
 
 	var/lazy_load = TRUE
+
+	/// what to output to players when initializing this subsystem, if null - announce nothing.
+	var/theatrical_msg = null
 
 //Do not override
 ///datum/controller/subsystem/New()
@@ -211,9 +214,14 @@
 	initialized = TRUE
 	var/time = (REALTIMEOFDAY - start_timeofday) / 10
 	var/msg = "Initialized [name] subsystem within [time] second[time == 1 ? "" : "s"]!"
+	/*
 	#ifdef LOWMEMORYMODE
 	to_chat(world, "<span class='boldannounce'>[msg]</span>")
 	#endif
+	*/
+	if(!(theatrical_msg in GLOB.theatrical_messages_posted))
+		to_chat(world, span_boldannounce(theatrical_msg))
+		GLOB.theatrical_messages_posted += theatrical_msg
 	log_world(msg)
 	SEND_SIGNAL(src, COMSIG_SUBSYSTEM_POST_INITIALIZE)
 	return time

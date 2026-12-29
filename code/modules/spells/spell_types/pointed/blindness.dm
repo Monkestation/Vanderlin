@@ -29,6 +29,7 @@
 
 /datum/action/cooldown/spell/blindness/miracle
 	name = "Noc's Blindness"
+	desc = "Point at a target to blind them for few seconds."
 	charge_sound = 'sound/magic/holycharging.ogg'
 	required_form = null
 

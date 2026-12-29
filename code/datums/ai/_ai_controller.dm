@@ -46,7 +46,7 @@ have ways of interacting with a specific atom and control it. They posses a blac
 	var/list/planning_subtrees
 	// Movement related things here
 	///Reference to the movement datum we use. Is a type on initialize but becomes a ref afterwards.
-	var/datum/ai_movement/ai_movement = /datum/ai_movement/dumb
+	var/datum/ai_movement/ai_movement = /datum/ai_movement/hybrid_pathing
 	/// this shouldn't be a component tbh but uh reusing code go brrr
 	var/datum/component/ai_inventory_manager/inventory_component
 	///Cooldown until next movement
@@ -55,6 +55,9 @@ have ways of interacting with a specific atom and control it. They posses a blac
 	var/movement_delay = 0.1 SECONDS
 	///A list for the path we're currently following, if we're using AStar pathing
 	var/list/movement_path
+	/// Identifies the current movement order across yielding searches.
+	var/movement_revision = 0
+	var/using_closest_approach = FALSE
 	///Cooldown for JPS movement, how often we're allowed to try making a new path
 	COOLDOWN_DECLARE(repath_cooldown)
 	///Cooldown for loot scanning
@@ -98,6 +101,15 @@ have ways of interacting with a specific atom and control it. They posses a blac
 		ai_movement.stop_moving_towards(src)
 	return ..()
 
+/datum/ai_controller/proc/reset_movement_path()
+	movement_revision++
+	movement_path = null
+	pathing_attempts = 0
+	using_closest_approach = FALSE
+	COOLDOWN_RESET(src, repath_cooldown)
+	if(blackboard?[BB_WORMHOLE_TARGET])
+		clear_blackboard_key(BB_WORMHOLE_TARGET)
+
 ///Sets the current movement target, with an optional param to override the movement behavior
 /datum/ai_controller/proc/set_movement_target(source, atom/target, datum/ai_movement/new_movement)
 	if(current_movement_target)
@@ -107,9 +119,7 @@ have ways of interacting with a specific atom and control it. They posses a blac
 		CancelActions()
 		return
 	if(target != current_movement_target)
-		var/datum/ai_movement/hybrid_pathing/hybrid = ai_movement
-		if(istype(hybrid))
-			hybrid.using_closest_approach -= WEAKREF(src)
+		reset_movement_path()
 	movement_target_source = source
 	current_movement_target = target
 	if(!isnull(current_movement_target))
@@ -462,6 +472,13 @@ have ways of interacting with a specific atom and control it. They posses a blac
 			CancelActions()
 			return
 
+		if(isliving(current_movement_target))
+			var/mob/living/living_pawn = pawn
+			var/mob/living/living_target = current_movement_target
+			if(living_target.m_intent == MOVE_INTENT_SNEAK && !living_pawn.npc_detect_sneak(living_target))
+				ai_movement.stop_moving_towards(src)
+				return
+
 	SEND_SIGNAL(src, COMSIG_AI_CONTROLLER_PICKED_BEHAVIORS, current_behaviors, planned_behaviors)
 
 	for(var/datum/ai_behavior/current_behavior as anything in current_behaviors)
@@ -489,25 +506,12 @@ have ways of interacting with a specific atom and control it. They posses a blac
 			var/mob/living/moving_pawn = pawn
 			var/can_reach = !(current_behavior.behavior_flags & AI_BEHAVIOR_REQUIRE_REACH) || moving_pawn.CanReach(current_movement_target)
 
-			if(isliving(current_movement_target))
-				var/mob/living/living_pawn = pawn
-				var/mob/living/living_target = current_movement_target
-				if(living_target.rogue_sneaking)
-					if(!living_pawn.npc_detect_sneak(living_target, 0))
-						failed_sneak_check++
-				else
-					failed_sneak_check = 0
-
 			if(prob(8))
 				moving_pawn.emote("cidle")
 
-			if(((can_reach && current_behavior.required_distance >= get_dist(moving_pawn, current_movement_target))) || failed_sneak_check > 4) ///Are we close
+			if(can_reach && moving_pawn.z == current_movement_target.z && current_behavior.required_distance >= get_dist(moving_pawn, current_movement_target)) ///Are we close
 				if(ai_movement.moving_controllers[src] == current_movement_target) //We are close enough, if we're moving stop.
 					ai_movement.stop_moving_towards(src)
-
-				if(failed_sneak_check > 4)
-					ai_movement.stop_moving_towards(src)
-				failed_sneak_check = 0
 
 				if(behavior_cooldowns[current_behavior] > world.time) //Still on cooldown
 					continue
@@ -606,7 +610,7 @@ have ways of interacting with a specific atom and control it. They posses a blac
 
 
 /datum/ai_controller/proc/modify_cooldown(datum/ai_behavior/behavior, new_cooldown)
-	behavior_cooldowns[behavior.type] = new_cooldown
+	behavior_cooldowns[behavior] = new_cooldown
 
 ///Call this to add a behavior to the stack.
 /datum/ai_controller/proc/queue_behavior(behavior_type, ...)

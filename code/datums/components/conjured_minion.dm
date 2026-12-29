@@ -9,19 +9,22 @@
 	var/recoil_stamina_only = FALSE
 	var/dismissing = FALSE
 	var/leash_range = 12
+	var/z_leash_range = 0 //0 for being on the same z
+	var/tethered = TRUE
 	COOLDOWN_DECLARE(next_leash_message)
 	var/base_alpha = 255
 	var/untether_strain = 0
 	var/untether_max = 10
 	var/tether_timer
 
-/datum/component/conjured_minion/Initialize(mob/living/summoner, energy_floor = 200, severity = CONJURE_RECOIL_FULL, stamina_only = FALSE)
+/datum/component/conjured_minion/Initialize(mob/living/summoner, energy_floor = 200, severity = CONJURE_RECOIL_FULL, stamina_only = FALSE, z_leash = 0)
 	if(!isliving(parent))
 		return COMPONENT_INCOMPATIBLE
 	summoner_ref = WEAKREF(summoner)
 	recoil_energy_floor = energy_floor
 	recoil_severity = severity
 	recoil_stamina_only = stamina_only
+	z_leash_range = z_leash
 	if(isliving(summoner))
 		summoner.add_summoned_minion(parent)
 	ADD_TRAIT(parent, TRAIT_CONJURED_SUMMON, REF(src))
@@ -74,6 +77,8 @@
 
 /datum/component/conjured_minion/proc/check_leash(atom/movable/source, atom/newloc)
 	SIGNAL_HANDLER
+	if(!tethered)
+		return
 	var/mob/living/M = source
 	var/mob/living/summoner = summoner_ref?.resolve()
 	if(!summoner || summoner.z != source.z)
@@ -93,11 +98,11 @@
 
 /datum/component/conjured_minion/proc/check_tether()
 	var/mob/living/M = parent
-	if(QDELETED(M) || dismissing)
+	if(QDELETED(M) || dismissing || !tethered)
 		return
 	var/mob/living/summoner = summoner_ref?.resolve()
 	validate_combat_target(M, summoner)
-	if(summoner && !QDELETED(summoner) && summoner.z == M.z && get_dist(M, summoner) <= leash_range)
+	if(summoner && !QDELETED(summoner) && abs(summoner.z - M.z) <= z_leash_range && get_dist(M, summoner) <= leash_range)
 		if(untether_strain > 0)
 			relax_tether(M)
 		return
@@ -111,7 +116,7 @@
 	if(isnull(current))
 		return
 	if(!QDELETED(current) && !current.stat)
-		if(!summoner || QDELETED(summoner) || summoner.z != M.z)
+		if(!summoner || QDELETED(summoner) || abs(summoner.z - M.z) > z_leash_range)
 			return
 		if(get_dist(current, summoner) <= leash_range + 1)
 			return

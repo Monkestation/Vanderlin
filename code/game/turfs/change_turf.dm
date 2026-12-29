@@ -129,6 +129,7 @@ GLOBAL_LIST_INIT(blacklisted_automated_baseturfs, typecacheof(list(
 	if(!(flags & CHANGETURF_DEFER_CHANGE))
 		new_turf.AfterChange(flags)
 
+	new_turf.invalidate_navmap()
 	new_turf.blueprint_data = old_bp
 
 	if(SSlighting.initialized)

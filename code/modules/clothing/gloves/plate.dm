@@ -9,7 +9,7 @@
 	body_parts_covered = ARMS|HANDS
 	blade_dulling = DULLING_BASH
 	equip_sound = 'sound/foley/equip/equip_armor_plate.ogg'
-	pickup_sound = "rustle"
+	pickup_sound = /datum/sound_effect/rummaging
 	break_sound = 'sound/foley/breaksound.ogg'
 	drop_sound = 'sound/foley/dropsound/armor_drop.ogg'
 	anvilrepair = /datum/attribute/skill/craft/armor_repair
@@ -84,7 +84,7 @@
 
 /obj/item/clothing/gloves/plate/silver/Initialize(mapload)
 	. = ..()
-	enchant(/datum/enchantment/silver)
+	enchant(/datum/enchantment/on_hit/silver)
 
 	//............... Evil Gloves ............... //
 /obj/item/clothing/gloves/plate/inhumen
@@ -98,11 +98,11 @@
 	sellprice = 0 // Incredibly evil armor, this should be burnt, nobody wants this
 
 /obj/item/clothing/gloves/plate/inhumen/zizo
-	name = "darksteel gauntlets"
-	desc = "darksteel plate gauntlets. Called forth from the edge of what should be known. In Her name."
+	name = "avantyne gauntlets"
+	desc = "avantyne plate gauntlets. Called forth from the edge of what should be known. In Her name."
 	icon_state = "zizogauntlets"
 	melting_material = /datum/material/avantyne
-	max_integrity = INTEGRITY_OLD_STRONGEST * INTEGRITY_MOD_DARKSTEEL
+	max_integrity = INTEGRITY_OLD_STRONGEST * INTEGRITY_MOD_AVANTYNE
 
 /obj/item/clothing/gloves/plate/inhumen/matthios
 	name = "gilded gauntlets"

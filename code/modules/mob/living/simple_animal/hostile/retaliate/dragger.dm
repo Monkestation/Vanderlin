@@ -27,9 +27,9 @@
 	obj_damage = 1
 	melee_damage_lower = 15
 	melee_damage_upper = 25
-	attack_sound = 'sound/combat/wooshes/bladed/wooshmed (1).ogg'
+	attack_sound = /datum/sound_effect/bladewooshmed
 	dodge_sound = 'sound/combat/dodge.ogg'
-	parry_sound = "sword"
+	parry_sound = /datum/sound_effect/sword
 	d_intent = INTENT_PARRY
 	speak_emote = list("growls")
 	limb_destroyer = 1

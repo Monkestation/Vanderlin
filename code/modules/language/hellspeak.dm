@@ -15,6 +15,10 @@
 	additional_syllable_high = 3
 	default_priority = 80
 
+	accent_blacklists = list(
+		ACCENT_TIEFLING,
+	)
+
 	syllables = list(
 		"ad",
 		"al",

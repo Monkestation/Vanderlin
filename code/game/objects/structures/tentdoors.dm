@@ -6,26 +6,27 @@
 	icon_state = "tentdoor_blue-closed"
 	var/icon_type = "tentdoor_blue"//used in making the icon state
 	alpha = 255 //Mappers can also just set this to 255 if they want curtains that can't be seen through
-	layer = TABLE_LAYER
+	layer = WALL_OBJ_LAYER
+	plane = GAME_PLANE_UPPER
 	anchored = TRUE
 	opacity = FALSE
 	density = TRUE
 	weatherproof = TRUE
 	max_integrity = 100
-	attacked_sound = list('sound/combat/hits/onwood/woodimpact (1).ogg','sound/combat/hits/onwood/woodimpact (2).ogg')
+	attacked_sound = /datum/sound_effect/woodimpact
 	destroy_sound = 'sound/combat/hits/onwood/destroywalldoor.ogg'
 	var/open = TRUE
 
 /obj/structure/tentdoor/proc/toggle(mob/user)
 	user.changeNext_move(CLICK_CD_FAST)
 	if(open)
-		playsound(src, 'sound/foley/equip/rummaging-02.ogg', 100, FALSE)
+		playsound(src, /datum/sound_effect/rummaging, 100, FALSE)
 		set_opacity(TRUE)
 		icon_state = "[icon_type]-open"
 		open = FALSE
 		density = TRUE
 	else
-		playsound(src, 'sound/foley/equip/rummaging-02.ogg', 100, FALSE)
+		playsound(src, /datum/sound_effect/rummaging, 100, FALSE)
 		set_opacity(FALSE)
 		icon_state = "[icon_type]-closed"
 		open = TRUE

@@ -84,6 +84,8 @@
 		icon_state = "srat1"
 		rotprocess = SHELFLIFE_SHORT
 
+	flags_1 |= NO_SPIN_ON_THROW_1
+
 /obj/item/reagent_containers/food/snacks/smallrat/attack_hand(mob/user)
 	if(isliving(user))
 		var/mob/living/L = user
@@ -181,8 +183,8 @@
 	response_help_simple = "pet"
 	density = FALSE
 	ventcrawler = VENTCRAWLER_ALWAYS
-	attack_sound = 'sound/blank.ogg'
 	pass_flags = PASSTABLE | PASSGRILLE | PASSMOB
 	mob_size = MOB_SIZE_TINY
+	lighting_alpha = 127
 
-	var/stepped_sound = 'sound/blank.ogg'
+	var/stepped_sound = null

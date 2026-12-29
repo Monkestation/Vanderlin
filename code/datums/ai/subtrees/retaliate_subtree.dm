@@ -66,8 +66,7 @@
 	for(var/mob/living/living_target in potential_targets)
 		if(can_attack_target(living_mob, living_target, targetting_datum))
 			continue
-		var/extra_chance = (living_mob.health <= living_mob.maxHealth * 50) ? 30 : 0 // if we're below half health, we're way more alert
-		if(living_mob.npc_detect_sneak(living_target, extra_chance))
+		if(living_mob.npc_detect_sneak(living_target))
 			continue
 		potential_targets -= living_target
 

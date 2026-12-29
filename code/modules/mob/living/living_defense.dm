@@ -81,7 +81,15 @@
 	if(!prob(P.accuracy + P.bonus_accuracy)) //if your accuracy check fails, you wont hit your intended target
 		def_zone = ran_zone(BODY_ZONE_CHEST, 65)//Hits a random part of the body, geared towards the chest
 
-	var/armor = run_armor_check(def_zone, P.flag, "", "",P.armor_penetration, damage = P.damage)
+	// A thrown blade must get through edge protection. Blunt damage alone cannot embed it.
+	var/list/split = P.uses_visible_embedding() ? list() : null
+	var/armor = run_armor_check(def_zone, P.flag, "", "", P.armor_penetration, damage = P.damage, split_output = split)
+	if(split)
+		P.def_zone = def_zone
+		armor = max(0, P.damage - split[DAMAGE_TYPED] - split[DAMAGE_BLUNT])
+		if(split[DAMAGE_TYPED] <= 0)
+			P.embedchance = 0
+			P.woundclass = BCLASS_BLUNT
 
 	next_attack_msg.Cut()
 
@@ -178,8 +186,6 @@
 				log_combat(thrown_by, src, "threw and hit", I)
 		else
 			return 1
-	else
-		playsound(src, 'sound/blank.ogg', 50, TRUE, -1) //Item sounds are handled in the item itself
 	..()
 
 /mob/living/fire_act(added, maxstacks)
@@ -323,7 +329,7 @@
 
 	M.do_attack_animation(src, visual_effect_icon = M.a_intent.animname)
 	if(M.attack_sound)
-		playsound(M, pick(M.attack_sound), 100, FALSE)
+		playsound(M, M.attack_sound, 100, FALSE)
 
 	var/cached_intent = M.used_intent
 
@@ -347,6 +353,8 @@
 	if(M.attack_sound)
 		playsound(src, M.a_intent.hitsound, 100, FALSE)
 
+	got_attacked_effects(null, M)
+
 	log_combat(M, src, "attacked")
 	SEND_SIGNAL(src, COMSIG_ATOM_ATTACK_ANIMAL, M)
 	return TRUE
@@ -368,10 +376,12 @@
 		M.do_attack_animation(src, ATTACK_EFFECT_BITE)
 		if (prob(75))
 			log_combat(M, src, "attacked")
-			playsound(src, 'sound/blank.ogg', 50, TRUE, -1)
 			visible_message("<span class='danger'>[M.name] bites [src]!</span>", \
 							"<span class='danger'>[M.name] bites you!</span>", "<span class='hear'>I hear a chomp!</span>", COMBAT_MESSAGE_RANGE, M)
 			to_chat(M, "<span class='danger'>I bite [src]!</span>")
+
+			M.got_attacked_effects(null, src)
+
 			return TRUE
 		else
 			visible_message("<span class='danger'>[M.name]'s bite misses [src]!</span>", \

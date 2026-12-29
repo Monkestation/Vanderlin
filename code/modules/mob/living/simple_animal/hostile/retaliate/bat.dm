@@ -23,13 +23,14 @@
 	butcher_results = list(/obj/item/reagent_containers/food/snacks/meat/mince/beef= 1)
 	pass_flags = PASSTABLE
 	faction = list(FACTION_NEUTRAL)
-	attack_sound = 'sound/blank.ogg'
+	attack_sound = null
 	obj_damage = 0
 	environment_smash = ENVIRONMENT_SMASH_NONE
 	ventcrawler = VENTCRAWLER_ALWAYS
 	mob_size = MOB_SIZE_TINY
 	is_flying_animal = TRUE
 	speak_emote = list("squeaks")
+	lighting_alpha = 127
 
 //this is literally a shapeshift and ai can't actually use it
 	ai_controller = /datum/ai_controller/bat

@@ -36,7 +36,7 @@
 	defdrain = 10
 	retreat_health = 0
 
-	attack_sound = list('sound/combat/wooshes/blunt/wooshhuge (1).ogg','sound/combat/wooshes/blunt/wooshhuge (2).ogg','sound/combat/wooshes/blunt/wooshhuge (3).ogg')
+	attack_sound = /datum/sound_effect/bluntwooshhuge
 	dodgetime = 50
 //	stat_attack = UNCONSCIOUS
 
@@ -92,7 +92,7 @@
 	attack_verb = list("punches", "strikes", "kicks", "steps on", "crushes", "bites")
 	animname = "blank22"
 	blade_class = BCLASS_CUT
-	hitsound = "smallslash"
+	hitsound = /datum/sound_effect/smallslash
 	chargetime = 0
 	penfactor = 5
 	swingdelay = 3

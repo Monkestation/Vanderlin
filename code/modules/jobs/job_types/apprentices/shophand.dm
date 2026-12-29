@@ -35,6 +35,7 @@
 
 /datum/job/shophand
 	title = JOB_SHOPHAND
+	alt_titles = list("Store Clerk", "Sales Assistant")
 	tutorial = "You work under the greedy eyes of the Merchant who has shackled you to the drudgery of employment. \
 	Tasked with handling customers, organizing shelves, and taking inventory, your work is mind-numbing and repetitive. \
 	Despite its mundanity however, it keeps a roof over your head and teaches you the art of mercantilism. \

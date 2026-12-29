@@ -16,11 +16,11 @@
 /obj/structure/kneestingers/Initialize()
 	. = ..()
 	var/turf/turf = get_turf(src)
-	turf.path_weight += 50
+	turf.adjust_nav_weight(50)
 
 /obj/structure/kneestingers/Destroy()
 	var/turf/turf = get_turf(src)
-	turf.path_weight -= 50
+	turf.adjust_nav_weight(-50)
 	. = ..()
 
 /obj/structure/kneestingers/fire_act(added, maxstacks)
@@ -87,7 +87,7 @@
 	icon_state = "glowshroom_A[rand(1,3)]"
 
 /obj/structure/kneestingers/decaying/proc/stingers_decay()
-	playsound(src,"plantcross", 100, FALSE)
+	playsound(src, /datum/sound_effect/plantcross, 100, FALSE)
 	icon_state = "[icon_state]_dying"
 	sleep(5)
 	qdel(src)

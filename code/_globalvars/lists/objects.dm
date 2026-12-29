@@ -15,6 +15,8 @@ GLOBAL_LIST_EMPTY(mob_spawners) 		    // All mob_spawn objects
 
 GLOBAL_LIST_INIT(distillation_recipes, setup_distillation_recipes())
 
+GLOBAL_LIST_INIT(all_materials, initialize_materials())
+
 /* COLORS */
 /// Dull dye that should be associated with serfs
 GLOBAL_LIST_INIT(peasant_dyes, list(

@@ -17,41 +17,10 @@
 	flag =  "piercing"
 	speed = 0.3
 	accuracy = 85 //Crossbows have higher accuracy
-	var/piercing = FALSE
-	var/can_inject = TRUE
 
 /obj/projectile/bullet/reusable/bolt/Initialize(mapload, ...)
 	. = ..()
 	create_reagents(50, NO_REACT)
-
-/obj/projectile/bullet/reusable/bolt/on_hit(atom/target, blocked = FALSE)
-	if(can_inject && iscarbon(target))
-		var/mob/living/carbon/M = target
-		var/list/split = list()
-		M.run_armor_check(def_zone, flag, "", "", armor_penetration, damage, split_output = split)
-		var/armor_real_check = max(0, armor - damage)
-		var/actually_penetrated = (armor_real_check == 0) && (split[DAMAGE_TYPED] > 0 || !split[DAMAGE_BLUNT])
-
-		if(actually_penetrated)
-			if(M.can_inject(null, FALSE, def_zone, piercing)) // Pass the hit zone to see if it can inject by whether it hit the head or the body.
-				..()
-				reagents.reaction(M, INJECT)
-				reagents.trans_to(M, reagents.total_volume)
-				return BULLET_ACT_HIT
-			else
-				blocked = 100
-				target.visible_message("<span class='danger'>\The [src] was deflected!</span>", \
-									   "<span class='danger'>My armor protected me against \the [src]!</span>")
-		else if(armor_real_check == 0)
-			//never broke skin
-			blocked = 100
-			target.visible_message("<span class='danger'>\The [src] thuds against [M]'s armor, failing to pierce!</span>", \
-								   "<span class='danger'>\The [src] thuds against my armor — it doesn't get through!</span>")
-
-	..(target, blocked)
-	DISABLE_BITFIELD(reagents.flags, NO_REACT)
-	reagents.handle_reactions()
-	return BULLET_ACT_HIT
 
 /obj/item/ammo_casing/caseless/bolt/vial
 	abstract_type = /obj/item/ammo_casing/caseless/bolt/vial
@@ -85,8 +54,7 @@
 	icon_state = "boltpyro_proj"
 	range = 15
 	ammo_type = null
-	can_inject = FALSE
-	hitsound = 'sound/blank.ogg'
+	hitsound = null
 	embedchance = 0
 	woundclass = BCLASS_BLUNT
 	damage = BOLT_DAMAGE-20
@@ -106,7 +74,6 @@
 	icon_state = "boltvial_proj"
 	abstract_type = /obj/projectile/bullet/reusable/bolt/vial
 	ammo_type = null
-	can_inject = FALSE
 	embedchance = 0
 	woundclass = BCLASS_CUT
 	damage = BOLT_DAMAGE-15
@@ -126,7 +93,7 @@
 		var/obj/item/bodypart/BP = C.get_bodypart(def_zone)
 		BP.add_embedded_object(new /obj/item/natural/glass/shard())
 	new /obj/effect/decal/cleanable/debris/glass(target_loc)
-	playsound(target_loc, "glassbreak", 30, TRUE, -3)
+	playsound(target_loc, /datum/sound_effect/glassbreak, 30, TRUE, -3)
 	chem_splash(target_loc, 2, list(reagents))
 	return ..()
 
@@ -151,7 +118,6 @@
 	desc = "A bolt with its tip replaced by a water crystal, creates a splash on impact."
 	icon_state = "boltwater_proj"
 	ammo_type = null
-	can_inject = FALSE
 	woundclass = BCLASS_BLUNT
 	damage = BOLT_DAMAGE-9
 	armor_penetration = BOLT_PENETRATION-15
@@ -167,6 +133,20 @@
 		target_loc = get_turf(target)
 	chem_splash(target_loc, 3, list(reagents))
 	return ..()
+
+/obj/projectile/bullet/reusable/bolt/bonesinew
+	name = "bonebolt"
+	icon_state = "bonebolt_proj"
+	armor_penetration = BOLT_PENETRATION - 10
+	embedchance = 95
+	ammo_type = /obj/item/ammo_casing/caseless/bolt/bonesinew
+
+/obj/projectile/bullet/reusable/bolt/broadhead
+	name = "broadhead bolt"
+	icon_state = "ibroadbolt_proj"
+	damage = BOLT_DAMAGE + 15
+	armor_penetration = BOLT_PENETRATION - 20
+	ammo_type = /obj/item/ammo_casing/caseless/bolt/broadhead
 
 /obj/projectile/bullet/reusable/bolt/holy
 	name = "sunderbolt"

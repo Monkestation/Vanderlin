@@ -1,6 +1,6 @@
 /datum/action/cooldown/spell/burial_rites
 	name = "Burial Rites"
-	desc = ""
+	desc = "Consecrate a grave. The higher quality the grave the better the rites will protect."
 	button_icon_state = "consecrateburial"
 	sound = 'sound/magic/churn.ogg'
 	has_visual_effects = FALSE

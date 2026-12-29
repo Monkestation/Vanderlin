@@ -213,6 +213,11 @@
 /atom/movable/screen/fullscreen/blind/noflicker
 	icon_state = "impairedoverlay2static"
 
+/atom/movable/screen/fullscreen/blindspecial
+	icon_state = "blindspecial"
+	layer = BLIND_LAYER
+	plane = FULLSCREEN_PLANE
+
 /atom/movable/screen/fullscreen/zezuspsyst
 	icon_state = "hey"
 	layer = CRIT_LAYER

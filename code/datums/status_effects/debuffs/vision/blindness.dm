@@ -81,10 +81,21 @@
 	// UnregisterSignal(owner, update_signals)
 	return ..()
 
+/datum/status_effect/grouped/blindness/special
+	id = "blindness_special"
+	alert_type = /atom/movable/screen/alert/status_effect/blind/special
+
+/datum/status_effect/grouped/blindness/special/make_blind(changed_source)
+	owner.overlay_fullscreen(id, /atom/movable/screen/fullscreen/blindspecial)
+
 /atom/movable/screen/alert/status_effect/blind
 	name = "Blind"
 	desc = "You can't see! This may be caused by a genetic defect, eye trauma, being unconscious, or something covering your eyes."
 	icon_state = "blind"
+
+/atom/movable/screen/alert/status_effect/blind/special
+	name = "Blind"
+	desc = "You are blind for a long time, but that made you great at using your other senses."
 
 /// This status effect handles applying a temporary blind to the mob.
 /datum/status_effect/temporary_blindness

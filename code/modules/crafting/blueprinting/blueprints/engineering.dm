@@ -26,6 +26,17 @@
 		/obj/item/gear/metal = 1,
 		/obj/item/grown/log/tree/stick = 1
 	)
+	supports_directions = FALSE
+	craftdiff = 1
+
+/datum/blueprint_recipe/engineering/leverwall
+	name = "wall lever"
+	desc = "A mechanical lever for operating machinery."
+	result_type = /obj/structure/lever/wall
+	required_materials = list(
+		/obj/item/gear/metal = 1,
+		/obj/item/grown/log/tree/stick = 1
+	)
 	supports_directions = TRUE
 	craftdiff = 1
 
@@ -79,6 +90,17 @@
 	name = "passage"
 	desc = "A mechanical passage gate."
 	result_type = /obj/structure/bars/passage
+	required_materials = list(
+		/obj/item/gear/metal = 1,
+		/obj/item/ingot/iron = 1
+	)
+	supports_directions = TRUE
+	craftdiff = 1
+
+/datum/blueprint_recipe/engineering/bars
+	name = "shutter bars"
+	desc = "A mechanical shutter made of many bars."
+	result_type = /obj/structure/bars/passage/shutter
 	required_materials = list(
 		/obj/item/gear/metal = 1,
 		/obj/item/ingot/iron = 1

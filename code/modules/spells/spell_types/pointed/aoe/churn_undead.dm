@@ -1,6 +1,6 @@
 /datum/action/cooldown/spell/aoe/churn_undead
 	name = "Churn Undead"
-	desc = ""
+	desc = "The Undermaiden REBUKES! Churn the Undead in the vicinity, exploding them."
 	button_icon_state = "necra"
 	sound = 'sound/magic/churn.ogg'
 	charge_sound = 'sound/magic/holycharging.ogg'

@@ -3,6 +3,8 @@ SUBSYSTEM_DEF(atoms)
 	init_order = INIT_ORDER_ATOMS
 	flags = SS_NO_FIRE
 
+	theatrical_msg = "Conjoining atoms..."
+
 	var/init_start_time
 
 	var/old_initialized

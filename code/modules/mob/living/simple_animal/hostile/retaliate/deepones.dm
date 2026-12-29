@@ -26,7 +26,7 @@
 	base_intents = list(/datum/intent/simple/claw/deepone_unarmed)
 	attack_verb_continuous = "slashes"
 	attack_verb_simple = "slash"
-	attack_sound = 'sound/combat/wooshes/punch/punchwoosh (1).ogg'
+	attack_sound = /datum/sound_effect/punchwoosh
 	canparry = TRUE
 	d_intent = INTENT_DODGE
 	defprob = 50
@@ -62,7 +62,7 @@
 	icon_living = "deep1_spit"
 	icon_dead = "deep1_d"
 	projectiletype = /obj/projectile/bullet/reusable/deepone
-	projectilesound = 'sound/combat/wooshes/punch/punchwoosh (1).ogg'
+	projectilesound = /datum/sound_effect/punchwoosh
 	ranged = 1
 	retreat_distance = 2
 	minimum_distance = 5
@@ -83,7 +83,7 @@
 	minimum_distance = 5
 	ranged_cooldown_time = 70
 	ai_controller = /datum/ai_controller/deepone_ranged
-	var/allowed_projectile_types = list(/obj/projectile/magic/frostbolt, /obj/projectile/magic/energy/rogue3, /obj/projectile/magic/repel)
+	var/allowed_projectile_types = list(/obj/projectile/magic/frostbolt, /obj/projectile/magic/arcyne_bolt, /obj/projectile/magic/repel)
 
 /mob/living/simple_animal/hostile/deepone/wiz/boss
 	wander = FALSE
@@ -97,7 +97,7 @@
 	attack_verb = list("claws", "strikes")
 	blade_class = BCLASS_CHOP
 	animname = "cut"
-	hitsound = 'sound/combat/hits/bladed/smallslash (1).ogg'
+	hitsound = /datum/sound_effect/smallslash
 	clickcd = DEEPONE_ATTACK_SPEED
 	penfactor = 5
 	chargetime = 2

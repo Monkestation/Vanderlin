@@ -13,7 +13,7 @@
 	var/do_sound = FALSE
 	equip_sound = 'sound/foley/equip/equip_armor_plate.ogg'
 	drop_sound = 'sound/foley/dropsound/armor_drop.ogg'
-	pickup_sound = "rustle"
+	pickup_sound = /datum/sound_effect/rummaging
 	break_sound = 'sound/foley/breaksound.ogg'
 	anvilrepair = /datum/attribute/skill/craft/armor_repair
 	melting_material = /datum/material/steel
@@ -34,7 +34,7 @@
 
 /obj/item/clothing/pants/platelegs/Initialize()
 	. = ..()
-	AddComponent(/datum/component/item_equipped_movement_rustle, custom_sounds = SFX_PLATE_STEP)
+	AddComponent(/datum/component/item_equipped_movement_rustle, custom_sounds = /datum/sound_effect/plate_step)
 
 /obj/item/clothing/pants/platelegs/iron
 	name = "iron plated chausses"
@@ -96,16 +96,16 @@
 	sellprice = 0 // Incredibly evil armor, this should be burnt, nobody wants this
 
 /obj/item/clothing/pants/platelegs/inhumen/zizo
-	name = "darksteel garments"
+	name = "avantyne garments"
 	desc = "Leg garments worn by true anointed of the Dame of Progress. In Her name."
 	icon_state = "zizocloth"
 	melting_material = /datum/material/avantyne
 	melt_amount = 100
-	max_integrity = INTEGRITY_OLD_STRONGEST * INTEGRITY_MOD_DARKSTEEL
+	max_integrity = INTEGRITY_OLD_STRONGEST * INTEGRITY_MOD_AVANTYNE
 
 /obj/item/clothing/pants/platelegs/inhumen/zizo/alt
-	name = "darksteel plate skirt"
-	desc = "Ribbed darksteel plates with a dark cloth skirt attached. Serve in Her name."
+	name = "avantyne plate skirt"
+	desc = "Ribbed avantyne plates with a dark cloth skirt attached. Serve in Her name."
 	icon_state = "zizoplatelegs_med"
 
 /obj/item/clothing/pants/platelegs/inhumen/matthios
@@ -140,7 +140,7 @@
 
 /obj/item/clothing/pants/platelegs/silver/Initialize(mapload)
 	. = ..()
-	enchant(/datum/enchantment/silver)
+	enchant(/datum/enchantment/on_hit/silver)
 
 //.............. Gronn Platelegs .................//
 

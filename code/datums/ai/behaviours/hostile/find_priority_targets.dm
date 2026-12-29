@@ -50,11 +50,9 @@
 				break
 
 	for(var/mob/living/living_target in filtered_targets)
-		if(!living_target.rogue_sneaking)
-			continue
-		var/extra_chance = (living_mob.health <= living_mob.maxHealth * 50) ? 30 : 0 // if we're below half health, we're way more alert
-		if (!living_mob.npc_detect_sneak(living_target, extra_chance))
-			filtered_targets -= living_target
+		if(living_target.m_intent == MOVE_INTENT_SNEAK)
+			if(!living_target.rogue_sneaking)
+				filtered_targets -= living_target
 
 	if(!filtered_targets.len)
 		finish_action(controller, succeeded = FALSE)

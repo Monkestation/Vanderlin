@@ -185,6 +185,7 @@
 
 // Floating chat messages
 #define RUNECHAT_PLANE 250
+#define RUNECHAT_BLIND_PLANE 501
 
 /// Plane for balloon text (text that fades up)
 #define BALLOON_CHAT_PLANE 251

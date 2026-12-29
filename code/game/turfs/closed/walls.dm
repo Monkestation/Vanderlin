@@ -16,6 +16,8 @@
 	var/sheet_type = null
 	var/sheet_amount = 2
 
+	/// Minimum projectile armor penetration needed to lodge in this surface.
+	var/embed_protection = INFINITY
 	var/list/dent_decals
 
 /turf/closed/wall/get_explosion_resistance()
@@ -38,7 +40,6 @@
 	dismantle_wall(TRUE, FALSE)
 
 /turf/closed/wall/proc/dismantle_wall(devastated=0, explode=0)
-	playsound(src, 'sound/blank.ogg', 100, TRUE)
 	ScrapeAway()
 	QUEUE_SMOOTH_NEIGHBORS(src)
 
@@ -85,7 +86,6 @@
 	M.changeNext_move(CLICK_CD_MELEE)
 	M.do_attack_animation(src)
 	if((M.environment_smash & ENVIRONMENT_SMASH_WALLS) || (M.environment_smash & ENVIRONMENT_SMASH_RWALLS))
-		playsound(src, 'sound/blank.ogg', 100, TRUE)
 		dismantle_wall(1)
 		return
 

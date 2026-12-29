@@ -14,7 +14,7 @@
 	attack_verb = list("whips", "lashes")
 
 	max_integrity = 300
-	equip_sound = 'sound/blank.ogg'
+	equip_sound = null
 
 	sewrepair = /datum/attribute/skill/craft/tanning/patching
 	dyeable = TRUE

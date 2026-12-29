@@ -105,18 +105,18 @@
 	if(isliving(user))
 		var/mob/living/L = user
 		if(icon_state == "[base_state]over")
-			playsound(src, 'sound/combat/hits/onwood/woodimpact (1).ogg', 100)
+			playsound(src, /datum/sound_effect/woodimpact, 100)
 			user.visible_message("<span class='warning'>[user] kicks [src]!</span>", \
 				"<span class='warning'>I kick [src]!</span>")
 			return
 		if(prob(GET_MOB_ATTRIBUTE_VALUE(L, STAT_STRENGTH) * 8))
-			playsound(src, 'sound/combat/hits/onwood/woodimpact (1).ogg', 100)
+			playsound(src, /datum/sound_effect/woodimpact, 100)
 			user.visible_message("<span class='warning'>[user] kicks over [src]!</span>", \
 				"<span class='warning'>I kick over [src]!</span>")
 			burn_out()
 			knock_over()
 		else
-			playsound(src, 'sound/combat/hits/onwood/woodimpact (1).ogg', 100)
+			playsound(src, /datum/sound_effect/woodimpact, 100)
 			user.visible_message("<span class='warning'>[user] kicks [src]!</span>", \
 				"<span class='warning'>I kick [src]!</span>")
 

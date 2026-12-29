@@ -7,6 +7,8 @@ SUBSYSTEM_DEF(damoverlays)
 	var/list/processing = list()
 	processing_flag = PROCESSING_DAMOVERLAYS
 
+	theatrical_msg = "Visualising agony..."
+
 /datum/controller/subsystem/damoverlays/fire(resumed = 0)
 	if (!resumed || !src.currentrun.len)
 		src.currentrun = processing.Copy()

@@ -10,7 +10,6 @@
 	var/mode = MONKEY_IDLE
 	var/list/myPath = list()
 	var/list/blacklistItems = list()
-	var/maxStepsTick = 6
 	var/best_force = 0
 	var/martial_art = new/datum/martial_art
 	var/resisting = FALSE
@@ -29,24 +28,11 @@
 	if(!target || IsStandingStill())
 		return 0
 
-	if(myPath.len <= 0)
-		myPath = get_path_to(src, get_turf(target), TYPE_PROC_REF(/turf, Heuristic_cardinal_3d), MAX_RANGE_FIND + 1, 250,1)
-
-	if(myPath)
-		if(myPath.len > 0)
-			for(var/i = 0; i < maxStepsTick; ++i)
-				if(!IsDeadOrIncap())
-					if(myPath.len >= 1)
-						walk_to(src,myPath[1],0,5)
-						myPath -= myPath[1]
-			return 1
-
-	// failed to path correctly so just try to head straight for a bit
-	walk_to(src,get_turf(target),0,5)
-	sleep(1)
-	walk_to(src,0)
-
-	return 0
+	if(IsDeadOrIncap())
+		return FALSE
+	if(!length(myPath) || get_dist_3d(myPath[length(myPath)], target) > 1)
+		myPath = get_path_to(src, get_turf(target), TYPE_PROC_REF(/turf, Heuristic_cardinal_3d), MAX_RANGE_FIND + 1, 250, 1)
+	return follow_nav_path(myPath)
 
 // taken from /mob/living/carbon/human/interactive/
 /mob/living/carbon/spirit/proc/IsDeadOrIncap(checkDead = TRUE)
@@ -129,7 +115,7 @@
 	target = null
 	a_intent = INTENT_HELP
 	frustration = 0
-	walk_to(src,0)
+	myPath.Cut()
 
 /mob/living/carbon/spirit/Crossed(atom/movable/AM)
 	if(!IsDeadOrIncap() && ismob(AM) && target)

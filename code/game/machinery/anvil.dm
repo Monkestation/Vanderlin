@@ -108,9 +108,9 @@
 
 	var/expected_ingot_type
 	if(working_material.melting_material)
-		var/datum/material/mat = GET_ATTRIBUTE_DATUM(working_material.melting_material)
+		var/datum/material/mat = GET_MATERIAL_DATUM(working_material.melting_material)
 		expected_ingot_type = mat?.solid_form
-	else if(working_material.smeltresult)
+	if(working_material.smeltresult && !expected_ingot_type)
 		if(istype(working_material.smeltresult, /obj/item/ingot))
 			expected_ingot_type = working_material.smeltresult
 			if(istype(expected_ingot_type, /obj/item/ingot/steel_slag))

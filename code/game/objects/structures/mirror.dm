@@ -8,7 +8,7 @@
 	anchored = TRUE
 	max_integrity = 200
 	integrity_failure = 0.9
-	break_sound = "glassbreak"
+	break_sound = /datum/sound_effect/glassbreak
 	attacked_sound = 'sound/combat/hits/onglass/glasshit.ogg'
 	SET_BASE_PIXEL(0, 32)
 	var/magick_mirror = FALSE

@@ -1,0 +1,7 @@
+author: "ModDownloading"
+delete-after: True
+changes:
+  - rscadd: "Barbarians, Fighters, Monster Hunters, Woodcutters, and Swashbucklers can now be any species."
+  - rscadd: "Rakshari can now be Dungeoneers."
+  - rscadd: "The Guards for the Prisoner Wave and the Teacher for the Magic School Expedition can now be any species except Kobolds and Snow Elf/Half-Snow Elf. The Students for the latter can be any species, like Mage Apprentices can."
+  - rscadd: "Feldshers can now be any species the Apothecaries can, like before."

@@ -10,7 +10,7 @@
 	attack_verb = list("bashed", "whacked", "educated")
 	resistance_flags = FLAMMABLE
 	drop_sound = 'sound/foley/dropsound/book_drop.ogg'
-	pickup_sound = 'sound/blank.ogg'
+	pickup_sound = null
 	/// Pages still needed before the binding is complete
 	var/pages_left = 4
 	///wahhhh

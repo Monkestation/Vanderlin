@@ -26,6 +26,6 @@
 	if(!.)
 		return
 	if(!silent && sound_effect)
-		playsound(affected.owner, pick(sound_effect), 90, TRUE)
+		playsound(affected.owner, sound_effect, 90, TRUE)
 	affected.knock_out_teeth(rand(1, 4))
 	qdel(src)

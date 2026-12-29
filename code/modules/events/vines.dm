@@ -231,7 +231,7 @@
 	var/energy = 0
 	var/max_energy = 2
 	var/list/mutations = list()
-	break_sound = "plantcross"
+	break_sound = /datum/sound_effect/plantcross
 	destroy_sound = null
 	attacked_sound = 'sound/misc/woodhit.ogg'
 	var/current_state = "Light"
@@ -398,7 +398,7 @@
 	max_integrity = 300
 	resistance_flags = FIRE_PROOF
 	armor_type = /datum/armor/black_briar
-	attacked_sound = list('sound/combat/hits/armor/chain_slashed (1).ogg', 'sound/combat/hits/armor/chain_slashed (2).ogg', 'sound/combat/hits/armor/chain_slashed (3).ogg')
+	attacked_sound = /datum/sound_effect/chainslash
 
 /obj/structure/vine/black_briar/Initialize()
 	. = ..()

@@ -8,7 +8,7 @@
 	equip_delay_self = 4 SECONDS
 	unequip_delay_self = 4 SECONDS
 	equip_sound = 'sound/foley/equip/equip_armor_plate.ogg'
-	pickup_sound = "rustle"
+	pickup_sound = /datum/sound_effect/rummaging
 	sellprice = VALUE_STEEL_ARMOR
 	clothing_flags = CANT_SLEEP_IN
 	//Plate doesn't protect a lot against blunt
@@ -22,7 +22,7 @@
 
 /obj/item/clothing/armor/plate/Initialize()
 	. = ..()
-	AddComponent(/datum/component/item_equipped_movement_rustle, custom_sounds = SFX_PLATE_STEP)
+	AddComponent(/datum/component/item_equipped_movement_rustle, custom_sounds = /datum/sound_effect/plate_step)
 
 /obj/item/clothing/armor/plate/iron
 	name = "iron half-plate"
@@ -242,14 +242,14 @@
 	sellprice = 0 // Incredibly evil armor, this should be burnt, nobody wants this
 
 /obj/item/clothing/armor/plate/full/inhumen/zizo
-	name = "darksteel fullplate"
+	name = "avantyne fullplate"
 	desc = "Full plate. Called forth from the edge of what should be known. In Her name."
 	icon_state = "zizoplate"
 	melting_material = /datum/material/avantyne
-	max_integrity = INTEGRITY_OLD_STRONGEST * INTEGRITY_MOD_DARKSTEEL
+	max_integrity = INTEGRITY_OLD_STRONGEST * INTEGRITY_MOD_AVANTYNE
 
 /obj/item/clothing/armor/plate/full/inhumen/zizo/alt
-	name = "ribbed darksteel fullplate"
+	name = "ribbed avantyne fullplate"
 	icon_state = "zizoplatechest_med"
 
 //................ Matthios Armor ...............//
@@ -290,7 +290,7 @@
 
 /obj/item/clothing/armor/plate/full/silver/Initialize(mapload)
 	. = ..()
-	enchant(/datum/enchantment/silver)
+	enchant(/datum/enchantment/on_hit/silver)
 
 /obj/item/clothing/armor/plate/fluted
 	name = "fluted half-plate"

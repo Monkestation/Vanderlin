@@ -2,6 +2,8 @@ TIMER_SUBSYSTEM_DEF(runechat)
 	name = "Runechat"
 	priority = FIRE_PRIORITY_DEFAULT
 
+	theatrical_msg = "Visualising words..."
+
 	var/list/datum/callback/message_queue = list()
 
 /datum/controller/subsystem/timer/runechat/fire(resumed)

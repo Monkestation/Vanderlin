@@ -100,8 +100,7 @@
 
 	pre_icon_state = "trap"
 	post_icon_state = "stab"
-	post_sound = 'sound/combat/parry/bladed/bladedsmall (3).ogg'
-
+	post_sound = /datum/sound_effect/dagger
 	stamina_cost = 20
 
 	attack_delay = 0.5 SECONDS
@@ -204,7 +203,7 @@
 	tile_coordinates = list(list(-1,-1), list(1,-1), list(-1,0), list(0,0), list(1,0))
 	pre_icon_state = "warning"
 	post_icon_state = "sweep_fx"
-	post_sound = 'sound/combat/wooshes/blunt/wooshmed (1).ogg'
+	post_sound = /datum/sound_effect/bluntwooshmed
 	attack_delay = 0.6 SECONDS
 	cooldown = 15 SECONDS
 	stamina_cost = 20
@@ -303,7 +302,7 @@
 	pre_icon_state = "fx_trap_long"
 	pre_sound = 'sound/combat/rend_hit.ogg'
 	post_icon_state = "sweep_fx"
-	post_sound = 'sound/combat/wooshes/bladed/wooshlarge (3).ogg'
+	post_sound = /datum/sound_effect/bladewooshlarge
 
 	stamina_cost = 35
 
@@ -423,7 +422,7 @@
 	pre_icon_state = "trap"
 	pre_sound = 'sound/combat/ground_smash_start.ogg'
 	post_icon_state = "kick_fx"
-	post_sound = 'sound/combat/hits/punch/punch_hard (2).ogg'
+	post_sound = /datum/sound_effect/punch
 
 	stamina_cost = 20
 

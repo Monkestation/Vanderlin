@@ -42,13 +42,13 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 
 /obj/item/match/proc/matchignite()
 	if(!lit && !burnt)
-		playsound(src, "sound/items/match.ogg", 100, FALSE)
+		playsound(src, /datum/sound_effect/match, 100, FALSE)
 		lit = TRUE
 		icon_state = "match_lit"
 		damtype = "fire"
 		force = 3
 		set_light(3)
-		hitsound = list('sound/blank.ogg')
+		hitsound = null
 		name = "lit [initial(name)]"
 		desc = ""
 		attack_verb = list("burnt","singed")
@@ -197,7 +197,7 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 
 	lit = TRUE
 	attack_verb = list("burnt", "singed")
-	hitsound = list('sound/blank.ogg')
+	hitsound = null
 	damtype = "fire"
 	force = 4
 	if(reagents.get_reagent_amount(/datum/reagent/toxin/plasma)) // the plasma explodes when exposed to fire
@@ -382,11 +382,27 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 	icon_state = "zigaroff"
 	icon_on = "zigaron"
 	type_butt = /obj/item/cigbutt/zigar
-	chem_volume = 120
+	chem_volume = 160
 	list_reagents = list(/datum/reagent/drug/nicotine = 120)
 
 /obj/item/cigbutt/zigar
 	name = "zigar butt"
+
+/obj/item/clothing/face/cigarette/rollie/cannabis/zigar
+	name = "bog zigar"
+	desc = "A strong, rugged verison of the slightly less common swampweed zig, this isnt 'normal', or 'weak' by any standards- No, this is for the hardy, the rough and tough, and a real maaaaaaan... Wooooooah..."
+	icon_state = "bogzigaroff"
+	icon_on = "bogzigaron"
+	type_butt = /obj/item/cigbutt/zigar
+	chem_volume = 160
+	list_reagents = list(/datum/reagent/drug/space_drugs = 60)
+
+/obj/item/clothing/face/cigarette/rollie/cannabis/zigar/baked
+	name = "mud-baked bog 'bum"
+	desc = "A very sturdy, muddied verison of the rare and exotic bog zigar, this isnt 'clean', or for the weak hearted- No, this is for the Briar, the grimy Swampdweller, and a real maaaaaaan... Wooooooah..."
+	icon_state = "bakedzigaroff"
+	icon_on = "bakedzigaron"
+	smoketime = 240
 
 /////////////////
 //SMOKING PIPES//
@@ -537,7 +553,6 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 /obj/item/lighter/suicide_act(mob/living/carbon/user)
 	if (lit)
 		user.visible_message(span_suicide("[user] begins holding \the [src]'s flame up to [user.p_their()] face! It looks like [user.p_theyre()] trying to commit suicide!"))
-		playsound(src, 'sound/blank.ogg', 50, TRUE)
 		return FIRELOSS
 	else
 		user.visible_message(span_suicide("[user] begins whacking [user.p_them()]self with \the [src]! It looks like [user.p_theyre()] trying to commit suicide!"))
@@ -558,12 +573,12 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 	if(lit)
 		force = 5
 		damtype = "fire"
-		hitsound = list('sound/blank.ogg')
+		hitsound = null
 		attack_verb = list("burnt", "singed")
 		set_light(1)
 		START_PROCESSING(SSobj, src)
 	else
-		hitsound = list("swing_hit")
+		hitsound = /datum/sound_effect/swing_hit
 		force = 0
 		attack_verb = null //human_defense.dm takes care of it
 		set_light(0)

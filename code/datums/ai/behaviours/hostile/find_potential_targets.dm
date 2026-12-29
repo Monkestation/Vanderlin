@@ -4,7 +4,7 @@
 GLOBAL_LIST_INIT(target_interested_atoms, typecacheof(list(/mob)))
 
 /datum/ai_behavior/find_potential_targets
-	action_cooldown = 2 SECONDS
+	action_cooldown = 0.2 SECONDS
 	/// How far can we see stuff?
 	var/vision_range = 9
 
@@ -52,18 +52,18 @@ GLOBAL_LIST_INIT(target_interested_atoms, typecacheof(list(/mob)))
 		if(living_target.stat == DEAD)
 			filtered_targets -= living_target
 			continue
-		if(!living_target.rogue_sneaking)
-			continue
-		var/extra_chance = (living_mob.health <= living_mob.maxHealth * 50) ? 30 : 0 // if we're below half health, we're way more alert
-		if (!living_mob.npc_detect_sneak(living_target, extra_chance))
-			filtered_targets -= living_target
 
 	if(!filtered_targets.len)
 		failed_to_find_anyone(controller, target_key, targetting_datum_key, hiding_location_key)
-		finish_action(controller, succeeded = FALSE)
 		return
 
 	var/atom/target = pick_final_target(controller, filtered_targets)
+
+	if(isliving(target))
+		var/mob/living/living_target = target
+		if(living_target.m_intent == MOVE_INTENT_SNEAK && !living_mob.npc_detect_sneak(living_target))
+			return
+
 	controller.set_blackboard_key(target_key, target)
 
 	var/atom/potential_hiding_location = targetting_datum.find_hidden_mobs(living_mob, target)
@@ -123,7 +123,7 @@ GLOBAL_LIST_INIT(target_interested_atoms, typecacheof(list(/mob)))
 	return TRUE
 
 /datum/ai_behavior/find_potential_targets/proc/new_atoms_found(list/atom/movable/found, datum/ai_controller/controller, target_key, datum/targetting_datum/strategy, hiding_location_key)
-	var/mob/pawn = controller.pawn
+	var/mob/living/pawn = controller.pawn
 	var/list/accepted_targets = list()
 	for(var/maybe_target in found)
 		if(maybe_target == pawn)
@@ -133,7 +133,17 @@ GLOBAL_LIST_INIT(target_interested_atoms, typecacheof(list(/mob)))
 			continue
 		if(!strategy.can_attack(pawn, maybe_target))
 			continue
+		if(isliving(maybe_target))
+			var/mob/living/target = maybe_target
+			if(target.m_intent == MOVE_INTENT_SNEAK && !pawn.npc_detect_sneak(target))
+				continue
 		accepted_targets += maybe_target
+
+	if(!length(accepted_targets))
+		var/datum/proximity_monitor/field = controller.blackboard[BB_FIND_TARGETS_FIELD(type)]
+		qdel(field)
+		controller.modify_cooldown(src, world.time)
+		return
 
 	// Alright, we found something acceptable, let's use it yeah?
 	var/atom/target = pick_final_target(controller, accepted_targets)
@@ -152,7 +162,7 @@ GLOBAL_LIST_INIT(target_interested_atoms, typecacheof(list(/mob)))
 		var/datum/proximity_monitor/field = controller.blackboard[BB_FIND_TARGETS_FIELD(type)]
 		qdel(field) // autoclears so it's fine
 		controller.CancelActions() // On retarget cancel any further queued actions so that they will setup again with new target
-		controller.modify_cooldown(controller, world.time + get_cooldown(controller))
+		controller.modify_cooldown(src, world.time + get_cooldown(controller))
 
 /// Returns the desired final target from the filtered list of targets
 /datum/ai_behavior/find_potential_targets/proc/pick_final_target(datum/ai_controller/controller, list/filtered_targets)

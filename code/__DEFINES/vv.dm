@@ -110,6 +110,7 @@
 #define VV_HK_DIRECT_CONTROL "direct_control"
 #define VV_HK_GIVE_CONTROL_TO_PLAYER "Give Control To Player"
 #define VV_HK_OFFER_GHOSTS "offer_ghosts"
+#define VV_HK_SET_ACCENT "set_accent"
 
 // /mob/living
 #define VV_HK_MODIFY_STATS "modstats"

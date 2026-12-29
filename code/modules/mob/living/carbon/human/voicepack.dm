@@ -6,7 +6,7 @@
 	if(istext(soundin))
 		switch(soundin)
 			if("asdf")
-				used = 'sound/blank.ogg'
+				used = null
 		return used
 
 /datum/voicepack/proc/getfyoung(soundin)
@@ -14,7 +14,7 @@
 	if(istext(soundin))
 		switch(soundin)
 			if("asdf")
-				used = 'sound/blank.ogg'
+				used = null
 		return used
 
 /datum/voicepack/proc/getmold(soundin)
@@ -38,7 +38,7 @@
 			if("asdf")
 				used = pick('sound/vo/male/squire/laugh (1).ogg','sound/vo/male/squire/laugh (2).ogg')
 		if(!used) //always silent
-			used = 'sound/blank.ogg'
+			used = null
 		return used
 
 /datum/voicepack/proc/getfsilenced(soundin)
@@ -48,5 +48,5 @@
 			if("asdf")
 				used = pick('sound/vo/male/squire/laugh (1).ogg','sound/vo/male/squire/laugh (2).ogg')
 		if(!used) //always silent
-			used = 'sound/blank.ogg'
+			used = null
 		return used

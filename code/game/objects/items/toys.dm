@@ -51,7 +51,6 @@
 	new ash_type(loc)
 	visible_message(span_warning("[src] explodes!"),
 		span_hear("I hear an explosion!"))
-	playsound(src, 'sound/blank.ogg', 50, TRUE)
 	qdel(src)
 
 /obj/item/toy/snappop/fire_act(added, maxstacks)
@@ -99,7 +98,6 @@
 
 /obj/item/toy/cards/suicide_act(mob/living/carbon/user)
 	user.visible_message(span_suicide("[user] is slitting [user.p_their()] wrists with \the [src]! It looks like [user.p_they()] [user.p_have()] a crummy hand!"))
-	playsound(src, 'sound/blank.ogg', 50, TRUE)
 	return BRUTELOSS
 
 /obj/item/toy/cards/proc/apply_card_vars(obj/item/toy/cards/newobj, obj/item/toy/cards/sourceobj) // Applies variables for supporting multiple types of card deck
@@ -195,7 +193,6 @@
 			to_chat(user, span_notice("I shuffle the deck."))
 			cards = shuffle(cards)
 		user.visible_message(span_notice("[user] shuffles the deck."))
-		playsound(src, 'sound/blank.ogg', 50, TRUE)
 		cooldown = world.time
 
 /obj/item/toy/cards/deck/interact(mob/user)
@@ -485,7 +482,7 @@
 	desc = "A pack of cards."
 	icon_state = "deck_syndicate_full"
 	deckstyle = "syndicate"
-	card_hitsound = 'sound/blank.ogg'
+	card_hitsound = null
 	card_force = 5
 	card_throwforce = 10
 	card_throw_speed = 1

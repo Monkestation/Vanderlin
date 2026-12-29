@@ -7,7 +7,7 @@
 	density = TRUE
 	anchored = FALSE
 	max_integrity = 80
-	attacked_sound = list('sound/combat/hits/onwood/woodimpact (1).ogg','sound/combat/hits/onwood/woodimpact (2).ogg')
+	attacked_sound = /datum/sound_effect/woodimpact
 	var/final/atom/movable/inserted = null
 	var/final/active_color = null
 	/// Allow holder'd mobs
@@ -109,7 +109,7 @@
 		dat += "<A href='byond://?src=[ref];action=eject'>Remove item.</A>"
 		dat += "<HR>"
 
-		dat += "Color: <span style='color:[active_color];'>&#9898;</span>"
+		dat += "Color: <span style='color:[active_color];'>&#9670;</span>"
 		dat += "<BR>"
 		dat += "<A href='byond://?src=[ref];action=select'>Select new color.</A>"
 		dat += "<BR>"
@@ -145,6 +145,7 @@
 			if(!choice)
 				return
 			active_color = selectable_colors[choice]
+			interact(user) // refresh the menu
 
 		if("paint")
 			if(!inserted)
@@ -190,7 +191,7 @@
 	if(!istype(user))
 		return
 
-	playsound(src, 'sound/combat/hits/onwood/woodimpact (1).ogg', 100)
+	playsound(src, /datum/sound_effect/woodimpact, 100)
 	user.visible_message( \
 		span_warning("[user] kicks [src]!"), \
 		span_warning("I kick [src]!"), \

@@ -1,6 +1,6 @@
 /datum/action/cooldown/spell/undirected/locate_dead
 	name = "Locate Corpse"
-	desc = ""
+	desc = "Through Necra's guidance, find the corpses in need of burial."
 	button_icon_state = "necraeye"
 	sound = 'sound/magic/whiteflame.ogg'
 

@@ -188,7 +188,7 @@
 	layer = ABOVE_MOB_LAYER
 	plane = GAME_PLANE_UPPER
 	obj_flags = CAN_BE_HIT | BLOCK_Z_OUT_DOWN
-	attacked_sound = list("sound/combat/hits/onmetal/metalimpact (1).ogg", "sound/combat/hits/onmetal/metalimpact (2).ogg")
+	attacked_sound = /datum/sound_effect/metalimpact
 	var/run_wclass_check = TRUE
 
 /obj/structure/bars/CanAllowThrough(atom/movable/mover, turf/target)
@@ -215,7 +215,7 @@
 	name = "wooden barrier"
 	desc = "Decorative wooden barrier made to keep things in or out."
 	icon = 'icons/roguetown/misc/structure.dmi'
-	attacked_sound = list("sound/combat/hits/onmetal/mwoodimpact (1).ogg", "sound/combat/hits/onmetal/woodimpact (2).ogg")
+	attacked_sound = /datum/sound_effect/woodimpact
 
 /obj/structure/bars/alt
 	icon_state = "bars_alt"
@@ -295,13 +295,13 @@
 	damage_deflection = 5
 	blade_dulling = DULLING_BASHCHOP
 	obj_flags = CAN_BE_HIT | BLOCK_Z_OUT_DOWN | BLOCK_Z_IN_UP
-	attacked_sound = list('sound/combat/hits/onmetal/grille (1).ogg', 'sound/combat/hits/onmetal/grille (2).ogg', 'sound/combat/hits/onmetal/grille (3).ogg')
+	attacked_sound = /datum/sound_effect/grille
 	redstone_structure = TRUE
 	var/togg = FALSE
 	var/static/list/turf_traits = list(TRAIT_IMMERSE_STOPPED, TRAIT_CHASM_STOPPED)
 
 /obj/structure/bars/grille/Initialize()
-	AddElement(/datum/element/footstep_override, footstep = FOOTSTEP_CATWALK)
+	AddElement(/datum/element/footstep_override, footstep = FOOTSTEP_CATWALK, land_sound = 'sound/foley/jumpland/metalland.ogg')
 	AddElement(/datum/element/give_turf_traits, string_list(turf_traits))
 	dir = pick(GLOB.cardinals)
 	return ..()
@@ -333,7 +333,7 @@
 	name = "decorative wooden arch"
 	desc = "A wooden decorative arch intended to complement a table or worktop while preventing intrusion."
 	icon_state = "wooden_barrier"
-	attacked_sound = list("sound/combat/hits/onwood/woodimpact (1).ogg", "sound/combat/hits/onwood/woodimpact (2).ogg")
+	attacked_sound = /datum/sound_effect/woodimpact
 
 /obj/structure/plank
 	name = "plank"
@@ -361,13 +361,13 @@
 	damage_deflection = 5
 	blade_dulling = DULLING_BASHCHOP
 	obj_flags = CAN_BE_HIT | BLOCK_Z_OUT_DOWN | BLOCK_Z_IN_UP
-	attacked_sound = list('sound/combat/hits/onmetal/grille (1).ogg', 'sound/combat/hits/onmetal/grille (2).ogg', 'sound/combat/hits/onmetal/grille (3).ogg')
+	attacked_sound = /datum/sound_effect/grille
 	smeltresult = /obj/item/ingot/bronze
 	var/togg = FALSE
 
 /obj/structure/bars/pipe/Initialize()
 	. = ..()
-	AddElement(/datum/element/footstep_override, footstep = FOOTSTEP_CATWALK)
+	AddElement(/datum/element/footstep_override, footstep = FOOTSTEP_CATWALK, land_sound = 'sound/foley/jumpland/metalland.ogg')
 	AddElement(/datum/element/give_turf_traits, string_list(list(TRAIT_IMMERSE_STOPPED, TRAIT_CHASM_STOPPED)))
 
 /obj/structure/bars/pipe/left
@@ -392,7 +392,7 @@
 	max_integrity = 100
 	integrity_failure = 0.5
 	dir = SOUTH
-	break_sound = "glassbreak"
+	break_sound = /datum/sound_effect/glassbreak
 	destroy_sound = 'sound/combat/hits/onwood/destroyfurniture.ogg'
 	attacked_sound = 'sound/combat/hits/onglass/glasshit.ogg'
 	var/datum/looping_sound/clockloop/soundloop
@@ -416,7 +416,7 @@
 	icon_state = "b[initial(icon_state)]"
 	if(soundloop)
 		soundloop.stop()
-	attacked_sound = list('sound/combat/hits/onwood/woodimpact (1).ogg','sound/combat/hits/onwood/woodimpact (2).ogg')
+	attacked_sound = /datum/sound_effect/woodimpact
 
 /obj/structure/fluff/clock/atom_fix()
 	. = ..()
@@ -485,7 +485,7 @@
 	max_integrity = 100
 	integrity_failure = 0.5
 	var/datum/looping_sound/clockloop/soundloop
-	break_sound = "glassbreak"
+	break_sound = /datum/sound_effect/glassbreak
 	destroy_sound = 'sound/combat/hits/onwood/destroyfurniture.ogg'
 	attacked_sound = 'sound/combat/hits/onglass/glasshit.ogg'
 	SET_BASE_PIXEL(0, 32)
@@ -528,7 +528,7 @@
 	icon_state = "b[initial(icon_state)]"
 	if(soundloop)
 		soundloop.stop()
-	attacked_sound = list('sound/combat/hits/onwood/woodimpact (1).ogg','sound/combat/hits/onwood/woodimpact (2).ogg')
+	attacked_sound = /datum/sound_effect/woodimpact
 
 /obj/structure/fluff/wallclock/atom_fix()
 	. = ..()
@@ -567,14 +567,13 @@
 	desc = ""
 	icon = 'icons/roguetown/misc/structure.dmi'
 	icon_state = "shitsign"
-	density = TRUE
 	anchored = TRUE
 	layer = ABOVE_MOB_LAYER
 	plane = GAME_PLANE_UPPER
 	blade_dulling = DULLING_BASHCHOP
 	max_integrity = 500
 	destroy_sound = 'sound/combat/hits/onwood/destroyfurniture.ogg'
-	attacked_sound = list('sound/combat/hits/onwood/woodimpact (1).ogg','sound/combat/hits/onwood/woodimpact (2).ogg')
+	attacked_sound = /datum/sound_effect/woodimpact
 
 /obj/structure/fluff/signage/examine(mob/user)
 	. = ..()
@@ -896,22 +895,6 @@
 	density = FALSE
 	anchored = FALSE
 
-/obj/structure/fluff/clutter/tablecloth/moon
-	name = "tablecloth"
-	desc = "A decorative table cloth depicting the moon."
-	icon = 'icons/roguetown/misc/structure.dmi'
-	icon_state = "tablecloth_moon"
-	density = FALSE
-	anchored = FALSE
-
-/obj/structure/fluff/clutter/tablecloth/sun
-	name = "tablecloth"
-	desc = "A decorative table cloth depicting the sun."
-	icon = 'icons/roguetown/misc/structure.dmi'
-	icon_state = "tablecloth_sun"
-	density = FALSE
-	anchored = FALSE
-
 /obj/structure/fluff/moonrug
 	name = "moon rug"
 	desc = "A decorative rug depicting the phases of the moon."
@@ -1130,11 +1113,17 @@
 	icon_state = "evilidol"
 	icon = 'icons/roguetown/misc/structure.dmi'
 
+/obj/structure/fluff/statue/evil/examine(mob/user)
+	. = ..()
+	if(user.mind?.has_antag_datum(/datum/antagonist/bandit))
+		. += "You may make a maximum of [MAX_BANDIT_REWARDS] sacrifices to the idol."
+		. += "You can collect a maximum of [get_max_triumphs()] triumphs for your sacrifices."
+
 /obj/structure/fluff/statue/evil/attackby(obj/item/W, mob/user, list/modifiers)
 	if(user.mind)
 		var/datum/antagonist/bandit/B = user.mind.has_antag_datum(/datum/antagonist/bandit)
 		if(B)
-			if(B.tri_amt >= 8)
+			if(B.reward_amt >= MAX_BANDIT_REWARDS)
 				to_chat(user, span_warning("The idol had collected enough tribute from you."))
 				return
 			if(istype(W, /obj/item/reagent_containers/lux))
@@ -1161,12 +1150,13 @@
 	return ..()
 
 /obj/structure/fluff/statue/evil/proc/give_rewards(datum/antagonist/bandit/offering_bandit, mob/user)
-	offering_bandit.tri_amt++
-	user.mind.adjust_triumphs(1)
+	offering_bandit.reward_amt++
 	offering_bandit.contrib -= 80
+	if(offering_bandit.reward_amt <= get_max_triumphs())
+		user.mind.adjust_triumphs(1, reason = "Pleased the Master Thief.")
 
 	var/obj/item/I
-	switch(offering_bandit.tri_amt)
+	switch(offering_bandit.reward_amt)
 		if(1)
 			I = new /obj/item/reagent_containers/glass/bottle/healthpot(user.loc)
 		if(2)
@@ -1234,10 +1224,13 @@
 	if(I)
 		I.sellprice = 0
 
-	if(offering_bandit.contrib >= 100 && offering_bandit.tri_amt < 8)
+	if(offering_bandit.contrib >= 100 && offering_bandit.reward_amt < MAX_BANDIT_REWARDS)
 		give_rewards(offering_bandit, user)
 	else
 		playsound(src,'sound/items/matidol2.ogg', 50, TRUE)
+
+/obj/structure/fluff/statue/evil/proc/get_max_triumphs()
+	return clamp(floor(length(GLOB.clients) / 15), 1, 4)
 
 /obj/structure/fluff/statue/graggar
 	name = "Graggar Idol"
@@ -1252,7 +1245,7 @@
 	icon_state = "psycross"
 	icon = 'icons/roguetown/misc/tallstructure.dmi'
 	break_sound = 'sound/combat/hits/onwood/destroyfurniture.ogg'
-	attacked_sound = list('sound/combat/hits/onwood/woodimpact (1).ogg','sound/combat/hits/onwood/woodimpact (2).ogg')
+	attacked_sound = /datum/sound_effect/woodimpact
 	density = TRUE
 	anchored = TRUE
 	blade_dulling = DULLING_BASHCHOP
@@ -1308,26 +1301,26 @@
 	name = "pantheon cross"
 	icon_state = "psycrosschurch"
 	break_sound = null
-	attacked_sound = list("sound/combat/hits/onmetal/metalimpact (1).ogg", "sound/combat/hits/onmetal/metalimpact (2).ogg")
+	attacked_sound = /datum/sound_effect/metalimpact
 
 /obj/structure/fluff/psycross/astrata
 	name = "astratan cross"
 	icon_state = "astratancross"
 	desc = "A towering monument to Astrata. Those who stand beneath it feel the warmth of her light."
 	break_sound = null
-	attacked_sound = list("sound/combat/hits/onmetal/metalimpact (1).ogg", "sound/combat/hits/onmetal/metalimpact (2).ogg")
+	attacked_sound = /datum/sound_effect/metalimpact
 
 /obj/structure/fluff/psycross/astrata/gold
 	name = "astratan cross"
 	icon_state = "astratancross_g"
 	break_sound = null
-	attacked_sound = list("sound/combat/hits/onmetal/metalimpact (1).ogg", "sound/combat/hits/onmetal/metalimpact (2).ogg")
+	attacked_sound = /datum/sound_effect/metalimpact
 
 /obj/structure/fluff/psycross/zizocross
 	name = "inverted cross"
 	desc = "An unholy symbol. Blasphemy for most, reverence for few."
 	icon_state = "zizoinvertedcross"
-	attacked_sound = list("sound/combat/hits/onmetal/metalimpact (1).ogg", "sound/combat/hits/onmetal/metalimpact (2).ogg")
+	attacked_sound = /datum/sound_effect/metalimpact
 	divine = FALSE
 
 /obj/structure/fluff/psycross/crafted
@@ -1377,7 +1370,7 @@
 	name = "silver psydonic crucifix"
 	icon_state = "psycruci_s"
 	desc = "Constructed of Blessed Silver, this crucifix symbolises absolute faith in the ONE - For PSYDON WEEPS, for all mortal ilk. PSYDON WEEPS, for all who walk upon the soil. PSYDON WEEPS..."
-	attacked_sound = list("sound/combat/hits/onmetal/metalimpact (1).ogg", "sound/combat/hits/onmetal/metalimpact (2).ogg")
+	attacked_sound = /datum/sound_effect/metalimpact
 	max_integrity = 450
 
 /obj/structure/fluff/psycross/attack_hand_secondary(mob/living/carbon/user, list/modifiers)
@@ -1673,7 +1666,7 @@
 
 /obj/structure/fluff/steamvent/Initialize()
 	. = ..()
-	AddElement(/datum/element/footstep_override, footstep = FOOTSTEP_CATWALK)
+	AddElement(/datum/element/footstep_override, footstep = FOOTSTEP_CATWALK, land_sound = 'sound/foley/jumpland/metalland.ogg')
 	var/obj/effect/abstract/shared_particle_holder/steamvent_particle = add_shared_particles(/particles/smoke/cig/big, "steam_vent", pool_size = 4)
 	steamvent_particle.particles.position = generator(GEN_BOX, list(-14, -14), list(14, 14))
 

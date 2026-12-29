@@ -138,3 +138,24 @@
 	ui_category = "Shirts"
 
 	triumph_cost_permanent = 250
+
+/datum/loadout_item/fancy
+	name = "Fancy Tunic"
+	item_path = /obj/item/clothing/shirt/undershirt/fancy
+	ui_category = "Shirts"
+
+	triumph_cost_permanent = 50
+
+/datum/loadout_item/formal
+	name = "Formal Shirt"
+	item_path = /obj/item/clothing/shirt/undershirt/formal
+	ui_category = "Shirts"
+
+	triumph_cost_permanent = 25
+
+/datum/loadout_item/fancy
+	name = "Rockhill Sweater"
+	item_path = /obj/item/clothing/shirt/sweater
+	ui_category = "Shirts"
+
+	triumph_cost_permanent = 100

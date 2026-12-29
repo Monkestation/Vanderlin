@@ -21,14 +21,13 @@
 	flags_1 = CONDUCT_1
 	possible_item_intents = list(/datum/intent/food, /datum/intent/stab)
 	attack_verb = list("attacked", "stabbed", "poked")
-	hitsound = 'sound/blank.ogg'
+	hitsound = null
 	armor_type = /datum/armor/fork
 	item_weight = 30 GRAMS
 	tool_behaviour = TOOL_FORK
 
 /obj/item/kitchen/fork/suicide_act(mob/living/carbon/user)
 	user.visible_message("<span class='suicide'>[user] stabs \the [src] into [user.p_their()] chest! It looks like [user.p_theyre()] trying to take a bite out of [user.p_them()]self!</span>")
-	playsound(src, 'sound/blank.ogg', 50, TRUE)
 	return BRUTELOSS
 
 /obj/item/kitchen/fork/interact_with_atom(atom/interacting_with, mob/living/user, list/modifiers)

@@ -1,0 +1,5 @@
+author: "Monkeke2"
+delete-after: True
+changes:
+  - bugfix: "fixes mail being impossible to pick up."
+  - refactor: "changed mail signing to item_interaction from attackby"

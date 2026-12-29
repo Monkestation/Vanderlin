@@ -22,7 +22,7 @@
 	emote_see = list("blows")
 	attack_verb_continuous = "grips"
 	attack_verb_simple = "grip"
-	attack_sound = 'sound/blank.ogg'
+	attack_sound = null
 	speak_emote = list("wails")
 	deathmessage = "wails, disintegrating into a pile of ectoplasm!"
 	minbodytemp = 0
@@ -31,6 +31,11 @@
 	gold_core_spawnable = NO_SPAWN //too spooky for science
 	var/random = TRUE //if you want random names for ghosts or not
 	dendor_taming_chance = DENDOR_TAME_PROB_NONE
+	lighting_alpha = 127
+
+/mob/living/simple_animal/hostile/retaliate/gaseousform/cold
+	icon_state = "mist_white"
+	icon_living = "mist_white"
 
 /mob/living/simple_animal/hostile/retaliate/gaseousform/Initialize()
 	. = ..()

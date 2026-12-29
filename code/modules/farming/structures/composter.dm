@@ -58,7 +58,7 @@
 			to_chat(user, span_notice("I start flipping the compost..."))
 	else
 		to_chat(user, span_notice("I start flipping the compost by hand..."))
-		playsound(user, "rustle", 50, TRUE)
+		playsound(user, /datum/sound_effect/rummaging, 50, TRUE)
 	var/do_time = using_tool ? 2 SECONDS : 9 SECONDS
 	var/fatigue = using_tool ? 10 : 30
 	if(do_after(user, get_farming_do_time(user, do_time), src))
