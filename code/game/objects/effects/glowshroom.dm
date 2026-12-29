@@ -16,11 +16,11 @@
 /obj/structure/kneestingers/Initialize()
 	. = ..()
 	var/turf/turf = get_turf(src)
-	turf.path_weight += 50
+	turf.adjust_nav_weight(50)
 
 /obj/structure/kneestingers/Destroy()
 	var/turf/turf = get_turf(src)
-	turf.path_weight -= 50
+	turf.adjust_nav_weight(-50)
 	. = ..()
 
 /obj/structure/kneestingers/fire_act(added, maxstacks)

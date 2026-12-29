@@ -158,6 +158,10 @@
 		var/mob/living/living_target = checking
 		if(living_target.stat == DEAD)
 			return FALSE
+		// Match the initial scan for carbon NPCs, whose night vision can be shorter than their aggro range.
+		if(iscarbon(pawn))
+			var/aggro_range = pawn.ai_controller.blackboard[BB_AGGRO_RANGE] || 9
+			return living_target in hearers(aggro_range, pawn)
 		if(!(living_target in view(9, pawn)))
 			return FALSE
 	return TRUE

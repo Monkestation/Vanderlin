@@ -1,0 +1,46 @@
+name: Navmap bakes
+
+on:
+  pull_request:
+  merge_group:
+  push:
+    branches: [main]
+    paths:
+      - '_maps/map_files/**/*.dmm'
+      - '_maps/navmaps/**/*.json'
+      - 'tools/build_navmaps.py'
+      - '.github/workflows/navmaps.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/test_build_navmaps.py
+      - run: python3 tools/build_navmaps.py
+
+  update:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: navmaps-main
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 tools/test_build_navmaps.py
+      - run: python3 tools/build_navmaps.py
+      - name: Commit changed bakes
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- _maps/navmaps
+          git diff --cached --quiet && exit 0
+          git commit -m "Update baked navigation maps"
+          git push origin HEAD:main
