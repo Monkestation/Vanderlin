@@ -31,24 +31,11 @@ GLOBAL_VAR_INIT(ambush_mobconsider_cooldown, 2 MINUTES) // Cooldown for each ind
 				break
 	return kept
 
-/// Brightness of a turf from 0 to 1.
-/proc/get_ambush_turf_light(turf/here)
-	var/lit = here.get_lumcount()
-	// Sunlight is a separate overlay, not part of the corner lumcount. A turf the sun reaches
-	// counts as lit by the brightness of the current sun tint.
-	var/atom/movable/outdoor_effect/sky = here.outdoor_effect
-	if(sky && sky.state != SKY_BLOCKED)
-		var/sun_color = SSoutdoor_effects.picked_color
-		if(istext(sun_color) && length(sun_color) == 7)
-			var/sun_lit = ((GetRedPart(sun_color) * 0.299) + (GetGreenPart(sun_color) * 0.587) + (GetBluePart(sun_color) * 0.114)) / 255
-			lit = max(lit, sun_lit)
-	return clamp(lit, 0, 1)
-
 /// Returns a copy of the spawn turfs with lit ones randomly dropped, more often the brighter they are.
 /proc/filter_ambush_spawns_by_light(list/turfs)
 	var/list/kept = turfs.Copy()
 	for(var/turf/spawn_turf as anything in turfs)
-		if(prob(AMBUSH_LIGHT_REDUCTION * get_ambush_turf_light(spawn_turf)))
+		if(prob(AMBUSH_LIGHT_REDUCTION * spawn_turf.get_lumcount()))
 			kept -= spawn_turf
 	return kept
 

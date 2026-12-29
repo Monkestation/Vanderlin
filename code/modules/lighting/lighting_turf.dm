@@ -45,18 +45,15 @@
 	var/totallums = 0
 	var/thing
 	var/datum/lighting_corner/L
-	var/totalSunFalloff
 	for (thing in corners)
 		if(!thing)
 			continue
 		L = thing
 		totallums += L.lum_r + L.lum_b + L.lum_g
-		totalSunFalloff += L.sunFalloff
 
-	if(outdoor_effect && outdoor_effect.state)
-		totalSunFalloff = 4
-
-	totallums += totalSunFalloff / 4
+	if(outdoor_effect?.sky_exposure)
+		totallums *= 1 - outdoor_effect.sky_exposure * SSoutdoor_effects.sky_opacity
+		totallums += 12 * outdoor_effect.sky_exposure * SSoutdoor_effects.sky_lum
 
 	totallums /= 12 // 4 corners, each with 3 channels, get the average.
 
@@ -73,7 +70,7 @@
 	if (!lighting_object)
 		return FALSE
 
-	return !lighting_object.luminosity
+	return !lighting_object.luminosity && !outdoor_effect?.sky_exposure
 
 ///Proc to add movable sources of opacity on the turf and let it handle lighting code.
 /turf/proc/add_opacity_source(atom/movable/new_source)
@@ -95,6 +92,8 @@
 	if(opacity)
 		directional_opacity = ALL_CARDINALS
 		if(. != directional_opacity)
+			if(SSoutdoor_effects.initialized)
+				queue_sky_diffusion()
 			reconsider_lights()
 		return
 
@@ -112,6 +111,8 @@
 			SEND_SIGNAL(content, COMSIG_TURF_NO_LONGER_BLOCK_LIGHT)
 
 	if(. != directional_opacity && (. == ALL_CARDINALS || directional_opacity == ALL_CARDINALS))
+		if(SSoutdoor_effects.initialized)
+			queue_sky_diffusion()
 		reconsider_lights() //The lighting system only cares whether the tile is fully concealed from all directions or not.
 
 /turf/proc/change_area(area/old_area, area/new_area)

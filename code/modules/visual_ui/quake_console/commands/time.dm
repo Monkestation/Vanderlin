@@ -59,6 +59,8 @@
 			output.add_line("ERROR: Invalid operation. Use: set, add, or remove")
 			return
 
+	SSoutdoor_effects.get_time_of_day(immediate = TRUE)
+
 	// Get the new time for feedback
 	var/new_time = station_time()
 	var/hours = round(new_time / 36000)

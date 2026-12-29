@@ -12,3 +12,6 @@
 
 /// Called when the round has started, but before GAME_STATE_PLAYING.
 #define COMSIG_SUBSYSTEM_POST_INITIALIZE "comsig_subsystem_post_initialize"
+
+/// Sent by SSParticleWeather when fog starts, fades or ends.
+#define COMSIG_FOG_CHANGED "weather_fog_changed"

@@ -1,24 +1,5 @@
-//todo: handle moving sunlight turfs - see various uses of get_turf in lighting_object
-
-
-/*
-
-Sunlight System
-
-	Objects + Details
-		Sunlight Objects (this file)
-			- Grayscale version of lighting_object
-			- Has 3 states
-				- SKY_BLOCKED  (0)
-					- Turfs that have an opaque turf above them. Has no light themselves but is affected by SKY_VISIBLE_BORDER
-				- SKY_VISIBLE (1)
-					- Turfs that with no opaque turfs above it (no roof, glass roof, etc), with no neighbouring SKY_BLOCKED tiles
-					  Emits no light, but is fully white to display the overlay color
-				- SKY_VISIBLE_BORDER  (2)
-					- Turfs that with no opaque turfs above it (no roof, glass roof, etc), which neighbour at least one SKY_BLOCKED tile.
-				     Emits light to SKY_BLOCKED tiles, and fully white to display the overlay color
-
-*/
+// Roof edges queue nearby receivers. Each indoor tile samples visible sky
+// at its four corners and reuses the shared day/night color overlay.
 
 /obj/proc/weather_act_on(weather_trait, severity)
 	return
@@ -35,7 +16,8 @@ Sunlight System
 
 	var/turf/source_turf
 	var/mutable_appearance/sunlight_overlay
-	var/list/datum/lighting_corner/affecting_corners
+	var/sky_exposure = 0
+	var/was_border = FALSE
 
 /atom/movable/outdoor_effect/Initialize(mapload)
 	. = ..()
@@ -48,8 +30,8 @@ Sunlight System
 	if(!force)
 		return QDEL_HINT_LETMELIVE
 
-	//If we are a source of light - disable it, to fix out corner refs
-	disable_sunlight()
+	if(was_border)
+		source_turf.queue_sky_diffusion()
 
 	//Remove ourselves from our turf
 	if(source_turf && source_turf.outdoor_effect == src)
@@ -57,85 +39,46 @@ Sunlight System
 
 	return ..()
 
-/atom/movable/outdoor_effect/proc/disable_sunlight()
-	for(var/datum/lighting_corner/C in affecting_corners)
-		LAZYREMOVE(C.sunlight_objects, src)
-		C.get_sunlight_falloff()
-		for(var/turf/master in C.masters)
-			if(!(master.turf_flags & TURF_SUNLIGHT_QUEUED))
-				master.turf_flags |= TURF_SUNLIGHT_QUEUED
-				GLOB.SUNLIGHT_QUEUE_CORNER += master
-	if(!(source_turf.turf_flags & TURF_SUNLIGHT_QUEUED))
-		source_turf.turf_flags |= TURF_SUNLIGHT_QUEUED
-		GLOB.SUNLIGHT_QUEUE_CORNER += source_turf /* get our calculated indoor lighting */
-
-	//Empty our affecting_corners list
-	affecting_corners = null
+// Revisit receivers on both sides of a changing roof edge.
+#define SKY_REACH 3
+#define SKY_FALLOFF(dx, dy) (1 - min(1, sqrt((dx)**2 + (dy)**2 - 0.5) / SKY_REACH))
 
 /atom/movable/outdoor_effect/proc/process_state()
-	switch(state)
-		if(SKY_BLOCKED)
-			disable_sunlight() /* Do our indoor processing */
-		if(SKY_VISIBLE_BORDER)
-			calc_sunlight_spread()
+	if(was_border || state == SKY_VISIBLE_BORDER)
+		source_turf.queue_sky_diffusion()
+	was_border = state == SKY_VISIBLE_BORDER
 
-#define GLOBAL_LIGHT_RANGE 3
-
-#define HARD_SUN 0.5 /* our hyperboloidy modifyer funky times - I wrote this in like, 2020 and can't remember how it works - I think it makes a 3D cone shape with a flat top */
-/* calculate the indoor corners we are affecting */
-#define SUN_FALLOFF(C, T) (1 - CLAMP01(sqrt((C.x - T.x) ** 2 + (C.y - T.y) ** 2 - HARD_SUN) / max(1, GLOBAL_LIGHT_RANGE)))
-
-/atom/movable/outdoor_effect/proc/calc_sunlight_spread()
-	var/list/turf/turfs = list()
-	var/list/corners = list() /* corners we are currently affecting */
-
-	//Set lum so we can see things
-	var/oldLum = luminosity
-	luminosity = GLOBAL_LIGHT_RANGE
-
-	for(var/turf/T in view(CEILING(GLOBAL_LIGHT_RANGE, 1), source_turf))
-		if(IS_OPAQUE_TURF(T))
+/turf/proc/queue_sky_diffusion()
+	for(var/turf/target in range(SKY_REACH, src))
+		if(target.turf_flags & TURF_SUNLIGHT_QUEUED || target.outdoor_effect?.state)
 			continue
-		if(!T.lighting_corners_initialised)
-			T.lighting_build_overlay()
-		if(!length(T.corners))
-			continue
-		corners |= T.corners
-		turfs += T
+		target.turf_flags |= TURF_SUNLIGHT_QUEUED
+		GLOB.SUNLIGHT_QUEUE_CORNER += target
 
-	//restore lum
-	luminosity = oldLum
+/atom/movable/outdoor_effect/proc/diffused_sky()
+	var/turf/tile = source_turf
+	var/sw = 0
+	var/se = 0
+	var/nw = 0
+	var/ne = 0
+	if(!IS_OPAQUE_TURF(tile))
+		var/old_lum = tile.luminosity
+		tile.luminosity = SKY_REACH
+		for(var/turf/emitter in view(SKY_REACH, tile))
+			if(!emitter.outdoor_effect?.state || IS_OPAQUE_TURF(emitter))
+				continue
+			var/dx = emitter.x - tile.x
+			var/dy = emitter.y - tile.y
+			sw = max(sw, SKY_FALLOFF(dx + 0.5, dy + 0.5))
+			se = max(se, SKY_FALLOFF(dx - 0.5, dy + 0.5))
+			nw = max(nw, SKY_FALLOFF(dx + 0.5, dy - 0.5))
+			ne = max(ne, SKY_FALLOFF(dx - 0.5, dy - 0.5))
+		tile.luminosity = old_lum
+	sky_exposure = (sw + se + nw + ne) / 4
+	return SSoutdoor_effects.get_sunlight_overlay(sw, se, nw, ne)
 
-	/* fix up the lists */
-	/* add ourselves and our distance to the corner */
-	LAZYINITLIST(affecting_corners)
-	var/list/L = corners - affecting_corners
-	affecting_corners += L
-	for(var/datum/lighting_corner/C as anything in L)
-		LAZYSET(C.sunlight_objects, src, SUN_FALLOFF(C, source_turf))
-		if(C.sunlight_objects[src] > C.sunFalloff) /* if are closer than current dist, update the corner */
-			C.sunFalloff = C.sunlight_objects[src]
-			for(var/turf/master in C.masters)
-				if(!(master.turf_flags & TURF_SUNLIGHT_QUEUED))
-					master.turf_flags |= TURF_SUNLIGHT_QUEUED
-					GLOB.SUNLIGHT_QUEUE_CORNER += master
-
-	L = affecting_corners - corners // Now-gone corners, remove us from the affecting.
-	affecting_corners -= L
-	for(var/datum/lighting_corner/C as anything in L)
-		LAZYREMOVE(C.sunlight_objects, src)
-		C.get_sunlight_falloff()
-		for(var/turf/master in C.masters)
-			if(!(master.turf_flags & TURF_SUNLIGHT_QUEUED))
-				master.turf_flags |= TURF_SUNLIGHT_QUEUED
-				GLOB.SUNLIGHT_QUEUE_CORNER += master
-
-	if(!length(affecting_corners)) // normalize: don't leave a truthy-but-empty list hanging around
-		affecting_corners = null
-
-#undef GLOBAL_LIGHT_RANGE
-#undef HARD_SUN
-#undef SUN_FALLOFF
+#undef SKY_REACH
+#undef SKY_FALLOFF
 
 /* Related object changes */
 /* I moved this here to consolidate sunlight changes as much as possible, so its easily disabled */
@@ -151,16 +94,6 @@ Sunlight System
 //non-weatherproof turfs
 /turf/var/weatherproof = TRUE
 /turf/open/openspace/weatherproof = FALSE
-
-/datum/lighting_corner/var/list/sunlight_objects /* list of sunlight objects affecting this corner */
-/datum/lighting_corner/var/sunFalloff = 0 /* smallest distance to sunlight turf, for sunlight falloff */
-
-/* loop through and find our strongest sunlight value */
-/datum/lighting_corner/proc/get_sunlight_falloff()
-	sunFalloff = 0
-
-	for(var/atom/movable/outdoor_effect/S as anything in sunlight_objects)
-		sunFalloff = sunFalloff < sunlight_objects[S] ? sunlight_objects[S] : sunFalloff
 
 /turf/proc/reassess_stack()
 	if(!SSlighting.initialized && !SSoutdoor_effects.initialized)

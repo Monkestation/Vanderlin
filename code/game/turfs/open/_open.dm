@@ -191,3 +191,17 @@
 	if("[z]" in GLOB.cellar_z)
 		ambient_temperature = 11 + CEILING(ambient_temperature * 0.1, 1)
 	return temperature_modification + ambient_temperature
+
+/// Prefer an existing group so expanding fronts don't allocate one group per tile.
+/turf/open/proc/join_environment(datum/controller/subsystem/processing/processor, datum/cell)
+	var/datum/environmental_group/group
+	for(var/turf/open/neighbor in atmos_adjacent_turfs)
+		group = processor == SSliquids ? neighbor.liquids?.group : neighbor.pollution?.group
+		if(group?.can_accept_tile())
+			break
+		group = null
+	if(!group)
+		group = new(processor)
+	group.attach(src, cell)
+	group.active[src] = TRUE
+	group.join_neighbors(src)

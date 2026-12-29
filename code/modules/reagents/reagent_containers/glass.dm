@@ -28,7 +28,7 @@
 		to_chat(user, span_danger("You can't scoop up anything while it's on fire!"))
 		return FALSE
 
-	if(liquids.liquid_group.expected_turf_height == 1)
+	if(liquids.reagents.total_volume <= LIQUID_HEIGHT_DIVISOR)
 		to_chat(user, span_danger("The puddle is too shallow to scoop anything up!"))
 		return FALSE
 
@@ -41,10 +41,10 @@
 	if(desired_transfer > free_space)
 		desired_transfer = free_space
 
-	if(desired_transfer > liquids.liquid_group.reagents_per_turf)
-		desired_transfer = liquids.liquid_group.reagents_per_turf
+	if(desired_transfer > liquids.reagents.total_volume)
+		desired_transfer = liquids.reagents.total_volume
 
-	liquids.liquid_group.trans_to_seperate_group(my_beaker.reagents, desired_transfer, liquids)
+	liquids.reagents.trans_to(my_beaker, desired_transfer)
 	to_chat(user, span_notice("You scoop up around [UNIT_FORM_STRING(round(desired_transfer))] of liquids with [my_beaker]."))
 	user.changeNext_move(CLICK_CD_MELEE)
 

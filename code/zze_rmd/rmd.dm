@@ -192,7 +192,7 @@
 
 	var/sun_color
 	// Hour of the station day, 0 to 24, on the same scale as the `start` values on /datum/time_of_day.
-	// 10 is the start of daytime, which matches the fixed noon tint this profile used before.
+	// 10 is fully daylight after the morning transition.
 	var/tod_hours = 10
 	var/tod_step_name = "Daytime"
 	var/list/tod_steps
