@@ -3,5 +3,5 @@ export type ExaminePanelData = {
   headshot: string;
   flavor_text: string;
   ooc_notes: string;
-  ooc_extra: string;
+  ooc_extra_link: string;
 };

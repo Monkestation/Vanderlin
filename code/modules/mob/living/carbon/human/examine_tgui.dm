@@ -15,7 +15,7 @@
 		"headshot" = holder?.headshot_link || "",
 		"flavor_text" = holder?.flavortext_display || holder?.flavortext || "",
 		"ooc_notes" = holder?.ooc_notes_display || holder?.ooc_notes || "",
-		"ooc_extra" = holder?.ooc_extra || "",
+		"ooc_extra_link" = validated_ooc_extra_link(holder?.ooc_extra_link),
 	)
 
 /datum/examine_panel_source/preferences
@@ -33,7 +33,7 @@
 		"headshot" = headshot || "",
 		"flavor_text" = preferences.read_preference(/datum/preference/text/flavortext_display) || "",
 		"ooc_notes" = preferences.read_preference(/datum/preference/text/ooc_notes_display) || "",
-		"ooc_extra" = preferences.read_preference(/datum/preference/text/ooc_extra) || "",
+		"ooc_extra_link" = validated_ooc_extra_link(preferences.read_preference(/datum/preference/text/ooc_extra_link)),
 	)
 
 /datum/examine_panel
