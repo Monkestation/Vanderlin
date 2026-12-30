@@ -1,7 +1,0 @@
-author: "grungussuss"
-delete-after: True
-changes:
-  - rscadd: "combat throwables now work like projectiles (spears, throwing knives)."
-  - rscadd: "projectiles can embed into walls (click to retrieve)."
-  - rscadd: "projectiles can embed into mobs, leaving a clickable overlay (click to retrieve)."
-  - bugfix: "- fixed arrows playing the casing ejection animation."

@@ -1,4 +1,0 @@
-author: "NotDeirun"
-delete-after: True
-changes:
-  - bugfix: "Fixes dark wooden walls not being properly buildable"
