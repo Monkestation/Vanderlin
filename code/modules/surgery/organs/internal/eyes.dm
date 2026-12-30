@@ -56,6 +56,7 @@
 	var/glows = FALSE
 	/// Does this eye have blinking animations?
 	var/blink_animation = TRUE
+	var/blinking = FALSE
 	// A abstract eyelid object (yes, really) used to animate blinking
 	var/obj/effect/abstract/eyelid_effect/eyelid
 	var/mutable_appearance/eyelid_overlay
@@ -116,6 +117,10 @@
 			emissive_iris.color = eye_color || "#FFFFFF"
 			. += emissive_iris
 
+#define EYELID_SIGNALS list(COMSIG_MOB_STATCHANGE, \
+	SIGNAL_ADDTRAIT(TRAIT_PREVENT_BLINKING), SIGNAL_REMOVETRAIT(TRAIT_PREVENT_BLINKING), \
+	SIGNAL_ADDTRAIT(TRAIT_NO_EYELIDS), SIGNAL_REMOVETRAIT(TRAIT_NO_EYELIDS), \
+	SIGNAL_ADDTRAIT(TRAIT_PREVENT_BLINK_LOOPS), SIGNAL_REMOVETRAIT(TRAIT_PREVENT_BLINK_LOOPS))
 #define BLINK_DURATION 0.15 SECONDS
 
 /// Modifies eye overlays to also act as eyelids, both for blinking and for when you're knocked out cold
@@ -176,6 +181,8 @@
 	if(!parent)
 		return
 	if(eyelid)
+		blinking = FALSE
+		animate(eyelid, alpha = 0, time = 0, flags = ANIMATION_END_NOW)
 		parent.vis_contents -= eyelid
 	if(eyelid_overlay)
 		parent.cut_overlay(eyelid_overlay)
@@ -187,9 +194,42 @@
 
 	var/mob/living/carbon/human/human_owner = owner
 	var/obj/item/bodypart/head/head = human_owner.get_bodypart(BODY_ZONE_HEAD)
-	attach_eyelid(human_owner, head?.skin_tone)
-	var/should_close_eyelid = human_owner.eyesclosed || human_owner.stat >= UNCONSCIOUS || has_eye_wound(head)
-	animate(eyelid, alpha = should_close_eyelid ? 255 : 0, time = 0, flags = ANIMATION_END_NOW)
+	if(!head || HAS_TRAIT(human_owner, TRAIT_NO_EYELIDS))
+		detach_eyelid(human_owner)
+		return
+
+	attach_eyelid(human_owner, head.skin_tone)
+	var/closed = human_owner.eyesclosed || human_owner.stat >= UNCONSCIOUS || has_eye_wound(head)
+	if(closed || !blink_animation || HAS_TRAIT(human_owner, TRAIT_PREVENT_BLINKING))
+		blinking = FALSE
+		animate(eyelid, alpha = closed ? 255 : 0, time = 0, flags = ANIMATION_END_NOW)
+		return
+
+	var/repeat = !HAS_TRAIT(human_owner, TRAIT_PREVENT_BLINK_LOOPS)
+	if(blinking && repeat)
+		return
+
+	// Restart active lids together when an eye joins or reopens. Icon redraws keep the current phase.
+	var/list/delays = list()
+	for(var/i in 1 to (repeat ? 5 : 1))
+		delays += rand(5 SECONDS, 6 SECONDS)
+	blinking = repeat
+	play_blinks(delays, repeat)
+	for(var/obj/item/organ/eyes/other as anything in human_owner.eye_organs)
+		if(other != src && other?.blinking)
+			other.play_blinks(delays, repeat)
+
+/obj/item/organ/eyes/proc/play_blinks(list/delays, repeat)
+	animate(eyelid, alpha = 0, time = 0, loop = repeat ? -1 : 0, flags = ANIMATION_END_NOW)
+	for(var/delay in delays)
+		animate(time = delay)
+		animate(alpha = 255, time = 0)
+		animate(time = BLINK_DURATION)
+		animate(alpha = 0, time = 0)
+
+/obj/item/organ/eyes/proc/on_eyelid_state_changed()
+	SIGNAL_HANDLER
+	update_eyelid_state()
 
 /obj/item/organ/eyes/proc/has_eye_wound(obj/item/bodypart/head/head)
 	if(!head)
@@ -225,19 +265,6 @@
 	SIGNAL_HANDLER
 	if(istype(wound, /datum/wound/facial/eyes) || istype(wound, /datum/wound/fracture/head/eyes))
 		update_eyelid_state()
-
-/obj/item/organ/eyes/proc/blink_once(duration = BLINK_DURATION)
-	if(!eyelid || !blink_animation)
-		return
-	if(ishuman(owner))
-		var/mob/living/carbon/human/human_owner = owner
-		if(human_owner.eyesclosed || human_owner.stat >= UNCONSCIOUS || has_eye_wound(human_owner.get_bodypart(BODY_ZONE_HEAD)))
-			update_eyelid_state()
-			return
-
-	animate(eyelid, alpha = 255, time = 0, flags = ANIMATION_END_NOW)
-	animate(time = duration)
-	animate(alpha = 0, time = 0)
 
 /obj/effect/abstract/eyelid_effect
 	name = "eyelid"
@@ -291,9 +318,8 @@
 		var/obj/item/bodypart/head/head = human_owner.get_bodypart(BODY_ZONE_HEAD)
 		RegisterSignal(organ_owner, COMSIG_LIVING_WOUND_GAINED, PROC_REF(on_eye_wound_gained))
 		register_head_wound_signal(head)
-		attach_eyelid(human_owner, head?.skin_tone)
+		RegisterSignals(organ_owner, EYELID_SIGNALS, PROC_REF(on_eyelid_state_changed))
 		update_eyelid_state()
-		head?.start_eye_blinking()
 
 	if(!(owner.status_flags & BUILDING_ORGANS))
 		if(ishuman(owner))
@@ -314,7 +340,9 @@
 /obj/item/organ/eyes/on_mob_remove(mob/living/carbon/organ_owner, special, movement_flags)
 	if(ishuman(organ_owner))
 		detach_eyelid(organ_owner)
+		UnregisterSignal(organ_owner, EYELID_SIGNALS)
 		UnregisterSignal(organ_owner, COMSIG_LIVING_WOUND_GAINED)
+
 	unregister_head_wound_signal()
 
 	. = ..()
@@ -332,6 +360,8 @@
 
 	if(organ_owner.has_dna())
 		organ_owner.dna.species.handle_body(organ_owner)
+
+#undef EYELID_SIGNALS
 
 /obj/item/organ/eyes/handle_attaching_item(obj/item/tool, mob/living/user, params)
 	. = ..()
