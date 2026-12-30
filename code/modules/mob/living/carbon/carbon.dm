@@ -1126,7 +1126,6 @@
 	return ..()
 
 /mob/living/carbon/fully_heal(heal_flags = HEAL_ALL)
-
 	spill_embedded_objects()
 
 	if(heal_flags & HEAL_ADMIN) //reset rot on admin revives
@@ -1161,7 +1160,13 @@
 	drunkenness = 0
 	update_eyes()
 
-	return ..()
+	// A wound on another bodypart can paralyze this limb until the parent removes it.
+	if((heal_flags & HEAL_ADMIN) && (heal_flags & HEAL_LIMBS))
+		for(var/obj/item/bodypart/bodypart as anything in bodyparts)
+			if(bodypart.can_be_disabled && bodypart.bodypart_disabled)
+				bodypart.update_disabled()
+
+	. = ..()
 
 /mob/living/carbon/can_be_revived()
 	. = ..()

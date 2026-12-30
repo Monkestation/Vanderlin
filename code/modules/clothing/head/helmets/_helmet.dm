@@ -2,7 +2,7 @@
 	equip_sound = 'sound/foley/equip/equip_armor.ogg'
 	drop_sound = 'sound/foley/dropsound/armor_drop.ogg'
 	break_sound = 'sound/foley/breaksound.ogg'
-	pickup_sound = 'sound/foley/dropsound/cloth_drop.ogg'
+	pickup_sound = /datum/sound_effect/cloth_drop
 	blocksound = PLATEHIT
 	resistance_flags = FIRE_PROOF
 	anvilrepair = /datum/attribute/skill/craft/armor_repair

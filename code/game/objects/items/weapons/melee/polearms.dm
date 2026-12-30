@@ -451,7 +451,7 @@
 	throwforce = DAMAGE_SPEAR_WIELD
 	max_blade_int = 70
 	melting_material = /datum/material/copper
-	melt_amount = 75
+	melt_amount = 50
 	sellprice = 15
 	throw_speed = 3
 	embedding = list("embedded_pain_multiplier" = 4, "embed_chance" = 50, "embedded_fall_chance" = 0, "embedded_ignore_throwspeed_threshold" = 1)
@@ -476,7 +476,6 @@
 	force = DAMAGE_SPEAR - 1
 	force_wielded = DAMAGE_SPEAR + 3
 	melting_material = /datum/material/iron
-	melt_amount = 75
 	throwforce = DAMAGE_SPEAR_WIELD + 5
 	max_blade_int = 80
 	throw_speed = 4
@@ -489,7 +488,6 @@
 	icon = 'icons/roguetown/weapons/ammo.dmi'
 	icon_state = "javelin"
 	melting_material = /datum/material/steel
-	melt_amount = 75
 	throwforce = DAMAGE_SPEAR_WIELD + 10
 	gripsprite = FALSE
 	force = DAMAGE_SPEAR
@@ -508,7 +506,6 @@
 	force = DAMAGE_SPEAR
 	force_wielded = DAMAGE_SPEAR + 3
 	melting_material = /datum/material/silver
-	melt_amount = 75
 	throwforce = DAMAGE_SPEAR_WIELD + 8
 	max_blade_int = 100
 	throw_speed = 4

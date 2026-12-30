@@ -189,7 +189,7 @@
 		else
 			I.take_damage(I.max_integrity * 0.1, BRUTE, "slash")
 			user.visible_message(span_warning("[user] damages [I] further!"))
-			playsound(src, 'sound/foley/cloth_rip.ogg', 50, TRUE)
+			playsound(src, /datum/sound_effect/cloth_rip, 50, TRUE)
 
 	use(1)
 

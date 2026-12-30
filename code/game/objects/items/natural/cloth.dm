@@ -17,6 +17,9 @@
 	bundletype = /obj/item/natural/bundle/cloth
 	flags_ai_inventory = AI_ITEM_BANDAGE
 	item_weight = 12 GRAMS
+	pickup_sound = /datum/sound_effect/cloth_pickup
+	break_sound = /datum/sound_effect/cloth_rip
+	drop_sound = /datum/sound_effect/cloth_drop
 
 	var/datum/component/cleaner/cleaner_component = null
 	var/clean_speed = 0.4 SECONDS
@@ -220,14 +223,14 @@
 		return FALSE
 
 	var/used_time = bandage_speed * (1 - (GET_MOB_SKILL_VALUE_OLD(H, /datum/attribute/skill/misc/medicine) * 0.15))
-	playsound(src, 'sound/foley/bandage.ogg', 100, FALSE)
+	playsound(src, /datum/sound_effect/bandage_begin, 100, FALSE)
 	if(!do_after(user, used_time, M))
 		return FALSE
 
 	if(!user.temporarilyRemoveItemFromInventory(src))
 		return FALSE
 
-	playsound(src, 'sound/foley/bandage.ogg', 100, FALSE)
+	playsound(src, /datum/sound_effect/bandage_end, 100, FALSE)
 
 	affecting.try_bandage(src)
 	H.update_damage_overlays()
