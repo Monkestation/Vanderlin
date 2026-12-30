@@ -34,6 +34,9 @@
 	for(var/mob/living/carbon/target in viewers(7, get_turf(cast_on)))
 		if(target.has_status_effect(/datum/status_effect/buff/call_to_hunt))
 			spawned_mob.befriend(target)
+	if(spawned_mob.has_ally(owner))
+		var/mob/living/caster = owner
+		caster.add_haltable_servant(spawned_mob)
 
 	if(isliving(cast_on))
 		var/mob/living/L = cast_on
