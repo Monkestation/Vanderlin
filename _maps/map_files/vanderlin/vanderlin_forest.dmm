@@ -3212,16 +3212,6 @@
 "lC" = (
 /turf/open/floor/naturalstone,
 /area/outdoors/wilderness)
-"lD" = (
-/obj/effect/landmark/house_spot{
-	save_id = "thatch2";
-	property_id = "thatch2";
-	template_x = 9;
-	template_y = 5;
-	default_template = /datum/map_template/thatch2
-	},
-/turf/open/openspace,
-/area/indoors/wilderness)
 "lE" = (
 /obj/structure/flora/grass,
 /turf/open/floor/dirt/road,
@@ -9723,6 +9713,28 @@
 /mob/living/simple_animal/hostile/retaliate/honse,
 /turf/open/floor/grass,
 /area/outdoors/wilderness)
+"GO" = (
+/obj/effect/landmark/house_spot{
+	save_id = "thatch3";
+	property_id = "thatch3";
+	template_x = 9;
+	template_y = 6;
+	default_template = /datum/map_template/thatch3;
+	template_z = 3
+	},
+/turf/open/openspace,
+/area/indoors/wilderness)
+"GP" = (
+/obj/effect/landmark/house_spot{
+	save_id = "thatch2";
+	property_id = "thatch2";
+	template_x = 9;
+	template_y = 5;
+	default_template = /datum/map_template/thatch2;
+	template_z = 2
+	},
+/turf/open/openspace,
+/area/indoors/wilderness)
 "GQ" = (
 /obj/structure/mannequin/male,
 /obj/machinery/light/fueled/wallfire/candle,
@@ -10727,6 +10739,17 @@
 	},
 /turf/open/floor/ruinedwood/spiral,
 /area/indoors/wilderness/forestguard)
+"JR" = (
+/obj/effect/landmark/house_spot{
+	save_id = "thatch1";
+	property_id = "thatch1";
+	template_x = 10;
+	template_y = 6;
+	default_template = /datum/map_template/thatch1;
+	template_z = 3
+	},
+/turf/open/openspace,
+/area/indoors/wilderness)
 "JT" = (
 /obj/item/weapon/whip/chain,
 /obj/effect/decal/cleanable/dirt,
@@ -16087,7 +16110,7 @@ Gd
 Gd
 Gd
 Gd
-pm
+JR
 PI
 PP
 PI
@@ -20334,7 +20357,7 @@ Gd
 Gd
 Gd
 Gd
-lD
+GP
 AR
 AM
 AM
@@ -26805,7 +26828,7 @@ Gd
 Gd
 Gd
 Gd
-al
+GO
 rb
 Cp
 AR
