@@ -546,7 +546,26 @@ SUBSYSTEM_DEF(ticker)
 			try_apply_character_post_equipment(living, living.client)
 
 	if(length(livings))
+		try_assign_regent_if_no_monarch(livings)
 		addtimer(CALLBACK(src, PROC_REF(release_characters), livings), 30, TIMER_CLIENT_TIME)
+
+/datum/controller/subsystem/ticker/proc/try_assign_regent_if_no_monarch(list/players)
+	if(rulermob || regent_mob)
+		return
+
+	var/static/list/succession = list(JOB_HAND, JOB_CONSORT, JOB_PRINCE, JOB_STEWARD, JOB_GUARD_CAPTAIN)
+	for(var/role in succession)
+		var/list/candidates = list()
+		for(var/mob/living/carbon/human/candidate in players)
+			if(candidate.job == role && candidate.client && candidate.stat != DEAD)
+				candidates += candidate
+		if(!length(candidates))
+			continue
+
+		regent_mob = pick(candidates)
+		to_chat(world, span_boldnotice("The throne stands vacant. [regent_mob.real_name] shall serve as Regent of [SSmapping.config.map_name]."))
+		log_game("REGENCY: [key_name(regent_mob)] appointed Regent ([role]).")
+		return
 
 /datum/controller/subsystem/ticker/proc/release_characters(list/livings)
 	for(var/mob/living/L as anything in livings)
