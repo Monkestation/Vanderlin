@@ -4283,6 +4283,7 @@
 #include "code\modules\spells\spell_types\cone\void_cone.dm"
 #include "code\modules\spells\spell_types\conjure_summon\_base.dm"
 #include "code\modules\spells\spell_types\conjure_summon\find_familiar.dm"
+#include "code\modules\spells\spell_types\conjure_summon\halt.dm"
 #include "code\modules\spells\spell_types\conjure_summon\primordials.dm"
 #include "code\modules\spells\spell_types\conjure_summon\raise_lesser_undead.dm"
 #include "code\modules\spells\spell_types\conjure_summon\vengeful_spirits.dm"

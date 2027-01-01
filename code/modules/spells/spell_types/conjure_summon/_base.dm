@@ -56,6 +56,8 @@
 			continue
 		var/datum/action/cooldown/spell/command_word/new_word = new path()
 		new_word.Grant(user)
+	var/datum/action/cooldown/spell/undirected/halt_servants/halt = user.get_halt_command()
+	halt.always_available = TRUE
 
 /datum/action/cooldown/spell/conjure_summon/proc/has_command_word(mob/living/user, path)
 	for(var/datum/action/cooldown/spell/command_word/existing in user.actions)
@@ -76,6 +78,10 @@
 		if(!(cw.type in command_word_types))
 			continue
 		cw.Remove(user)
+	var/datum/action/cooldown/spell/undirected/halt_servants/halt = locate() in user.actions
+	if(halt)
+		halt.always_available = FALSE
+		halt.remove_if_unneeded()
 
 /datum/action/cooldown/spell/conjure_summon/Destroy()
 	for(var/mob/living/M as anything in conjured_mobs)

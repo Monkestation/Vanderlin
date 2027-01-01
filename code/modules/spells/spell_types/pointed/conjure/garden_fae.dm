@@ -64,6 +64,8 @@
 	if(!gardener)
 		return
 	gardener.befriend(owner)
+	var/mob/living/caster = owner
+	caster.add_haltable_servant(gardener)
 	gardener_ref = WEAKREF(gardener)
 
 /datum/action/cooldown/spell/conjure/garden_fae/Destroy()

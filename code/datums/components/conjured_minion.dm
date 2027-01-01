@@ -201,11 +201,13 @@
 		RegisterSignal(src, COMSIG_MOB_ITEM_ATTACK, PROC_REF(relay_weapon_attack_to_summons), override = TRUE)
 		RegisterSignal(src, COMSIG_HUMAN_MELEE_UNARMED_ATTACK, PROC_REF(relay_unarmed_attack_to_summons), override = TRUE)
 	summoned_minions += summon
+	add_haltable_servant(summon)
 
 /mob/living/proc/remove_summoned_minion(mob/living/summon)
 	if(!summoned_minions || !(summon in summoned_minions))
 		return
 	summoned_minions -= summon
+	remove_haltable_servant(summon)
 	if(length(summoned_minions))
 		return
 	summoned_minions = null

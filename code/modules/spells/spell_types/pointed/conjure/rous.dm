@@ -25,6 +25,8 @@
 /datum/action/cooldown/spell/conjure/rous/post_summon(atom/summoned_object, atom/cast_on)
 	var/mob/living/rous = summoned_object
 	rous.befriend(owner)
+	var/mob/living/caster = owner
+	caster.add_haltable_servant(rous)
 
 	if(isliving(cast_on))
 		var/mob/living/L = cast_on
