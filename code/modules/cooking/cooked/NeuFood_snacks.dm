@@ -569,7 +569,7 @@
 	desc = "A sausage covered with dough, begging to be fried."
 	nutrition = RAWMEAT_NUTRITION + BUTTERDOUGHSLICE_NUTRITION
 	icon_state = "rawgriddledog"
-	tastes = list("savory sausage" = 2, " raw butterdough" = 1)
+	tastes = list("savory sausage" = 2, "raw butterdough" = 1)
 	trash = /obj/item/grown/log/tree/stick
 	rotprocess = SHELFLIFE_EXTREME
 	faretype = FARE_POOR
