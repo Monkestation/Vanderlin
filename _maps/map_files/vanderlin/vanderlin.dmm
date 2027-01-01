@@ -3578,6 +3578,7 @@
 /obj/item/candle/yellow/lit{
 	pixel_x = 11
 	},
+/obj/item/toy/cards/deck/tarot,
 /turf/open/floor/carpet/red,
 /area/indoors/town/tavern)
 "bgv" = (
@@ -17691,6 +17692,7 @@
 	icon_state = "largetable";
 	dir = 5
 	},
+/obj/item/toy/cards/deck/tarot,
 /turf/open/floor/carpet/royalblack,
 /area/indoors/town/keep/courtagent)
 "gIi" = (
@@ -39329,6 +39331,7 @@
 	layer = 2.7;
 	pixel_x = 18
 	},
+/obj/item/toy/cards/deck/tarot,
 /turf/open/floor/ruinedwood/darker,
 /area/indoors/town/merc_guild)
 "pkf" = (
@@ -47337,6 +47340,7 @@
 /area/outdoors/river)
 "stv" = (
 /obj/structure/table/wood/plain_alt,
+/obj/item/toy/cards/deck/tarot,
 /turf/open/floor/ruinedwood/darker,
 /area/indoors/town/tavern)
 "stB" = (
