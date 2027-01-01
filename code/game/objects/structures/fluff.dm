@@ -901,7 +901,8 @@
 	icon = 'icons/roguetown/misc/64x64.dmi'
 	icon_state = "moonrug"
 	density = FALSE
-	anchored = FALSE
+	anchored = TRUE
+	layer = 2.1
 
 /obj/structure/fluff/sunrug
 	name = "sun rug"
@@ -909,7 +910,8 @@
 	icon = 'icons/roguetown/misc/64x64.dmi'
 	icon_state = "sunrug"
 	density = FALSE
-	anchored = FALSE
+	anchored = TRUE
+	layer = 2.1
 
 /obj/structure/fluff/fibermat/square
 	name = "square fiber mat"
@@ -917,7 +919,8 @@
 	icon = 'icons/roguetown/misc/64x64.dmi'
 	icon_state = "fibermat"
 	density = FALSE
-	anchored = FALSE
+	anchored = TRUE
+	layer = 2.1
 
 /obj/structure/fluff/fibermat/round
 	icon = 'icons/roguetown/misc/structure.dmi'
@@ -925,7 +928,8 @@
 	desc = "A rustic mat woven from fiber."
 	icon_state = "fibermat_round"
 	density = FALSE
-	anchored = FALSE
+	anchored = TRUE
+	layer = 2.1
 
 /obj/structure/fluff/telescope/attack_hand(mob/user)
 	if(!ishuman(user))
