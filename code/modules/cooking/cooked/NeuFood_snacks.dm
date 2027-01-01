@@ -260,7 +260,7 @@
 /obj/item/reagent_containers/food/snacks/cooked/comelette
 	name = "caraveneer's omelette"
 	desc = "The very best breakfast for sharing amongst family and friends."
-	tastes = list("fried cackleberries" = 1, "tenderpotato" = 1)
+	tastes = list("fried cackleberries" = 1, "tender potato" = 1)
 	icon_state = "comelette"
 	faretype = FARE_NEUTRAL
 	modified = TRUE
