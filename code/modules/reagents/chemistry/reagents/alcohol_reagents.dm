@@ -132,7 +132,7 @@ All effects don't start immediately, but rather get worse over time; the rate is
 /datum/reagent/consumable/ethanol/cider
 	name = "Apple Cider"
 	boozepwr = 40
-	taste_description = "refreshingcider"
+	taste_description = "refreshing cider"
 	glass_name = "glass of cider"
 	color = "#d8a175"
 	quality = DRINK_NICE
@@ -579,7 +579,7 @@ All effects don't start immediately, but rather get worse over time; the rate is
 
 /datum/reagent/consumable/ethanol/mead/spider
 	color = "#660061"
-	taste_description = "Venomous sweetness"
+	taste_description = "venomous sweetness"
 	glows = TRUE
 
 

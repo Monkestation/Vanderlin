@@ -260,7 +260,7 @@
 /obj/item/reagent_containers/food/snacks/cooked/comelette
 	name = "caraveneer's omelette"
 	desc = "The very best breakfast for sharing amongst family and friends."
-	tastes = list("fried cackleberries" = 1, "tenderpotato" = 1)
+	tastes = list("fried cackleberries" = 1, "tender potato" = 1)
 	icon_state = "comelette"
 	faretype = FARE_NEUTRAL
 	modified = TRUE
@@ -304,7 +304,7 @@
 /obj/item/reagent_containers/food/snacks/cooked/comelette/veggie
 	name = "caraveneer's omelette"
 	desc = "The very best breakfast for sharing amongst family and friends, with extra bits of onion."
-	tastes = list("fried cackleberries" = 1, "tenderpotato" = 1, "caramalized onions" = 1)
+	tastes = list("fried cackleberries" = 1, "tender potato" = 1, "caramelized onions" = 1)
 	icon_state = "veggie_comelette"
 	faretype = FARE_FINE
 	slice_path = /obj/item/reagent_containers/food/snacks/comelette_slice/veggie
@@ -538,7 +538,7 @@
 	icon_state = "wienerstick"
 	base_icon_state = "wienerstick"
 	nutrition = COOKED_SAUSAGE_NUTRITION
-	tastes = list("grilled sausage " = 2)
+	tastes = list("grilled sausage" = 2)
 	foodtype = MEAT
 	faretype = FARE_NEUTRAL
 	modified = TRUE
@@ -569,7 +569,7 @@
 	desc = "A sausage covered with dough, begging to be fried."
 	nutrition = RAWMEAT_NUTRITION + BUTTERDOUGHSLICE_NUTRITION
 	icon_state = "rawgriddledog"
-	tastes = list("savory sausage" = 2, " raw butterdough" = 1)
+	tastes = list("savory sausage" = 2, "raw butterdough" = 1)
 	trash = /obj/item/grown/log/tree/stick
 	rotprocess = SHELFLIFE_EXTREME
 	faretype = FARE_POOR

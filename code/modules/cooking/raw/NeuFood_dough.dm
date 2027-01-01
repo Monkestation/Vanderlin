@@ -406,7 +406,7 @@
 	faretype = FARE_NEUTRAL
 	rotprocess = null
 	foodtype = GRAIN | DAIRY
-	tastes = list("chewy blandbutterdough" = 1)
+	tastes = list("chewy, bland butterdough" = 1)
 	item_weight = 450 GRAMS
 
 /obj/item/reagent_containers/food/snacks/bookbreadslice
@@ -776,7 +776,7 @@
 	faretype = FARE_IMPOVERISHED
 	rotprocess = SHELFLIFE_DECENT
 	foodtype = GRAIN | RAW | DAIRY
-	tastes = list("rawbuttery dough" = 1, "rich chocolate" = 1)
+	tastes = list("raw buttery dough" = 1, "rich chocolate" = 1)
 	item_weight = 120 GRAMS
 
 /obj/item/reagent_containers/food/snacks/choco_bun
