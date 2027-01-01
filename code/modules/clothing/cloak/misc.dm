@@ -489,7 +489,3 @@
 	salvage_result = /obj/item/natural/cloth
 	salvage_result = /obj/item/natural/fibers
 	salvage_amount = 1
-
-/obj/item/clothing/cloak/poncho/winter/Initialize(mapload, ...)
-	. = ..()
-	AddComponent(/datum/component/storage/concrete/grid/coin_pouch)

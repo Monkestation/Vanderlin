@@ -27,9 +27,19 @@
 
 	attribute_sheet = /datum/attribute_holder/sheet/job/duelist
 
-	traits = list(
-		TRAIT_DODGEEXPERT
+/datum/job/advclass/mercenary/duelist/on_roundstart(mob/living/carbon/human/spawned, client/player_client)
+	. = ..()
+
+	var/static/list/selectable = list(
+		"Fast Reflexes",
+		"Expert Parry",
 	)
+	var/choice = tgui_input_list(player_client, "Choose Your Specialisation", "Duelist", selectable)
+	switch(choice)
+		if("Fast Reflexes")
+			ADD_TRAIT(spawned, TRAIT_DODGEEXPERT, JOB_TRAIT)
+		if("Expert Parry")
+			ADD_TRAIT(spawned, TRAIT_EXPERT_PARRY, JOB_TRAIT)
 
 /datum/job/advclass/mercenary/duelist/after_spawn(mob/living/carbon/human/spawned, client/player_client)
 	. = ..()
