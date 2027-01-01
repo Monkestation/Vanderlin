@@ -406,7 +406,7 @@
 	faretype = FARE_NEUTRAL
 	rotprocess = null
 	foodtype = GRAIN | DAIRY
-	tastes = list("chewy blandbutterdough" = 1)
+	tastes = list("chewy, bland butterdough" = 1)
 	item_weight = 450 GRAMS
 
 /obj/item/reagent_containers/food/snacks/bookbreadslice
