@@ -6,7 +6,8 @@ import type { ExaminePanelData } from './data';
 
 export const ExaminePanel = () => {
   const { data } = useBackend<ExaminePanelData>();
-  const { character_name, headshot, flavor_text, ooc_notes, ooc_extra } = data;
+  const { character_name, headshot, flavor_text, ooc_notes, ooc_extra_link } =
+    data;
   const flavorHTML = useMemo(
     () => ({ __html: `<span className='Chat'>${flavor_text}</span>` }),
     [flavor_text],
@@ -15,11 +16,6 @@ export const ExaminePanel = () => {
     () => ({ __html: `<span className='Chat'>${ooc_notes}</span>` }),
     [ooc_notes],
   );
-  const extraHTML = useMemo(
-    () => ({ __html: ooc_extra }),
-    [ooc_extra],
-  );
-
   return (
     <Window title={character_name} width={900} height={650}>
       <Window.Content>
@@ -50,6 +46,11 @@ export const ExaminePanel = () => {
                 <Section scrollable fill title="OOC Notes" preserveWhitespace>
                   {/* biome-ignore lint/security/noDangerouslySetInnerHtml: encoded in DM */}
                   <Box dangerouslySetInnerHTML={oocHTML} />
+                  {ooc_extra_link && (
+                    <Box mt={1} textAlign="center">
+                      <OocExtra src={ooc_extra_link} />
+                    </Box>
+                  )}
                 </Section>
               </Stack.Item>
             </Stack>
@@ -58,16 +59,21 @@ export const ExaminePanel = () => {
             <Section scrollable fill preserveWhitespace title="Flavor Text">
               {/* biome-ignore lint/security/noDangerouslySetInnerHtml: encoded in DM */}
               <Box dangerouslySetInnerHTML={flavorHTML} />
-              {ooc_extra && (
-                <Box mt={1} textAlign="center">
-                  {/* biome-ignore lint/security/noDangerouslySetInnerHtml: encoded in DM */}
-                  <Box dangerouslySetInnerHTML={extraHTML} />
-                </Box>
-              )}
             </Section>
           </Stack.Item>
         </Stack>
       </Window.Content>
     </Window>
   );
+};
+
+const OocExtra = ({ src }: { src: string }) => {
+  const style = { maxWidth: '100%' };
+  if (src.endsWith('.mp3')) {
+    return <audio controls src={src} style={style} />;
+  }
+  if (src.endsWith('.mp4')) {
+    return <video controls src={src} width={288} height={288} style={style} />;
+  }
+  return <img alt="OOC Extra" src={src} style={style} />;
 };
