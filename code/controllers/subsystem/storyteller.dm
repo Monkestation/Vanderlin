@@ -473,6 +473,8 @@ SUBSYSTEM_DEF(gamemode)
 	. = ..()
 
 /datum/controller/subsystem/gamemode/fire(resumed = FALSE)
+	if(GLOB.master_mode == "siege")
+		return
 	if(last_devotion_check < world.time)
 		pick_most_influential()
 		last_devotion_check = world.time + 2 MINUTES
@@ -798,6 +800,12 @@ SUBSYSTEM_DEF(gamemode)
 	handle_god_ascensions()
 	pick_most_influential(TRUE)
 	calculate_ready_players()
+	if(GLOB.master_mode == "siege")
+		if(SSsiege.prepare())
+			return TRUE
+		to_chat(world, span_boldwarning("Siege requires the Vanderlin gates, town center and throne room. Starting extended instead."))
+		GLOB.master_mode = "extended"
+		SSjob.configure_siege()
 	roll_pre_setup_points()
 	//handle_pre_setup_roundstart_events()
 	return TRUE
@@ -833,6 +841,8 @@ SUBSYSTEM_DEF(gamemode)
 	if(force_ending)
 		return TRUE
 
+	if(SSsiege.active)
+		return SSsiege.finished
 	var/ttime = world.time - SSticker.round_start_time
 
 	if(roundvoteend)

@@ -51,6 +51,9 @@ SUBSYSTEM_DEF(job)
 			experience_jobs_map[t] += job
 	if(SSmapping.map_adjustment)
 		SSmapping.map_adjustment.job_change()
+	pre_siege_joinable = null
+	pre_siege_jobs.Cut()
+	configure_siege()
 	return TRUE
 
 /datum/controller/subsystem/job/proc/GetJob(rank)
@@ -102,7 +105,7 @@ SUBSYSTEM_DEF(job)
 		player.client.prefs.has_spawned = TRUE
 
 /// Consolidated job eligibility check
-/datum/controller/subsystem/job/proc/check_job_eligibility(mob/dead/new_player/player, datum/job/job)
+/datum/controller/subsystem/job/proc/check_job_eligibility(mob/dead/new_player/player, datum/job/job, preview = FALSE)
 	if(QDELETED(player))
 		return FALSE
 
@@ -196,6 +199,9 @@ SUBSYSTEM_DEF(job)
 		return FALSE
 
 
+	if(preview)
+		return TRUE
+
 	// Activate triumph if we passed with it
 	if(dominated_species_check)
 		player.client?.activate_triumph_buy(TRIUMPH_BUY_RACE_ALL)
@@ -267,7 +273,8 @@ SUBSYSTEM_DEF(job)
 	HandleFeedbackGathering()
 
 	JobDebug("DO, Running Head Check")
-	do_required_jobs()
+	if(!SSsiege.active)
+		do_required_jobs()
 	JobDebug("DO, Head Check end")
 
 	JobDebug("DO, Running Standard Check")
@@ -658,6 +665,7 @@ SUBSYSTEM_DEF(job)
 	SHOULD_NOT_SLEEP(TRUE)
 
 	equipping.job = job.title
+	SSsiege.track_leader(equipping, job)
 	equipping.job_type = job.type
 	if(job.parent_job)
 		equipping.job_type = job.parent_job.type

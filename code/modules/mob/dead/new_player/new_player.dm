@@ -200,7 +200,7 @@ GLOBAL_LIST_INIT(roleplay_readme, file2list("strings/rt/Lore_Primer.txt"))
 			to_chat(usr, "<span class='boldwarning'>The game is starting. You cannot join yet.</span>")
 			return
 
-		if(href_list["late_join"] == "override")
+		if(SSsiege.active || href_list["late_join"] == "override")
 			LateChoices()
 			return
 
@@ -432,7 +432,7 @@ GLOBAL_LIST_INIT(roleplay_readme, file2list("strings/rt/Lore_Primer.txt"))
 		client.prefs.load_character(client.prefs.default_slot)
 		multi_ready_characters = list()
 
-	var/error = IsJobUnavailable(rank)
+	var/error = IsJobUnavailable(rank, latejoin = SSsiege.active)
 	if(error != JOB_AVAILABLE)
 		alert(src, get_job_unavailable_error_message(error, rank))
 		return FALSE
@@ -450,7 +450,8 @@ GLOBAL_LIST_INIT(roleplay_readme, file2list("strings/rt/Lore_Primer.txt"))
 
 	var/datum/job/job = SSjob.GetJob(rank)
 
-	SSjob.AssignRole(src, job, 1)
+	if(!SSjob.AssignRole(src, job, TRUE))
+		return FALSE
 
 	mind.late_joiner = TRUE
 
@@ -496,9 +497,13 @@ GLOBAL_LIST_INIT(roleplay_readme, file2list("strings/rt/Lore_Primer.txt"))
 	dat += "<table><tr><td valign='top'>"
 	var/column_counter = 0
 
-	var/static/list/omegalist = list(
+	var/list/attackers = SSjob.siege_attackers
+	var/list/garrison = GLOB.garrison_positions - attackers
+
+	var/list/omegalist = list(
 		GLOB.noble_courthand_positions,
-		GLOB.garrison_positions,
+		garrison,
+		attackers,
 		GLOB.gallowband_positions,
 		GLOB.church_positions,
 		GLOB.peasant_positions,
@@ -512,7 +517,7 @@ GLOBAL_LIST_INIT(roleplay_readme, file2list("strings/rt/Lore_Primer.txt"))
 	)
 
 	for(var/list/category in omegalist)
-		if(!SSjob.name_occupations[category[1]])
+		if(!length(category) || !SSjob.name_occupations[category[1]])
 			continue
 
 		var/list/available_jobs = list()
@@ -555,6 +560,12 @@ GLOBAL_LIST_INIT(roleplay_readme, file2list("strings/rt/Lore_Primer.txt"))
 					cat_name = "Inquisition"
 				if (ADMIN_SPECIAL)
 					cat_name = "SPECIAL"
+
+			var/job_style = ""
+			if(category == attackers)
+				cat_name = "Attackers"
+				cat_color = COLOR_ORANGE
+				job_style = " style='color: [cat_color]'"
 
 			dat += "<fieldset style='width: 185px; border: 2px solid [cat_color]; display: inline'>"
 			dat += "<legend align='center' style='font-weight: bold; color: [cat_color]'>[cat_name]</legend>"
@@ -600,9 +611,9 @@ GLOBAL_LIST_INIT(roleplay_readme, file2list("strings/rt/Lore_Primer.txt"))
 					if(client.prefs.read_preference(/datum/preference/choiced/gender) == FEMALE && job_datum.f_title)
 						used_name = job_datum.f_title
 					if(job_datum in SSjob.prioritized_jobs)
-						dat += "<a class='job[command_bold]' href='byond://?src=[REF(src)];SelectedJob=[job_datum.title]'><span class='priority'>[used_name] ([job_datum.current_positions])</span></a>"
+						dat += "<a class='job[command_bold]'[job_style] href='byond://?src=[REF(src)];SelectedJob=[job_datum.title]'><span class='priority'>[used_name] ([job_datum.current_positions])</span></a>"
 					else
-						dat += "<a class='job[command_bold]' href='byond://?src=[REF(src)];SelectedJob=[job_datum.title]'>[used_name] ([job_datum.current_positions])</a>"
+						dat += "<a class='job[command_bold]'[job_style] href='byond://?src=[REF(src)];SelectedJob=[job_datum.title]'>[used_name] ([job_datum.current_positions])</a>"
 
 			dat += "</fieldset><br>"
 			column_counter++

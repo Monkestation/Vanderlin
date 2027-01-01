@@ -771,6 +771,12 @@
 	if(length(possible_spawns))
 		return pick(possible_spawns)
 
+	if(SSsiege.active && (FACTION_TOWN in factions))
+		for(var/obj/effect/landmark/start/point as anything in GLOB.roundstart_landmarks)
+			if(title in point.jobs_to_spawn)
+				possible_spawns += point
+		return length(possible_spawns) ? pick(possible_spawns) : SSsiege.spawn_tile(FALSE)
+
 	return SSjob.get_last_resort_spawn_points()
 
 

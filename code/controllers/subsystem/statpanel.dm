@@ -46,6 +46,9 @@ SUBSYSTEM_DEF(statpanels)
 			"Time Dilation: [round(SStime_track.time_dilation_current,1)]% AVG:([round(SStime_track.time_dilation_avg_fast,1)]%, [round(SStime_track.time_dilation_avg,1)]%, [round(SStime_track.time_dilation_avg_slow,1)]%)",
 		)
 
+		if(GLOB.master_mode == "siege")
+			global_data += SSsiege.status_lines()
+
 		if(SSgamemode.roundvoteend)
 			var/ticker_time = world.time - SSticker.round_start_time
 			var/time_left = SSgamemode.round_ends_at - ticker_time

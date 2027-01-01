@@ -286,6 +286,13 @@ SUBSYSTEM_DEF(ticker)
 
 
 /datum/controller/subsystem/ticker/proc/checkreqroles()
+	if(GLOB.master_mode == "siege")
+		job_change_locked = TRUE
+		if(SSjob.select_siege_leaders())
+			return TRUE
+		job_change_locked = FALSE
+		start_immediately = FALSE
+		return FALSE
 	var/list/readied_jobs = list()
 	var/list/required_jobs = list(JOB_MONARCH)
 #ifdef TESTING
@@ -325,12 +332,19 @@ SUBSYSTEM_DEF(ticker)
 
 	CHECK_TICK
 
-	// Vessel assignment happens first, removes those players from the pool
-	assign_vessel_players()
+	// Siege reserves its roster for job assignment, including both leaders.
+	if(GLOB.master_mode != "siege")
+		assign_vessel_players()
 
 	CHECK_TICK
 
 	var/can_continue = SSgamemode.pre_setup()
+	if(SSsiege.active && !SSjob.assign_siege_leaders())
+		SSsiege.cancel_setup()
+		job_change_locked = FALSE
+		start_immediately = FALSE
+		to_chat(world, span_boldwarning("Siege is waiting for both leaders to ready again."))
+		return FALSE
 	CHECK_TICK
 
 	can_continue = can_continue && SSjob.DivideOccupations(list())				//Distribute jobs
@@ -468,7 +482,10 @@ SUBSYSTEM_DEF(ticker)
 /datum/controller/subsystem/ticker/proc/PostSetup()
 	set waitfor = FALSE
 
-	SSgamemode.current_storyteller?.process(STORYTELLER_WAIT_TIME * 0.1) // we want this asap
+	if(SSsiege.active)
+		SSsiege.start()
+	else
+		SSgamemode.current_storyteller?.process(STORYTELLER_WAIT_TIME * 0.1) // we want this asap
 	SSgamemode.current_storyteller?.round_started = TRUE
 
 	setup_done = TRUE
@@ -667,14 +684,24 @@ SUBSYSTEM_DEF(ticker)
 		timeLeft = newtime
 
 /datum/controller/subsystem/ticker/proc/load_mode()
+#ifdef FORCE_SIEGE_TEST
+	GLOB.master_mode = "siege"
+#else
 	var/mode = trim(file2text("data/mode.txt"))
-	if(mode)
+	// A Siege overrides the usual default for one round only.
+	if(fexists("data/siege_next_round.txt") && fdel("data/siege_next_round.txt"))
+		GLOB.master_mode = "siege"
+	else if(mode && mode != "siege")
 		GLOB.master_mode = mode
 	else
 		GLOB.master_mode = "extended"
+#endif
+	SSjob.configure_siege()
 	log_game("Saved mode is '[GLOB.master_mode]'")
 
 /datum/controller/subsystem/ticker/proc/save_mode(the_mode)
+	if(the_mode == "siege")
+		return
 	var/F = file("data/mode.txt")
 	fdel(F)
 	WRITE_FILE(F, the_mode)
