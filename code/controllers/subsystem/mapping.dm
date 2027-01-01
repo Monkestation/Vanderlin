@@ -373,6 +373,7 @@ SUBSYSTEM_DEF(mapping)
 	if(!level_trait(z,ZTRAIT_RESERVED))
 		clearing_reserved_turfs = FALSE
 		CRASH("Invalid z level prepared for reservations.")
+	build_area_turfs(z, TRUE)
 	var/turf/A = get_turf(locate(16, 16,z))
 	var/turf/B = get_turf(locate(world.maxx - 16,world.maxy - 16,z))
 	var/block = block(A, B)
@@ -386,12 +387,14 @@ SUBSYSTEM_DEF(mapping)
 	clearing_reserved_turfs = FALSE
 
 /datum/controller/subsystem/mapping/proc/reserve_turfs(list/turfs)
+	var/area/default_area = GLOB.areas_by_type[world.area]
 	for(var/turf/T as anything in turfs)
 		T.empty(RESERVED_TURF_TYPE, RESERVED_TURF_TYPE, null, TRUE)
 		LAZYINITLIST(unused_turfs["[T.z]"])
 		unused_turfs["[T.z]"] |= T
 		T.turf_flags |= UNUSED_RESERVATION_TURF
-		GLOB.areas_by_type[world.area].contents += T
+		if(T.loc != default_area)
+			T.change_area(T.loc, default_area)
 		CHECK_TICK
 
 /datum/controller/subsystem/mapping/proc/reg_in_areas_in_z(list/areas)
