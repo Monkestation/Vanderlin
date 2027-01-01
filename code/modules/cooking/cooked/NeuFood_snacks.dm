@@ -304,7 +304,7 @@
 /obj/item/reagent_containers/food/snacks/cooked/comelette/veggie
 	name = "caraveneer's omelette"
 	desc = "The very best breakfast for sharing amongst family and friends, with extra bits of onion."
-	tastes = list("fried cackleberries" = 1, "tenderpotato" = 1, "caramalized onions" = 1)
+	tastes = list("fried cackleberries" = 1, "tender potato" = 1, "caramelized onions" = 1)
 	icon_state = "veggie_comelette"
 	faretype = FARE_FINE
 	slice_path = /obj/item/reagent_containers/food/snacks/comelette_slice/veggie
