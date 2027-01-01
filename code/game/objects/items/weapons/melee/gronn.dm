@@ -3,7 +3,7 @@
 	name = "osslandic hinterblade"
 	desc = "Due to the shortage of forged steel in Ossland, their iron blades have become hardier and thicker than what one may see elsewhere. The favoured weapon of choice for any able-bodied hunter of Ossland, the hinterblade is the heftier, unwieldy cousin of the arming sword."
 	icon_state = "gronnsword"
-	force = DAMAGE_SWORD
+	force = DAMAGE_SWORD_WIELD //desc
 	wdefense = GOOD_PARRY
 	possible_item_intents = list(/datum/intent/sword/cut/militia, /datum/intent/sword/chop/militia, SHORT_THRUST)
 	wlength = WLENGTH_SHORT
@@ -47,6 +47,25 @@
 	grid_height = 96
 	grid_width = 32
 	item_weight = 800 GRAMS
+
+/obj/item/weapon/handclaw/interact_with_atom(atom/interacting_with, mob/living/user, list/modifiers)
+	if(istype(interacting_with, /obj/item/weapon/handclaw))
+		var/obj/item/sharpening = interacting_with
+		if(!sharpening.max_blade_int)
+			return NONE
+		playsound(src, pick('sound/items/sharpen_long1.ogg','sound/items/sharpen_long2.ogg'), 100)
+		user.visible_message("<span class='notice'>[user] sharpens [sharpening]!</span>")
+		sharpening.add_bintegrity(sharpening.max_blade_int * 0.1, user)
+		add_bintegrity(sharpening.max_blade_int * 0.1, user)
+		if(prob(45))
+			var/datum/effect_system/spark_spread/S = new()
+			var/turf/front = get_step(user,user.dir)
+			S.set_up(1, 1, front)
+			S.start()
+
+		user.changeNext_move(CLICK_CD_FAST)
+
+		return ITEM_INTERACT_SUCCESS
 
 /obj/item/weapon/handclaw/steel
 	name = "steel mantis claws"

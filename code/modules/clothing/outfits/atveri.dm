@@ -90,6 +90,7 @@
 	desc = "A menacing pair of plated claws, a ceremonial weapon of the Osslandic hunters. The four claws symbolize the four godly aspects they revere."
 	icon_state = "atgervi_shaman_gloves"
 	item_state = "atergvi_shaman_gloves"
+	unarmed_bonus = 1.25
 
 /obj/item/clothing/head/helmet/bascinet/owl
 	name = "owl helmet"
