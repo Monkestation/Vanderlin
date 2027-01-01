@@ -7,9 +7,11 @@ TIMER_SUBSYSTEM_DEF(runechat)
 	var/list/datum/callback/message_queue = list()
 
 /datum/controller/subsystem/timer/runechat/fire(resumed)
-	while(message_queue.len)
-		var/datum/callback/queued_message = message_queue[message_queue.len]
+	var/processed = 0
+	while(processed < length(message_queue))
+		var/datum/callback/queued_message = message_queue[++processed]
 		queued_message.Invoke()
-		message_queue.len--
 		if(MC_TICK_CHECK)
-			return
+			break
+	if(processed)
+		message_queue.Cut(1, processed + 1)
