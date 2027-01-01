@@ -579,7 +579,7 @@ All effects don't start immediately, but rather get worse over time; the rate is
 
 /datum/reagent/consumable/ethanol/mead/spider
 	color = "#660061"
-	taste_description = "Venomous sweetness"
+	taste_description = "venomous sweetness"
 	glows = TRUE
 
 
