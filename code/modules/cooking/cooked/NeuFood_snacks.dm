@@ -538,7 +538,7 @@
 	icon_state = "wienerstick"
 	base_icon_state = "wienerstick"
 	nutrition = COOKED_SAUSAGE_NUTRITION
-	tastes = list("grilled sausage " = 2)
+	tastes = list("grilled sausage" = 2)
 	foodtype = MEAT
 	faretype = FARE_NEUTRAL
 	modified = TRUE
