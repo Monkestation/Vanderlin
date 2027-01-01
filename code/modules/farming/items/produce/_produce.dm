@@ -98,7 +98,7 @@
 	gender = PLURAL
 	filling_color = "#F0E68C"
 	bitesize_mod = 2
-	tastes = list("wheat" = 1)
+	tastes = list("crunchywheat" = 1)
 	grind_results = list(/datum/reagent/flour = 10)
 	dropshrink = 0.9
 	mill_result = /obj/item/reagent_containers/powder/flour
@@ -120,7 +120,7 @@
 	gender = PLURAL
 	filling_color = "#b1d179"
 	bitesize_mod = 2
-	tastes = list("oat" = 1)
+	tastes = list("flaky oat" = 1)
 	grind_results = list(/datum/reagent/flour = 10)
 	item_flags = OBTAINED_DATA
 	obtained_from = list(list("Threshing oat stalks", /obj/item/natural/chaff/oat))
@@ -220,7 +220,7 @@
 /obj/item/reagent_containers/food/snacks/produce/fruit/strawberry
 	seed = /obj/item/neuFarm/seed/strawberry
 	name = "strawberry"
-	desc = "Known to grow only in the wilds of Wintermere, a delicious cold weather treat."
+	desc = "Known to grow only in the wilds of Wintermare, a delicious cold weather treat."
 	icon_state = "strawberry"
 	tastes = list("strawberry" = 1)
 	faretype = FARE_NEUTRAL
@@ -419,7 +419,7 @@
 	name = "onion"
 	desc = "A wonderful vegetable with many layers and a broad flavor profile."
 	seed = /obj/item/neuFarm/seed/onion
-	icon_state = "onion"
+	icon_state = "crisp onion"
 	dropshrink = 0.9
 	slices_num = 1
 	slice_path = /obj/item/reagent_containers/food/snacks/veg/onion_sliced
@@ -474,7 +474,7 @@
 	desc = "A spud, dwarven icon of growth."
 	seed = /obj/item/neuFarm/seed/potato
 	icon_state = "potato"
-	tastes = list("potato" = 1)
+	tastes = list("humble potato" = 1)
 	filling_color = "#d8d8b6"
 	slices_num = 1
 	slice_path = /obj/item/reagent_containers/food/snacks/veg/potato_sliced
@@ -490,7 +490,7 @@
 	name = "pear"
 	seed = /obj/item/neuFarm/seed/pear
 	desc = "Too sweet for many, a favored treat for little ones. Dwarves do love them."
-	icon_state = "pear"
+	icon_state = "tart pear"
 	bitesize = 2
 	tastes = list("pear" = 1)
 	rotprocess = SHELFLIFE_DECENT
@@ -502,7 +502,7 @@
 	desc = "A sleep alternative for those determined enough."
 	icon_state = "lemon"
 	bitesize = 2
-	tastes = list("lemon" = 1)
+	tastes = list("overwhelming sour citrus" = 1)
 	rotprocess = SHELFLIFE_DECENT
 	item_weight = 84 GRAMS
 
@@ -512,7 +512,7 @@
 	desc = "Along with its other citrus cousins, limes are well-loved by sailors and seafolk for their ability to keep and stave off scurvy."
 	icon_state = "lime"
 	bitesize = 2
-	tastes = list("lime" = 1)
+	tastes = list("less overwhelming sour citrus" = 1)
 	rotprocess = SHELFLIFE_DECENT
 	item_weight = 67 GRAMS
 
@@ -522,7 +522,7 @@
 	desc = "A citrus fruit loved by kids for its peelablity and more mild sweetness compared to limes and lemons."
 	icon_state = "tangerine"
 	bitesize = 2
-	tastes = list("tangerine" = 1)
+	tastes = list("citrus-y sweetness" = 1)
 	rotprocess = SHELFLIFE_DECENT
 	item_weight = 88 GRAMS
 
@@ -532,7 +532,7 @@
 	desc = "A fruit with a large seed in the middle. Its blossoms are enjoyed in the spring, and its fruits in the summer."
 	icon_state = "plum"
 	bitesize = 2
-	tastes = list("plum" = 1)
+	tastes = list("floral sweetness" = 1)
 	rotprocess = SHELFLIFE_DECENT
 	item_weight = 66 GRAMS
 
@@ -546,7 +546,7 @@
 	slices_num = 2
 	slice_path = /obj/item/reagent_containers/food/snacks/fruit/mango_half
 	chopping_sound = TRUE
-	tastes = list("mangga" = 1)
+	tastes = list("tropical creamy sweetness" = 1)
 	rotprocess = SHELFLIFE_SHORT
 	item_weight = 200 GRAMS
 
@@ -560,7 +560,7 @@
 	slices_num = 1
 	slice_path = /obj/item/reagent_containers/food/snacks/fruit/mangosteen_opened
 	chopping_sound = TRUE
-	tastes = list("mangosteen" = 1)
+	tastes = list("gentle sweetness" = 1)
 	rotprocess = SHELFLIFE_SHORT
 	item_weight = 80 GRAMS
 
@@ -574,7 +574,7 @@
 	slices_num = 2
 	slice_path = /obj/item/reagent_containers/food/snacks/fruit/avocado_half
 	chopping_sound = TRUE
-	tastes = list("avocado" = 1)
+	tastes = list("buttery mellowness" = 1)
 	rotprocess = SHELFLIFE_DECENT
 	item_weight = 150 GRAMS
 
@@ -588,7 +588,7 @@
 	slices_num = 2
 	slice_path = /obj/item/reagent_containers/food/snacks/fruit/dragonfruit_half
 	chopping_sound = TRUE
-	tastes = list("piyata" = 1)
+	tastes = list("mildly sweet berry" = 1)
 	rotprocess = SHELFLIFE_DECENT
 	item_weight = 400 GRAMS
 
@@ -603,7 +603,7 @@
 	slices_num = 4
 	slice_path = /obj/item/reagent_containers/food/snacks/fruit/pineapple_slice
 	chopping_sound = TRUE
-	tastes = list("ananas" = 1)
+	tastes = list("tangy sweetness" = 1)
 	rotprocess = SHELFLIFE_DECENT
 	item_weight = 900 GRAMS
 
@@ -617,7 +617,7 @@
 	slice_path = /obj/item/reagent_containers/food/snacks/fruit/tamto_slice
 	slices_num = 1
 	chopping_sound = TRUE
-	tastes = list("sweet tamto" = 1)
+	tastes = list("acidic sweetness" = 1)
 	rotprocess = SHELFLIFE_SHORT
 	item_weight = 90 GRAMS
 
@@ -646,7 +646,7 @@
 	slices_num = 2
 	chopping_sound = TRUE
 	slice_path = /obj/item/reagent_containers/food/snacks/fruit/pompkaun_goo
-	tastes = list("pompkaun" = 1)
+	tastes = list("fibrous earthy with some sweetness" = 1)
 	rotprocess = SHELFLIFE_DECENT
 	item_weight = 3 KILOGRAMS
 
@@ -657,7 +657,7 @@
 	desc = "A shield against hunger, naught else."
 	seed = /obj/item/neuFarm/seed/turnip
 	icon_state = "turnip"
-	tastes = list("dirt" = 1)
+	tastes = list("crisp starch" = 1)
 	bitesize = 1
 	slices_num = 1
 	slice_path = /obj/item/reagent_containers/food/snacks/veg/turnip_sliced
@@ -674,6 +674,7 @@
 	name = "sunflower"
 	desc = "Astratas favoured flower, said to carry some of her warmth and radiance. Astratan acolytes hold them in high regard."
 	icon_state = "sunflower"
+	tastes = list("slightly salty nuttiness" = 1)
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/head_items.dmi'
 	slot_flags = ITEM_SLOT_HEAD
 	throwforce = 0
@@ -690,6 +691,7 @@
 	seed = /obj/item/neuFarm/seed/sugarcane
 	name = "sugarcane"
 	desc = "A crop best suited for a warmer climate, raw sugar cane is considered a sweet snack by some sea elves."
+	tastes = list("watery sweetness in thick fibers" = 1)
 	icon_state = "sugarcane"
 	throwforce = 0
 	faretype = FARE_FINE //Reasoning: Sugarcane is a rare import. You can also chew sugarcane fibers. Try some out next time you have some!
@@ -768,6 +770,7 @@
 	name = "poppy"
 	desc = "For their crimson beauty and the sedating effect of their crushed seeds, these flowers are considered a symbol of Eora."
 	icon_state = "poppy"
+	tastes = list("wet mustiness" = 1)
 	seed = /obj/item/neuFarm/seed/poppy
 	throwforce = 0
 	w_class = WEIGHT_CLASS_TINY

@@ -446,7 +446,7 @@
 	color = "#c38553"
 	nutriment_factor = 10
 	metabolization_rate = 0.5 // half as fast as normal, last twice as long
-	taste_description = "oatmeal"
+	taste_description = "clumpy oatmeal"
 	taste_mult = 3
 	hydration_factor = 2
 
@@ -465,19 +465,19 @@
 
 /datum/reagent/consumable/soup/veggie/potato
 	color = "#869256"
-	taste_description = "potato broth"
+	taste_description = "enriching potato broth"
 
 /datum/reagent/consumable/soup/veggie/pompkaun
 	color = "#df7d0e"
-	taste_description = "pompkaun soup"
+	taste_description = "warming pompkaun soup"
 
 /datum/reagent/consumable/soup/veggie/onion
 	color = "#a6b457"
-	taste_description = "boiled onions"
+	taste_description = "boiled spicy onion"
 
 /datum/reagent/consumable/soup/veggie/cabbage
 	color = "#859e56"
-	taste_description = "watery cabbage"
+	taste_description = "filling, but watery cabbage"
 
 /datum/reagent/consumable/soup/veggie/turnip
 	color = "#becf9d"
@@ -487,7 +487,7 @@
 /datum/reagent/consumable/soup/veggie/tamto
 	name = "tamto soup"
 	color = "#e2461f"
-	taste_description = "tamto soup"
+	taste_description = "salty tamto soup"
 
 /datum/reagent/consumable/soup/egg
 	name = "egg soup"
@@ -535,7 +535,7 @@
 
 /datum/reagent/consumable/soup/stew/meat
 	color = "#80432a"
-	taste_description = "meat stew"
+	taste_description = "thick meat stew"
 
 /datum/reagent/consumable/soup/stew/meat_meagre
 	color = "#80432a"
@@ -548,7 +548,7 @@
 
 /datum/reagent/consumable/soup/stew/fish
 	color = "#c7816e"
-	taste_description = "fish stew"
+	taste_description = "fishy broth"
 
 /datum/reagent/consumable/soup/stew/truffle
 	color = "#5f4a0e"
@@ -761,7 +761,7 @@
 // -------------- SALT -----------------
 /obj/item/reagent_containers/powder/salt
 	name = "salt"
-	desc = "A survivalist's best friend, great for preserving meat."
+	desc = "With this, empires have been built, and without it, they have starved."
 	gender = PLURAL
 	icon_state = "salt"
 	list_reagents = list(/datum/reagent/flour = 1)

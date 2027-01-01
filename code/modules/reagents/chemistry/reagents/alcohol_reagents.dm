@@ -132,17 +132,19 @@ All effects don't start immediately, but rather get worse over time; the rate is
 /datum/reagent/consumable/ethanol/cider
 	name = "Apple Cider"
 	boozepwr = 40
-	taste_description = "cider"
+	taste_description = "refreshingcider"
 	glass_name = "glass of cider"
 	color = "#d8a175"
 	quality = DRINK_NICE
 
 /datum/reagent/consumable/ethanol/cider/pear
 	name = "Pear Cider"
+	taste_description = "tart cider"
 	color = "#6aa945"
 
 /datum/reagent/consumable/ethanol/cider/strawberry
 	name = "Strawberry Cider"
+	taste_description = "sweet cider"
 	color = "#da4d4d"
 	taste_description = "strawberry cider"
 
@@ -163,17 +165,21 @@ All effects don't start immediately, but rather get worse over time; the rate is
 
 /datum/reagent/consumable/ethanol/brandy/pear
 	name = "Pear Brandy"
+	taste_description = "sharp brandy"
 
 /datum/reagent/consumable/ethanol/brandy/strawberry
 	name = "Strawberry Brandy"
+	taste_description = "cloying brandy"
 	color = "#bb1a1a"
 
 /datum/reagent/consumable/ethanol/brandy/tangerine
 	name = "Tangerine Brandy"
+	taste_description = "citrus brandy"
 	color = "#bb751a"
 
 /datum/reagent/consumable/ethanol/brandy/plum
 	name = "Plum Brandy"
+	taste_description = "bitter brandy"
 	color = "#5c0449"
 
 /datum/reagent/consumable/ethanol/wine
@@ -573,6 +579,7 @@ All effects don't start immediately, but rather get worse over time; the rate is
 
 /datum/reagent/consumable/ethanol/mead/spider
 	color = "#660061"
+	taste_description = "Venomous sweetness"
 	glows = TRUE
 
 

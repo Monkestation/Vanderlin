@@ -22,6 +22,7 @@
 /obj/item/reagent_containers/food/snacks/raw_pie
 	name = "uncooked pie"
 	desc = "The foundation of the fantastical."
+	tastes = list("raw dough" = 1)
 	icon_state = "pieuncooked"
 
 	var/overlay_state = ""
@@ -47,12 +48,14 @@
 /obj/item/reagent_containers/food/snacks/raw_pie/fish
 	name = "uncooked fish pie"
 	icon_state = "fishpie_raw"
+	tastes = list("raw dough and gritty raw fish" = 1)
 	filling_color = "#bb5a93"
 	overlay_state = "fill_fish"
 	nutrition = MEATPIE_NUTRITION
 
 /obj/item/reagent_containers/food/snacks/raw_pie/pot_pie
 	name = "uncooked pot pie"
+	tastes = list("raw dough and what you hope is a raw egg" = 1)
 	filling_color = "#9d8c3b"
 	overlay_state = "fill_pot"
 	nutrition = POTPIE_NUTRITION
@@ -61,40 +64,47 @@
 	name = "uncooked apple pie"
 	filling_color = "#eca48c"
 	overlay_state = "fill_apple"
+	tastes = list("raw dough and sliced apple" = 1)
 	nutrition = FRUITPIE_NUTRITION
 
 /obj/item/reagent_containers/food/snacks/raw_pie/pear
 	name = "uncooked pear pie"
+	tastes = list("raw dough and sliced pear" = 1)
 	filling_color = "#edd28c"
 	overlay_state = "fill_pear"
 	nutrition = FRUITPIE_NUTRITION
 
 /obj/item/reagent_containers/food/snacks/raw_pie/berry
 	name = "uncooked berry pie"
+	tastes = list("raw dough and mashed berries" = 1)
 	filling_color = "#394da5"
 	overlay_state = "fill_berry"
 	nutrition = BERRYPIE_NUTRITION
 
 /obj/item/reagent_containers/food/snacks/raw_pie/blackberry
 	name = "uncooked blackberry pie"
+	tastes = list("raw dough and a cold tart goo" = 1)
 	filling_color = "#141d42"
 	overlay_state = "fill_blackberry"
 	nutrition = FRUITPIE_NUTRITION
 
 /obj/item/reagent_containers/food/snacks/raw_pie/raspberry
 	name = "uncooked raspberry pie"
+	tastes = list("raw dough and a cold sour goo" = 1)
 	filling_color = "#750b26"
 	overlay_state = "fill_raspberry"
 	nutrition = FRUITPIE_NUTRITION
 
 /obj/item/reagent_containers/food/snacks/raw_pie/pompkaun
 	name = "uncooked pompkaun pie"
+	tastes = list("raw dough and a cold goo " = 1)
 	filling_color = "#7e420a"
 	overlay_state = "fill_pompkaun"
 	nutrition = FRUITPIE_NUTRITION
 
 /obj/item/reagent_containers/food/snacks/raw_pie/meat
 	name = "uncooked meat pie"
+	tastes = list("raw dough and sinewy flesh" = 1)
 	icon_state = "meatpie_raw"
 	filling_color = "#b44f44"
 	overlay_state = "fill_meat"
@@ -102,6 +112,7 @@
 
 /obj/item/reagent_containers/food/snacks/raw_pie/borowiki
 	name = "uncoooked borowiki pie"
+	tastes = list("raw dough and diced mushroom" = 1)
 	filling_color = "#7c6b75"
 	overlay_state = "fill_pot"
 	nutrition = VEGGIEPIE_NUTRITION
@@ -353,7 +364,7 @@
 /obj/item/reagent_containers/food/snacks/pie/cooked/pompkaun
 	name = "pompkaun pie"
 	icon_state = "pompkaunpie"
-	desc = "Usually eaten in the second to last month of fall, when the pompkauns have been carved for Dendor but have not yet rotted."
+	desc = "Usually eaten in the second to last month of autumn, when the pompkauns have been carved for Dendor but have not yet rotted."
 	nutrition = FRUITPIE_NUTRITION * COOK_MOD
 	slice_path = /obj/item/reagent_containers/food/snacks/pieslice/pompkaun
 	tastes = list("pompkaun and butterdough" = 1)
@@ -496,6 +507,7 @@
 /obj/item/reagent_containers/food/snacks/foodbase/tartcrust
 	name = "tart crust"
 	desc = "The delicate foundation of a tart."
+	tastes = list("crunchy pastry" = 1)
 	icon_state = "tartcrust"
 	w_class = WEIGHT_CLASS_NORMAL
 	eat_effect = /datum/status_effect/debuff/uncookedfood
@@ -532,32 +544,38 @@
 
 /obj/item/reagent_containers/food/snacks/raw_tart/avocado
 	name = "uncooked avocado tart"
+	tastes = list("crunchy pastry and creamy avocado" = 1)
 	overlay_state = "fill_tart"
 	glaze_color = "#7dbb7d"
 
 /obj/item/reagent_containers/food/snacks/raw_tart/mango
 	name = "uncooked mango tart"
+	tastes = list("crunchy dough and tropical fruit" = 1)
 	overlay_state = "fill_tart"
 	glaze_color = "#f9c23c"
 
 /obj/item/reagent_containers/food/snacks/raw_tart/mangosteen
 	name = "uncooked mangosteen tart"
+	tastes = list("crunchy pastry and exotic fruit" = 1)
 	overlay_state = "fill_tart"
 	glaze_color = "#b566c7"
 
 /obj/item/reagent_containers/food/snacks/raw_tart/pineapple
 	name = "uncooked ananas tart"
+	tastes = list("crunchy pastry and acidic ananas" = 1)
 	overlay_state = "fill_tart"
 	glaze_color = "#f8dc4b"
 	foodtype = GRAIN | DAIRY | FRUIT | PINEAPPLE | RAW
 
 /obj/item/reagent_containers/food/snacks/raw_tart/dragonfruit
 	name = "uncooked piyata tart"
+	tastes = list("crunchy pastry and slightly tart fruit" = 1)
 	overlay_state = "fill_tart"
 	glaze_color = "#f0a1c2"
 
 /obj/item/reagent_containers/food/snacks/raw_tart/chocolate
 	name = "uncooked chocolate tart"
+	tastes = list("crunchy pastry and rich chocolate" = 1)
 	overlay_state = "fill_tart"
 	glaze_color = "#612D08"
 

@@ -22,7 +22,7 @@
 	faretype = FARE_IMPOVERISHED
 	rotprocess = SHELFLIFE_DECENT
 	foodtype = GRAIN | RAW
-	tastes = list("dough" = 1)
+	tastes = list("raw dough" = 1)
 	item_weight = 200 GRAMS
 
 /obj/item/reagent_containers/food/snacks/dough
@@ -41,7 +41,7 @@
 	faretype = FARE_IMPOVERISHED
 	rotprocess = SHELFLIFE_DECENT
 	foodtype = GRAIN | RAW
-	tastes = list("dough" = 1)
+	tastes = list("raw dough" = 1)
 	item_weight = 300 GRAMS
 
 /*	.................   Smalldough   ................... */
@@ -56,7 +56,7 @@
 	faretype = FARE_IMPOVERISHED
 	rotprocess = SHELFLIFE_DECENT
 	foodtype = GRAIN | RAW
-	tastes = list("dough" = 1)
+	tastes = list("raw dough" = 1)
 	item_weight = 150 GRAMS
 
 /obj/item/reagent_containers/food/snacks/dough_slice/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
@@ -90,7 +90,7 @@
 	faretype = FARE_IMPOVERISHED
 	rotprocess = SHELFLIFE_DECENT
 	foodtype = GRAIN | RAW
-	tastes = list("dough" = 1)
+	tastes = list("raw dough" = 1)
 	item_weight = 120 GRAMS
 
 /obj/item/reagent_containers/food/snacks/dough_flat/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
@@ -133,7 +133,7 @@
 	faretype = FARE_IMPOVERISHED
 	rotprocess = SHELFLIFE_DECENT
 	foodtype = GRAIN | RAW | DAIRY
-	tastes = list("buttery dough" = 1)
+	tastes = list("raw buttery dough" = 1)
 	item_weight = 350 GRAMS
 
 
@@ -151,7 +151,7 @@
 	faretype = FARE_IMPOVERISHED
 	rotprocess = SHELFLIFE_DECENT
 	foodtype = GRAIN | RAW | DAIRY
-	tastes = list("buttery dough" = 1)
+	tastes = list("raw buttery dough" = 1)
 	item_weight = 175 GRAMS
 
 /obj/item/reagent_containers/food/snacks/butterdough_slice/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
@@ -202,7 +202,7 @@
 	faretype = FARE_IMPOVERISHED
 	rotprocess = SHELFLIFE_DECENT
 	foodtype = GRAIN | RAW
-	tastes = list("dough" = 1)
+	tastes = list("raw, dry dough" = 1)
 	item_weight = 100 GRAMS
 
 /obj/item/reagent_containers/food/snacks/hardtack
@@ -217,7 +217,7 @@
 	faretype = FARE_POOR
 	rotprocess = 0
 	foodtype = GRAIN
-	tastes = list("spelt" = 1)
+	tastes = list("crunch" = 1)
 	item_weight = 100 GRAMS
 
 /*	.................   Piedough   ................... */
@@ -233,7 +233,7 @@
 	faretype = FARE_IMPOVERISHED
 	rotprocess = SHELFLIFE_DECENT
 	foodtype = GRAIN | RAW | DAIRY
-	tastes = list("buttery dough" = 1)
+	tastes = list("raw buttery dough" = 1)
 	item_weight = 175 GRAMS
 
 /*----------------\
@@ -281,7 +281,7 @@
 /*	.................   Breadslice & Toast   ................... */
 /obj/item/reagent_containers/food/snacks/breadslice
 	name = "sliced bread"
-	desc = "A bit of comfort to start your dae."
+	desc = "It's the best thing since..."
 	icon_state = "loaf_slice"
 	dropshrink = 0.8
 	become_rot_type = /obj/item/reagent_containers/food/snacks/rotten/breadslice
@@ -290,7 +290,7 @@
 	faretype = FARE_POOR
 	rotprocess = SHELFLIFE_LONG
 	foodtype = GRAIN
-	tastes = list("bread" = 1)
+	tastes = list("bread, but sliced" = 1)
 	item_weight = 80 GRAMS
 
 /obj/item/reagent_containers/food/snacks/breadslice/toast
@@ -312,7 +312,7 @@
 	slices_num = 0
 	list_reagents = list(/datum/reagent/consumable/nutriment = 6)
 	w_class = WEIGHT_CLASS_TINY
-	tastes = list("crunch" = 1)
+	tastes = list("crunchy crumbs" = 1)
 	item_weight = 40 GRAMS
 	foodtype = GRAIN
 	bitesize = 1
@@ -331,7 +331,7 @@
 	faretype = FARE_IMPOVERISHED
 	rotprocess = SHELFLIFE_EXTREME
 	foodtype = GRAIN
-	tastes = list("stale bread" = 1)
+	tastes = list("stale bread and abject misery" = 1)
 	item_weight = 500 GRAMS
 
 /obj/item/reagent_containers/food/snacks/stale_bread/raisin
@@ -406,7 +406,7 @@
 	faretype = FARE_NEUTRAL
 	rotprocess = null
 	foodtype = GRAIN | DAIRY
-	tastes = list("chewy butterdough" = 1)
+	tastes = list("chewy blandbutterdough" = 1)
 	item_weight = 450 GRAMS
 
 /obj/item/reagent_containers/food/snacks/bookbreadslice
@@ -419,7 +419,7 @@
 	faretype = FARE_NEUTRAL
 	rotprocess = null
 	foodtype = GRAIN | DAIRY
-	tastes = list("chewy butterdough" = 1)
+	tastes = list("chewy bland butterdough" = 1)
 	item_weight = 90 GRAMS
 
 /*	.................   Raspberry Bookbread   ................... */
@@ -471,7 +471,7 @@
 	faretype = FARE_IMPOVERISHED
 	rotprocess = SHELFLIFE_DECENT
 	foodtype = GRAIN | RAW | DAIRY | FRUIT
-	tastes = list("buttery dough" = 1, "raisins" = 1)
+	tastes = list("buttery dough" = 1, "dried raisins" = 1)
 	item_weight = 380 GRAMS
 
 /obj/item/reagent_containers/food/snacks/bread/bookbread/jacksberry
@@ -494,7 +494,7 @@
 	nutrition = BOOKBREADSLICE_NUTRITION + RAISIN_NUTRITION
 	faretype = FARE_FINE
 	foodtype = GRAIN | DAIRY | FRUIT
-	tastes = list("chewy butterdough" = 1, "raisins")
+	tastes = list("chewy butterdough" = 1, "dried raisins" = 1)
 
 /*	.................   Raisin Bookbread (Poison)  ................... */
 /obj/item/reagent_containers/food/snacks/jacksberrybutterdough/poison
@@ -694,6 +694,7 @@
 /*	.................   Chocolate Bookbread   ................... */
 /obj/item/reagent_containers/food/snacks/chocolatebutterdough
 	name = "chocolate butterdough"
+	desc = "A buttery mix of water, flour, and chocolate."
 	icon_state = "butterdough_chocolate"
 	bitesize = 3
 	w_class = WEIGHT_CLASS_NORMAL
@@ -708,6 +709,7 @@
 
 /obj/item/reagent_containers/food/snacks/choccy_chip_dough
 	name = "chocolate chip cookie dough"
+	desc = "A sinfully alluring raw dough."
 	icon_state = "butterdough"
 	bitesize = 3
 	w_class = WEIGHT_CLASS_NORMAL
@@ -720,7 +722,7 @@
 	faretype = FARE_POOR
 	rotprocess = SHELFLIFE_DECENT
 	foodtype = GRAIN | RAW | DAIRY | SUGAR
-	tastes = list("buttery dough" = 1, "rich chocolate" = 1)
+	tastes = list("sinful temptation" = 1, "eternal damnation and salmonella" = 1)
 	item_weight = 250 GRAMS
 
 /obj/item/reagent_containers/food/snacks/choccy_cookie_raw
@@ -734,7 +736,7 @@
 	faretype = FARE_IMPOVERISHED
 	rotprocess = SHELFLIFE_DECENT
 	foodtype = GRAIN | RAW | DAIRY | SUGAR
-	tastes = list("buttery dough" = 1, "rich chocolate" = 1)
+	tastes = list("sinful temptation" = 1, "eternal damnation and salmonella" = 1)
 	item_weight = 40 GRAMS
 
 /obj/item/reagent_containers/food/snacks/choccy_cookie
@@ -745,11 +747,12 @@
 	nutrition = BUTTERDOUGHSLICE_NUTRITION + CHOCCY_NUTRITION
 	faretype = FARE_FINE
 	foodtype = GRAIN | DAIRY | SUGAR
-	tastes = list("chewy butterdough" = 1, "rich chocolate" = 1)
+	tastes = list("crisp butterdough" = 1, "rich chocolate" = 1)
 	item_weight = 40 GRAMS
 
 /obj/item/reagent_containers/food/snacks/choco_butterdough_slice
 	name = "unbaked chocolate pastry"
+	desc = "A grenzelhoftian delight in making."
 	icon_state = "butterdoughslicechoc"
 	slices_num = 0
 	w_class = WEIGHT_CLASS_NORMAL
@@ -759,7 +762,7 @@
 	faretype = FARE_IMPOVERISHED
 	rotprocess = SHELFLIFE_DECENT
 	foodtype = GRAIN | RAW | DAIRY
-	tastes = list("buttery dough" = 1, "rich chocolate" = 1)
+	tastes = list("raw buttery dough" = 1, "rich chocolate" = 1)
 	item_weight = 120 GRAMS
 
 /obj/item/reagent_containers/food/snacks/choco_bun_raw
@@ -773,7 +776,7 @@
 	faretype = FARE_IMPOVERISHED
 	rotprocess = SHELFLIFE_DECENT
 	foodtype = GRAIN | RAW | DAIRY
-	tastes = list("buttery dough" = 1, "rich chocolate" = 1)
+	tastes = list("rawbuttery dough" = 1, "rich chocolate" = 1)
 	item_weight = 120 GRAMS
 
 /obj/item/reagent_containers/food/snacks/choco_bun
@@ -810,7 +813,7 @@
 	nutrition = BOOKBREAD_NUTRITION + CHOCCY_NUTRITION
 	faretype = FARE_LAVISH
 	foodtype = GRAIN | DAIRY | SUGAR
-	tastes = list("chewy butterdough" = 1, "rich chocolate" = 1)
+	tastes = list("flaky butterdough" = 1, "rich chocolate" = 1)
 
 /obj/item/reagent_containers/food/snacks/bookbreadslice/chocolate
 	name = "sliced chocolate bookbread"
@@ -820,7 +823,7 @@
 	nutrition = BOOKBREADSLICE_NUTRITION + CHOCCY_NUTRITION
 	faretype = FARE_LAVISH
 	foodtype = GRAIN | DAIRY | SUGAR
-	tastes = list("chewy butterdough" = 1, "rich chocolate")
+	tastes = list("flaky butterdough" = 1, "rich chocolate" = 1)
 
 /*-----------------\
 | Sunreed Products |
@@ -1543,7 +1546,7 @@
 	rotprocess = SHELFLIFE_EXTREME
 	faretype = FARE_POOR
 	foodtype = GRAIN
-	tastes = list("bread" = 1)
+	tastes = list("crumbly bread" = 1)
 	item_weight = 100 GRAMS
 
 /obj/item/reagent_containers/food/snacks/grenzelbun
@@ -1558,7 +1561,7 @@
 	rotprocess = SHELFLIFE_EXTREME
 	foodtype = GRAIN | MEAT
 	faretype = FARE_NEUTRAL
-	tastes = list("savory sausage" = 1, "bread" = 1)
+	tastes = list("savory sausage" = 1, "smoky bread" = 1)
 	item_weight = 180 GRAMS
 
 /obj/item/reagent_containers/food/snacks/grenzelbun_cocaumole
@@ -1572,13 +1575,14 @@
 	rotprocess = SHELFLIFE_EXTREME
 	foodtype = GRAIN | MEAT | VEGETABLES
 	faretype = FARE_FINE
-	tastes = list("savory sausage" = 1, "bread" = 1, "savory goo" = 1)
+	tastes = list("savory sausage" = 1, "smoky bread" = 1, "savory goo" = 1)
 	item_weight = 180 GRAMS
 
 /*	.................   Cheese bun   ................... */
 /obj/item/reagent_containers/food/snacks/foodbase/cheesebun_raw
 	name = "raw cheese bun"
 	desc = "Portable, quaint and entirely consumable"
+		tastes = list("bread and cheese" = 1)
 	icon_state = "cheesebun_raw"
 	w_class = WEIGHT_CLASS_NORMAL
 
@@ -1610,6 +1614,7 @@
 	name = "mysterious dough"
 	desc = "This dough seems entirely inconspicous, sure to bake into a regular bun."
 	icon_state = "xylixdough"
+		tastes = list("raw dough and horrible spice" = 1)
 	w_class = WEIGHT_CLASS_NORMAL
 
 	eat_effect = /datum/status_effect/debuff/uncookedfood
@@ -1672,6 +1677,7 @@
 /obj/item/reagent_containers/food/snacks/foodbase/biscuit_raw
 	name = "uncooked raisin biscuit"
 	icon_state = "biscuit_raw"
+		tastes = list("raw biscuit" = 1)
 	rotprocess = SHELFLIFE_DECENT
 	nutrition = BUTTERDOUGHSLICE_NUTRITION + RAISIN_NUTRITION
 	foodtype = GRAIN | DAIRY | FRUIT | RAW
@@ -1707,7 +1713,9 @@
 /*	.................   Prezzel   ................... */
 /obj/item/reagent_containers/food/snacks/foodbase/prezzel_raw
 	name = "uncooked prezzel"
+	desc = "Uncooked twisted dough, needs a forging in the crucible of a home oven"
 	icon_state = "prezzel_raw"
+		tastes = list("raw twisted dough" = 1)
 	dropshrink = 0.8
 	rotprocess = SHELFLIFE_DECENT
 	nutrition = BUTTERDOUGHSLICE_NUTRITION
@@ -1743,7 +1751,9 @@
 
 /obj/item/reagent_containers/food/snacks/foodbase/fritter_raw
 	name = "uncooked apple fritter"
+	desc = "A rumoured old king of vanderlin is thought to have invented this pastry when he was bored of eating only pies."
 	icon_state = "applefritterraw"
+		tastes = list("raw apple slices and raw dough" = 1)
 	dropshrink = 0.8
 
 	nutrition = BUTTERDOUGHSLICE_NUTRITION + FRUIT_NUTRITION
@@ -1782,6 +1792,7 @@
 	name = "cake base"
 	desc = "With this sweet thing, you shall make them sing. With jacksberry filling a cheesecake can be made. More exotic cakes require different fruit fillings."
 	icon_state = "cake"
+		tastes = list("not having your cake now" = 1)
 	dropshrink = 0.8
 	w_class = WEIGHT_CLASS_NORMAL
 	eat_effect = /datum/status_effect/debuff/uncookedfood
@@ -1795,6 +1806,7 @@
 	name = "cheesecake base"
 	desc = "With this sweet thing, you shall make them sing. Lacking fresh cheese glazing."
 	icon_state = "cake_filled"
+		tastes = list("raw dough and pining over the lost cheese" = 1)
 	dropshrink = 0.8
 	w_class = WEIGHT_CLASS_NORMAL
 	eat_effect = /datum/status_effect/debuff/uncookedfood
@@ -1808,6 +1820,7 @@
 	name = "zaladin cake base"
 	desc = "With this sweet thing, you shall make them sing. Lacking spider-honey glazing."
 	icon_state = "cake_filled"
+		tastes = list("raw dough and pining over the lost honey" = 1)
 	dropshrink = 0.8
 	eat_effect = /datum/status_effect/debuff/uncookedfood
 	rotprocess = SHELFLIFE_LONG
@@ -1820,6 +1833,7 @@
 /obj/item/reagent_containers/food/snacks/zybcake_ready
 	name = "unbaked zaladin cake"
 	icon_state = "honeycakeuncook"
+		tastes = list("impatience, pear and honey" = 1)
 	dropshrink = 0.8
 	slices_num = 0
 	w_class = WEIGHT_CLASS_NORMAL
@@ -1839,7 +1853,7 @@
 	slices_num = 6
 	slice_path = /obj/item/reagent_containers/food/snacks/zybcake_slice
 	w_class = WEIGHT_CLASS_NORMAL
-	tastes = list("cake"=1, "pear" = 1, "delicious honeyfrosting"=1)
+	tastes = list("crumbly cake"=1, "sliced pear" = 1, "delicious honeyfrosting"=1)
 	slice_batch = TRUE
 	slice_sound = TRUE
 	eat_effect = /datum/status_effect/buff/foodbuff
@@ -1860,7 +1874,7 @@
 	biting = TRUE
 	w_class = WEIGHT_CLASS_NORMAL
 	foodtype = GRAIN | FRUIT | SUGAR | DAIRY | JUNKFOOD | EGG
-	tastes = list("cake"=1, "pear" = 1, "delicious honeyfrosting"=1)
+	tastes = list("crumbly cake"=1, "sliced pear" = 1, "delicious honeyfrosting"=1)
 	eat_effect = /datum/status_effect/buff/foodbuff
 	nutrition = ((CAKEBASE_NUTRITION + FRUIT_NUTRITION + HONEY_NUTRITION) * COOK_MOD) * SLICED_MOD
 	rotprocess = SHELFLIFE_DECENT
@@ -1871,6 +1885,7 @@
 /obj/item/reagent_containers/food/snacks/chescake_ready
 	name = "unbaked cake of cheese"
 	icon_state = "cheesecakeuncook"
+		tastes = list("impatience and cheese" = 1)
 	dropshrink = 0.8
 	slices_num = 0
 	w_class = WEIGHT_CLASS_NORMAL
@@ -1893,7 +1908,7 @@
 	slices_num = 6
 	slice_path = /obj/item/reagent_containers/food/snacks/cheesecake_slice
 	w_class = WEIGHT_CLASS_NORMAL
-	tastes = list("cake"=1, "jacksberry" = 1, "creamy cheese"=1)
+	tastes = list("crumbly cake"=1, "jacksberry" = 1, "creamy cheese"=1)
 	slice_batch = TRUE
 	slice_sound = TRUE
 	eat_effect = /datum/status_effect/buff/foodbuff
@@ -1914,7 +1929,7 @@
 	slices_num = 0
 	bitesize = 2
 	biting = TRUE
-	tastes = list("cake"=1, "jacksberry" = 1, "creamy cheese"=1)
+	tastes = list("crumbly cake"=1, "jacksberry" = 1, "creamy cheese"=1)
 	w_class = WEIGHT_CLASS_NORMAL
 	eat_effect = /datum/status_effect/buff/foodbuff
 	nutrition = ((CAKEBASE_NUTRITION + RAISIN_NUTRITION + CHEESE_NUTRITION) * COOK_MOD) * SLICED_MOD
@@ -1931,6 +1946,7 @@
 /obj/item/reagent_containers/food/snacks/strawbycake
 	name = "strawberry cake base"
 	desc = "With this sweet thing, you shall make them sing. Lacking sugar frosting."
+		tastes = list("longing for sweetness and raw dough" = 1)
 	icon_state = "cake_filled"
 	dropshrink = 0.8
 	w_class = WEIGHT_CLASS_NORMAL
@@ -1944,6 +1960,7 @@
 /obj/item/reagent_containers/food/snacks/strawbycake_ready
 	name = "unbaked strawberry cake"
 	icon_state = "strawberrycakeuncooked"
+		tastes = list("raw strawberry slices and raw dough" = 1)
 	dropshrink = 0.8
 	slices_num = 0
 	w_class = WEIGHT_CLASS_NORMAL
@@ -1962,7 +1979,7 @@
 	slices_num = 6
 	slice_path = /obj/item/reagent_containers/food/snacks/strawbycake_slice
 	w_class = WEIGHT_CLASS_NORMAL
-	tastes = list("cake"=1, "strawberry" = 1, "sugar"=1)
+	tastes = list("crumbly cake"=1, "jammy strawberry" = 1, "powdered sugar"=1)
 	slice_batch = TRUE
 	slice_sound = TRUE
 	rotprocess = SHELFLIFE_LONG
@@ -1978,7 +1995,7 @@
 	dropshrink = 0.8
 	slices_num = 0
 	bitesize = 2
-	tastes = list("cake"=1, "strawberry" = 1, "sugar"=1)
+	tastes = list("crumbly cake"=1, "jammy strawberry" = 1, "powdered sugar"=1)
 	w_class = WEIGHT_CLASS_NORMAL
 	rotprocess = SHELFLIFE_DECENT
 	eat_effect = /datum/status_effect/buff/foodbuff
@@ -1993,6 +2010,7 @@
 	name = "crimson pine cake base"
 	desc = "With this sweet thing, you shall make them sing. Lacking chocolate bits."
 	icon_state = "cake_filled"
+		tastes = list("raw batter and longing for chocolate" = 1)
 	dropshrink = 0.8
 	w_class = WEIGHT_CLASS_NORMAL
 	eat_effect = /datum/status_effect/debuff/uncookedfood
@@ -2004,6 +2022,8 @@
 
 /obj/item/reagent_containers/food/snacks/crimsoncake_ready
 	name = "unbaked crimson pine cake"
+	desc =  "An unbaked cake in need of the fires of an oven."
+		tastes = list("raw batter and impatience" = 1)
 	icon_state = "crimsonpinecakeraw"
 	slices_num = 0
 	w_class = WEIGHT_CLASS_NORMAL
@@ -2021,7 +2041,7 @@
 	slices_num = 6
 	slice_path = /obj/item/reagent_containers/food/snacks/crimsoncake_slice
 	list_reagents = list(/datum/reagent/consumable/ethanol/plum_wine = (CAKEBASE_NUTRITION + FRUIT_NUTRITION + CHOCCY_NUTRITION) * COOK_MOD)
-	tastes = list("cake"=1, "chocolate" = 1, "plum"=1)
+	tastes = list("crumbly cake"=1, "melted chocolate" = 1, "tart plum"=1)
 	slice_batch = TRUE
 	slice_sound = TRUE
 	rotprocess = SHELFLIFE_EXTREME
@@ -2037,7 +2057,7 @@
 	dropshrink = 0.8
 	slices_num = 0
 	bitesize = 2
-	tastes = list("cake"=1, "chocolate" = 1, "plum"=1)
+	tastes = list("crumbly cake"=1, "melted chocolate" = 1, "tart plum"=1)
 	w_class = WEIGHT_CLASS_NORMAL
 	rotprocess = SHELFLIFE_DECENT
 	eat_effect = /datum/status_effect/buff/foodbuff
@@ -2051,6 +2071,7 @@
 /obj/item/reagent_containers/food/snacks/tangerinecake
 	name = "scarletharp cake base"
 	desc = "With this sweet thing, you shall make them sing. Lacking sugar frosting."
+		tastes = list("raw batter and longing for sweetness" = 1)
 	icon_state = "cake_filled"
 	dropshrink = 0.8
 	w_class = WEIGHT_CLASS_NORMAL
@@ -2063,6 +2084,8 @@
 
 /obj/item/reagent_containers/food/snacks/tangerinecake_ready
 	name = "unbaked scarletharp cake"
+	desc = "The gooey tangerine filling sits inside like a volcano, give it heat..."
+		tastes = list("tangerine infused batter and impatience" = 1)
 	icon_state = "tangerinecakeraw"
 	dropshrink = 0.9
 	slices_num = 0
@@ -2082,7 +2105,7 @@
 	slices_num = 6
 	slice_path = /obj/item/reagent_containers/food/snacks/tangerinecake_slice
 	w_class = WEIGHT_CLASS_NORMAL
-	tastes = list("cake"=1, "tangerine" = 1, "sugar"=1)
+	tastes = list("crumblycake"=1, "hot tangerine jam" = 1, "sugar dusting"=1)
 	slice_batch = TRUE
 	slice_sound = TRUE
 	rotprocess = SHELFLIFE_LONG
@@ -2098,7 +2121,7 @@
 	dropshrink = 0.8
 	slices_num = 0
 	bitesize = 2
-	tastes = list("cake"=1, "tangerine" = 1, "sugar"=1)
+	tastes = list("crumblycake"=1, "hot tangerine jam" = 1, "sugar dusting"=1)
 	w_class = WEIGHT_CLASS_NORMAL
 	rotprocess = SHELFLIFE_DECENT
 	eat_effect = /datum/status_effect/buff/foodbuff
@@ -2112,6 +2135,7 @@
 /obj/item/reagent_containers/food/snacks/tamtocake
 	name = "tamto silk cake base"
 	desc = "With this sweet thing, you shall make them sing. Lacking fresh cheese glazing."
+		tastes = list("raw batter and longing for cheese" = 1)
 	icon_state = "cake_filled"
 	dropshrink = 0.8
 	w_class = WEIGHT_CLASS_NORMAL
@@ -2124,6 +2148,8 @@
 
 /obj/item/reagent_containers/food/snacks/tamtocake_ready
 	name = "unbaked tamto silk cake"
+	desc = "It's said the cakes were invented when the lord of Daftmarsh was overwhelmed with tamtos, and asked their citizenry for solutions."
+		tastes = list("raw batter, cheese and impatience" = 1)
 	icon_state = "tomatosilk_raw"
 	dropshrink = 0.9
 	slices_num = 0
@@ -2143,7 +2169,7 @@
 	slices_num = 6
 	slice_path = /obj/item/reagent_containers/food/snacks/tamtocake_slice
 	w_class = WEIGHT_CLASS_NORMAL
-	tastes = list("cake"=1, "sweet tamto" = 1, "creamy cheese"=1)
+	tastes = list("crumbly cake"=1, "sweet tamto" = 1, "creamy cheese"=1)
 	slice_batch = TRUE
 	slice_sound = TRUE
 	rotprocess = SHELFLIFE_LONG
@@ -2159,7 +2185,7 @@
 	dropshrink = 0.8
 	slices_num = 0
 	bitesize = 2
-	tastes = list("cake"=1, "sweet tamto" = 1, "creamy cheese"=1)
+	tastes = list("crumbly cake"=1, "sweet tamto" = 1, "creamy cheese"=1)
 	w_class = WEIGHT_CLASS_NORMAL
 	rotprocess = SHELFLIFE_DECENT
 	eat_effect = /datum/status_effect/buff/foodbuff
@@ -2176,6 +2202,8 @@
 
 /obj/item/reagent_containers/food/snacks/foodbase/scone_raw
 	name = "unbaked scone"
+	desc = "A scandolously underbaked scone, no doubt that it would bring shame if served as is."
+		tastes = list("uncouth raw dough" = 1)
 	icon_state = "uncookedsconebase"
 	eat_effect = /datum/status_effect/debuff/uncookedfood
 	rotprocess = SHELFLIFE_DECENT
@@ -2200,6 +2228,8 @@
 
 /obj/item/reagent_containers/food/snacks/foodbase/scone_raw_tangerine
 	name = "unbaked tangerine scone"
+	desc = "A scandolously underbaked scone, no doubt that it would bring shame if served as is, even accounting for the frosting"
+		tastes = list("uncouth raw dough and citrus " = 1)
 	icon_state = "uncookedtangerinescone"
 	eat_effect = /datum/status_effect/debuff/uncookedfood
 	rotprocess = SHELFLIFE_DECENT
@@ -2223,6 +2253,8 @@
 
 /obj/item/reagent_containers/food/snacks/foodbase/scone_raw_plum
 	name = "unbaked plum scone"
+	desc = "A scandolously underbaked scone, no doubt that it would bring shame if served as is, even accounting for the filling"
+		tastes = list("uncouth raw dough and plum " = 1)
 	icon_state = "uncookedplumscone"
 	eat_effect = /datum/status_effect/debuff/uncookedfood
 	rotprocess = SHELFLIFE_DECENT
@@ -2246,6 +2278,8 @@
 
 /obj/item/reagent_containers/food/snacks/foodbase/scone_raw_choco
 	name = "unbaked chocolate scone"
+	desc = "A scandolously underbaked scone, but the addition of chocolate might just save it..."
+		tastes = list("uncouth raw dough and rich chocolate" = 1)
 	icon_state = "uncookedchocscone"
 	eat_effect = /datum/status_effect/debuff/uncookedfood
 	rotprocess = SHELFLIFE_DECENT
@@ -2273,6 +2307,8 @@
 
 /obj/item/reagent_containers/food/snacks/foodbase/griddlecake_raw
 	name = "raw griddlecake"
+	desc = "An uncooked griddlecake, many younglings have gorged themselves sick on the raw batter."
+		tastes = list("raw runny dough" = 1)
 	icon_state = "rawgriddlecake"
 	eat_effect = /datum/status_effect/debuff/uncookedfood
 	rotprocess = SHELFLIFE_DECENT
@@ -2297,6 +2333,8 @@
 
 /obj/item/reagent_containers/food/snacks/foodbase/lemongriddlecake_raw
 	name = "raw lemon griddlecake"
+	desc = "An uncooked griddlecake with some lemony zest."
+		tastes = list("raw runny dough and lemon zest" = 1)
 	icon_state = "rawgriddlecakelemon"
 	eat_effect = /datum/status_effect/debuff/uncookedfood
 	rotprocess = SHELFLIFE_DECENT
@@ -2307,7 +2345,7 @@
 
 /obj/item/reagent_containers/food/snacks/griddlecake/lemon
 	name = "lemon griddlecake"
-	desc = "Enjoyed by mercenaries throughout Psydonia, though despite their prevalence no one quite knows the origin."
+	desc = "Enjoyed by mercenaries throughout Psydonia, though despite their prevalence no one quite knows the origin, this one has some lemon!"
 	bitesize = 6
 	icon_state = "griddlecakelemon"
 	tastes = list("fluffy butterdough" = 1, "sweet" = 1, "lemon" = 1)
@@ -2322,6 +2360,8 @@
 
 /obj/item/reagent_containers/food/snacks/foodbase/applegriddlecake_raw
 	name = "raw apple griddlecake"
+	desc = "An uncooked griddlecake with some apple slices."
+		tastes = list("raw runny dough and apple slices" = 1)
 	icon_state = "rawgriddlecakeapple"
 	eat_effect = /datum/status_effect/debuff/uncookedfood
 	rotprocess = SHELFLIFE_DECENT
@@ -2332,7 +2372,7 @@
 
 /obj/item/reagent_containers/food/snacks/griddlecake/apple
 	name = "apple griddlecake"
-	desc = "Enjoyed by mercenaries throughout Psydonia, though despite their prevalence no one quite knows the origin."
+	desc = "Enjoyed by mercenaries throughout Psydonia, though despite their prevalence no one quite knows the origin, this one is positively inundated with apple!"
 	bitesize = 6
 	icon_state = "griddlecakeapple"
 	tastes = list("fluffy butterdough" = 1, "sweet" = 1, "apple" = 1)
@@ -2347,6 +2387,8 @@
 
 /obj/item/reagent_containers/food/snacks/foodbase/berrygriddlecake_raw
 	name = "raw jacksberry griddlecake"
+	desc = "Uncooked griddlecake dough filled with jacksberries"
+		tastes = list("raw runny dough and berry" = 1)
 	icon_state = "rawgriddlecakeberry"
 	eat_effect = /datum/status_effect/debuff/uncookedfood
 	rotprocess = SHELFLIFE_DECENT
@@ -2357,7 +2399,7 @@
 
 /obj/item/reagent_containers/food/snacks/griddlecake/berry
 	name = "jacksberry griddlecake"
-	desc = "Enjoyed by mercenaries throughout Psydonia, though despite their prevalence no one quite knows the origin."
+	desc = "Enjoyed by mercenaries throughout Psydonia, though despite their prevalence no one quite knows the origin, this one has been colonised by jacksberries."
 	bitesize = 6
 	icon_state = "griddlecakeberry"
 	tastes = list("fluffy butterdough" = 1, "sweet" = 1, "berry" = 1)
@@ -2581,6 +2623,8 @@
 
 /obj/item/reagent_containers/food/snacks/foodbase/tamtoplate_base
 	name = "unfinished tamto plate"
+	desc = "A vanderlinian staple awaiting proper toppings."
+		tastes = list("raw dough and savoury sauce" = 1)
 	icon_state = "pizza_base"
 	dropshrink = 0.9
 	eat_effect = /datum/status_effect/debuff/uncookedfood
@@ -2593,6 +2637,8 @@
 
 /obj/item/reagent_containers/food/snacks/foodbase/tamtoplate_unfinished
 	name = "unbaked cheese tamto plate"
+	desc = "A suitably greasy cheese has been applied to the dough, but the fires call for it."
+		tastes = list("cold cheese, raw dough and impatience" = 1)
 	icon_state = "pizza_uncooked"
 	dropshrink = 0.9
 	eat_effect = /datum/status_effect/debuff/uncookedfood
@@ -2605,6 +2651,8 @@
 
 /obj/item/reagent_containers/food/snacks/foodbase/tamtoplate_unfinished_meat
 	name = "unbaked sausage tamto plate"
+	desc = "A sausage has either blessed, or cursed the tamto with its presence."
+		tastes = list("raw sausage, raw dough and impatience" = 1)
 	icon_state = "meat_pizza_uncooked"
 	dropshrink = 0.9
 	eat_effect = /datum/status_effect/debuff/uncookedfood
@@ -2617,6 +2665,8 @@
 
 /obj/item/reagent_containers/food/snacks/foodbase/tamtoplate_unfinished_fish
 	name = "unbaked fish tamto plate"
+	desc = "The addition of fish to the tamto plate originates from the dockside regions of the capital city."
+		tastes = list("raw fish, raw dough and impatience" = 1)
 	icon_state = "fish_pizza_uncooked"
 	dropshrink = 0.9
 	eat_effect = /datum/status_effect/debuff/uncookedfood
@@ -2629,6 +2679,8 @@
 
 /obj/item/reagent_containers/food/snacks/foodbase/tamtoplate_unfinished_onion
 	name = "unbaked onion tamto plate"
+	desc = "The onion addition is a more recent, and rural topping for the tamto plate."
+		tastes = list("raw onion, raw dough and impatience" = 1)
 	icon_state = "onion_pizza_uncooked"
 	dropshrink = 0.9
 	eat_effect = /datum/status_effect/debuff/uncookedfood

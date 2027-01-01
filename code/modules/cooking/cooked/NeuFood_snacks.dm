@@ -14,7 +14,7 @@
 	base_icon_state = "frysteak"
 	biting = TRUE
 	eat_effect = null
-	tastes = list("warm steak" = 1)
+	tastes = list("meat with a pleasant char" = 1)
 	slices_num = 0
 	foodtype = MEAT
 	nutrition = COOKED_MEAT_NUTRITION
@@ -31,7 +31,7 @@
 	portable = FALSE
 	biting = TRUE
 	eat_effect = null
-	tastes = list("roasted meat" = 2, "potato" = 1)
+	tastes = list("roasted meat" = 2, "crisp potato" = 1)
 	slices_num = 0
 	faretype = FARE_NEUTRAL
 	modified = TRUE
@@ -89,7 +89,7 @@
 		portable = FALSE
 		var/mutable_appearance/spice = mutable_appearance('icons/roguetown/items/food.dmi', "frysteak_spice")
 		overlays += spice
-		tastes = list("spicy red meat" = 2)
+		tastes = list("spicy red meat with a delightful char" = 2)
 		meal_properties()
 		bitesize = initial(bitesize)
 		user.mind.add_sleep_experience(/datum/attribute/skill/craft/cooking/fine_cuisine, (GET_MOB_ATTRIBUTE_VALUE(user, STAT_INTELLIGENCE)*0.5))
@@ -104,7 +104,7 @@
 	base_icon_state = "frysteak"
 	biting = TRUE
 	eat_effect = /datum/status_effect/buff/foodbuff
-	tastes = list("warm steak" = 1, "herbs" = 1)
+	tastes = list("herbed meat" = 1, "herbs" = 1)
 	slices_num = 0
 	rotprocess = SHELFLIFE_DECENT
 	faretype = FARE_NEUTRAL
@@ -125,7 +125,7 @@
 	desc = "A slab of beastflesh, fried to a perfect medium-rare. It has been seasoned with highly-spicy drowsbane."
 	icon_state = "steak_salsa"
 	eat_effect = null
-	tastes = list("warm steak" = 1, "infernal spice" = 1)
+	tastes = list("spiced steak" = 1, "infernal spice" = 1)
 	slices_num = 0
 	foodtype = MEAT | VEGETABLES
 	nutrition = COOKED_MEAT_NUTRITION + COOKED_VEGGIE_NUTRITION
@@ -186,7 +186,7 @@
 	name = "glazed rib"
 	desc = "A single glazed rib, the meat easily falls off the bone."
 	icon_state = "honey_ribs_slice"
-	tastes = list("supple cooked meat" = 1)
+	tastes = list("supple cooked meat with a honeyed kick" = 1)
 	foodtype = MEAT | SUGAR
 	nutrition = (COOKED_MEAT_NUTRITION + HONEY_NUTRITION)/6
 	rotprocess = SHELFLIFE_DECENT
@@ -210,7 +210,7 @@
 	AddElement(/datum/element/food_topping, "egged", null, 10, topping_name = "a cooked egg")
 
 /obj/item/reagent_containers/food/snacks/cooked/twin_egg
-	tastes = list("fried egg" = 1)
+	tastes = list("fried egg and fried egg" = 1)
 	name = "fried egg twins"
 	desc = "A staple of Astratan midsummer festival eating. There are two of them."
 	icon_state = "seggs"
@@ -240,6 +240,7 @@
 /obj/item/reagent_containers/food/snacks/comelette_base
 	name = "omelette base"
 	desc = "All it needs now is some potato slices, for a perfect texture."
+	tastes = list("cold raw egg" = 1)
 	icon_state = "comelette_base"
 	foodtype = EGG | RAW
 	rotprocess = SHELFLIFE_DECENT
@@ -249,6 +250,7 @@
 /obj/item/reagent_containers/food/snacks/comelette_uncooked
 	name = "uncooked caravaneer's omelette"
 	desc = "Eggs and potatoes in alternating tiers, could do with some meat or onions, or a bit of time in the oven."
+	tastes = list("starched potato and raw egg" = 1)
 	icon_state = "comelette_raw"
 	foodtype = EGG | VEGETABLES | RAW
 	rotprocess = SHELFLIFE_DECENT
@@ -258,7 +260,7 @@
 /obj/item/reagent_containers/food/snacks/cooked/comelette
 	name = "caraveneer's omelette"
 	desc = "The very best breakfast for sharing amongst family and friends."
-	tastes = list("fried cackleberries" = 1, "potato" = 1)
+	tastes = list("fried cackleberries" = 1, "tenderpotato" = 1)
 	icon_state = "comelette"
 	faretype = FARE_NEUTRAL
 	modified = TRUE
@@ -279,7 +281,7 @@
 	dropshrink = 0.8
 	slices_num = 0
 	bitesize = 3
-	tastes = list("fried cackleberries" = 1, "potato" = 1)
+	tastes = list("fried cackleberries" = 1, "tender potato" = 1)
 	w_class = WEIGHT_CLASS_NORMAL
 	eat_effect = /datum/status_effect/buff/foodbuff
 	nutrition = ((EGG_NUTRITION*2 + VEGGIE_NUTRITION*2)*COOK_MOD)/6
@@ -293,6 +295,7 @@
 /obj/item/reagent_containers/food/snacks/comelette_uncooked/veggie
 	name = "uncooked veggie caravaneer's omelette"
 	desc = "Eggs and potatoes in alternating tiers, could do with a bit of time in the oven."
+	tastes = list("raw egg" = 1, "tender potato" = 1)
 	icon_state = "veggie_comelette_raw"
 	foodtype = EGG | VEGETABLES | RAW
 	rotprocess = SHELFLIFE_DECENT
@@ -301,7 +304,7 @@
 /obj/item/reagent_containers/food/snacks/cooked/comelette/veggie
 	name = "caraveneer's omelette"
 	desc = "The very best breakfast for sharing amongst family and friends, with extra bits of onion."
-	tastes = list("fried cackleberries" = 1, "potato" = 1, "caramalized onions" = 1)
+	tastes = list("fried cackleberries" = 1, "tenderpotato" = 1, "caramalized onions" = 1)
 	icon_state = "veggie_comelette"
 	faretype = FARE_FINE
 	slice_path = /obj/item/reagent_containers/food/snacks/comelette_slice/veggie
@@ -313,7 +316,7 @@
 	dropshrink = 0.8
 	slices_num = 0
 	bitesize = 3
-	tastes = list("fried cackleberries" = 1, "potato" = 1, "caramalized onions" = 1)
+	tastes = list("fried cackleberries" = 1, "tender potato" = 1, "caramalized onions" = 1)
 	nutrition = ((EGG_NUTRITION*2 + VEGGIE_NUTRITION*2)*COOK_MOD)/6
 	faretype = FARE_FINE
 
@@ -322,6 +325,7 @@
 /obj/item/reagent_containers/food/snacks/comelette_uncooked/meat
 	name = "uncooked meat caravaneer's omelette"
 	desc = "Eggs and potatoes in alternating tiers, could do with a bit of time in the oven."
+	tastes = list("raw egg" = 1, "starchy potato" = 1)
 	icon_state = "meat_comelette_raw"
 	foodtype = EGG | VEGETABLES | MEAT | RAW
 	rotprocess = SHELFLIFE_DECENT
@@ -330,7 +334,7 @@
 /obj/item/reagent_containers/food/snacks/cooked/comelette/meat
 	name = "caraveneer's omelette"
 	desc = "The very best breakfast for sharing amongst family and friends, with little bits of meat."
-	tastes = list("fried cackleberries" = 1, "potato" = 1, "succulant meat" = 1)
+	tastes = list("fried cackleberries" = 1, "tender potato" = 1, "succulent meat" = 1)
 	icon_state = "meat_comelette"
 	faretype = FARE_FINE
 	slice_path = /obj/item/reagent_containers/food/snacks/comelette_slice/meat
@@ -343,7 +347,7 @@
 	dropshrink = 0.8
 	slices_num = 0
 	bitesize = 3
-	tastes = list("fried cackleberries" = 1, "potato" = 1, "succulant meat" = 1)
+	tastes = list("fried cackleberries" = 1, "tender potato" = 1, "succulent meat" = 1)
 	nutrition = ((EGG_NUTRITION*2 + VEGGIE_NUTRITION + MINCE_NUTRITION)*COOK_MOD)/6
 	faretype = FARE_FINE
 	foodtype = EGG | VEGETABLES | MEAT
@@ -354,7 +358,7 @@
 	desc = "Poultry scorched to a perfect delicious crisp."
 	icon_state = "frybird"
 	base_icon_state = "frybird"
-	tastes = list("frybird" = 1)
+	tastes = list("juicy meat" = 1)
 	biting = TRUE
 	nutrition = COOKED_MEAT_NUTRITION
 	foodtype = MEAT
@@ -379,7 +383,7 @@
 	desc = "Poultry scorched to a perfect delicious crisp. Some warm tatos accompany it."
 	icon_state = "frybirdtato"
 	base_icon_state = "frybirdtato"
-	tastes = list("frybird" = 1, "warm tato" = 1)
+	tastes = list("juicy chicken" = 1, "sliced warm tatos" = 1)
 	modified = TRUE
 	biting = TRUE
 	rotprocess = SHELFLIFE_DECENT
@@ -398,7 +402,7 @@
 	biting = TRUE
 	modified = TRUE
 	eat_effect = /datum/status_effect/buff/foodbuff
-	tastes = list("frybird" = 1, "herbs" = 1)
+	tastes = list("juicy chicken" = 1, "clarifying herbs" = 1)
 	nutrition = (RAWMEAT_NUTRITION + 1)*COOK_MOD + 1
 	foodtype = MEAT|VEGETABLES
 	eat_effect = /datum/status_effect/buff/foodbuff
@@ -418,7 +422,7 @@
 /*	.............   Han   ................ */
 /obj/item/reagent_containers/food/snacks/cooked/ham
 	name = "ham"
-	desc = "A trufflepig's retirement plan."
+	desc = "A trufflepig's retirement plan; or could be some fattened kobold's leg. Either way, it's delicious."
 	icon_state = "ham"
 	base_icon_state = "ham"
 	biting = TRUE
@@ -448,6 +452,7 @@
 /obj/item/reagent_containers/food/snacks/cooked/strange
 	name = "fried strange meat"
 	desc = "Whatever it was, it's roasted."
+	tastes = list("grassy tenderness" = 1)
 	icon_state = "fried_strange"
 	base_icon_state = "fried_strange"
 	biting = TRUE
@@ -478,7 +483,7 @@
 	icon_state = "wienercabbage"
 	base_icon_state = "wienercabbage"
 	nutrition = COOKED_SAUSAGE_NUTRITION+COOKED_VEGGIE_NUTRITION
-	tastes = list("cabbage" = 1)
+	tastes = list("cabbage unt sausage" = 1)
 	foodtype = VEGETABLES | MEAT
 	faretype = FARE_NEUTRAL
 	modified = TRUE
@@ -492,7 +497,7 @@
 	icon_state = "wienerpotato"
 	base_icon_state = "wienerpotato"
 	nutrition = COOKED_SAUSAGE_NUTRITION+COOKED_VEGGIE_NUTRITION
-	tastes = list("fried potato" = 1)
+	tastes = list("fried potato and savoury sausage" = 1)
 	foodtype = VEGETABLES | MEAT
 	faretype = FARE_NEUTRAL
 	modified = TRUE
@@ -505,7 +510,7 @@
 	desc = "Stout and savory."
 	icon_state = "wiener_cocaumole"
 	nutrition = COOKED_SAUSAGE_NUTRITION+COOKED_VEGGIE_NUTRITION
-	tastes = list("savory goo" = 1)
+	tastes = list("savory goo on sausage" = 1)
 	foodtype = VEGETABLES | MEAT
 	faretype = FARE_NEUTRAL
 	modified = TRUE
@@ -519,7 +524,7 @@
 	icon_state = "wieneronion"
 	base_icon_state = "wieneronion"
 	nutrition = COOKED_SAUSAGE_NUTRITION+COOKED_VEGGIE_NUTRITION
-	tastes = list("fried onions" = 1)
+	tastes = list("fried onions and savoury sausage" = 1)
 	foodtype = VEGETABLES | MEAT
 	faretype = FARE_NEUTRAL
 	modified = TRUE
@@ -533,7 +538,7 @@
 	icon_state = "wienerstick"
 	base_icon_state = "wienerstick"
 	nutrition = COOKED_SAUSAGE_NUTRITION
-	tastes = list("grilled sausage" = 2)
+	tastes = list("grilled sausage " = 2)
 	foodtype = MEAT
 	faretype = FARE_NEUTRAL
 	modified = TRUE
@@ -564,7 +569,7 @@
 	desc = "A sausage covered with dough, begging to be fried."
 	nutrition = RAWMEAT_NUTRITION + BUTTERDOUGHSLICE_NUTRITION
 	icon_state = "rawgriddledog"
-	tastes = list("savory sausage" = 2, "butterdough" = 1)
+	tastes = list("savory sausage" = 2, " raw butterdough" = 1)
 	trash = /obj/item/grown/log/tree/stick
 	rotprocess = SHELFLIFE_EXTREME
 	faretype = FARE_POOR
@@ -597,7 +602,7 @@
 	biting = TRUE
 	nutrition = COOKED_VEGGIE_NUTRITION
 	foodtype = VEGETABLES
-	tastes = list("warm cabbage" = 1)
+	tastes = list("crispy cabbage" = 1)
 	rotprocess = SHELFLIFE_LONG
 	faretype = FARE_POOR
 	portable = FALSE
@@ -608,6 +613,7 @@
 /obj/item/reagent_containers/food/snacks/produce/vegetable/potato/baked
 	name = "baked potatos"
 	desc = "A dwarven favorite, as a meal or a game of hot potato."
+	tastes = list("humble baked potato" = 1)
 	icon = 'icons/roguetown/items/food.dmi'
 	icon_state = "potato_baked"
 	base_icon_state = "potato_baked"
@@ -624,6 +630,7 @@
 /obj/item/reagent_containers/food/snacks/onion_fried
 	name = "fried onion"
 	desc = "Seared onions roasted to a delicious set of rings."
+	tastes = list("spicy and crispy onions" = 1)
 	icon_state = "onion_fried"
 	base_icon_state = "onion_fried"
 	biting = TRUE
@@ -650,7 +657,7 @@
 	biting = TRUE
 	nutrition = COOKED_VEGGIE_NUTRITION
 	foodtype = VEGETABLES
-	tastes = list("warm potato" = 1)
+	tastes = list("fried potato" = 1)
 	rotprocess = SHELFLIFE_EXTREME
 	faretype = FARE_NEUTRAL
 	portable = FALSE
@@ -772,7 +779,7 @@
 	bitesize = 3
 	nutrition = (FRUIT_NUTRITION) * COOK_MOD
 	foodtype = FRUIT
-	tastes = list("sweet pompkaun goo" = 1)
+	tastes = list("sweet pompkaun goo and crunchy seeds" = 1)
 	rotprocess = SHELFLIFE_DECENT
 	faretype = FARE_NEUTRAL
 	portable = FALSE
@@ -792,7 +799,7 @@
 	nutrition = (VEGGIE_NUTRITION) * COOK_MOD
 	foodtype = VEGETABLES
 	trash = /obj/item/reagent_containers/glass/bowl
-	tastes = list("fresh cabbage" = 1)
+	tastes = list("crisp cabbage" = 1)
 	rotprocess = null
 	faretype = FARE_NEUTRAL
 	portable = FALSE
@@ -854,7 +861,7 @@
 	desc = "A plump bird, roasted to a perfect temperature and bears a crispy skin."
 	icon_state = "roast"
 	base_icon_state = "roast"
-	tastes = list("tasty birdmeat" = 1)
+	tastes = list("steamy birdmeat" = 1)
 	bitesize = 5
 	biting = TRUE
 	rotprocess = SHELFLIFE_LONG
@@ -892,7 +899,7 @@
 		portable = FALSE
 		var/mutable_appearance/spice = mutable_appearance('icons/roguetown/items/food.dmi', "roast_spice")
 		overlays += spice
-		tastes = list("spicy birdmeat" = 2)
+		tastes = list("a battlefield of birdmeat and spices" = 2)
 		modified = TRUE
 		user.mind.add_sleep_experience(/datum/attribute/skill/craft/cooking/fine_cuisine, (GET_MOB_ATTRIBUTE_VALUE(user, STAT_INTELLIGENCE)*0.5))
 		user.nobles_seen_servant_work()

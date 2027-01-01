@@ -45,6 +45,7 @@
 	reagent_state = SOLID
 	color = "#5B2E0D" // rgb: 91, 46, 13
 	toxpwr = 0.5
+	taste_description = "powdered bitterness"
 
 /datum/reagent/toxin/teapowder
 	name = "Ground Tea Leaves"
@@ -81,6 +82,7 @@
 	color = "#F0FFF0"
 	metabolization_rate = 0.25 * REAGENTS_METABOLISM
 	toxpwr = 0
+	taste_description = "sneezes"
 
 /datum/reagent/toxin/venom/on_mob_life(mob/living/carbon/M, efficiency)
 	toxpwr = 0.2*volume * efficiency
@@ -95,6 +97,7 @@
 	metabolization_rate = 0.5 * REAGENTS_METABOLISM
 	toxpwr = 0
 	price_per_unit = 3
+	taste_description = "watery sleep"
 
 /datum/reagent/toxin/fentanyl/on_mob_life(mob/living/carbon/M, efficiency)
 	M.adjustOrganLoss(ORGAN_SLOT_BRAIN, 3*REM * efficiency, 150)
