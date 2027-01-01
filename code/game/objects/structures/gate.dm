@@ -148,6 +148,8 @@ GLOBAL_LIST_EMPTY(biggates)
 		close()
 
 /obj/structure/gate/proc/open()
+	if(SSsiege?.active && (src in SSsiege.protected_gates))
+		return
 	if(isSwitchingStates || !density)
 		return
 	isSwitchingStates = TRUE

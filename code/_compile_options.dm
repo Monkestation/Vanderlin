@@ -172,3 +172,12 @@
 #define FORCE_MAP "projectkalypso"
 #define FORCE_MAP_DIRECTORY "_maps"
 #endif
+
+// Temporary playtest. Comment out FORCE_SIEGE_TEST to restore map rotation and admin scheduling.
+#if !defined(FORCE_MAP) && !defined(FORCE_RANDOM_WORLD_GEN) && !defined(UNIT_TESTS) && !defined(DEPLOY_TEST)
+#define FORCE_SIEGE_TEST
+#endif
+#ifdef FORCE_SIEGE_TEST
+#define FORCE_MAP "vanderlin"
+#define FORCE_MAP_DIRECTORY "_maps"
+#endif

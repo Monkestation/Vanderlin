@@ -115,6 +115,9 @@
 	else if(href_list["editrights"])
 		edit_rights_topic(href_list)
 
+	else if(href_list["siege_action"])
+		return siege_panel(href_list["siege_action"], text2num(href_list["point"]))
+
 	else if(href_list["gamemode_panel"])
 		if(!check_rights(R_ADMIN))
 			return
@@ -381,6 +384,27 @@
 	else if(href_list["f_secret"])
 		return HandleFSecret()
 
+#ifdef FORCE_SIEGE_TEST
+	else if(href_list["c_mode2"] || href_list["cancel_siege"])
+		return HandleCMode()
+#else
+	else if(href_list["c_mode2"] == "siege" || href_list["cancel_siege"])
+		if(!check_rights(R_ADMIN) || !SSticker.HasRoundStarted())
+			return
+		var/cancel = href_list["cancel_siege"]
+		var/path = "data/siege_next_round.txt"
+		if(cancel)
+			fdel(path)
+		else if(!fexists(path))
+			WRITE_FILE(file(path), "siege")
+		if(fexists(path) != !cancel)
+			to_chat(usr, span_warning("Could not update the next round's Siege selection."))
+			return
+		var/action = cancel ? "cancelled Siege for the next round" : "scheduled Siege for the next round"
+		log_admin("[key_name_admin(usr)] [action].")
+		message_admins("[key_name_admin(usr)] [action].")
+		return HandleCMode()
+
 	else if(href_list["c_mode2"])
 		if(!check_rights(R_ADMIN|R_SERVER))
 			return
@@ -391,6 +415,7 @@
 			HandleCMode()
 			return
 		GLOB.master_mode = href_list["c_mode2"]
+		SSjob.configure_siege()
 		log_admin("[key_name_admin(usr)] set the mode as [GLOB.master_mode].")
 		message_admins("<span class='adminnotice'>[key_name_admin(usr)] set the mode as [GLOB.master_mode].</span>")
 		to_chat(world, "<span class='adminnotice'><b>The mode is now: [GLOB.master_mode]</b></span>")
@@ -399,6 +424,7 @@
 			SSticker.save_mode(GLOB.master_mode)
 		HandleCMode()
 
+#endif
 	else if(href_list["f_secret2"])
 		if(!check_rights(R_ADMIN|R_SERVER))
 			return
@@ -1582,12 +1608,27 @@
 	if(!check_rights(R_ADMIN))
 		return
 
+#ifdef FORCE_SIEGE_TEST
+	var/dat = "<b>Siege playtest</b><hr>Every round starts on Vanderlin in Siege mode. Scheduling is disabled during testing."
+#else
 	var/dat = {"<B>What mode do you wish to play?</B><HR>"}
+	if(SSticker.HasRoundStarted())
+		if(fexists("data/siege_next_round.txt"))
+			dat += {"Siege scheduled for next round. <A href='byond://?src=[REF(src)];[HrefToken()];cancel_siege=1'>Cancel Siege</A><br>"}
+		else
+			dat += {"<A href='byond://?src=[REF(src)];[HrefToken()];c_mode2=siege'>Schedule Siege for next round only</A><br>"}
+	else
+		dat += "Siege can only be scheduled during the preceding round.<br>"
+	if(!("extended" in config.modes))
+		dat += {"<A href='byond://?src=[REF(src)];[HrefToken()];c_mode2=extended'>Extended</A><br>"}
 	for(var/mode in config.modes)
+		if(mode == "siege")
+			continue
 		dat += {"<A href='byond://?src=[REF(src)];[HrefToken()];c_mode2=[mode]'>[config.mode_names[mode]]</A><br>"}
 	dat += {"<A href='byond://?src=[REF(src)];[HrefToken()];c_mode2=secret'>Secret</A><br>"}
 	dat += {"<A href='byond://?src=[REF(src)];[HrefToken()];c_mode2=random'>Random</A><br>"}
 	dat += {"Now: [GLOB.master_mode]"}
+#endif
 	usr << browse(dat, "window=c_mode")
 
 /datum/admins/proc/HandleFSecret()

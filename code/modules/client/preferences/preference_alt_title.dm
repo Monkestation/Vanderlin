@@ -205,7 +205,8 @@
 
 	var/list/omegalist = list(
 		list("name" = "Nobles", "jobs" = GLOB.noble_courthand_positions),
-		list("name" = "Garrison", "jobs" = GLOB.garrison_positions),
+		list("name" = "Garrison", "jobs" = GLOB.garrison_positions - SSjob.siege_attackers),
+		list("name" = "Attackers", "jobs" = SSjob.siege_attackers),
 		list("name" = "Gallowband", "jobs" = GLOB.gallowband_positions),
 		list("name" = "Churchmen", "jobs" = GLOB.church_positions),
 		list("name" = "Peasantry", "jobs" = GLOB.peasant_positions),

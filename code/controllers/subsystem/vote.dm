@@ -131,12 +131,13 @@ SUBSYSTEM_DEF(vote)
 				if(. == "Restart Round")
 					restart = 1
 			if("gamemode")
-				if(GLOB.master_mode != .)
+				if(. != "siege" && GLOB.master_mode != .)
 					SSticker.save_mode(.)
 					if(SSticker.HasRoundStarted())
 						restart = 1
 					else
 						GLOB.master_mode = .
+						SSjob.configure_siege()
 			if("map")
 				SSmapping.changemap(global.config.maplist[.])
 				SSmapping.map_voted = TRUE
@@ -237,6 +238,12 @@ SUBSYSTEM_DEF(vote)
 	return 0
 
 /datum/controller/subsystem/vote/proc/initiate_vote(vote_type, initiator_key, send_clients_vote = FALSE)
+#ifdef FORCE_SIEGE_TEST
+	if(vote_type == "gamemode")
+#else
+	if(vote_type == "gamemode" && GLOB.master_mode == "siege" && !SSticker.HasRoundStarted())
+#endif
+		return FALSE
 	if(!mode)
 		if(started_time && initiator_key)
 			var/next_allowed_time = (started_time + CONFIG_GET(number/vote_delay))
@@ -259,6 +266,7 @@ SUBSYSTEM_DEF(vote)
 				choices.Add("Restart Round","Continue Playing")
 			if("gamemode")
 				choices.Add(config.votable_modes)
+				choices -= "siege"
 			if("map")
 				for(var/map in config.maplist)
 					var/datum/map_config/VM = config.maplist[map]
