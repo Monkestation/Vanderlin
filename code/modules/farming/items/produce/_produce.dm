@@ -98,7 +98,7 @@
 	gender = PLURAL
 	filling_color = "#F0E68C"
 	bitesize_mod = 2
-	tastes = list("crunchywheat" = 1)
+	tastes = list("crunchy wheat" = 1)
 	grind_results = list(/datum/reagent/flour = 10)
 	dropshrink = 0.9
 	mill_result = /obj/item/reagent_containers/powder/flour
