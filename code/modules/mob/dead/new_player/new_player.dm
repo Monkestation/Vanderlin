@@ -131,15 +131,13 @@ GLOBAL_LIST_INIT(roleplay_readme, file2list("strings/rt/Lore_Primer.txt"))
 
 	return TRUE
 
-/mob/dead/new_player
-	/// Lobby-only agreement for the roundstart Hand roll.
-	var/mob/dead/new_player/chosen_hand
-	COOLDOWN_DECLARE(hand_invite_cooldown)
-
-	set name = "Choose Hand"
 /mob/dead/new_player/verb/invite_bro_hand()
+	set name = "Choose Hand"
 	set category = "OOC"
 	set desc = "Invite a player to be your Hand if you roll Monarch."
+
+	var/mob/dead/new_player/chosen_hand
+	COOLDOWN_DECLARE(hand_invite_cooldown)
 
 	if(SSticker.current_state > GAME_STATE_PREGAME)
 		to_chat(src, span_warning("Hand invitations close when round setup begins."))
