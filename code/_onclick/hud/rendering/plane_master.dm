@@ -215,6 +215,30 @@
 	blend_mode = BLEND_MULTIPLY
 	render_relay_plane = null //Used as alpha filter for weather_effect fullscreen
 
+/atom/movable/screen/plane_master/weather_overlay/Initialize(mapload, datum/hud/hud_owner)
+	. = ..()
+	RegisterSignal(SSParticleWeather, COMSIG_FOG_CHANGED, PROC_REF(refresh_fog_edges))
+	refresh_fog_edges()
+
+/atom/movable/screen/plane_master/weather_overlay/proc/refresh_fog_edges()
+	SIGNAL_HANDLER
+	var/datum/particle_weather/fog/fog = SSParticleWeather.runningWeather
+	if(!istype(fog) || QDELETED(fog) || !length(fog.sheets))
+		remove_filter("fog_feather")
+		remove_filter("fog_opacity")
+		remove_filter("fog_corners")
+		return
+
+	add_filter("fog_feather", 1, gauss_blur_filter(10))
+	add_filter("fog_opacity", 2, color_matrix_filter(list(
+		1, 0, 0, 0,
+		0, 1, 0, 0,
+		0, 0, 1, 0,
+		0, 0, 0, 2.4,
+		0, 0, 0, 0,
+	)))
+	add_filter("fog_corners", 3, gauss_blur_filter(4))
+
 //Contains the weather effect itself
 /atom/movable/screen/plane_master/weather_effect
 	name = "weather effect plane master"
