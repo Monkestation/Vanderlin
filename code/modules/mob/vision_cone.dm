@@ -82,7 +82,9 @@
 	if(client.eye != src)
 		return hide_cone()
 	if(client.pixel_x || client.pixel_y)
-		return hide_cone()
+		var/mob/living/viewer = src
+		if(!istype(viewer) || !viewer.scoping)
+			return hide_cone()
 	if(ishuman(src))
 		var/mob/living/carbon/human/H = src
 		if(H.resting || H.body_position == LYING_DOWN)

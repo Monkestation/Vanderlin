@@ -575,17 +575,19 @@
 	SEND_SIGNAL(src, COMSIG_MOVE_INTENT_TOGGLED)
 
 /mob/proc/toggle_eye_intent(mob/user) //clicking the fixeye button either makes you fixeye or clears your target
-	if(fixedeye)
-		fixedeye = 0
-		if(!tempfixeye)
-			face_mouse = FALSE
-	else
-		fixedeye = 1
-		face_mouse = TRUE
-
-	for(var/atom/movable/screen/eye_intent/eyet in hud_used.static_inventory)
-		eyet.update_appearance(UPDATE_ICON)
+	set_fixed_eye(!fixedeye)
 	playsound_local(src, 'sound/misc/click.ogg', 100)
+
+/mob/proc/set_fixed_eye(enabled)
+	fixedeye = enabled
+	face_mouse = fixedeye || tempfixeye
+	for(var/atom/movable/screen/eye_intent/eyet in hud_used?.static_inventory)
+		eyet.update_appearance(UPDATE_ICON)
+
+/mob/living/toggle_eye_intent(mob/user)
+	if(scoping)
+		return
+	return ..()
 
 /client/proc/ghostears()
 	set category = "Admin.Ghost"

@@ -1256,7 +1256,7 @@
 /mob/living/setDir(newdir)
 	var/olddir = dir
 	..()
-	if(olddir != dir)
+	if(olddir != dir && looking_vertically != UP && !scoping)
 		stop_looking()
 
 /mob/living/proc/makeTrail(turf/target_turf, turf/start, direction)
@@ -2610,7 +2610,7 @@
 	if(client.perspective != MOB_PERSPECTIVE) //We are already looking up.
 		stop_looking()
 		return
-	if(client.pixel_x || client.pixel_y)
+	if(scoping || client.pixel_x || client.pixel_y)
 		stop_looking()
 		return
 	if(!can_look_up())
@@ -2742,9 +2742,12 @@
 	return direction == DOWN ? get_step_multiz(check_turf, DOWN) : check_turf
 
 /mob/living/proc/stop_looking()
-	if(client)
-		animate(client, pixel_x = 0, pixel_y = 0, 2, easing = SINE_EASING)
-	hud_used?.fov_holder?.screen_loc = "1,1"
+	scoping = FALSE
+	if(scope_enabled_look_lock)
+		scope_enabled_look_lock = FALSE
+		set_fixed_eye(FALSE)
+	scope_direction = NONE
+	animate_look_offset(0, 0)
 	update_cone_show()
 	reset_perspective()
 	looking_vertically = NONE
@@ -2766,7 +2769,7 @@
 	if(looking_vertically == UP)
 		return
 
-	if(client.pixel_x || client.pixel_y)
+	if(scoping || client.pixel_x || client.pixel_y)
 		stop_looking()
 		return
 
@@ -2809,7 +2812,7 @@
 	if(looking_vertically == DOWN)
 		return
 
-	if(client.pixel_x || client.pixel_y)
+	if(scoping || client.pixel_x || client.pixel_y)
 		stop_looking()
 		return
 
@@ -2852,12 +2855,12 @@
 /mob/living/is_looking_vertically()
 	return looking_vertically != NONE && client?.eye == looking_holder
 
-/mob/living/proc/look_further(turf/T)
+/mob/living/proc/look_further(turf/T, screen_loc)
 	if(looking_vertically)
 		stop_looking()
 		return
 
-	if(client.pixel_x || client.pixel_y)
+	if(scoping || client.pixel_x || client.pixel_y)
 		stop_looking()
 		return
 
@@ -2869,27 +2872,59 @@
 
 	changeNext_move(CLICK_CD_MELEE)
 
-	var/_x = T.x - loc.x
-	var/_y = T.y - loc.y
-	if(_x > 7 || _x < -7)
-		return
-
-	if(_y > 7 || _y < -7)
-		return
-
-	var/transition_time = 1 SECONDS
-	if(GET_MOB_ATTRIBUTE_VALUE(src, STAT_PERCEPTION) > 5)
-		transition_time = 10 - (GET_MOB_ATTRIBUTE_VALUE(src, STAT_PERCEPTION) - 5)
-		if(transition_time < 0)
-			transition_time = 0
-
 	if(m_intent != MOVE_INTENT_SNEAK)
 		visible_message(span_info("[src] looks into the distance."))
 
-	var/x_offset = world.icon_size * _x
-	var/y_offset = world.icon_size * _y
-	animate(client, pixel_x = x_offset, pixel_y = y_offset, transition_time)
-	hud_used?.fov_holder?.screen_loc = "1:[-x_offset],1:[-y_offset]"
+	scoping = TRUE
+	scope_enabled_look_lock = !fixedeye
+	if(scope_enabled_look_lock)
+		set_fixed_eye(TRUE)
+	update_scope(screen_loc)
+
+/mob/living/proc/update_scope(screen_loc)
+	if(!client || !screen_loc)
+		return
+
+	// Use screen coordinates so panning the map cannot move the aim point.
+	// screen_loc_to_offset counts tiles from one, including an extra tile on each axis.
+	var/list/cursor = screen_loc_to_offset(screen_loc, client.view)
+	var/list/bounds = view_to_pixels(client.view)
+	var/dx = cursor[1] - world.icon_size - bounds[1] / 2
+	var/dy = cursor[2] - world.icon_size - bounds[2] / 2
+	// Match face_atom's cardinal directions and ignore jitter near the center.
+	if(max(abs(dx), abs(dy)) < world.icon_size / 2)
+		scope_direction = NONE
+	else if(abs(dx) >= abs(dy))
+		scope_direction = dx > 0 ? EAST : WEST
+	else
+		scope_direction = dy > 0 ? NORTH : SOUTH
+	face_scope_direction()
+
+	// At 10 perception the edge of the view pans seven tiles.
+	var/reach = max(1, 7 + (GET_MOB_ATTRIBUTE_VALUE(src, STAT_PERCEPTION) - 10) * 0.5)
+	var/scale = reach * world.icon_size / max(1, min(bounds[1], bounds[2]) / 2, sqrt(dx * dx + dy * dy))
+	var/x_offset = round(dx * scale, 1)
+	var/y_offset = round(dy * scale, 1)
+	if(client.pixel_x == x_offset && client.pixel_y == y_offset)
+		return
+	animate_look_offset(x_offset, y_offset)
+
+/// Apply the latest aim once the normal turning cooldown expires.
+/mob/living/proc/face_scope_direction()
+	if(!scoping || !client || !scope_direction || dir == scope_direction)
+		return
+	var/delay = max(client.last_turn, last_dir_change + 5) - world.time
+	if(delay > 0)
+		addtimer(CALLBACK(src, PROC_REF(face_scope_direction)), delay, TIMER_UNIQUE)
+		return
+	face_atom(get_step(src, scope_direction))
+
+/// Keep the vision mask centered on the character throughout the pan.
+/mob/living/proc/animate_look_offset(x_offset, y_offset)
+	if(client)
+		animate(client, pixel_x = x_offset, pixel_y = y_offset, time = 2, easing = SINE_EASING | EASE_OUT)
+	if(hud_used?.fov_holder)
+		hud_used.fov_holder.follow_camera(x_offset, y_offset)
 
 /mob/living/set_stat(new_stat)
 	. = ..()

@@ -1,4 +1,6 @@
 /mob/living/Logout()
+	if(scoping || looking_vertically)
+		stop_looking()
 	update_z(null)
 	STOP_PROCESSING(SSclient_mobs, src)
 	..()

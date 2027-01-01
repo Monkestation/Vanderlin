@@ -1,6 +1,7 @@
 /mob/living/Moved(atom/old_loc, movement_dir, forced, list/old_locs)
 	. = ..()
-	stop_looking()
+	if(!scoping && looking_vertically != UP)
+		stop_looking()
 	update_turf_movespeed(loc)
 
 	if(m_intent == MOVE_INTENT_RUN)

@@ -1,5 +1,10 @@
 /atom/MouseEntered(location, control, params)
 	SSmouse_entered.hovers[usr.client] = src
+	if(isliving(usr))
+		var/mob/living/viewer = usr
+		if(viewer.scoping)
+			var/list/modifiers = params2list(params)
+			viewer.update_scope(modifiers[SCREEN_LOC])
 	if(!no_over_text)
 		INVOKE_ASYNC(src, PROC_REF(create_over_text), usr, params2list(params))
 

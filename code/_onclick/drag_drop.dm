@@ -139,9 +139,8 @@
 	if(active_mousedown_item)
 		active_mousedown_item.onMouseDown(object, location, params, mob)
 
-	mob.face_atom(object)
-
 	var/list/modifiers = params2list(params)
+	update_mouse_facing(object, modifiers)
 	if(LAZYACCESS(modifiers, RIGHT_CLICK) || LAZYACCESS(modifiers, MIDDLE_CLICK))
 		if(!mouse_override_icon)
 			mouse_pointer_icon = 'icons/effects/mousemice/human_looking.dmi'
@@ -357,6 +356,15 @@
 /atom/movable/screen/click_catcher/IsAutoclickable()
 	. = 1
 
+/// While charging, aim from the cursor instead of the world tile under the moving camera.
+/client/proc/update_mouse_facing(atom/target, list/modifiers)
+	if(isliving(mob) && LAZYACCESS(modifiers, LEFT_CLICK) && modifiers[SCREEN_LOC])
+		var/mob/living/viewer = mob
+		if(viewer.scoping)
+			viewer.update_scope(modifiers[SCREEN_LOC])
+			return
+	mob.face_atom(target)
+
 /client/MouseDrag(src_object,atom/over_object,src_location,over_location,src_control,over_control,params)
 	if(mob.incapacitated(IGNORE_GRAB))
 		return
@@ -370,7 +378,7 @@
 			middragtime = 0
 			middle_drag_atom_ref = null
 
-	mob.face_atom(over_object)
+	update_mouse_facing(over_object, modifiers)
 
 	mouseParams = params
 	mouse_location_ref = WEAKREF(over_location)
