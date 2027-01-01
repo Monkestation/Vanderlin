@@ -1,15 +1,21 @@
 /obj/effect/abstract/pollution
-	icon = 'icons/effects/96x96.dmi'
-	icon_state = "smoke-static"
-	SET_BASE_PIXEL(-32, -32)
+	var/target_alpha
+	var/target_color
+	name = "haze"
+	icon = 'icons/effects/pollution_haze.dmi'
+	icon_state = ""
+	pixel_x = -32
+	pixel_y = -32
 	anchored = TRUE
 	plane = GAME_PLANE_UPPER
-	layer = AREA_LAYER-1
+	layer = ABOVE_MOB_LAYER
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
-	appearance_flags = KEEP_APART|RESET_TRANSFORM|RESET_COLOR
-	vis_flags = NONE
 
 /datum/pollution
+	var/datum/environmental_group/group
+	var/next_dissipation
+	var/received_wave = -1
+	var/next_exposure = 0
 	/// Reference to the turf we're on
 	var/turf/open/my_turf
 	/// List of all pollutant types to their amount
@@ -30,17 +36,24 @@
 	my_turf = passed_turf
 	my_turf.pollution = src
 	my_turf.ImmediateCalculateAdjacentTurfs()
-	REGISTER_POLLUTION(src)
+	next_dissipation = world.time + POLLUTION_DISSIPATION_INTERVAL
+	my_turf.join_environment(SSpollution, src)
+	RegisterSignal(my_turf, COMSIG_TURF_CHANGE, PROC_REF(on_turf_change))
+	RegisterSignal(my_turf, COMSIG_ATOM_ENTERED, PROC_REF(on_entered))
+
+/datum/pollution/proc/on_turf_change()
+	SIGNAL_HANDLER
+	qdel(src)
+
+/datum/pollution/proc/on_entered(turf/source, atom/movable/arrived)
+	SIGNAL_HANDLER
+	if(iscarbon(arrived))
+		group.schedule_effect(my_turf, next_exposure)
 
 /datum/pollution/Destroy()
-	if(managed_overlay)
-		my_turf?.vis_contents -= managed_overlay
-		if(LAZYLEN(managed_overlay.vis_locs) == 0)
-			qdel(managed_overlay)
-		managed_overlay = null
-	REMOVE_POLLUTION_CURRENTRUN(src)
-	SET_UNACTIVE_POLLUTION(src)
-	UNREGISTER_POLLUTION(src)
+	retire_overlay()
+	group?.remove_tile(my_turf)
+	group = null
 	if(isopenturf(my_turf))
 		if(my_turf?.pollution == src)
 			my_turf.pollution = null
@@ -116,8 +129,9 @@
 	if(amount_to_scrub >= total_amount || !isopenturf(my_turf) || QDELING(my_turf))
 		qdel(src)
 		return
+	var/remaining_fraction = 1 - amount_to_scrub / total_amount
 	for(var/type in pollutants)
-		pollutants[type] -= max(floor(amount_to_scrub * (pollutants[type] / total_amount)), 1)
+		pollutants[type] *= remaining_fraction
 	total_amount -= amount_to_scrub
 	update_height()
 	handle_overlay()
@@ -132,6 +146,7 @@
 	update_height()
 	handle_overlay()
 	SET_ACTIVE_POLLUTION(src)
+	group.wake_neighbors(my_turf)
 
 /datum/pollution/proc/add_pollutant_list(list/passed_pollutants)
 	for(var/polutant_type in passed_pollutants)
@@ -142,6 +157,7 @@
 	update_height()
 	handle_overlay()
 	SET_ACTIVE_POLLUTION(src)
+	group.wake_neighbors(my_turf)
 
 /datum/pollution/proc/update_height()
 	height = calculate_height(total_amount)
@@ -149,123 +165,108 @@
 /datum/pollution/proc/calculate_height(passed_amount)
 	return CEILING(passed_amount / POLLUTION_HEIGHT_DIVISOR, 1)
 
-/datum/pollution/proc/process_cell()
-	if(height <= 1)
-		SET_UNACTIVE_POLLUTION(src)
-		return
-	var/list/sharing_turfs
-	var/list/already_processed_cache = SSpollution.processed_this_run
-	var/list/potential_activers
-	for(var/turf/open/open_turf as anything in my_turf.atmos_adjacent_turfs)
-		if(!isopenturf(open_turf) || QDELING(open_turf))
-			continue
-		if(!already_processed_cache[open_turf])
-			if(can_share_with(open_turf))
-				LAZYSET(sharing_turfs, open_turf, TRUE)
-			else
-				LAZYSET(potential_activers, open_turf, TRUE)
-	if(!length(sharing_turfs))
-		SET_UNACTIVE_POLLUTION(src)
-		return
-	LAZYSET(sharing_turfs, my_turf, TRUE)
-	//Now we've gotten all the turfs that should share pollution. Gather their total pollutions and split evenly
-	var/list/total_share_pollutants = list()
-	var/total_share_amount = 0
-	for(var/turf/open/open_turf as anything in sharing_turfs)
-		if(!isopenturf(open_turf) || QDELING(open_turf) || QDELETED(open_turf.pollution))
-			continue
-		var/datum/pollution/cached_pollution = open_turf.pollution
-		for(var/datum/pollutant/type as anything in cached_pollution.pollutants)
-			if(initial(type.pollutant_flags) & POLLUTION_DO_NOT_SPREAD)
-				continue
-			if(!total_share_pollutants[type])
-				total_share_pollutants[type] = 0
-			total_share_pollutants[type] += cached_pollution.pollutants[type]
-			total_share_amount += cached_pollution.pollutants[type]
+/// Only mobile species contribute to the gradient. Local scents stay on their origin turf.
+/datum/pollution/proc/mobile_amount()
+	. = total_amount
+	for(var/datum/pollutant/kind as anything in pollutants)
+		if(initial(kind.pollutant_flags) & POLLUTION_DO_NOT_SPREAD)
+			. -= pollutants[kind]
 
-	var/sharing_len = length(sharing_turfs)
-	for(var/type in total_share_pollutants)
-		total_share_pollutants[type] /= sharing_len
-	total_share_amount /= sharing_len
-	var/new_heights = calculate_height(total_share_amount)
-	var/obj/effect/abstract/pollution/new_overlay = get_overlay(total_share_pollutants, total_share_amount)
-	for(var/turf/open/open_turf as anything in sharing_turfs)
-		if(!isopenturf(open_turf) || QDELING(open_turf))
-			continue
-
-		assert_pollution(open_turf)
-		var/datum/pollution/cached_pollution = open_turf.pollution
-		if(cached_pollution.managed_overlay)
-			cached_pollution.my_turf.vis_contents -= cached_pollution.managed_overlay
-
-		if(!QDELETED(new_overlay))
-			cached_pollution.managed_overlay = new_overlay
-			cached_pollution.my_turf.vis_contents += new_overlay
-
-		cached_pollution.pollutants = total_share_pollutants.Copy()
-		cached_pollution.total_amount = total_share_amount
-		cached_pollution.height = new_heights
-		SET_ACTIVE_POLLUTION(cached_pollution)
-
-	for(var/turf/open/open_turf as anything in potential_activers)
-		if(!isopenturf(open_turf) || QDELING(open_turf))
-			continue
-		if(open_turf?.pollution?.can_share_with(my_turf))
-			SET_ACTIVE_POLLUTION(open_turf.pollution)
-
-/datum/pollution/proc/can_share_with(turf/open/shareto)
-	if(!isopenturf(shareto))
+/datum/pollution/proc/needs_mixing(datum/pollution/other, volume)
+	if(other.received_wave == SSpollution.times_fired)
 		return FALSE
-	if(QDELETED(shareto.pollution))
+	var/target_volume = other.mobile_amount()
+	if(target_volume > volume)
+		return FALSE
+	if(volume - target_volume > POLLUTION_MIX_TOLERANCE)
 		return TRUE
-	if((shareto.pollution.height + 1) < height)
-		return TRUE
+	for(var/datum/pollutant/kind as anything in pollutants)
+		if(!(initial(kind.pollutant_flags) & POLLUTION_DO_NOT_SPREAD) && pollutants[kind] - other.pollutants[kind] > POLLUTION_MIX_TOLERANCE)
+			return TRUE
 	return FALSE
 
-/datum/pollution/proc/assert_pollution(turf/open/to_assert)
-	if(!isopenturf(to_assert))
-		CRASH("Attempted to assert pollution on a non-open turf ([to_assert?.type || null])")
-	if(QDELETED(to_assert.pollution))
-		new /datum/pollution(to_assert)
+/datum/pollution/proc/process_cell()
+	var/volume = mobile_amount()
+	var/list/sharing
+	for(var/turf/open/neighbor in my_turf.atmos_adjacent_turfs)
+		if(neighbor.pollution ? needs_mixing(neighbor.pollution, volume) : volume > POLLUTION_HEIGHT_DIVISOR)
+			LAZYADD(sharing, neighbor)
+	if(!sharing)
+		return
+	sharing += my_turf
+	var/list/mixture = list()
+	var/combined = 0
+	for(var/turf/open/tile as anything in sharing)
+		var/datum/pollution/cloud = tile.pollution
+		if(!cloud)
+			continue
+		for(var/datum/pollutant/kind as anything in cloud.pollutants)
+			if(initial(kind.pollutant_flags) & POLLUTION_DO_NOT_SPREAD)
+				continue
+			mixture[kind] += cloud.pollutants[kind]
+			combined += cloud.pollutants[kind]
+	for(var/kind in mixture)
+		mixture[kind] /= length(sharing)
+	for(var/turf/open/tile as anything in sharing)
+		var/datum/pollution/cloud = tile.pollution
+		if(!cloud)
+			cloud = new(tile)
+		var/list/local = mixture.Copy()
+		cloud.total_amount = combined / length(sharing)
+		for(var/datum/pollutant/kind as anything in cloud.pollutants)
+			if(initial(kind.pollutant_flags) & POLLUTION_DO_NOT_SPREAD)
+				local[kind] = cloud.pollutants[kind]
+				cloud.total_amount += local[kind]
+		cloud.pollutants = local
+		cloud.received_wave = SSpollution.times_fired
+		cloud.update_height()
+		cloud.handle_overlay()
+		cloud.group.active[tile] = TRUE
+		cloud.group.wake_neighbors(tile)
 
 /datum/pollution/proc/handle_overlay()
-	if(managed_overlay)
-		my_turf.vis_contents -= managed_overlay
-		if(LAZYLEN(managed_overlay.vis_locs) == 0)
-			qdel(managed_overlay)
-	managed_overlay = get_overlay(pollutants, total_amount)
-	if(managed_overlay)
-		my_turf.vis_contents += managed_overlay
-
-///Probably the most costly thing happening here
-/datum/pollution/proc/get_overlay(list/pollutant_list, total_amount)
-	var/datum/pollutant/pollutant
-	var/total_thickness
-	if(length(pollutant_list) == 1)
-		pollutant = SSpollution.singletons[pollutant_list[1]]
-		if(!(pollutant.pollutant_flags & POLLUTANT_APPEARANCE))
-			return
-		total_thickness = total_amount * pollutant.thickness
-	else
-		var/list/pollutant_cache = SSpollution.singletons
-		var/datum/pollutant/iterated_pollutant
-		var/calc_thickness
-		for(var/pollutant_type in pollutant_list)
-			iterated_pollutant = pollutant_cache[pollutant_type]
-			if(!(iterated_pollutant.pollutant_flags & POLLUTANT_APPEARANCE))
-				continue
-			calc_thickness = pollutant_list[pollutant_type] * iterated_pollutant.thickness
-			if(!pollutant || calc_thickness > total_thickness)
-				pollutant = iterated_pollutant
-				total_thickness = calc_thickness
-
-	if(!total_thickness || total_thickness < POLLUTANT_APPEARANCE_THICKNESS_THRESHOLD)
+	var/haze_color
+	var/haze_alpha = 0
+	var/thickness = 0
+	for(var/kind in pollutants)
+		var/datum/pollutant/candidate = SSpollution.singletons[kind]
+		if(!(candidate.pollutant_flags & POLLUTANT_APPEARANCE))
+			continue
+		var/density = candidate.thickness * pollutants[kind]
+		if(density <= 0)
+			continue
+		var/tint = candidate.color || COLOR_WHITE
+		thickness += density
+		haze_color = haze_color ? BlendRGB(haze_color, tint, density / thickness) : tint
+		haze_alpha += candidate.alpha * density
+	haze_alpha = min(255, round(haze_alpha * THICKNESS_ALPHA_COEFFICIENT))
+	if(thickness < POLLUTANT_APPEARANCE_THICKNESS_THRESHOLD)
+		retire_overlay()
 		return
+	if(!managed_overlay)
+		managed_overlay = new(my_turf)
+		managed_overlay.dir = pick(GLOB.cardinals)
+		managed_overlay.alpha = 0
+		managed_overlay.color = haze_color
+	// The feathered sprite covers less area. Compensate at low density
+	// without clipping dense smoke or changing the underlying mixture.
+	var/static/list/opacity = new /list(256)
+	var/visual_alpha = opacity[haze_alpha + 1]
+	if(isnull(visual_alpha))
+		visual_alpha = round(255 * (1 - (1 - haze_alpha / 255) ** 1.8))
+		opacity[haze_alpha + 1] = visual_alpha
+	if(managed_overlay.target_alpha == visual_alpha && managed_overlay.target_color == haze_color)
+		return
+	managed_overlay.target_alpha = visual_alpha
+	managed_overlay.target_color = haze_color
+	animate(managed_overlay, alpha = visual_alpha, color = haze_color, time = SSpollution.wait)
 
-	var/obj/effect/abstract/pollution/overlay = new
-	overlay.alpha = FLOOR(pollutant.alpha * total_thickness * THICKNESS_ALPHA_COEFFICIENT, 1)
-	overlay.color = pollutant.color
-	return overlay
+/datum/pollution/proc/retire_overlay()
+	if(!managed_overlay)
+		return
+	animate(managed_overlay, alpha = 0, time = SSpollution.wait)
+	QDEL_IN(managed_overlay, SSpollution.wait)
+	managed_overlay = null
 
 ///Atmos adjacency has been updated on this turf, see if it affects any of our pollutants
 /turf/proc/update_adjacent_pollutants()
@@ -297,3 +298,21 @@
 	if(cap && pollution.total_amount >= cap)
 		return
 	pollution.add_pollutant_list(pollutions)
+
+/datum/pollution/process(seconds_per_tick, check_spread = TRUE)
+	if(world.time >= next_dissipation)
+		next_dissipation = world.time + POLLUTION_DISSIPATION_INTERVAL
+		scrub_amount(POLLUTION_HEIGHT_DIVISOR)
+	if(QDELETED(src))
+		return
+	if(world.time >= next_exposure)
+		next_exposure = world.time + 2 SECONDS
+		for(var/mob/living/carbon/occupant in my_turf)
+			touch_act(occupant)
+			if(QDELETED(src))
+				return
+	if(check_spread)
+		if(received_wave == SSpollution.times_fired)
+			group.active[my_turf] = TRUE
+		else
+			process_cell()

@@ -100,7 +100,7 @@
 		turfs_to_check += new_turfs
 
 	for(var/turf/T in turfs_to_check)
-		if(!T.liquids || !T.liquids.liquid_group)
+		if(!T.liquids)
 			continue
 
 		var/free_space = max_storage - collected_fluids.total_volume
@@ -108,22 +108,9 @@
 			break
 
 		var/drain_amount = min(drain_rate, free_space)
-		var/datum/liquid_group/targeted_group = T.liquids.liquid_group
-
-		if(targeted_group.total_reagent_volume < drain_amount)
-			drain_amount = targeted_group.total_reagent_volume
-
-		if(drain_amount > 0)
-			targeted_group.trans_to_seperate_group(collected_fluids, drain_amount)
-
-			// Visual effect
+		if(drain_amount > 0 && T.liquids.reagents.total_volume)
+			T.liquids.reagents.trans_to(collected_fluids, drain_amount)
 			show_drain_effect(T)
-
-			// Handle liquid group cleanup (simplified version)
-			if(targeted_group.total_reagent_volume <= 0)
-				for(var/turf/member_turf in targeted_group.members)
-					if(member_turf.liquids)
-						qdel(member_turf.liquids)
 
 /obj/structure/fluid_drain/proc/provide_fluids_to_pipe()
 	if(!connected_pipe)

@@ -50,126 +50,10 @@ SUBSYSTEM_DEF(adjacent_air)
 	///means fires last at base 15 seconds
 	var/burn_power = 15
 	var/obj/effect/abstract/liquid_turf/liquids
-	var/liquid_height = 0
 	var/turf_height = 0
 	var/path_weight = 50
 
 
-
-/turf/proc/reasses_liquids()
-	if(!liquids)
-		return
-	if(!liquids.liquid_group)
-		liquids.liquid_group = new(1, liquids)
-
-/turf/proc/liquid_update_turf()
-	if(!liquids)
-		return
-	//Check atmos adjacency to cut off any disconnected groups
-	if(liquids.liquid_group)
-		var/assoc_atmos_turfs = list()
-		for(var/tur in atmos_adjacent_turfs)
-			assoc_atmos_turfs[tur] = TRUE
-		//Check any cardinals that may have a matching group
-		for(var/direction in GLOB.cardinals)
-			var/turf/T = get_step(src, direction)
-			if(!T.liquids)
-				return
-
-/turf/proc/add_liquid_from_reagents(datum/reagents/giver, no_react = FALSE, chem_temp, amount)
-	var/list/compiled_list = list()
-	if(!giver.total_volume)
-		return
-	var/multiplier = amount ? amount / giver.total_volume : 1
-	for(var/datum/reagent/R as anything in giver.reagent_list)
-		if(!(R.type in GLOB.liquid_blacklist))
-			compiled_list[R.type] = R.volume * multiplier
-	if(!compiled_list.len)
-		return
-
-	for(var/obj/item/reagent_containers/container in contents)
-		var/total_remaining = 0
-		for(var/reagent_type in compiled_list)
-			total_remaining += compiled_list[reagent_type]
-		if(!total_remaining)
-			break
-		if(!container.is_open_container())
-			continue
-		var/space = container.reagents.maximum_volume - container.reagents.total_volume
-		if(!space)
-			continue
-		var/transfer_total = min(space, total_remaining)
-		for(var/reagent_type in compiled_list)
-			var/part = compiled_list[reagent_type] / total_remaining
-			var/transfer_amount = transfer_total * part
-			container.reagents.add_reagent(reagent_type, transfer_amount)
-			compiled_list[reagent_type] -= transfer_amount
-
-	for(var/reagent_type in compiled_list)
-		if(!compiled_list[reagent_type])
-			compiled_list.Remove(reagent_type)
-	if(!length(compiled_list))
-		return
-	if(!liquids)
-		liquids = new(src)
-	liquids.liquid_group.add_reagents(liquids, compiled_list, chem_temp)
-
-/turf/proc/add_liquid_list(list/reagent_list, no_react = FALSE, chem_temp)
-	if(liquids && !liquids.liquid_group)
-		qdel(liquids)
-		return
-	var/list/remaining_list = reagent_list.Copy()
-
-	for(var/obj/item/reagent_containers/container in contents)
-		var/total_remaining = 0
-		for(var/reagent_type in remaining_list)
-			total_remaining += remaining_list[reagent_type]
-		if(!total_remaining)
-			break
-		if(!container.is_open_container())
-			continue
-		var/space = container.reagents.maximum_volume - container.reagents.total_volume
-		if(!space)
-			continue
-		var/transfer_total = min(space, total_remaining)
-		for(var/reagent_type in remaining_list)
-			var/part = remaining_list[reagent_type] / total_remaining
-			var/transfer_amount = transfer_total * part
-			container.reagents.add_reagent(reagent_type, transfer_amount)
-			remaining_list[reagent_type] -= transfer_amount
-	for(var/reagent_type in remaining_list)
-		if(!remaining_list[reagent_type])
-			remaining_list.Remove(reagent_type)
-	if(!length(remaining_list))
-		return
-	if(!liquids)
-		liquids = new(src)
-
-	liquids.liquid_group.add_reagents(liquids, remaining_list, chem_temp)
-	liquids.liquid_group.expose_members_turf(liquids)
-
-/turf/proc/add_liquid(reagent, amount, no_react = FALSE, chem_temp = 300)
-	if(reagent in GLOB.liquid_blacklist)
-		return
-
-	for(var/obj/item/reagent_containers/container in contents)
-		if(!amount)
-			return
-		if(!container.is_open_container())
-			continue
-		var/transfer_amount = min((container.reagents.maximum_volume - container.reagents.total_volume), amount)
-		amount -= transfer_amount
-		container.reagents.add_reagent(reagent, transfer_amount)
-
-	if(!amount)
-		return
-
-	if(!liquids)
-		liquids = new(src)
-
-	liquids.liquid_group.add_reagent(liquids, reagent, amount, chem_temp)
-	//Expose turf
-	liquids.liquid_group.expose_members_turf(liquids)
 
 /turf/CanAtmosPass = ATMOS_PASS_NO
 /turf/CanAtmosPassVertical = ATMOS_PASS_NO
@@ -194,25 +78,40 @@ SUBSYSTEM_DEF(adjacent_air)
 	return !R
 
 /turf/proc/ImmediateCalculateAdjacentTurfs()
+	var/list/changed
+	var/turf/open/current = isopenturf(src) ? src : null
 	var/canpass = CANATMOSPASS(src, src)
 	var/canvpass = CANVERTICALATMOSPASS(src, src)
 	for(var/direction in GLOB.cardinals_multiz)
-		var/turf/T = get_step_multiz(src, direction)
+		var/turf/open/T = get_step_multiz(src, direction)
 		if(!isopenturf(T))
 			continue
 		if(!(blocks_air || T.blocks_air) && ((direction & (UP|DOWN))? (canvpass && CANVERTICALATMOSPASS(T, src)) : (canpass && CANATMOSPASS(T, src))) )
+			if((liquids || current?.pollution || T.liquids || T.pollution) && !atmos_adjacent_turfs?[T])
+				LAZYADD(changed, T)
+			LAZYINITLIST(atmos_adjacent_turfs)
 			LAZYINITLIST(atmos_adjacent_turfs)
 			LAZYINITLIST(T.atmos_adjacent_turfs)
 			atmos_adjacent_turfs[T] = TRUE
 			T.atmos_adjacent_turfs[src] = TRUE
 		else
+			if((liquids || current?.pollution || T.liquids || T.pollution) && atmos_adjacent_turfs?[T])
+				LAZYADD(changed, T)
 			if (atmos_adjacent_turfs)
 				atmos_adjacent_turfs -= T
 			if (T.atmos_adjacent_turfs)
 				T.atmos_adjacent_turfs -= src
 			UNSETEMPTY(T.atmos_adjacent_turfs)
 	UNSETEMPTY(atmos_adjacent_turfs)
-	src.atmos_adjacent_turfs = atmos_adjacent_turfs
+	if(length(changed))
+		changed |= src
+		for(var/turf/open/tile in changed)
+			tile.liquids?.on_connections_changed()
+			if(tile.pollution?.group)
+				var/datum/environmental_group/clouds = tile.pollution.group
+				clouds.topology_dirty = TRUE
+				clouds.active[tile] = TRUE
+				clouds.join_neighbors(tile)
 
 
 //returns a list of adjacent turfs that can share air with this one.

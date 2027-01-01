@@ -85,7 +85,8 @@
 		return
 	if(prob(50) && isturf(target)) // to prevent infinitely renewable water
 		var/turf/T = target
-		T.add_liquid_from_reagents(reagents, amount = 1)
+		if(T.add_liquid_from_reagents(reagents, amount = 1))
+			return
 	reagents.remove_all(1)
 
 /obj/item/natural/cloth/mob_can_equip(mob/living/M, mob/living/equipper, slot, disable_warning, bypass_equip_delay_self)
@@ -160,12 +161,12 @@
 				playsound(T, pick('sound/foley/waterwash (1).ogg','sound/foley/waterwash (2).ogg'), 25, FALSE)
 				bandage_health = initial(bandage_health)
 		else
-			var/datum/liquid_group/lg = T.liquids?.liquid_group
+			var/datum/reagents/lg = T.liquids?.reagents
 			if(!lg)
 				to_chat(user, span_warning("Nothing there to soak."))
 				return FALSE
 			if(do_after(user, clean_speed * 2, T))
-				lg.transfer_to_atom(null, reagents.maximum_volume, src)
+				lg.trans_to(src, reagents.maximum_volume)
 				user.visible_message(span_small("[user] soaks \the [src]."), span_small("I soak \the [src]."), vision_distance = 2)
 				playsound(T, pick('sound/foley/waterwash (1).ogg','sound/foley/waterwash (2).ogg'), 25, FALSE)
 

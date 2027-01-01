@@ -1,16 +1,9 @@
-#define REGISTER_POLLUTION(pollution) SSpollution.all_polution[pollution] = TRUE
-#define UNREGISTER_POLLUTION(pollution) SSpollution.all_polution -= pollution
-#define SET_ACTIVE_POLLUTION(pollution) SSpollution.active_pollution[pollution] = TRUE
-#define SET_UNACTIVE_POLLUTION(pollution) SSpollution.active_pollution -= pollution
-#define SET_PROCESSED_THIS_RUN(pollution) SSpollution.processed_this_run[pollution] = TRUE
-#define REMOVE_POLLUTION_CURRENTRUN(pollution) SSpollution.current_run -= pollution
+#define SET_ACTIVE_POLLUTION(cell) cell.group.active[cell.my_turf] = TRUE
+#define POLLUTION_MIX_TOLERANCE 2
 
 #define POLLUTION_HEIGHT_DIVISOR 25
 
-#define TICKS_TO_DISSIPATE 6
-
-#define POLLUTION_TASK_PROCESS 1
-#define POLLUTION_TASK_DISSIPATE 2
+#define POLLUTION_DISSIPATION_INTERVAL (12 SECONDS)
 
 #define SCENT_DESC_ODOR        "odour"
 #define SCENT_DESC_SMELL       "smell"
@@ -33,7 +26,7 @@
 #define POLLUTANT_BREATHE_ACT (1<<3) //Pollutant calls breathe_act() on people breathing it in
 #define POLLUTION_DO_NOT_SPREAD (1<<4) //Pollution will not spread to nearby turfs
 
-#define POLLUTANT_APPEARANCE_THICKNESS_THRESHOLD 30
+#define POLLUTANT_APPEARANCE_THICKNESS_THRESHOLD 5
 #define THICKNESS_ALPHA_COEFFICIENT 0.0025
 
 //Cap for active emitters that can be running for a very long time

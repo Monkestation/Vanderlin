@@ -128,7 +128,6 @@
 	. = ..()
 	mymob.overlay_fullscreen("lighting_backdrop_lit", /atom/movable/screen/fullscreen/lighting_backdrop/lit)
 	mymob.overlay_fullscreen("lighting_backdrop_unlit", /atom/movable/screen/fullscreen/lighting_backdrop/unlit)
-	mymob.overlay_fullscreen("sunlight_backdrop",  /atom/movable/screen/fullscreen/lighting_backdrop/sunlight)
 
 /**
  * Things placed on this mask the lighting plane. Doesn't render directly.
@@ -216,6 +215,30 @@
 	blend_mode = BLEND_MULTIPLY
 	render_relay_plane = null //Used as alpha filter for weather_effect fullscreen
 
+/atom/movable/screen/plane_master/weather_overlay/Initialize(mapload, datum/hud/hud_owner)
+	. = ..()
+	RegisterSignal(SSParticleWeather, COMSIG_FOG_CHANGED, PROC_REF(refresh_fog_edges))
+	refresh_fog_edges()
+
+/atom/movable/screen/plane_master/weather_overlay/proc/refresh_fog_edges()
+	SIGNAL_HANDLER
+	var/datum/particle_weather/fog/fog = SSParticleWeather.runningWeather
+	if(!istype(fog) || QDELETED(fog) || !length(fog.sheets))
+		remove_filter("fog_feather")
+		remove_filter("fog_opacity")
+		remove_filter("fog_corners")
+		return
+
+	add_filter("fog_feather", 1, gauss_blur_filter(10))
+	add_filter("fog_opacity", 2, color_matrix_filter(list(
+		1, 0, 0, 0,
+		0, 1, 0, 0,
+		0, 0, 1, 0,
+		0, 0, 0, 2.4,
+		0, 0, 0, 0,
+	)))
+	add_filter("fog_corners", 3, gauss_blur_filter(4))
+
 //Contains the weather effect itself
 /atom/movable/screen/plane_master/weather_effect
 	name = "weather effect plane master"
@@ -223,24 +246,102 @@
 	blend_mode = BLEND_OVERLAY
 	screen_loc = "CENTER-2:-16, CENTER"
 	render_relay_plane = RENDER_PLANE_GAME
+	var/mob/viewer
+	var/datum/weather_field/fog_view
 
 /atom/movable/screen/plane_master/weather_effect/Initialize()
 	. = ..()
 	SSoutdoor_effects.weather_planes_need_vis |= src
 
 /atom/movable/screen/plane_master/weather_effect/Destroy()
+	QDEL_NULL(fog_view)
+	viewer = null
 	. = ..()
 	SSoutdoor_effects.weather_planes_need_vis -= src
 
-//Contains all sunlight overlays
+/atom/movable/screen/plane_master/weather_effect/backdrop(mob/mymob)
+	. = ..()
+	if(viewer != mymob)
+		if(viewer)
+			UnregisterSignal(viewer, COMSIG_MOB_RESET_PERSPECTIVE)
+		else
+			RegisterSignal(SSParticleWeather, COMSIG_FOG_CHANGED, PROC_REF(refresh_fog))
+		viewer = mymob
+		RegisterSignal(viewer, COMSIG_MOB_RESET_PERSPECTIVE, PROC_REF(refresh_fog))
+	refresh_fog()
+
+/atom/movable/screen/plane_master/weather_effect/proc/refresh_fog()
+	SIGNAL_HANDLER
+	var/datum/particle_weather/fog/fog = SSParticleWeather.runningWeather
+	var/atom/eye = viewer?.client?.eye || viewer
+	if(fog_view && (!istype(fog) || QDELETED(fog) || fog_view.eye != eye || fog_view.owner != viewer?.client))
+		remove_filter("fog_mask")
+		QDEL_NULL(fog_view)
+	if(!istype(fog) || QDELETED(fog) || !length(fog.sheets) || !eye)
+		return
+	if(!fog_view)
+		// The mask stays in screen coordinates while the textured image moves with the map.
+		add_filter("fog_mask", 1, alpha_mask_filter(render_source = WEATHER_RENDER_TARGET))
+		fog_view = new(eye, viewer.client, WEATHER_EFFECT_PLANE)
+		fog_view.field.appearance_flags = KEEP_TOGETHER
+		fog_view.field.vis_contents += fog.sheets
+		fog_view.field.alpha = 0
+	else if(viewer.client)
+		viewer.client.images |= fog_view.field
+	var/remaining = max(0, fog.transition_end - world.time)
+	animate(fog_view.field, alpha = fog.fading ? 0 : 255, time = remaining)
+
+// Composite sky coverage over the static turf lights. Lighting's emissive
+// and object-light masks then apply to the combined result.
 /atom/movable/screen/plane_master/sunlight
 	name = "sunlight plane master"
 	plane = SUNLIGHTING_PLANE
-	blend_mode = BLEND_MULTIPLY
-	blend_mode_override = BLEND_MULTIPLY
+	blend_mode = BLEND_OVERLAY
+	blend_mode_override = BLEND_OVERLAY
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	render_target = SUNLIGHTING_RENDER_TARGET
-	render_relay_plane = null
+	render_relay_plane = LIGHTING_PLANE
+	var/mob/cloud_viewer
+	var/datum/weather_field/cloud_anchor
+
+/atom/movable/screen/plane_master/sunlight/Initialize(mapload)
+	. = ..()
+	SSoutdoor_effects.sunlighting_planes |= src
+	SSoutdoor_effects.tint_sky(src)
+
+/atom/movable/screen/plane_master/sunlight/Destroy()
+	QDEL_NULL(cloud_anchor)
+	cloud_viewer = null
+	SSoutdoor_effects.sunlighting_planes -= src
+	return ..()
+
+/atom/movable/screen/plane_master/sunlight/backdrop(mob/mymob)
+	. = ..()
+	if(cloud_viewer != mymob)
+		if(cloud_viewer)
+			UnregisterSignal(cloud_viewer, COMSIG_MOB_RESET_PERSPECTIVE)
+		cloud_viewer = mymob
+		RegisterSignal(cloud_viewer, COMSIG_MOB_RESET_PERSPECTIVE, PROC_REF(refresh_clouds))
+	refresh_clouds()
+
+/atom/movable/screen/plane_master/sunlight/proc/refresh_clouds()
+	SIGNAL_HANDLER
+	var/atom/eye = cloud_viewer?.client?.eye || cloud_viewer
+	if(cloud_anchor && (cloud_anchor.eye != eye || cloud_anchor.owner != cloud_viewer?.client))
+		QDEL_NULL(cloud_anchor)
+	if(!eye || !SSParticleWeather.clouds)
+		if(cloud_anchor)
+			addtimer(CALLBACK(src, PROC_REF(clear_clouds)), 15 SECONDS)
+		return
+	if(!cloud_anchor)
+		cloud_anchor = new(eye, cloud_viewer.client, SUNLIGHTING_PLANE)
+	else if(cloud_viewer.client)
+		cloud_viewer.client.images |= cloud_anchor.field
+	cloud_anchor.field.vis_contents |= SSParticleWeather.clouds
+
+/atom/movable/screen/plane_master/sunlight/proc/clear_clouds()
+	if(cloud_anchor && !SSParticleWeather.clouds)
+		QDEL_NULL(cloud_anchor)
 
 /atom/movable/screen/plane_master/leylines
 	name = "leyline plane master"

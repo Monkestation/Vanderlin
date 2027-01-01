@@ -2,6 +2,7 @@
 #define SKY_VISIBLE 1
 #define SKY_VISIBLE_BORDER 2
 
+#define PARTICLEWEATHER_FOG "weather_fog"
 #define PARTICLEWEATHER_RAIN "weather_rain"
 #define PARTICLEWEATHER_SNOW "weather_snow"
 
@@ -15,13 +16,3 @@ GLOBAL_LIST_EMPTY(weather_act_upon_list)
 #define TRAIT_RAINSTORM_IMMUNE "rainstorm_immune"
 #define TRAIT_LAVA_IMMUNE "lava_immune" //Used by lava turfs and The Floor Is Lava.
 #define TRAIT_ACID_IMMUNE "acid_immune"
-
-#define SUNLIGHT_DARK_MATRIX \
-	list                     \
-	(                        \
-		0, 0, 0, 0, \
-		0, 0, 0, 0, \
-		0, 0, 0, 0, \
-		0, 0, 0, 0, \
-		0, 0, 0, 1           \
-	)

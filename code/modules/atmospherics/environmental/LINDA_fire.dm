@@ -10,8 +10,8 @@
 
 
 /turf/open/hotspot_expose(added, maxstacks, soh)
-	if(liquids && liquids.liquid_group && !liquids.fire_state)
-		liquids.liquid_group.ignite_turf(src)
+	if(liquids && !liquids.fire_state)
+		liquids.on_fire_update()
 
 	return
 

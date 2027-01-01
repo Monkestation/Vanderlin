@@ -661,9 +661,6 @@
 
 	else
 		if(isturf(target))
-			var/turf/target_turf = target
-			if(istype(target_turf, /turf/open))
-				target_turf.add_liquid_from_reagents(reagents, FALSE, reagents.chem_temp)
 			if(reagents.reagent_list.len && thrown_by)
 				log_combat(thrown_by, target, "splashed (thrown) [english_list(reagents.reagent_list)]", "in [AREACOORD(target)]")
 				log_game("[key_name(thrown_by)] splashed (thrown) [english_list(reagents.reagent_list)] on [target] in [AREACOORD(target)].")
@@ -672,5 +669,9 @@
 		reagents.reaction(target, TOUCH)
 		if(QDELETED(src))
 			return
+
+		if(isopenturf(target))
+			var/turf/open/floor = target
+			floor.add_liquid_from_reagents(reagents, FALSE, reagents.chem_temp)
 
 	reagents.clear_reagents()

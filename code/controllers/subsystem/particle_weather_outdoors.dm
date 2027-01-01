@@ -1,37 +1,42 @@
 /datum/time_of_day
 	var/name = ""
+	var/sky_opacity = 0.46
 	var/color = ""
 	var/start = 6 HOURS // 6:00 am
 
 /datum/time_of_day/dawn
 	name = DAWN
 	color = list("#394579", "#49385d", "#3a1537")
-	start = 8 HOURS //8:00:00 AM
+	start = 6 HOURS
 
 /datum/time_of_day/sunrise
+	sky_opacity = 0.75
 	name = "Sunrise"
 	color = "#F598AB"
-	start = 9.5 HOURS  //9:30:00 AM
+	start = 7 HOURS
 
 /datum/time_of_day/daytime
+	sky_opacity = 0.9
 	name = "Daytime"
 	color = list("#dbbfbf", "#ddd7bd", "#add1b0", "#a4c0ca", "#ae9dc6", "#d09fbf")
-	start = 10 HOURS //10:00:00 AM
+	start = 8 HOURS
 
 /datum/time_of_day/sunset
+	sky_opacity = 0.75
 	name = "Sunset"
 	color = "#ff8a63"
-	start = 15 HOURS //3:00:00 PM
+	start = 16 HOURS
 
 /datum/time_of_day/dusk
+	sky_opacity = 0.56
 	name = DUSK
 	color = list("#c26f56", "#c05271", "#b84933")
-	start = 15.5 HOURS //3:30:00 PM
+	start = 17 HOURS
 
 /datum/time_of_day/midnight
 	name = "Midnight"
 	color = list("#100a18", "#0c0412", "#0f0012")
-	start = 16 HOURS //4:00:00 PM
+	start = 18 HOURS
 
 GLOBAL_LIST_EMPTY(SUNLIGHT_QUEUE_WORK)   /* turfs to be stateChecked */
 GLOBAL_LIST_EMPTY(SUNLIGHT_QUEUE_UPDATE) /* turfs to have their colors updated via corners (filter out the unroofed dudes) */
@@ -44,12 +49,18 @@ SUBSYSTEM_DEF(outdoor_effects)
 	init_order = INIT_ORDER_OUTDOOR_EFFECTS
 	var/list/atom/movable/screen/plane_master/weather_effect/weather_planes_need_vis = list()
 
-	var/list/atom/movable/screen/fullscreen/lighting_backdrop/sunlight/sunlighting_planes = list()
+	var/list/atom/movable/screen/plane_master/sunlight/sunlighting_planes = list()
 	var/datum/time_of_day/current_step_datum
 	var/datum/time_of_day/next_step_datum
 	var/list/mutable_appearance/sunlight_overlays
 
-	var/last_color = null
+	/// RGB and coverage are shared by all viewers, including those joining mid-transition.
+	var/list/sky_from
+	var/list/sky_to
+	var/sky_start
+	var/sky_duration = 0
+	var/sky_opacity = 0
+	var/sky_lum = 0
 	var/picked_color
 	//Ensure midnight is the liast step
 	var/list/datum/time_of_day/time_cycle_steps = list(
@@ -61,7 +72,7 @@ SUBSYSTEM_DEF(outdoor_effects)
 		new /datum/time_of_day/midnight()
 	)
 	var/alist/turf_weather_affectable_z_levels = alist()
-	var/next_day = FALSE // Resets when station_time is less than the next start time.
+	var/last_override
 
 	var/static/mutable_appearance/global_weather_effect
 
@@ -95,51 +106,53 @@ SUBSYSTEM_DEF(outdoor_effects)
 			continue
 		GLOB.SUNLIGHT_QUEUE_WORK += Z_TURFS(z)
 
-/datum/controller/subsystem/outdoor_effects/proc/check_cycle()
-	if(!next_step_datum)
-		get_time_of_day()
-		return TRUE
-
-	if(station_time() > next_step_datum.start)
-		if(next_day)
-			return FALSE
-		get_time_of_day()
-		return TRUE
-	else if (next_day) // It is now the next morning, reset our next day
-		next_day = FALSE
-
-	return FALSE
-
-/datum/controller/subsystem/outdoor_effects/proc/get_time_of_day()
-	//Set our current color as last_color so newly initialized sunlight screens have a color
-	if(current_step_datum)
-		last_color = picked_color
-
-	//Get the next time step (first time where NOW > START_TIME)
-	//If we don't find one - grab the LAST time step (which should be midnight)
+/// Resolve the phase from the current clock, including backwards jumps and round start.
+/datum/controller/subsystem/outdoor_effects/proc/get_time_of_day(immediate = FALSE)
 	var/time = station_time()
-	var/datum/time_of_day/new_step = null
+	switch(GLOB.todoverride)
+		if(DAWN)
+			time = SSnightshift.nightshift_dawn_start
+		if(DAY)
+			time = SSnightshift.nightshift_day_start
+		if(DUSK)
+			time = SSnightshift.nightshift_dusk_start
+		if(NIGHT)
+			time = SSnightshift.nightshift_start_time
 
-	for(var/i in 1 to length(time_cycle_steps))
-		if(time >= time_cycle_steps[i].start)
-			new_step = time_cycle_steps[i]
-			next_step_datum = i == length(time_cycle_steps) ? time_cycle_steps[1] : time_cycle_steps[i + 1]
+	var/index = length(time_cycle_steps)
+	while(index > 0 && time < time_cycle_steps[index].start)
+		index--
+	if(!index)
+		index = length(time_cycle_steps)
+	var/datum/time_of_day/new_step = time_cycle_steps[index]
+	var/override_changed = last_override != GLOB.todoverride
+	if(!immediate && !override_changed && current_step_datum == new_step)
+		if(sky_from)
+			update_sky_lum()
+		return
 
-	//New time is the last time step in list (midnight) - next time will be the first step
-	if(!new_step)
-		new_step = time_cycle_steps[length(time_cycle_steps)]
-		next_step_datum = time_cycle_steps[1]
+	// Only a natural transition should fade from the previous phase.
+	var/fade = !immediate && !override_changed && new_step == next_step_datum && time >= new_step.start && time - new_step.start < 1 MINUTES
+	last_override = GLOB.todoverride
+	next_step_datum = time_cycle_steps[index == length(time_cycle_steps) ? 1 : index + 1]
+	if(current_step_datum != new_step)
+		current_step_datum = new_step
+		picked_color = islist(new_step.color) ? pick(new_step.color) : new_step.color
 
-	current_step_datum = new_step
-	picked_color = pick(current_step_datum.color)
-
-	// If the next start time is less than the current start time (i.e 10 PM vs 5 AM) then set our NextDay value
-	if(next_step_datum.start <= current_step_datum.start)
-		next_day = TRUE
-
-	//If it is round-start, we wouldn't have had a current_step_datum, so set our last_color to the current one
-	if(!last_color)
-		last_color = picked_color
+	var/list/channels = rgb2num(picked_color)
+	sky_from = fade ? current_sky_matrix() : null
+	sky_to = list(
+		channels[1] / 255, 0, 0, 0,
+		0, channels[2] / 255, 0, 0,
+		0, 0, channels[3] / 255, 0,
+		0, 0, 0, current_step_datum.sky_opacity,
+		0, 0, 0, 0,
+	)
+	sky_start = world.time
+	sky_duration = sky_from ? min(1 HOURS / SSticker.station_time_rate_multiplier, daytimeDiff(time, next_step_datum.start)) : 0
+	update_sky_lum()
+	for(var/atom/movable/screen/plane_master/sunlight/sky in sunlighting_planes)
+		tint_sky(sky)
 
 /* set sunlight color + add weather effect to clients */
 /datum/controller/subsystem/outdoor_effects/fire(resumed, init_tick_checks)
@@ -153,7 +166,7 @@ SUBSYSTEM_DEF(outdoor_effects)
 		for(i in 1 to length(weather_planes_need_vis))
 			var/atom/movable/screen/plane_master/weather_effect/W = weather_planes_need_vis[i]
 			if(W)
-				W.vis_contents = list(SSParticleWeather.getweatherEffect())
+				W.vis_contents |= SSParticleWeather.getweatherEffect()
 			if(init_tick_checks)
 				CHECK_TICK
 			else if (MC_TICK_CHECK)
@@ -233,46 +246,46 @@ SUBSYSTEM_DEF(outdoor_effects)
 		GLOB.SUNLIGHT_QUEUE_CORNER.Cut(1, i+1)
 		i = 0
 
-	if(check_cycle())
-		for (var/atom/movable/screen/fullscreen/lighting_backdrop/sunlight/SP in sunlighting_planes)
-			transition_sunlight_color(SP)
+	get_time_of_day()
 
-//Transition from our last color to our current color (i.e if it is going from daylight (white) to sunset (red), we transition to red in the first hour of sunset)
-/datum/controller/subsystem/outdoor_effects/proc/transition_sunlight_color(atom/movable/screen/fullscreen/lighting_backdrop/sunlight/SP)
-	/* transistion in an hour or time diff from now to our next step, whichever is smaller */
-	if(!next_step_datum)
-		get_time_of_day()
-	var/timeDiff = min((1 HOURS / SSticker.station_time_rate_multiplier), daytimeDiff(station_time(), next_step_datum.start))
-	animate(SP, color = picked_color, time = timeDiff)
+/datum/controller/subsystem/outdoor_effects/proc/current_sky_matrix()
+	if(!sky_from || !sky_duration || world.time >= sky_start + sky_duration)
+		return sky_to
+	var/progress = (world.time - sky_start) / sky_duration
+	var/list/result = sky_to.Copy()
+	for(var/index in list(1, 6, 11, 16))
+		result[index] = LERP(sky_from[index], sky_to[index], progress)
+	return result
+
+/datum/controller/subsystem/outdoor_effects/proc/update_sky_lum()
+	var/list/tint = current_sky_matrix()
+	sky_opacity = tint[16]
+	sky_lum = sky_opacity * (tint[1] + tint[6] + tint[11]) / 3
+	if(tint == sky_to)
+		sky_from = null
+
+/datum/controller/subsystem/outdoor_effects/proc/tint_sky(atom/movable/screen/plane_master/sunlight/sky)
+	animate(sky)
+	sky.color = current_sky_matrix()
+	var/remaining = sky_start + sky_duration - world.time
+	if(remaining > 0)
+		animate(sky, color = sky_to, time = remaining)
 
 // Updates overlays and vis_contents for outdoor effects
 /datum/controller/subsystem/outdoor_effects/proc/update_outdoor_effect_overlays(atom/movable/outdoor_effect/OE)
 	var/mutable_appearance/MA
 	if ((OE.state != SKY_BLOCKED) || istype(OE.source_turf, /turf/closed/sea_fog))
 		MA = get_sunlight_overlay(1, 1, 1, 1) /* fully lit */
-	else //Indoor - do proper corner checks
-		/* check if we are globally affected or not */
-		var/static/datum/lighting_corner/dummy/dummy_lighting_corner = new
-
-		var/list/corners = OE.source_turf.corners
-		if(!length(corners))
-			OE.source_turf.generate_missing_corners()
-			corners = OE.source_turf.corners
-		var/datum/lighting_corner/cr = corners[3] || dummy_lighting_corner
-		var/datum/lighting_corner/cg = corners[2] || dummy_lighting_corner
-		var/datum/lighting_corner/cb = corners[4] || dummy_lighting_corner
-		var/datum/lighting_corner/ca = corners[1] || dummy_lighting_corner
-
-		var/fr = cr.sunFalloff
-		var/fg = cg.sunFalloff
-		var/fb = cb.sunFalloff
-		var/fa = ca.sunFalloff
-
-		MA = get_sunlight_overlay(fr, fg, fb, fa)
+		OE.sky_exposure = 1
+	else
+		MA = OE.diffused_sky()
 
 	OE.sunlight_overlay = MA
 	//Get weather overlay if not weatherproof
-	OE.overlays = OE.weatherproof ? list(OE.sunlight_overlay) : list(OE.sunlight_overlay, global_weather_effect)
+	if(!OE.sky_exposure)
+		OE.overlays = OE.weatherproof ? null : global_weather_effect
+	else
+		OE.overlays = OE.weatherproof ? list(MA) : list(MA, global_weather_effect)
 	OE.luminosity = MA.luminosity
 
 //Retrieve an overlay from the list - create if necessary
@@ -297,27 +310,18 @@ SUBSYSTEM_DEF(outdoor_effects)
 	var/mutable_appearance/MA = new /mutable_appearance()
 	MA.icon = LIGHTING_ICON
 	MA.icon_state = null
-	MA.plane = SUNLIGHTING_PLANE /* we put this on a lower level than lighting so we dont multiply anything */
+	MA.plane = SUNLIGHTING_PLANE
 	MA.blend_mode = BLEND_OVERLAY
+	MA.appearance_flags = RESET_COLOR | RESET_ALPHA | RESET_TRANSFORM
 	MA.invisibility = INVISIBILITY_LIGHTING
-
-	//MA gets applied as an overlay, but we pull luminosity out to set our outdoor_effect object's lum
-#if LIGHTING_SOFT_THRESHOLD != 0
-	MA.luminosity = max(fr, fg, fb, fa) > LIGHTING_SOFT_THRESHOLD
-#else
-	MA.luminosity = max(fr, fg, fb, fa) > 1e-6
-#endif
-
-	if((fr & fg & fb & fa) && (fr + fg + fb + fa == 4)) /* this will likely never happen */
-		MA.color = LIGHTING_BASE_MATRIX
-	else if(!MA.luminosity)
-		MA.color = SUNLIGHT_DARK_MATRIX
-	else
-		MA.color = list(
-			fr, fr, fr, 00,
-			fg, fg, fg, 00,
-			fb, fb, fb, 00,
-			fa, fa, fa, 00,
-			00, 00, 00, 01
-		)
+	MA.luminosity = max(fr, fg, fb, fa) > 0
+	// The lighting sprite encodes SW, SE, NW and NE in RGBA. Convert
+	// coverage to alpha so sheltered corners preserve their local lights.
+	MA.color = list(
+		0, 0, 0, fr,
+		0, 0, 0, fg,
+		0, 0, 0, fb,
+		0, 0, 0, fa,
+		1, 1, 1, 0,
+	)
 	return MA

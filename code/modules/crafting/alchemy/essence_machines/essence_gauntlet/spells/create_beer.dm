@@ -13,12 +13,12 @@
 	if(isopenturf(target))
 		var/turf/open/open = target
 		if(open.liquids)
-			var/water_amount = open.liquids.liquid_group.reagents.get_reagent_amount(/datum/reagent/water)
+			var/water_amount = open.liquids.reagents.get_reagent_amount(/datum/reagent/water)
 			if(water_amount)
-				open.liquids.liquid_group.remove_specific(open.liquids, water_amount, /datum/reagent/water)
-				open.liquids.liquid_group.add_reagent(open.liquids, /datum/reagent/consumable/ethanol/beer, water_amount)
+				open.liquids.reagents.remove_reagent(/datum/reagent/water, water_amount)
+				open.liquids.reagents.add_reagent(/datum/reagent/consumable/ethanol/beer, water_amount)
 			else
-				open.liquids.liquid_group.add_reagent(open.liquids, /datum/reagent/consumable/ethanol/beer, 20)
+				open.liquids.reagents.add_reagent(/datum/reagent/consumable/ethanol/beer, 20)
 		else
 			open.add_liquid(/datum/reagent/consumable/ethanol/beer, 20)
 	else if(istype(target, /obj/item/reagent_containers/glass))

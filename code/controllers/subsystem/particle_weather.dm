@@ -20,7 +20,13 @@ SUBSYSTEM_DEF(ParticleWeather)
 
 	var/datum/forecast/selected_forecast
 
+	var/cloud_cover = "clear"
+	var/next_cloud_change = 0
+	var/obj/effect/abstract/cloud_bank/clouds
+
 /datum/controller/subsystem/ParticleWeather/fire()
+	if(world.time >= next_cloud_change)
+		roll_cloud_cover()
 	// process active weather
 	if(runningWeather)
 		if(runningWeather.running)
@@ -75,6 +81,7 @@ SUBSYSTEM_DEF(ParticleWeather)
 	if(force)
 		runningWeather.start()
 	else
+		roll_cloud_cover()
 		var/randTime = rand(0, 6000) + initial(runningWeather.weather_duration_upper)
 		addtimer(CALLBACK(runningWeather, TYPE_PROC_REF(/datum/particle_weather, start)), randTime, TIMER_UNIQUE|TIMER_STOPPABLE) //Around 0-10 minutes between weathers
 
@@ -98,6 +105,7 @@ SUBSYSTEM_DEF(ParticleWeather)
 
 /datum/controller/subsystem/ParticleWeather/proc/SetparticleEffect(particles/P, blend_type, filter_type, secondary_filter_type)
 	particleEffect = P
+	getweatherEffect()
 	weatherEffect.particles = particleEffect
 	if(!blend_type)
 		weatherEffect.blend_mode = BLEND_DEFAULT
@@ -113,10 +121,12 @@ SUBSYSTEM_DEF(ParticleWeather)
 /datum/controller/subsystem/ParticleWeather/proc/stopWeather()
 	for(var/obj/act_on as anything in GLOB.weather_act_upon_list)
 		act_on.weather = FALSE
-	weatherEffect.particles = null
+	if(weatherEffect)
+		weatherEffect.particles = null
 	QDEL_NULL(runningWeather)
 	particleEffect = null
 	QDEL_NULL(weather_special_effect)
+	roll_cloud_cover()
 
 /datum/controller/subsystem/ParticleWeather/proc/check_forecast(time_of_day)
 	if(GLOB.forecast)
@@ -130,3 +140,41 @@ SUBSYSTEM_DEF(ParticleWeather)
 	GLOB.forecast = initial(weather.forecast_tag)
 	run_weather(weather)
 
+/// Allocate one wind animation for all viewers, only when needed.
+/datum/controller/subsystem/ParticleWeather/proc/create_cloud_sheet()
+	switch(cloud_cover)
+		if("scattered")
+			return new /obj/effect/abstract/fog_sheet/clouds/variant(null, cloud_cover, COLOR_BLACK, 175, 1, 1, 65 SECONDS)
+		if("partly_cloudy")
+			return new /obj/effect/abstract/fog_sheet/clouds(null, "sheet", COLOR_BLACK, 195, 1, 1, 75 SECONDS)
+		if("broken")
+			return new /obj/effect/abstract/fog_sheet/clouds/variant(null, cloud_cover, COLOR_BLACK, 195, 1, 1, 85 SECONDS)
+		if("overcast")
+			return new /obj/effect/abstract/fog_sheet/clouds/variant(null, cloud_cover, COLOR_BLACK, 210, 1, 1, 100 SECONDS)
+
+/// Scheduled weather already has a datum before it starts. Build up cover
+/// during that lead time and keep it until the event has finished.
+/datum/controller/subsystem/ParticleWeather/proc/roll_cloud_cover()
+	next_cloud_change = world.time + rand(8, 18) MINUTES
+	var/next_cover
+	switch(runningWeather?.forecast_tag)
+		if("rain", "snow")
+			next_cover = runningWeather.running ? "overcast" : "broken"
+		if("fog")
+			next_cover = "broken"
+		else
+			var/list/weights = list("clear" = 25, "partly_cloudy" = 25, "broken" = 15, "overcast" = 10)
+			if(clouds)
+				weights -= cloud_cover
+			next_cover = pickweight(weights)
+	if(next_cover == cloud_cover)
+		return
+	cloud_cover = next_cover
+	if(clouds)
+		animate(clouds, alpha = 0, time = 15 SECONDS)
+		QDEL_IN(clouds, 15 SECONDS)
+		clouds = null
+	if(cloud_cover != "clear")
+		clouds = new()
+	for(var/atom/movable/screen/plane_master/sunlight/sky in SSoutdoor_effects.sunlighting_planes)
+		sky.refresh_clouds()

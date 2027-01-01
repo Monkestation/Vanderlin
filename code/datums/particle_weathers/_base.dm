@@ -159,6 +159,7 @@
 		return //some cheeky git has started you early
 	weather_duration = rand(weather_duration_lower, weather_duration_upper)
 	running = TRUE
+	SSParticleWeather.roll_cloud_cover()
 	addtimer(CALLBACK(src, PROC_REF(wind_down)), weather_duration)
 
 	if(particleEffectType)
@@ -364,3 +365,113 @@
 
 /datum/weather_effect/proc/effect_affect(turf/target_turf)
 	return FALSE
+
+#define FOG_PERIOD 512
+
+/// Seamless periodic textures. The wind loop traverses exactly one repeat.
+/obj/effect/abstract/fog_sheet
+	icon = null
+	blocks_emissive = EMISSIVE_BLOCK_NONE
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	vis_flags = VIS_INHERIT_PLANE
+
+	var/sheet_icon = 'icons/effects/weather_fog.dmi'
+	var/sheet_blend = BLEND_DEFAULT
+
+/obj/effect/abstract/fog_sheet/Initialize(mapload, texture, tint, opacity_value, depth, wind, duration)
+	. = ..()
+	if(!texture)
+		return INITIALIZE_HINT_QDEL
+	color = tint
+	alpha = opacity_value
+	layer = ABOVE_MOB_LAYER + depth / 100
+	// Center the field on the weather plate, with room for camera wrap and wind.
+	var/list/tiles = list()
+	for(var/column in -2 to 2)
+		for(var/row in -2 to 2)
+			var/mutable_appearance/tile = mutable_appearance(sheet_icon, texture)
+			tile.blend_mode = sheet_blend
+			tile.pixel_x = column * FOG_PERIOD - (FOG_PERIOD - world.icon_size) / 2
+			tile.pixel_y = row * FOG_PERIOD - (FOG_PERIOD - world.icon_size) / 2
+			tiles += tile
+	add_overlay(tiles)
+	pixel_x = -wind * FOG_PERIOD / 2
+	animate(src, pixel_x = wind * FOG_PERIOD / 2, time = duration, loop = -1)
+	animate(pixel_x = -wind * FOG_PERIOD / 2, time = 0)
+
+/// Attach the field to a turf so the client projects it with the map, including
+/// fractional camera motion. Changing the host turf must preserve texture phase.
+/datum/weather_field
+	var/atom/eye
+	var/client/owner
+	var/image/field
+
+/datum/weather_field/New(atom/perspective, client/viewer, render_plane)
+	. = ..()
+	eye = perspective
+	owner = viewer
+	field = image(icon = null, layer = ABOVE_MOB_LAYER)
+	field.plane = render_plane
+	field.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	if(ismovable(eye))
+		RegisterSignal(eye, COMSIG_MOVABLE_MOVED, PROC_REF(reanchor))
+		AddComponent(/datum/component/connect_containers, eye, list(COMSIG_MOVABLE_MOVED = PROC_REF(reanchor)))
+	reanchor()
+	if(owner)
+		owner.images += field
+
+/datum/weather_field/proc/reanchor()
+	SIGNAL_HANDLER
+	var/turf/tile = get_turf(eye)
+	if(field.loc == tile)
+		return
+	field.loc = tile
+	if(!tile)
+		return
+	// Wind travels half a repeat either way. Keep the field centered within
+	// another half repeat, wrapping only by whole seamless texture widths.
+	var/x = tile.x * world.icon_size
+	var/y = tile.y * world.icon_size
+	field.pixel_x = round((x + FOG_PERIOD / 2) / FOG_PERIOD) * FOG_PERIOD - x
+	field.pixel_y = round((y + FOG_PERIOD / 2) / FOG_PERIOD) * FOG_PERIOD - y
+
+/datum/weather_field/Destroy()
+	if(owner)
+		owner.images -= field
+	field.vis_contents.Cut()
+	field.loc = null
+	field = null
+	owner = null
+	eye = null
+	return ..()
+
+#undef FOG_PERIOD
+
+// Keep the shadows inside the existing sky silhouette, including window falloff.
+/obj/effect/abstract/fog_sheet/clouds
+	sheet_icon = 'icons/effects/cloud_noise.dmi'
+	sheet_blend = BLEND_INSET_OVERLAY
+
+/obj/effect/abstract/fog_sheet/clouds/variant
+	sheet_icon = 'icons/effects/cloud_variants.dmi'
+
+/// Fade independently of the wind loop and each viewer's camera glide.
+/obj/effect/abstract/cloud_bank
+	icon = null
+	vis_flags = VIS_INHERIT_PLANE
+	blocks_emissive = EMISSIVE_BLOCK_NONE
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	alpha = 0
+	var/obj/effect/abstract/fog_sheet/sheet
+
+/obj/effect/abstract/cloud_bank/Initialize(mapload)
+	. = ..()
+	sheet = SSParticleWeather.create_cloud_sheet()
+	if(!sheet)
+		return INITIALIZE_HINT_QDEL
+	vis_contents += sheet
+	animate(src, alpha = 255, time = 15 SECONDS)
+
+/obj/effect/abstract/cloud_bank/Destroy()
+	QDEL_NULL(sheet)
+	return ..()
