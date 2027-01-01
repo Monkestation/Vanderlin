@@ -2,10 +2,12 @@
 #define SS_TICKER_TRAIT "SS_Ticker"
 
 /proc/low_memory_force_start()
+	/*
 	for(var/mob/dead/new_player/player as anything in GLOB.new_player_list)
 		player.ready = PLAYER_READY_TO_PLAY
 
 	SSticker.start_immediately = TRUE
+	*/
 	//SSticker.fire()
 GLOBAL_VAR_INIT(round_timer, INITIAL_ROUND_TIMER)
 
@@ -60,6 +62,8 @@ SUBSYSTEM_DEF(ticker)
 
 	var/amt_ready = 0 // Total count of players that are ready
 	var/amt_ready_needed = 1 // Total count of players that are needed ready to start the game
+	var/list/cached_readied_players
+	var/list/cached_actors
 
 	var/round_start_time = 0
 	var/round_start_irl = 0
@@ -105,6 +109,7 @@ SUBSYSTEM_DEF(ticker)
 
 /datum/controller/subsystem/ticker/Initialize(timeofday)
 	load_mode()
+	RegisterSignal(SSdcs, COMSIG_GLOB_PLAYER_READY_TOGGLE, PROC_REF(on_player_ready_toggle))
 
 	var/list/byond_sound_formats = list(
 		"mid"  = TRUE,
@@ -175,6 +180,8 @@ SUBSYSTEM_DEF(ticker)
 		if(world.time > reboot_anyway)
 			force_ending = TRUE
 			reboot_anyway = null
+	if(current_state >= GAME_STATE_PLAYING)
+		refresh_actor_list_cache()
 	switch(current_state)
 		if(GAME_STATE_STARTUP)
 			for(var/client/C in GLOB.clients)
@@ -192,6 +199,7 @@ SUBSYSTEM_DEF(ticker)
 				if(player.ready == PLAYER_READY_TO_PLAY)
 					++totalPlayersReady
 
+			refresh_readied_player_cache()
 			readying_update_scale_job()
 			if(start_immediately)
 				timeLeft = 0
@@ -220,6 +228,7 @@ SUBSYSTEM_DEF(ticker)
 						fire()
 
 		if(GAME_STATE_SETTING_UP)
+			refresh_readied_player_cache()
 			if(!setup())
 				//setup failed
 				current_state = GAME_STATE_STARTUP
@@ -242,6 +251,70 @@ SUBSYSTEM_DEF(ticker)
 				Master.SetRunLevel(RUNLEVEL_POSTGAME)
 			if(SSgamemode.roundvoteend)
 				return
+
+/datum/controller/subsystem/ticker/proc/on_player_ready_toggle(datum/source)
+	SIGNAL_HANDLER
+	refresh_readied_player_cache()
+
+/datum/controller/subsystem/ticker/proc/refresh_readied_player_cache()
+	var/static/list/picker_job_order
+	if(!picker_job_order)
+		picker_job_order = list()
+		for(var/list/category in get_job_preference_picker_categories())
+			picker_job_order |= category["jobs"]
+
+	var/list/readied_names_by_job = list()
+	var/list/unlisted_readied_names = list()
+	var/list/readied_names = list()
+	for(var/mob/dead/new_player/player as anything in GLOB.new_player_list)
+		if(!player.client || !player.client.prefs || player.ready != PLAYER_READY_TO_PLAY)
+			continue
+
+		var/player_name = player.client.prefs.read_preference(/datum/preference/text/real_name)
+		if(!length(player_name))
+			player_name = player.client.key
+
+		var/readied_job = "No role"
+		var/readied_job_title
+		for(var/job_title in player.client.prefs.job_preferences)
+			if(player.client.prefs.job_preferences[job_title] != JP_HIGH)
+				continue
+
+			readied_job_title = job_title
+			var/datum/job/job = SSjob.name_occupations[job_title]
+			var/list/selected_titles = player.client.prefs.alt_job_selections?[job_title]
+			var/alt_title = islist(selected_titles) ? selected_titles["title"] : null
+			if(istext(alt_title) && length(alt_title))
+				readied_job = alt_title
+			else
+				readied_job = job ? player.client.prefs.get_job_display_name(job) : job_title
+			break
+
+		var/entry = "[player_name] - [readied_job]"
+		if(readied_job_title in picker_job_order)
+			var/list/player_job_entries = readied_names_by_job[readied_job_title]
+			if(!player_job_entries)
+				player_job_entries = list()
+				readied_names_by_job[readied_job_title] = player_job_entries
+			player_job_entries += entry
+		else
+			unlisted_readied_names += entry
+
+	for(var/job_title in picker_job_order)
+		var/list/ordered_job_entries = readied_names_by_job[job_title]
+		if(length(ordered_job_entries))
+			readied_names += ordered_job_entries
+	readied_names += unlisted_readied_names
+
+	cached_readied_players = readied_names
+
+/datum/controller/subsystem/ticker/proc/refresh_actor_list_cache()
+	var/list/actor_entries = list()
+	for(var/actor_id in GLOB.actors_list)
+		var/entry = GLOB.actors_list[actor_id]
+		if(istext(entry) && length(entry))
+			actor_entries += replacetext(entry, "<BR>", "")
+	cached_actors = actor_entries
 
 /datum/controller/subsystem/ticker/proc/readying_update_scale_job()
 
