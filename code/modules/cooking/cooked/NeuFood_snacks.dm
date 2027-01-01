@@ -483,7 +483,7 @@
 	icon_state = "wienercabbage"
 	base_icon_state = "wienercabbage"
 	nutrition = COOKED_SAUSAGE_NUTRITION+COOKED_VEGGIE_NUTRITION
-	tastes = list("cabbage unt sausage" = 1)
+	tastes = list("cabbage und sausage" = 1)
 	foodtype = VEGETABLES | MEAT
 	faretype = FARE_NEUTRAL
 	modified = TRUE

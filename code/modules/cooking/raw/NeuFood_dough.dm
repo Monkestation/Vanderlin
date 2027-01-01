@@ -471,7 +471,7 @@
 	faretype = FARE_IMPOVERISHED
 	rotprocess = SHELFLIFE_DECENT
 	foodtype = GRAIN | RAW | DAIRY | FRUIT
-	tastes = list("buttery dough" = 1, "dried raisins" = 1)
+	tastes = list("buttery dough" = 1, "dry raisins" = 1)
 	item_weight = 380 GRAMS
 
 /obj/item/reagent_containers/food/snacks/bread/bookbread/jacksberry
@@ -494,7 +494,7 @@
 	nutrition = BOOKBREADSLICE_NUTRITION + RAISIN_NUTRITION
 	faretype = FARE_FINE
 	foodtype = GRAIN | DAIRY | FRUIT
-	tastes = list("chewy butterdough" = 1, "dried raisins" = 1)
+	tastes = list("chewy butterdough" = 1, "dry raisins" = 1)
 
 /*	.................   Raisin Bookbread (Poison)  ................... */
 /obj/item/reagent_containers/food/snacks/jacksberrybutterdough/poison
