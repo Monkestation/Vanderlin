@@ -32,17 +32,17 @@
 	. = ..()
 	icon_state = "[icon_type]-[open ? "open" : "closed"]"
 
-/obj/structure/curtain/wirecutter_act(mob/living/user, obj/item/I)
-	if(anchored)
-		return ITEM_INTERACT_BLOCKING
+/obj/structure/curtain/attackby(obj/item/attacking_item, mob/user, list/modifiers)
+	. = ..()
+	if(istype(attacking_item, /obj/item/weapon/knife/scissors))
+		user.visible_message("<span class='warning'>[user] cuts apart [src].</span>",
+			"<span class='notice'>I start to cut apart [src].</span>", "<span class='hear'>I hear cutting.</span>")
 
-	user.visible_message("<span class='warning'>[user] cuts apart [src].</span>",
-		"<span class='notice'>I start to cut apart [src].</span>", "<span class='hear'>I hear cutting.</span>")
-
-	if(I.use_tool(src, user, 50, volume=100) && !anchored)
-		to_chat(user, "<span class='notice'>I cut apart [src].</span>")
-		deconstruct()
-		return ITEM_INTERACT_SUCCESS
+		if(attacking_item.use_tool(src, user, 50, volume = 100))
+			to_chat(user, "<span class='notice'>I cut apart [src].</span>")
+			deconstruct()
+			playsound(attacking_item, 'sound/items/flint.ogg', 100, TRUE)
+			return ITEM_INTERACT_SUCCESS
 
 /obj/structure/curtain/attack_hand(mob/user)
 	. = ..()
