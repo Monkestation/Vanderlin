@@ -3212,6 +3212,12 @@
 "lC" = (
 /turf/open/floor/naturalstone,
 /area/outdoors/wilderness)
+"lD" = (
+/obj/structure/gate/bars/preopen{
+	redstone_id = "forestgatesouth"
+	},
+/turf/open/floor/cobble,
+/area/indoors/wilderness/forestguard)
 "lE" = (
 /obj/structure/flora/grass,
 /turf/open/floor/dirt/road,
@@ -7592,12 +7598,6 @@
 	},
 /turf/open/floor/herringbone,
 /area/indoors/town/noble_manor)
-"AC" = (
-/obj/structure/gate/bars/preopen{
-	redstone_id = "towngatesouth"
-	},
-/turf/open/floor/cobble,
-/area/indoors/wilderness/forestguard)
 "AD" = (
 /turf/open/floor/cobble,
 /area/indoors/wilderness/forestguard)
@@ -7780,25 +7780,6 @@
 	},
 /turf/open/floor/cobble,
 /area/outdoors/wilderness/central)
-"Bl" = (
-/obj/structure/winch{
-	dir = 1;
-	name = "winch (north)";
-	redstone_id = "towngatenorth"
-	},
-/turf/open/floor/cobble,
-/area/indoors/wilderness/forestguard/garrison/gatehouse)
-"Bm" = (
-/obj/machinery/light/fueled/wallfire/candle{
-	pixel_y = -32
-	},
-/obj/structure/winch{
-	dir = 1;
-	name = "winch (south)";
-	redstone_id = "towngatesouth"
-	},
-/turf/open/floor/cobblerock,
-/area/indoors/wilderness/forestguard/garrison/gatehouse)
 "Bn" = (
 /obj/structure/fluff/walldeco/vinez,
 /turf/closed/wall/mineral/stone/window,
@@ -9791,12 +9772,6 @@
 "Hc" = (
 /turf/closed/wall/mineral/stone/moss,
 /area/indoors/wilderness/forestguard/garrison/gatehouse)
-"Hd" = (
-/obj/structure/gate/bars/preopen{
-	redstone_id = "towngatenorth"
-	},
-/turf/open/floor/cobble,
-/area/indoors/wilderness/forestguard)
 "He" = (
 /obj/structure/bridge{
 	dir = 4
@@ -10750,11 +10725,36 @@
 	},
 /turf/open/openspace,
 /area/indoors/wilderness)
+"JS" = (
+/obj/structure/winch{
+	dir = 1;
+	name = "winch (north)";
+	redstone_id = "forestgatenorth"
+	},
+/turf/open/floor/cobble,
+/area/indoors/wilderness/forestguard/garrison/gatehouse)
 "JT" = (
 /obj/item/weapon/whip/chain,
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/cobble,
 /area/indoors/dungeon)
+"JU" = (
+/obj/machinery/light/fueled/wallfire/candle{
+	pixel_y = -32
+	},
+/obj/structure/winch{
+	dir = 1;
+	name = "winch (south)";
+	redstone_id = "forestgatesouth"
+	},
+/turf/open/floor/cobblerock,
+/area/indoors/wilderness/forestguard/garrison/gatehouse)
+"JV" = (
+/obj/structure/gate/bars/preopen{
+	redstone_id = "forestgatenorth"
+	},
+/turf/open/floor/cobble,
+/area/indoors/wilderness/forestguard)
 "JY" = (
 /obj/machinery/light/fueled/wallfire/candle,
 /obj/structure/table/wood/fancy/orange,
@@ -21979,7 +21979,7 @@ Fy
 Fy
 Fy
 FJ
-Bl
+JS
 xF
 wI
 wI
@@ -22181,7 +22181,7 @@ GL
 Fy
 Fy
 FM
-Bm
+JU
 xI
 uD
 ul
@@ -22782,13 +22782,13 @@ Px
 Px
 Px
 Px
-Hd
+JV
 AF
 AD
 AD
 AD
 AD
-AC
+lD
 Jk
 Jk
 Jk
