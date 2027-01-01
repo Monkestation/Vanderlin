@@ -163,7 +163,7 @@ SUBSYSTEM_DEF(ParticleWeather)
 		if("fog")
 			next_cover = "broken"
 		else
-			var/list/weights = list("clear" = 25, "scattered" = 25, "partly_cloudy" = 25, "broken" = 15, "overcast" = 10)
+			var/list/weights = list("clear" = 25, "partly_cloudy" = 25, "broken" = 15, "overcast" = 10)
 			if(clouds)
 				weights -= cloud_cover
 			next_cover = pickweight(weights)
