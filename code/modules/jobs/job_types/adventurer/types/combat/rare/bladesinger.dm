@@ -37,9 +37,8 @@
 /datum/job/advclass/combat/bladesinger/after_spawn(mob/living/carbon/human/spawned, client/player_client)
 	. = ..()
 	if(spawned.gender == FEMALE)
-		spawned.underwear = "Femleotard"
 		spawned.underwear_color = CLOTHING_SOOT_BLACK
-		spawned.update_body()
+		spawned.set_underwear("Femleotard")
 
 /datum/outfit/bladesinger
 	name = "Bladesinger"
