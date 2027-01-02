@@ -116,7 +116,7 @@
 	SIGNAL_HANDLER
 	PRIVATE_PROC(TRUE)
 
-	check_distance()
+	check_distance(beam_glide_time(source))
 
 /datum/component/leash/proc/on_parent_pre_move(atom/movable/source, atom/new_location)
 	SIGNAL_HANDLER
@@ -134,7 +134,7 @@
 
 	return COMPONENT_MOVABLE_BLOCK_PRE_MOVE
 
-/datum/component/leash/proc/check_distance()
+/datum/component/leash/proc/check_distance(glide_time = world.tick_lag)
 	set waitfor = FALSE
 	PRIVATE_PROC(TRUE)
 
@@ -144,7 +144,7 @@
 	if (beam_icon && beam_icon_state)
 		var/list/true_path = get_path_to(parent, get_turf(owner), TYPE_PROC_REF(/turf, Heuristic_cardinal_3d), 33, 250, 1)
 		true_path |= list(get_turf(owner))
-		redraw_beams(true_path)
+		redraw_beams(true_path, glide_time)
 
 	if (get_dist(parent, owner) <= distance)
 		return
@@ -217,13 +217,13 @@
 
 	SEND_SIGNAL(parent, COMSIG_LEASH_FORCE_TELEPORT)
 
-/datum/component/leash/proc/redraw_beams(list/path)
-	for(var/datum/beam/beam as anything in beams)
-		beams -= beam
-		qdel(beam)
+/datum/component/leash/proc/redraw_beams(list/path, glide_time)
+	var/list/previous = beams
+	beams = list()
 
 	var/atom/movable/movable_parent = parent
 	if(!length(path))
+		QDEL_LIST(previous)
 		return
 	var/turf/first_turf = path[1]
 	var/atom/new_host = movable_parent
@@ -232,17 +232,15 @@
 	var/dist = length(path)
 	for(var/turf/to_move as anything in path)
 		dist--
-		if(dist == 0)
-			beams += new_host.Beam(to_move, beam_icon_state, beam_icon, time = INFINITY)
-			normal_direction = get_dir(new_host, to_move)
-			new_host = to_move
-
-		else if((get_dir(new_host, to_move) == normal_direction))
+		if(dist && get_dir(new_host, to_move) == normal_direction)
 			continue
 
-		beams += new_host.Beam(to_move, beam_icon_state, beam_icon, time = INFINITY)
+		var/index = length(beams) + 1
+		var/datum/beam/prior = index <= length(previous) ? previous[index] : null
+		beams += new_host.Beam(to_move, beam_icon_state, beam_icon, time = INFINITY, glide_seed = prior?.get_last_geometry(), glide_time = glide_time)
 		normal_direction = get_dir(new_host, to_move)
 		new_host = to_move
+	QDEL_LIST(previous)
 
 /// A debug spawner that will create a corgi leashed to a bike horn, plus a beam
 /obj/effect/spawner/debug_leash

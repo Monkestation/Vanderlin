@@ -158,6 +158,7 @@
 /obj/item/harpoon_gun/proc/on_grapple_hit(datum/source, atom/movable/firer, atom/target, Angle)
 	SIGNAL_HANDLER
 	UnregisterSignal(source, list(COMSIG_PROJECTILE_SELF_ON_HIT, COMSIG_PREQDELETED))
+	var/list/seed = zipline?.get_last_geometry()
 	QDEL_NULL(zipline)
 	var/mob/living/user = harpooner?.resolve()
 	if(isnull(user) || isnull(target))
@@ -168,7 +169,7 @@
 		setup_leash(target, firer)
 		return
 
-	zipline = user.Beam(target, icon_state = "chain", max_distance = 9, time = INFINITY)
+	zipline = user.Beam(target, icon_state = "chain", max_distance = 9, time = INFINITY, glide_seed = seed, glide_time = world.tick_lag)
 	RegisterSignal(zipline, COMSIG_PREQDELETED, PROC_REF(on_zipline_break))
 	RegisterSignal(user, COMSIG_MOVABLE_MOVED, PROC_REF(determine_distance))
 	RegisterSignal(user, COMSIG_MOVABLE_PRE_THROW, PROC_REF(apply_throw_traits))
