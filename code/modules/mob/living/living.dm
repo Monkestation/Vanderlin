@@ -1317,9 +1317,11 @@
 
 ///proc extender of [/mob/living/verb/resist] meant to make the process queable if the server is overloaded when the verb is called
 /mob/living/proc/execute_resist()
+	if(scoping || looking_vertically == UP)
+		stop_looking()
+
 	if(!can_resist() || surrendering)
 		return
-
 
 	if(atkswinging)
 		stop_attack(FALSE)
@@ -2747,7 +2749,7 @@
 		scope_enabled_look_lock = FALSE
 		set_fixed_eye(FALSE)
 	scope_direction = NONE
-	animate_look_offset(0, 0)
+	animate_look_offset(0, 0, 0.2 SECONDS)
 	update_cone_show()
 	reset_perspective()
 	looking_vertically = NONE
@@ -2907,7 +2909,7 @@
 	var/y_offset = round(dy * scale, 1)
 	if(client.pixel_x == x_offset && client.pixel_y == y_offset)
 		return
-	animate_look_offset(x_offset, y_offset)
+	animate_look_offset(x_offset, y_offset, 0.4 SECONDS)
 
 /// Apply the latest aim once the normal turning cooldown expires.
 /mob/living/proc/face_scope_direction()
@@ -2920,11 +2922,11 @@
 	face_atom(get_step(src, scope_direction))
 
 /// Keep the vision mask centered on the character throughout the pan.
-/mob/living/proc/animate_look_offset(x_offset, y_offset)
+/mob/living/proc/animate_look_offset(x_offset, y_offset, duration)
 	if(client)
-		animate(client, pixel_x = x_offset, pixel_y = y_offset, time = 2, easing = SINE_EASING | EASE_OUT)
+		animate(client, pixel_x = x_offset, pixel_y = y_offset, time = duration, easing = SINE_EASING | EASE_OUT)
 	if(hud_used?.fov_holder)
-		hud_used.fov_holder.follow_camera(x_offset, y_offset)
+		hud_used.fov_holder.follow_camera(x_offset, y_offset, duration)
 
 /mob/living/set_stat(new_stat)
 	. = ..()
