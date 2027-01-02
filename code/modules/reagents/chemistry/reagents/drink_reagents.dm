@@ -58,6 +58,7 @@
 /datum/reagent/consumable/golden_calendula_tea
 	name = "Golden Calendula Tea"
 	description = "A refreshing tea, great to soothe wounds and relieve fatigue."
+	taste_description = "refreshing wind"
 	color = "#b38e17"
 
 /datum/reagent/consumable/golden_calendula_tea/on_mob_metabolize(mob/living/L)
@@ -83,8 +84,9 @@
 	..()
 
 /datum/reagent/consumable/soothing_valerian_tea
-	name = "Soothing Valerin Tea"
+	name = "Soothing Valerian Tea"
 	description = "A refreshing tea, great to ease fatigue and relieve stress."
+	taste_description = "soothing grace"
 	color = "#3b9146"
 	quality = DRINK_FANTASTIC
 
