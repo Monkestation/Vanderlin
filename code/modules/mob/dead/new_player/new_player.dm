@@ -8,6 +8,9 @@ GLOBAL_LIST_INIT(roleplay_readme, file2list("strings/rt/Lore_Primer.txt"))
 	hud_possible = list()
 
 	var/ready = FALSE
+	/// Accepted Hand invitation for the roundstart job roll.
+	var/mob/dead/new_player/chosen_hand
+	COOLDOWN_DECLARE(hand_invite_cooldown)
 	/// Referenced when you want to delete the new_player later on in the code.
 	var/spawning = FALSE
 	/// Used to make sure someone doesn't get spammed with messages if they're ineligible for roles
@@ -135,9 +138,6 @@ GLOBAL_LIST_INIT(roleplay_readme, file2list("strings/rt/Lore_Primer.txt"))
 	set name = "Choose Hand"
 	set category = "OOC"
 	set desc = "Invite a player to be your Hand if you roll Monarch."
-
-	var/mob/dead/new_player/chosen_hand
-	COOLDOWN_DECLARE(hand_invite_cooldown)
 
 	if(SSticker.current_state > GAME_STATE_PREGAME)
 		to_chat(src, span_warning("Hand invitations close when round setup begins."))
