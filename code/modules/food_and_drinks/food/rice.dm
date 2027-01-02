@@ -12,6 +12,7 @@
 /obj/item/reagent_containers/food/snacks/rice_cooked
 	name = "cooked rice"
 	desc = "Plain cooked rice, a staple food in many cultures."
+	tastes = list("sticky rice" = 1)
 	icon = 'icons/obj/food/cooked/cooked_rice.dmi'
 	icon_state = "rice"
 	faretype = FARE_POOR
@@ -23,6 +24,7 @@
 /obj/item/reagent_containers/food/snacks/ricepork
 	name = "rice and pork"
 	tastes = list("rice" = 1, "pork" = 1)
+	tastes = list("savoury pork and sticky rice" = 1)
 	list_reagents = list(/datum/reagent/consumable/nutriment = MEAL_MEAGRE)
 	desc = "Rice mixed with fatty pork."
 	icon = 'icons/obj/food/cooked/cooked_rice.dmi'

@@ -3,6 +3,7 @@
 	name = "egg"
 	desc = "Also known as cackleberries amongst the peasants."
 	icon_state = "egg"
+	tastes = list("disgusting crunch" = 1)
 	list_reagents = list(/datum/reagent/consumable/eggyolk = 5)
 	filling_color = "#F0E68C"
 	foodtype = MEAT

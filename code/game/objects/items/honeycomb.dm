@@ -31,7 +31,7 @@
 /obj/item/reagent_containers/food/snacks/spiderhoney/honey
 	name = "honey"
 	icon_state = "honeycomb"
-	tastes = list("sweetness" = 1)
+	tastes = list("floral sweetness" = 1)
 
 /obj/item/reagent_containers/food/snacks/spiderhoney/honey/mad
 	name = "mad honey"
@@ -71,5 +71,6 @@
 /obj/item/reagent_containers/food/snacks/spiderhoney/honey/wild
 	name = "wild honey"
 	desc = "Sweet wild honey. It has a more complex flavor than regular honey."
+	tastes = list("unbound sweetness" = 1)
 	icon_state = "honey_red"
 	list_reagents = list(/datum/reagent/consumable/honey = 7)
