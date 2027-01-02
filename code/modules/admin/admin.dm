@@ -490,8 +490,12 @@
 	dat += {"
 		<center><B>Game Panel</B></center><hr>\n
 		"}
+	if(check_rights(R_ADMIN, FALSE))
+		dat += "<A href='byond://?src=[REF(src)];[HrefToken()];c_mode=1'>Change Game Mode ([GLOB.master_mode])</A><br>"
 	if(GLOB.master_mode == "secret")
 		dat += "<A href='byond://?src=[REF(src)];[HrefToken()];f_secret=1'>(Force Secret Mode)</A><br>"
+	if(GLOB.master_mode == "siege" && check_rights(R_ADMIN, FALSE))
+		dat += "<a href='byond://?src=[REF(src)];[HrefToken()];siege_action=refresh'>Siege Panel</a><br>"
 	if(SSticker.IsRoundInProgress())
 		dat += "<a href='byond://?src=[REF(src)];[HrefToken()];gamemode_panel=1'>(Game Mode Panel)</a><BR>"
 	dat += {"

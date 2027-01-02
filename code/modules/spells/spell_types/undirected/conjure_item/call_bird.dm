@@ -10,6 +10,7 @@
 	charge_required = FALSE
 	experience_modifier = 0
 
+	var/recipient_job
 	var/bird_called = FALSE
 	var/obj/item/reagent_containers/food/snacks/messenger_bird/owned_bird = null
 
@@ -186,7 +187,7 @@
 		var/noble_info = "[user.key]/([user.real_name]) ([user.job])"
 		var/dest = tgui_input_list(user, "Where would you like the bird to go?", "Destination", spell.destinations)
 
-		if(dest == "Cancel")
+		if(!dest || dest == "Cancel")
 			to_chat(user, span_notice("You decide not to send the bird anywhere."))
 			return
 
@@ -195,6 +196,10 @@
 		log_game("LETTER SENT: from [key_name(user)] to [spell.destinations[dest]]:\n[strip_info]", LOG_GAME)
 		strip_info = replacetext(strip_info, "\n", "<br>")
 		message_admins("[noble_info] [ADMIN_BIRD_LETTER(user)] [ADMIN_FLW(user)] writes to [spell.destinations[dest]]: <br>[strip_info]")
+		if(spell.recipient_job)
+			for(var/mob/living/carbon/human/recipient in GLOB.player_list)
+				if(recipient.stat == CONSCIOUS && istype(recipient.siege_role(), spell.recipient_job))
+					to_chat(recipient, span_notice("A messenger bird brings a report from [user.real_name]: [html_encode(strip_info)]"))
 		fly_away()
 		qdel(P)
 
