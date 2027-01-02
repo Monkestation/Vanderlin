@@ -1,7 +1,0 @@
-author: "ModDownloading"
-delete-after: True
-changes:
-  - rscadd: "Battlemage, a Mercenary subclass with four weapon-themed \"subclasses\" of its own."
-  - rscadd: "Spellfist, an Adventuer subclass themed around magic and pugilism."
-  - rscadd: "Muscle Magos, a Wretch subclass that's a stronger version of Spellfist, with real spellcasting potential."
-  - balance: "Spellsword Mercenary subclass has been moved to Adventurer."

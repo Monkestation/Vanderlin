@@ -1,0 +1,70 @@
+2027-01-02:
+  Banditwithdrugs:
+  - rscdel: 'Removed forced accent on inquisition
+
+      :cl:
+
+      <!-- Both :cl:''s are required for the changelog to work! You can put your name
+      to the right of the first :cl: if you want to overwrite your GitHub username
+      as author ingame. -->
+
+      <!-- You can use multiple of the same prefix (they''re only used for the icon
+      ingame) and delete the unneeded ones. Despite some of the tags, changelogs should
+      generally represent how a player might be affected by the changes rather than
+      a summary of the PR''s contents. -->
+
+      ## Pre-Merge Checklist
+
+      <!-- Don''t bother filling these in while creating your Pull Request, just click
+      the checkboxes after the Pull Request is opened and you are redirected to the
+      page. -->
+
+      - [ ] You tested this on a local server.
+
+      - [ ] This code did not runtime during testing.
+
+      - [ ] You documented all of your changes.
+
+      <!-- Neither the compiler nor workflow checks are perfect at detecting runtimes
+      and errors. It is important to test your code/feature/fix locally. -->'
+  - rscadd: 'Allows duelist to choose between expert parry and fast reflexes
+
+      :cl:
+
+      <!-- Both :cl:''s are required for the changelog to work! You can put your name
+      to the right of the first :cl: if you want to overwrite your GitHub username
+      as author ingame. -->
+
+      <!-- You can use multiple of the same prefix (they''re only used for the icon
+      ingame) and delete the unneeded ones. Despite some of the tags, changelogs should
+      generally represent how a player might be affected by the changes rather than
+      a summary of the PR''s contents. -->
+
+      ## Pre-Merge Checklist
+
+      <!-- Don''t bother filling these in while creating your Pull Request, just click
+      the checkboxes after the Pull Request is opened and you are redirected to the
+      page. -->
+
+      - [ ] You tested this on a local server.
+
+      - [ ] This code did not runtime during testing.
+
+      - [ ] You documented all of your changes.
+
+      <!-- Neither the compiler nor workflow checks are perfect at detecting runtimes
+      and errors. It is important to test your code/feature/fix locally. -->'
+  ModDownloading:
+  - rscadd: Battlemage, a Mercenary subclass with four weapon-themed "subclasses"
+      of its own.
+  - rscadd: Spellfist, an Adventuer subclass themed around magic and pugilism.
+  - rscadd: Muscle Magos, a Wretch subclass that's a stronger version of Spellfist,
+      with real spellcasting potential.
+  - balance: Spellsword Mercenary subclass has been moved to Adventurer.
+  grungussuss:
+  - bugfix: fixed ooc extra links not being input
+  - bugfix: gave soothing valerian and golden calendula teas taste descriptions.
+  - bugfix: fixed blinking causing immense lag
+  realforest2001:
+  - rscadd: Town Elder now gets their instrument selection after they've picked subclass.
+  - rscdel: Disables multi-character ready.
