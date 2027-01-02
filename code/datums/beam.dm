@@ -54,6 +54,7 @@
 
 	/// Interpolate redraws over the moving endpoint's glide.
 	var/animate = TRUE
+	var/stretch_to_endpoints = FALSE
 	/// Absolute pixel coordinates at the beginning and end of the current glide.
 	var/list/glide_from
 	var/list/glide_to
@@ -195,6 +196,7 @@
 	var/first_draw = !glide_to
 	var/interrupted = world.time < glide_start + glide_duration
 	var/old_length
+	var/start_scale = 1
 	var/old_angle
 	var/matrix/old_rotation
 	if(!animate || !glide_to)
@@ -207,8 +209,13 @@
 		old_angle = get_pixel_angle(old_dy, old_dx)
 		// Avoid distorted transforms on sharp turns, including reversals.
 		var/angle_delta = abs(Angle - old_angle)
-		if(min(angle_delta, 360 - angle_delta) < 90)
+		if(stretch_to_endpoints && length)
+			start_scale = old_length / length
+			if(!old_length)
+				old_angle = Angle
+		if(stretch_to_endpoints || min(angle_delta, 360 - angle_delta) < 90)
 			old_rotation = matrix()
+			old_rotation.Scale(1, start_scale)
 			old_rotation.Turn(old_angle)
 	glide_to = list("ox" = ox, "oy" = oy, "tx" = tx, "ty" = ty)
 	glide_start = world.time
@@ -298,20 +305,20 @@
 					animate(segment, alpha = full_alpha, time = fade_in_time)
 				continue
 
-			var/old_pos = min(N + 16, old_length)
+			var/old_pos = stretch_to_endpoints ? (N + 17) * start_scale : min(N + 16, old_length)
 			segment.pixel_x = round(glide_from["ox"] + sin(old_angle) * old_pos - final_x * ICON_SIZE_X)
 			segment.pixel_y = round(glide_from["oy"] + cos(old_angle) * old_pos - final_y * ICON_SIZE_Y)
 			segment.transform = old_rotation ? old_rotation : rot_matrix
 			var/end_alpha = segment.alpha
-			if(N >= old_length)
+			if(!stretch_to_endpoints && N >= old_length)
 				segment.alpha = 0
-			animate(segment, pixel_x = end_x, pixel_y = end_y, transform = rot_matrix, alpha = end_alpha, time = animate_time)
+			animate(segment, pixel_x = end_x, pixel_y = end_y, transform = rot_matrix, alpha = end_alpha, time = animate_time, flags = stretch_to_endpoints ? ANIMATION_LINEAR_TRANSFORM : 0)
 
 	// A single offset may have segments on several levels. Retire each by distance.
 	for(var/obj/effect/ebeam/dying as anything in old_elements)
 		if(QDELETED(dying))
 			continue
-		if(!animate_time || interrupted || dying.beam_offset < length || istype(dying, /obj/effect/ebeam/reacting))
+		if(stretch_to_endpoints || !animate_time || interrupted || dying.beam_offset < length || istype(dying, /obj/effect/ebeam/reacting))
 			qdel(dying)
 			continue
 		dying.cut_overlays()
