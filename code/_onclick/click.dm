@@ -753,9 +753,9 @@
 			if(istransparentturf(T))
 				look_down(T)
 			else
-				look_further(T)
+				look_further(T, modifiers[SCREEN_LOC])
 	else
-		look_further(T)
+		look_further(T, modifiers[SCREEN_LOC])
 
 /atom/proc/ShiftRightClick(mob/user)
 	SEND_SIGNAL(src, COMSIG_CLICK_RIGHT_SHIFT, user)

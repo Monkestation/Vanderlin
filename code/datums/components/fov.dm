@@ -40,6 +40,13 @@
 	plane = FIELD_OF_VISION_MASK_PLANE
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 
+/// Translate the entire HUD mask opposite the camera, preserving its rotation and scale.
+/atom/movable/screen/fov_holder/proc/follow_camera(x_offset, y_offset, duration = 2)
+	var/matrix/offset = matrix(transform)
+	offset.c = -x_offset
+	offset.f = -y_offset
+	animate(src, transform = offset, pixel_x = 0, pixel_y = 0, time = duration, easing = SINE_EASING | EASE_OUT)
+
 /image/fov_image
 	icon = 'icons/effects/fov/fov_effects.dmi'
 	appearance_flags = RESET_COLOR | RESET_TRANSFORM
@@ -222,7 +229,8 @@
 	if(QDELETED(fov_holder))
 		fov_holder = new(null, source.hud_used)
 		fov_holder.dir = source.dir
-		fov_holder.screen_loc = "1,1"
+		if(source.scoping && source.client)
+			fov_holder.follow_camera(source.client.pixel_x, source.client.pixel_y, 0)
 		shadow_mask = image('icons/hud/fov_15x15.dmi', fov_holder, "[shadow_angle]")
 		shadow_mask.plane = FIELD_OF_VISION_MASK_PLANE
 		shadow_mask.layer = FIELD_OF_VISION_MASK_LAYER
