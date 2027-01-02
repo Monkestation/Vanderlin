@@ -102,13 +102,9 @@
 			qdel(rope_beam)
 			return
 		var/beam_origin = rope_beam.origin
-		UnregisterSignal(rope_beam, COMSIG_QDELETING)
-		QDEL_NULL(rope_beam)
 		create_beam(beam_origin, sourceloc)
 	else if(rope_beam.target != source)
 		var/beam_origin = rope_beam.origin
-		UnregisterSignal(rope_beam, COMSIG_QDELETING)
-		QDEL_NULL(rope_beam)
 		create_beam(beam_origin, source)
 
 /datum/component/rope/proc/parent_qdeleted(atom/source)
@@ -120,6 +116,7 @@
 	qdel(rope_beam)
 
 /datum/component/rope/proc/create_beam(atom/beam_owner, atom/beam_target)
+	var/list/seed = rope_beam?.get_last_geometry()
 	if(rope_beam)
 		UnregisterSignal(rope_beam, COMSIG_QDELETING)
 		QDEL_NULL(rope_beam)
@@ -127,7 +124,8 @@
 		override_origin_pixel_x = override_origin_pixel_x, \
 		override_origin_pixel_y = override_origin_pixel_y, \
 		override_target_pixel_x = override_target_pixel_x, \
-		override_target_pixel_y = override_target_pixel_y)
+		override_target_pixel_y = override_target_pixel_y, \
+		glide_seed = seed, glide_time = world.tick_lag)
 	RegisterSignal(rope_beam, COMSIG_QDELETING, PROC_REF(rope_beam_broken))
 	return TRUE
 

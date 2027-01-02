@@ -52,6 +52,18 @@
 	/// If TRUE, renders the beam on all Z-levels between origin and target
 	var/render_on_z_levels = TRUE
 
+	/// Interpolate redraws over the moving endpoint's glide.
+	var/animate = TRUE
+	var/stretch_to_endpoints = FALSE
+	/// Absolute pixel coordinates at the beginning and end of the current glide.
+	var/list/glide_from
+	var/list/glide_to
+	var/glide_start = 0
+	var/glide_duration = 0
+	var/initial_glide_time = 0
+	/// Keep the first frame visible even for short-lived flashes.
+	var/fade_in_time = 0
+
 /datum/beam/New(
 	origin,
 	target,
@@ -71,7 +83,11 @@
 	override_target_pixel_x = null,
 	override_target_pixel_y = null,
 	render_on_z_levels = TRUE,
+	animate = TRUE,
 )
+	src.animate = animate
+	if(animate)
+		fade_in_time = min(world.tick_lag, time / 2)
 	src.origin = origin
 	src.target = target
 	src.icon = icon
@@ -101,31 +117,49 @@
 	visuals.icon_state = icon_state
 	visuals.color = beam_color
 	visuals.vis_flags = VIS_INHERIT_PLANE|VIS_INHERIT_LAYER
-	visuals.emissive = emissive
 	visuals.layer = beam_layer
 	visuals.plane = beam_plane
 	if(invisibility)
 		visuals.invisibility = invisibility
 	visuals.update_appearance()
-	Draw()
+	Draw(initial_glide_time)
+	if(QDELETED(src))
+		return
 	RegisterSignal(origin, COMSIG_MOVABLE_MOVED, PROC_REF(redrawing) , TRUE)
 	RegisterSignal(target, COMSIG_MOVABLE_MOVED, PROC_REF(redrawing) , TRUE)
 
-/**
- * Triggered by signals set up when the beam is set up. If it's still sane to create a beam, it removes the old beam, creates a new one. Otherwise it kills the beam.
- *
- * Arguments:
- * mover: either the origin of the beam or the target of the beam that moved.
- * oldloc: from where mover moved.
- * direction: in what direction mover moved from.
- */
+/// Start the redraw in the same tick as the mover's glide.
 /datum/beam/proc/redrawing(atom/movable/mover, atom/oldloc, direction)
 	SIGNAL_HANDLER
-	if(origin && target && get_dist(origin,target)<max_distance)
-		QDEL_LIST(elements)
-		INVOKE_ASYNC(src, PROC_REF(Draw))
-	else
+	if(QDELETED(origin) || QDELETED(target) || get_dist(origin, target) >= max_distance)
 		qdel(src)
+		return
+	Draw(beam_glide_time(mover))
+
+/// Forced moves and direction-only redraws may have no glide speed.
+/proc/beam_glide_time(atom/movable/mover)
+	if(!istype(mover) || mover.glide_size <= 0)
+		return world.tick_lag
+	return ICON_SIZE_ALL / mover.glide_size * world.tick_lag
+
+/// Sample the visible endpoints so interrupted glides resume from the current frame.
+/datum/beam/proc/get_last_geometry()
+	if(!glide_to)
+		return null
+	if(!glide_duration || world.time >= glide_start + glide_duration)
+		return glide_to.Copy()
+	var/progress = clamp((world.time - glide_start) / glide_duration, 0, 1)
+	var/list/frame = list()
+	for(var/key in glide_to)
+		frame[key] = LERP(glide_from[key], glide_to[key], progress)
+	return frame
+
+/// Seed a replacement beam before Start() draws its first frame.
+/datum/beam/proc/inherit_glide(list/geometry, animate_time)
+	if(animate && geometry && animate_time > 0)
+		glide_to = geometry.Copy()
+		glide_duration = 0
+		initial_glide_time = animate_time
 
 /datum/beam/Destroy()
 	QDEL_LIST(elements)
@@ -136,7 +170,7 @@
 	origin = null
 	return ..()
 
-/datum/beam/proc/Draw()
+/datum/beam/proc/Draw(animate_time = 0)
 	if(SEND_SIGNAL(src, COMSIG_BEAM_BEFORE_DRAW) & BEAM_CANCEL_DRAW)
 		return
 	var/origin_px = (isnull(override_origin_pixel_x) ? origin.pixel_x : override_origin_pixel_x) + origin.pixel_x
@@ -147,15 +181,48 @@
 		origin_px += 32
 	if(istype(target, /mob/living/simple_animal/hostile/retaliate/troll))
 		target_px += 32
-	var/Angle = get_angle_raw(origin.x, origin.y, origin_px, origin_py, target.x , target.y, target_px, target_py)
+
+	var/ox = origin.x * ICON_SIZE_X + origin_px
+	var/oy = origin.y * ICON_SIZE_Y + origin_py
+	var/tx = target.x * ICON_SIZE_X + target_px
+	var/ty = target.y * ICON_SIZE_Y + target_py
+	var/DX = tx - ox
+	var/DY = ty - oy
+	var/length = round(sqrt(DX ** 2 + DY ** 2))
+	var/Angle = get_pixel_angle(DY, DX)
 	var/matrix/rot_matrix = matrix()
-	var/turf/origin_turf = get_turf(origin)
 	rot_matrix.Turn(Angle)
-	//Translation vector for origin and target
-	var/DX = (32*target.x+target_px)-(32*origin.x+origin_px)
-	var/DY = (32*target.y+target_py)-(32*origin.y+origin_py)
-	var/N = 0
-	var/length = round(sqrt((DX)**2+(DY)**2)) //hypotenuse of the triangle formed by target and origin's displacement
+
+	var/first_draw = !glide_to
+	var/interrupted = world.time < glide_start + glide_duration
+	var/old_length
+	var/start_scale = 1
+	var/old_angle
+	var/matrix/old_rotation
+	if(!animate || !glide_to)
+		animate_time = 0
+	glide_from = animate_time ? get_last_geometry() : null
+	if(animate_time)
+		var/old_dx = glide_from["tx"] - glide_from["ox"]
+		var/old_dy = glide_from["ty"] - glide_from["oy"]
+		old_length = round(sqrt(old_dx ** 2 + old_dy ** 2))
+		old_angle = get_pixel_angle(old_dy, old_dx)
+		// Avoid distorted transforms on sharp turns, including reversals.
+		var/angle_delta = abs(Angle - old_angle)
+		if(stretch_to_endpoints && length)
+			start_scale = old_length / length
+			if(!old_length)
+				old_angle = Angle
+		if(stretch_to_endpoints || min(angle_delta, 360 - angle_delta) < 90)
+			old_rotation = matrix()
+			old_rotation.Scale(1, start_scale)
+			old_rotation.Turn(old_angle)
+	glide_to = list("ox" = ox, "oy" = oy, "tx" = tx, "ty" = ty)
+	glide_start = world.time
+	glide_duration = animate_time
+	var/list/old_elements = elements
+	elements = list()
+	var/turf/origin_turf = get_turf(origin)
 	//get z list
 	var/list/z_levels = list(origin.z)
 	if(render_on_z_levels && origin.z != target.z)
@@ -163,7 +230,7 @@
 		for(var/z = origin.z + z_step; (z_step > 0 ? z <= target.z : z >= target.z); z += z_step)
 			z_levels += z
 
-	for(N in 0 to length-1 step 32)//-1 as we want < not <=, but we want the speed of X in Y to Z and step X
+	for(var/N in 0 to length-1 step 32)//-1 as we want < not <=, but we want the speed of X in Y to Z and step X
 		if(QDELETED(src))
 			break
 		//Calculate pixel offsets (If necessary)
@@ -190,6 +257,24 @@
 		var/turf/check_turf = locate(final_x, final_y, origin.z)
 		var/is_open_space = istype(check_turf, /turf/open/openspace)
 
+		var/icon/terminal_icon = null
+		if(N+32>length)
+			terminal_icon = new(icon, icon_state)
+			var/cut_row = length - N
+			terminal_icon.DrawBox(null, 1, cut_row, 32, 32)
+			// Soft alpha falloff so the tip isn't a hard line.
+			var/fade_height = min(4, cut_row - 1)
+			if(fade_height > 0)
+				var/icon/alpha_mask = new(icon, icon_state)
+				alpha_mask.DrawBox(rgb(255, 255, 255, 255), 1, 1, 32, 32)
+				var/band_start = cut_row - fade_height
+				for(var/y in band_start to cut_row - 1)
+					var/from_tip = (cut_row - 1) - y // 0 at the tip row, fade_height-1 furthest back
+					var/a = round(255 * (from_tip + 1) / (fade_height + 1), 1)
+					alpha_mask.DrawBox(rgb(255, 255, 255, a), 1, y, 32, y)
+				alpha_mask.DrawBox(null, 1, cut_row, 32, 32)
+				terminal_icon.Blend(alpha_mask, ICON_MULTIPLY)
+
 		for(var/z_level in z_levels)
 			if(z_level < origin.z && !is_open_space)
 				continue
@@ -199,41 +284,60 @@
 				continue
 			var/obj/effect/ebeam/segment = new beam_type(segment_turf, src)
 			elements += segment
-			//Assign our single visual ebeam to each ebeam's vis_contents
-			//ends are cropped by a transparent box icon of length-N pixel size laid over the visuals obj
-			if(N+32>length) //went past the target, we draw a box of space to cut away from the beam sprite so the icon actually ends at the center of the target sprite
-				var/icon/II = new(icon, icon_state)
-				II.DrawBox(null,1,(length-N),32,32)
-				segment.icon = II
+			segment.beam_offset = N
+			segment.plane = visuals.plane
+			if(terminal_icon)
+				segment.icon = terminal_icon
 				segment.color = beam_color
 			else
 				segment.vis_contents += visuals
-			segment.plane = visuals.plane
-			segment.transform = rot_matrix
-			segment.pixel_x = origin_px + Pixel_x
-			segment.pixel_y = origin_py + Pixel_y
-		CHECK_TICK
+			if(emissive)
+				segment.add_overlay(emissive_appearance(terminal_icon ? terminal_icon : icon, terminal_icon ? "" : icon_state))
+			var/end_x = origin_px + Pixel_x
+			var/end_y = origin_py + Pixel_y
+			if(!animate_time)
+				segment.transform = rot_matrix
+				segment.pixel_x = end_x
+				segment.pixel_y = end_y
+				if(first_draw && fade_in_time > 0)
+					var/full_alpha = segment.alpha
+					segment.alpha = 0
+					animate(segment, alpha = full_alpha, time = fade_in_time)
+				continue
+
+			var/old_pos = stretch_to_endpoints ? (N + 17) * start_scale : min(N + 16, old_length)
+			segment.pixel_x = round(glide_from["ox"] + sin(old_angle) * old_pos - final_x * ICON_SIZE_X)
+			segment.pixel_y = round(glide_from["oy"] + cos(old_angle) * old_pos - final_y * ICON_SIZE_Y)
+			segment.transform = old_rotation ? old_rotation : rot_matrix
+			var/end_alpha = segment.alpha
+			if(!stretch_to_endpoints && N >= old_length)
+				segment.alpha = 0
+			animate(segment, pixel_x = end_x, pixel_y = end_y, transform = rot_matrix, alpha = end_alpha, time = animate_time, flags = stretch_to_endpoints ? ANIMATION_LINEAR_TRANSFORM : 0)
+
+	// A single offset may have segments on several levels. Retire each by distance.
+	for(var/obj/effect/ebeam/dying as anything in old_elements)
+		if(QDELETED(dying))
+			continue
+		if(stretch_to_endpoints || !animate_time || interrupted || dying.beam_offset < length || istype(dying, /obj/effect/ebeam/reacting))
+			qdel(dying)
+			continue
+		dying.cut_overlays()
+		animate(dying, pixel_x = tx - dying.x * ICON_SIZE_X, pixel_y = ty - dying.y * ICON_SIZE_Y, transform = old_rotation ? rot_matrix : dying.transform, alpha = 0, time = animate_time)
+		QDEL_IN(dying, animate_time)
 
 /// Effect beam object
 /obj/effect/ebeam
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	layer = ABOVE_ALL_MOB_LAYER
 	anchored = TRUE
-	var/emissive = TRUE
+	blocks_emissive = EMISSIVE_BLOCK_NONE
 	var/datum/beam/owner
+	/// Distance in pixels along the beam to the start of this segment.
+	var/beam_offset = 0
 
 /obj/effect/ebeam/Initialize(mapload, beam_owner)
 	owner = beam_owner
 	return ..()
-
-/obj/effect/ebeam/update_overlays()
-	. = ..()
-	if(!emissive)
-		return
-	var/mutable_appearance/emissive_overlay = emissive_appearance(icon, icon_state)
-	emissive_overlay.transform = transform
-	emissive_overlay.alpha = alpha
-	. += emissive_overlay
 
 /obj/effect/ebeam/Destroy()
 	owner = null
@@ -311,6 +415,9 @@
  * icon: What the beam's icon file is. Don't change this, man. All beam icons should be in beam.dmi anyways.
  * maxdistance: how far the beam will go before stopping itself. Used mainly for two things: preventing lag if the beam may go in that direction and setting a range to abilities that use beams.
  * beam_type: The type of your custom beam. This is for adding other wacky stuff for your beam only. Most likely, you won't (and shouldn't) change it.
+ * animate: Set FALSE to snap to moving endpoints.
+ * glide_seed: Pixel coordinates from a previous beam's get_last_geometry().
+ * glide_time: Duration in deciseconds for the initial glide from glide_seed.
  * render_on_z_levels: If TRUE, renders the beam on all Z-levels between origin and target. Defaults to TRUE.
  */
 /atom/proc/Beam(atom/BeamTarget,
@@ -330,7 +437,11 @@
 	override_target_pixel_x = null,
 	override_target_pixel_y = null,
 	render_on_z_levels = FALSE,
+	animate = TRUE,
+	list/glide_seed = null,
+	glide_time = 0,
 )
-	var/datum/beam/newbeam = new(src, BeamTarget, icon, icon_state, time, max_distance, beam_type, beam_color, emissive, beam_layer, beam_plane, invisibility, mana_pool, override_origin_pixel_x, override_origin_pixel_y, override_target_pixel_x, override_target_pixel_y, render_on_z_levels)
+	var/datum/beam/newbeam = new(src, BeamTarget, icon, icon_state, time, max_distance, beam_type, beam_color, emissive, beam_layer, beam_plane, invisibility, mana_pool, override_origin_pixel_x, override_origin_pixel_y, override_target_pixel_x, override_target_pixel_y, render_on_z_levels, animate)
+	newbeam.inherit_glide(glide_seed, glide_time)
 	INVOKE_ASYNC(newbeam, TYPE_PROC_REF(/datum/beam, Start))
 	return newbeam

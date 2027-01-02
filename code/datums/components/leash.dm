@@ -19,13 +19,9 @@
 	var/datum/callback/break_callback
 	var/duration
 
-	var/list/beams = list()
-
+	var/datum/beam/tether
 	VAR_PRIVATE
-		// Pathfinding can yield, so only move us closer if this is the best one
-		current_path_tick = 0
-		last_completed_path_tick = 0
-
+		path_revision = 0
 		performing_path_move = FALSE
 
 /datum/component/leash/Initialize(
@@ -49,7 +45,7 @@
 		stack_trace("[owner] (owner) is not a movable")
 		return COMPONENT_INCOMPATIBLE
 
-	if (!isnum(distance))
+	if (!isnum(distance) || distance < 0)
 		stack_trace("[distance] (distance) must be a number")
 		return COMPONENT_INCOMPATIBLE
 
@@ -89,17 +85,17 @@
 
 /datum/component/leash/UnregisterFromParent()
 	. = ..()
-	UnregisterSignal(parent, COMSIG_MOVABLE_MOVED, COMSIG_MOVABLE_PRE_MOVE)
-	UnregisterSignal(owner, COMSIG_MOVABLE_MOVED)
+	UnregisterSignal(parent, list(COMSIG_MOVABLE_MOVED, COMSIG_MOVABLE_PRE_MOVE))
+	UnregisterSignal(owner, list(COMSIG_MOVABLE_MOVED, COMSIG_QDELETING))
 
 /datum/component/leash/Destroy()
 	owner = null
 	break_callback = null
-	QDEL_LIST(beams)
+	QDEL_NULL(tether)
 	return ..()
 
 /datum/component/leash/proc/set_distance(distance)
-	ASSERT(isnum(distance))
+	ASSERT(isnum(distance) && distance >= 0)
 	src.distance = distance
 	check_distance()
 
@@ -107,16 +103,18 @@
 	SIGNAL_HANDLER
 	PRIVATE_PROC(TRUE)
 
-	if(break_callback)
-		break_callback.Invoke()
-
-	qdel(src)
+	var/datum/callback/on_break = break_callback
+	break_callback = null
+	on_break?.Invoke()
+	if(!QDELETED(src))
+		qdel(src)
 
 /datum/component/leash/proc/on_moved(atom/movable/source)
 	SIGNAL_HANDLER
 	PRIVATE_PROC(TRUE)
 
-	check_distance()
+	if(!performing_path_move || source != parent)
+		check_distance(beam_glide_time(source))
 
 /datum/component/leash/proc/on_parent_pre_move(atom/movable/source, atom/new_location)
 	SIGNAL_HANDLER
@@ -125,82 +123,141 @@
 	if (performing_path_move)
 		return NONE
 
-	var/turf/new_location_turf = get_turf(new_location)
-	if (get_dist(new_location_turf, owner) <= distance)
+	var/turf/destination = get_turf(new_location)
+	var/turf/anchor = get_turf(owner)
+	if(!destination || !anchor)
 		return NONE
+	if(destination.z == anchor.z)
+		var/new_distance = get_dist(destination, anchor)
+		// Allow a stranded target to walk back while a pull is pending.
+		if(new_distance <= distance || new_distance < get_dist(get_turf(source), anchor))
+			return NONE
 
 	if(ismob(source))
-		to_chat(source, span_warning("Too far!"))
-
+		to_chat(source, span_warning("The tether pulls taut!"))
 	return COMPONENT_MOVABLE_BLOCK_PRE_MOVE
 
-/datum/component/leash/proc/check_distance()
+/// The anchor can be a harpoon gun in a hand or an artifact inside a container.
+/datum/component/leash/proc/update_tether(glide_time)
+	PRIVATE_PROC(TRUE)
+	if(!beam_icon || !beam_icon_state)
+		return
+	var/atom/movable/anchor = get_atom_on_turf(owner)
+	var/atom/movable/attached = parent
+	if(!QDELETED(tether) && tether.target == anchor)
+		return
+	var/list/seed = tether?.get_last_geometry()
+	QDEL_NULL(tether)
+	tether = new /datum/beam/leash(attached, anchor, beam_icon, beam_icon_state, time = INFINITY, max_distance = max(10, distance + 2), render_on_z_levels = FALSE, override_origin_pixel_x = 0, override_origin_pixel_y = 0, override_target_pixel_x = 0, override_target_pixel_y = 0)
+	tether.inherit_glide(seed, glide_time)
+	tether.Start()
+
+/// Client movement can set the final glide speed after COMSIG_MOVABLE_MOVED.
+/datum/beam/leash
+	stretch_to_endpoints = TRUE
+	var/atom/movable/last_mover
+	var/turf/step_start
+	var/step_tick = -1
+
+/datum/beam/leash/Start()
+	. = ..()
+	if(QDELETED(src))
+		return
+	RegisterSignal(origin, COMSIG_MOVABLE_UPDATE_GLIDE_SIZE, PROC_REF(sync_glide))
+	if(target != origin)
+		RegisterSignal(target, COMSIG_MOVABLE_UPDATE_GLIDE_SIZE, PROC_REF(sync_glide))
+
+/datum/beam/leash/Destroy()
+	UnregisterSignal(origin, COMSIG_MOVABLE_UPDATE_GLIDE_SIZE)
+	UnregisterSignal(target, COMSIG_MOVABLE_UPDATE_GLIDE_SIZE)
+	last_mover = null
+	step_start = null
+	return ..()
+
+/datum/beam/leash/redrawing(atom/movable/mover, atom/oldloc, direction)
+	SIGNAL_HANDLER
+	if(QDELETED(origin) || QDELETED(target) || get_dist(origin, target) >= max_distance)
+		qdel(src)
+		return
+	// Both cardinal halves of a diagonal arrive in the same server tick.
+	if(step_tick != world.time || last_mover != mover)
+		step_start = get_turf(oldloc)
+		step_tick = world.time
+		last_mover = mover
+	Draw(step_duration(mover, mover.glide_size))
+
+/datum/beam/leash/proc/step_duration(atom/movable/mover, speed)
+	var/turf/end = get_turf(mover)
+	if(!step_start || !end || step_start.z != end.z || get_dist(step_start, end) > 1 || speed <= 0 || mover.animate_movement == NO_STEPS)
+		return 0
+	// Draw() resumes at the visible frame. Only the current step determines
+	// its duration, so an interrupted animation cannot build up a backlog.
+	var/pixels = ICON_SIZE_ALL
+	if(!(mover.appearance_flags & LONG_GLIDE) && step_start.x != end.x && step_start.y != end.y)
+		pixels *= sqrt(2)
+	return pixels / speed * world.tick_lag
+
+/datum/beam/leash/proc/sync_glide(atom/movable/mover, speed)
+	SIGNAL_HANDLER
+	if(mover != last_mover || step_tick != world.time || speed == mover.glide_size)
+		return
+	Draw(step_duration(mover, speed))
+
+/datum/component/leash/proc/check_distance(glide_time = world.tick_lag)
 	set waitfor = FALSE
 	PRIVATE_PROC(TRUE)
 
-	if (QDELETED(src))
+	if(QDELETED(src) || QDELETED(owner) || QDELETED(parent))
+		return
+	var/revision = ++path_revision
+	var/atom/movable/attached = parent
+	var/turf/start = get_turf(attached)
+	var/turf/anchor = get_turf(owner)
+	if(!anchor)
+		QDEL_NULL(tether)
+		if(start)
+			attached.moveToNullspace()
+		return
+	if(!start || start.z != anchor.z)
+		QDEL_NULL(tether)
+		force_teleport_back("disconnected endpoints")
 		return
 
-	if (beam_icon && beam_icon_state)
-		var/list/true_path = get_path_to(parent, get_turf(owner), TYPE_PROC_REF(/turf, Heuristic_cardinal_3d), 33, 250, 1)
-		true_path |= list(get_turf(owner))
-		redraw_beams(true_path)
-
-	if (get_dist(parent, owner) <= distance)
-		return
-
-	var/atom/movable/atom_parent = parent
-	if (isnull(owner.loc))
-		atom_parent.moveToNullspace() // If our parent is in nullspace I guess we gotta go there too
-		return
-	if (isnull(atom_parent.loc))
-		force_teleport_back("in nullspace") // If we're in nullspace, get outta there
+	if(get_dist(start, anchor) <= distance)
+		update_tether(glide_time)
 		return
 
 	SEND_SIGNAL(parent, COMSIG_LEASH_PATH_STARTED)
-
-	current_path_tick += 1
-	var/our_path_tick = current_path_tick
-
-	var/list/path = get_path_to(parent, get_turf(owner), TYPE_PROC_REF(/turf, Heuristic_cardinal_3d), mintargetdist = distance)
-
-	if (last_completed_path_tick > our_path_tick)
+	var/list/path = get_path_to(attached, anchor, TYPE_PROC_REF(/turf, Heuristic_cardinal_3d), mintargetdist = distance)
+	if(QDELETED(src) || revision != path_revision || QDELETED(owner) || QDELETED(attached))
 		return
 
-	last_completed_path_tick = our_path_tick
-
-	commit_path(path)
-
-/datum/component/leash/proc/commit_path(list/turf/path)
-	PRIVATE_PROC(TRUE)
-
 	performing_path_move = TRUE
-
-	var/atom/movable/movable_parent = parent
-
-	for (var/turf/to_move as anything in path)
-		// Could be an older path, don't make us teleport back
-		if (!to_move.Adjacent(parent))
+	for(var/turf/step_turf as anything in path)
+		if(get_dist(get_turf(attached), anchor) <= distance)
+			break
+		if(step_turf == get_turf(attached))
 			continue
-
-		if (!movable_parent.Move(to_move))
-			force_teleport_back("bad path step")
+		if(!step_turf.Adjacent(attached) || !attached.Move(step_turf))
+			break
+		if(QDELETED(src) || revision != path_revision)
 			performing_path_move = FALSE
 			return
-
-	if (get_dist(parent, owner) > distance)
-		force_teleport_back("incomplete path")
-
 	performing_path_move = FALSE
+	if(QDELETED(src) || revision != path_revision)
+		return
+	if(get_dist(get_turf(attached), anchor) > distance)
+		force_teleport_back("incomplete path")
+		if(QDELETED(src))
+			return
+	update_tether(glide_time)
 	SEND_SIGNAL(parent, COMSIG_LEASH_PATH_COMPLETE)
 
 /datum/component/leash/proc/force_teleport_back(reason)
 	PRIVATE_PROC(TRUE)
 
 	if(!force_teleports)
-		if(break_callback)
-			break_callback.Invoke()
-		qdel(src)
+		remove_leash()
 		return
 
 	var/atom/movable/movable_parent = parent
@@ -217,34 +274,7 @@
 
 	SEND_SIGNAL(parent, COMSIG_LEASH_FORCE_TELEPORT)
 
-/datum/component/leash/proc/redraw_beams(list/path)
-	for(var/datum/beam/beam as anything in beams)
-		beams -= beam
-		qdel(beam)
-
-	var/atom/movable/movable_parent = parent
-	if(!length(path))
-		return
-	var/turf/first_turf = path[1]
-	var/atom/new_host = movable_parent
-
-	var/normal_direction = get_dir(movable_parent, first_turf) // we want to follow 1 dir until it turns and follow that way
-	var/dist = length(path)
-	for(var/turf/to_move as anything in path)
-		dist--
-		if(dist == 0)
-			beams += new_host.Beam(to_move, beam_icon_state, beam_icon, time = INFINITY)
-			normal_direction = get_dir(new_host, to_move)
-			new_host = to_move
-
-		else if((get_dir(new_host, to_move) == normal_direction))
-			continue
-
-		beams += new_host.Beam(to_move, beam_icon_state, beam_icon, time = INFINITY)
-		normal_direction = get_dir(new_host, to_move)
-		new_host = to_move
-
-/// A debug spawner that will create a corgi leashed to a bike horn, plus a beam
+/// Spawn a trufflepig tethered to a whip for movement testing.
 /obj/effect/spawner/debug_leash
 
 /obj/effect/spawner/debug_leash/Initialize(mapload)
@@ -254,5 +284,3 @@
 	var/mob/living/simple_animal/hostile/retaliate/trufflepig/pig = new(loc)
 
 	pig.AddComponent(/datum/component/leash, whip, 5, null, null, "chain", 'icons/effects/beam.dmi', FALSE)
-
-	pig.Beam(whip)

@@ -113,7 +113,12 @@
 
 
 /obj/item/harpoon_gun/proc/setup_leash(mob/living/target, mob/firer)
-	leash = target.AddComponent(/datum/component/leash, src, 5, null, null, "chain", 'icons/effects/beam.dmi', FALSE, CALLBACK(src, PROC_REF(break_callback)))
+	leash = target.AddComponent(/datum/component/leash, src, 5, null, null, "chain", 'icons/effects/beam.dmi', FALSE)
+	if(QDELETED(leash))
+		cancel_hook()
+		return
+	RegisterSignal(leash, COMSIG_QDELETING, PROC_REF(on_leash_removed))
+	RegisterSignal(target, COMSIG_LEASH_PATH_COMPLETE, PROC_REF(on_reel_complete))
 	leashed = TRUE
 	leash_target = target
 
@@ -131,33 +136,38 @@
 	if(href_list["pull_harpoon"])
 		if(leash_target != usr)
 			return
+		var/datum/component/leash/embedded = leash
 		leash_target.visible_message(span_danger("[leash_target] starts to remove the harpoon embedded in them!"), span_danger("You start to remove the harpoon embedded in you!"))
 		if(!do_after(leash_target, 5 SECONDS, src))
 			return
-		QDEL_NULL(leash)
-		leashed = FALSE
-		UnregisterSignal(leash_target, COMSIG_ATOM_EXAMINE)
-		leash_target = null
-		retracted_hook = TRUE
+		if(leash == embedded && leash_target == usr)
+			qdel(leash)
 
 /obj/item/harpoon_gun/proc/reel()
-	leash.set_distance(max(1, leash.distance - 1))
-	if(leash.distance == 1)
-		QDEL_NULL(leash)
-		leashed = FALSE
-		UnregisterSignal(leash_target, COMSIG_ATOM_EXAMINE)
-		leash_target = null
+	if(QDELETED(leash))
 		return
+	leash.set_distance(max(1, leash.distance - 1))
+	on_reel_complete()
 
-/obj/item/harpoon_gun/proc/break_callback()
-	QDEL_NULL(leash)
+/obj/item/harpoon_gun/proc/on_reel_complete()
+	SIGNAL_HANDLER
+	if(!QDELETED(leash) && leash.distance == 1 && get_dist(get_turf(src), get_turf(leash_target)) <= 1)
+		qdel(leash)
+
+/obj/item/harpoon_gun/proc/on_leash_removed()
+	SIGNAL_HANDLER
+	leash = null
 	leashed = FALSE
-	UnregisterSignal(leash_target, COMSIG_ATOM_EXAMINE)
+	if(leash_target)
+		UnregisterSignal(leash_target, list(COMSIG_ATOM_EXAMINE, COMSIG_LEASH_PATH_COMPLETE))
 	leash_target = null
+	if(!QDELETED(src))
+		cancel_hook()
 
 /obj/item/harpoon_gun/proc/on_grapple_hit(datum/source, atom/movable/firer, atom/target, Angle)
 	SIGNAL_HANDLER
 	UnregisterSignal(source, list(COMSIG_PROJECTILE_SELF_ON_HIT, COMSIG_PREQDELETED))
+	var/list/seed = zipline?.get_last_geometry()
 	QDEL_NULL(zipline)
 	var/mob/living/user = harpooner?.resolve()
 	if(isnull(user) || isnull(target))
@@ -168,7 +178,7 @@
 		setup_leash(target, firer)
 		return
 
-	zipline = user.Beam(target, icon_state = "chain", max_distance = 9, time = INFINITY)
+	zipline = user.Beam(target, icon_state = "chain", max_distance = 9, time = INFINITY, glide_seed = seed, glide_time = world.tick_lag)
 	RegisterSignal(zipline, COMSIG_PREQDELETED, PROC_REF(on_zipline_break))
 	RegisterSignal(user, COMSIG_MOVABLE_MOVED, PROC_REF(determine_distance))
 	RegisterSignal(user, COMSIG_MOVABLE_PRE_THROW, PROC_REF(apply_throw_traits))
@@ -179,19 +189,19 @@
 	if(. == SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN)
 		return
 	if(leashed)
+		var/datum/component/leash/retracting = leash
 		user.visible_message(span_danger("[user] starts to retract [src]."), span_danger("You start to retract [src]."))
-		if(!do_after(user, 2.5 SECONDS, src))
+		if(!do_after(user, 2.5 SECONDS, src) || leash != retracting)
 			return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN
-		QDEL_NULL(leash)
-		leashed = FALSE
-		leash_target = null
+		qdel(leash)
 		return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN
 
 /obj/item/harpoon_gun/attack_self(mob/user, list/modifiers)
 	. = ..()
 	if(leashed)
+		var/datum/component/leash/reeling = leash
 		user.visible_message(span_danger("[user] starts to reel in [src]."), span_danger("You start to reel in [src]."))
-		if(!do_after(user, 2.5 SECONDS, src))
+		if(!do_after(user, 2.5 SECONDS, src) || leash != reeling)
 			return
 		reel()
 
