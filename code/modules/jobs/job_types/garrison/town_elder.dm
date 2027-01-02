@@ -41,23 +41,6 @@
 		/datum/action/cooldown/spell/undirected/list_target/convert_role/militia
 	)
 
-
-/datum/job/town_elder/on_roundstart(mob/living/carbon/human/spawned, client/player_client)
-	. = ..()
-
-	var/static/list/instruments = list(
-		"Harp" = /obj/item/instrument/harp,
-		"Lute" = /obj/item/instrument/lute,
-		"Accordion" = /obj/item/instrument/accord,
-		"Guitar" = /obj/item/instrument/guitar,
-		"Flute" = /obj/item/instrument/flute,
-		"Drum" = /obj/item/instrument/drum,
-		"Hurdy-Gurdy" = /obj/item/instrument/hurdygurdy,
-		"Viola" = /obj/item/instrument/viola
-	)
-
-	spawned.select_equippable(player_client, instruments, message = "Choose your instrument.", title = "XYLIX")
-
 /mob/living/carbon/human/proc/townannouncement()
 	set name = "Elder Announcement"
 	set category = "RoleUnique.Elder"
@@ -84,6 +67,22 @@
 /datum/job/advclass/town_elder
 	exp_types_granted = list(EXP_TYPE_LEADERSHIP, EXP_TYPE_BARD)
 	factions = list(FACTION_TOWN)
+
+/datum/job/advclass/town_elder/on_roundstart(mob/living/carbon/human/spawned, client/player_client)
+	. = ..()
+
+	var/static/list/instruments = list(
+		"Harp" = /obj/item/instrument/harp,
+		"Lute" = /obj/item/instrument/lute,
+		"Accordion" = /obj/item/instrument/accord,
+		"Guitar" = /obj/item/instrument/guitar,
+		"Flute" = /obj/item/instrument/flute,
+		"Drum" = /obj/item/instrument/drum,
+		"Hurdy-Gurdy" = /obj/item/instrument/hurdygurdy,
+		"Viola" = /obj/item/instrument/viola
+	)
+
+	spawned.select_equippable(player_client, instruments, message = "Choose your instrument.", title = "XYLIX")
 
 /datum/attribute_holder/sheet/job/town_elder/mayor
 	raw_attribute_list = list(
