@@ -375,12 +375,6 @@
 "akp" = (
 /turf/open/floor/cobble/alt,
 /area/under/dungeon)
-"aks" = (
-/obj/structure/door/viewport,
-/obj/effect/mapping_helpers/access/locker,
-/obj/effect/mapping_helpers/access/keyset/gallowband/general,
-/turf/open/floor/metal,
-/area/indoors/town/cell)
 "akv" = (
 /obj/effect/landmark/backup_join,
 /obj/structure/chair/bench/church/r{
@@ -658,12 +652,6 @@
 	},
 /turf/open/openspace,
 /area/outdoors/river)
-"apV" = (
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/structure/carpet/purple,
-/turf/open/floor/tile/kitchen,
-/area/indoors/town)
 "aqd" = (
 /obj/structure/flora/newtree,
 /turf/open/floor/dirt/road,
@@ -3800,6 +3788,13 @@
 /obj/structure/fluff/railing/border,
 /turf/open/floor/ruinedwood/turned/darker,
 /area/indoors/soilsons)
+"bOq" = (
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/structure/closet/crate/crafted_closet/inn/chest,
+/obj/structure/carpet/purple,
+/turf/open/floor/tile/kitchen,
+/area/indoors/town)
 "bOF" = (
 /obj/effect/decal/cleanable/debris/wood,
 /turf/open/floor/hexstone,
@@ -4380,14 +4375,6 @@
 "caG" = (
 /turf/closed/wall/mineral/stone/window/moss,
 /area/outdoors/town)
-"caI" = (
-/obj/structure/door/green{
-	name = "forest warden bedroom"
-	},
-/obj/effect/mapping_helpers/access/locker,
-/obj/effect/mapping_helpers/access/keyset/gallowband/general,
-/turf/open/floor/ruinedwood/darker,
-/area/indoors/villagegarrison)
 "caJ" = (
 /obj/structure/flora/ausbushes/ywflowers,
 /obj/structure/fluff/railing/wood{
@@ -5974,14 +5961,6 @@
 	},
 /turf/open/floor/dirt,
 /area/indoors/dungeon)
-"cKc" = (
-/obj/structure/door/viewport{
-	dir = 4
-	},
-/obj/effect/mapping_helpers/access/locker,
-/obj/effect/mapping_helpers/access/keyset/gallowband/general,
-/turf/open/floor/metal/alt,
-/area/indoors/town/cell)
 "cKd" = (
 /obj/structure/chair/wood/alt,
 /turf/open/floor/wood,
@@ -7549,12 +7528,6 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/indoors/town/garrison)
-"dsU" = (
-/obj/structure/door/window,
-/obj/effect/mapping_helpers/access/locker,
-/obj/effect/mapping_helpers/access/keyset/gallowband/general,
-/turf/open/floor/wood,
-/area/indoors/villagegarrison)
 "dtc" = (
 /turf/open/floor/ruinedwood/darker,
 /area/outdoors/town/roofs)
@@ -7766,6 +7739,14 @@
 	},
 /turf/open/floor/dirt/road,
 /area/outdoors/exposed/under/basement)
+"dyq" = (
+/obj/structure/mannequin/male,
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/decal/cleanable/ritual_rune/arcyne/crafting/sigil,
+/obj/structure/carpet/purple,
+/turf/open/floor/tile/kitchen,
+/area/indoors/town)
 "dyt" = (
 /obj/structure/door/iron/bars{
 	name = "Royal Crypt"
@@ -9636,6 +9617,12 @@
 /obj/machinery/light/fueled/firebowl,
 /turf/open/floor/ruinedwood/darker,
 /area/indoors/town/keep)
+"etG" = (
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/structure/carpet/purple,
+/turf/open/floor/tile/kitchen,
+/area/indoors/town)
 "etJ" = (
 /obj/structure/fluff/steamvent,
 /turf/open/floor/metal,
@@ -14329,12 +14316,6 @@
 /obj/structure/flora/shells,
 /turf/open/floor/sand,
 /area/outdoors/town/noble_manor/green)
-"gJq" = (
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/structure/fermentation_keg,
-/obj/structure/carpet/purple,
-/turf/open/floor/tile/kitchen,
-/area/indoors/town)
 "gJD" = (
 /obj/structure/fluff/walldeco/vinez/red,
 /obj/structure/fluff/walldeco/vinez/red,
@@ -14916,13 +14897,6 @@
 /obj/machinery/light/fueled/wallfire/candle/l,
 /turf/open/floor/blocks,
 /area/under/town/basement)
-"gYI" = (
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/structure/closet/crate/crafted_closet/inn/chest,
-/obj/structure/carpet/purple,
-/turf/open/floor/tile/kitchen,
-/area/indoors/town)
 "gYP" = (
 /turf/open/water/ocean/abyss,
 /area/outdoors/beach)
@@ -18475,14 +18449,6 @@
 	},
 /turf/open/floor/ruinedwood,
 /area/indoors/dungeon)
-"iDM" = (
-/obj/structure/door/green{
-	name = "forest garrison"
-	},
-/obj/effect/mapping_helpers/access/locker,
-/obj/effect/mapping_helpers/access/keyset/gallowband/general,
-/turf/open/floor/hexstone,
-/area/indoors/villagegarrison)
 "iDN" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/decal/cleanable/dirt/dust,
@@ -20608,11 +20574,6 @@
 "jxs" = (
 /turf/closed/wall/mineral/stone,
 /area/outdoors/exposed/church/graveyard)
-"jxA" = (
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/structure/carpet/purple,
-/turf/open/floor/tile/kitchen,
-/area/indoors/town)
 "jxB" = (
 /obj/effect/waterfall/sewage,
 /turf/open/water/river/sewer/roofflow{
@@ -24297,6 +24258,14 @@
 	},
 /turf/open/floor/twig,
 /area/indoors/soilsons)
+"lfF" = (
+/obj/structure/door/green{
+	name = "forest garrison"
+	},
+/obj/effect/mapping_helpers/access/locker,
+/obj/effect/mapping_helpers/access/keyset/forest_guard/general,
+/turf/open/floor/hexstone,
+/area/indoors/villagegarrison)
 "lfL" = (
 /obj/item/gem/violet,
 /turf/open/floor/ruinedwood/spiral,
@@ -28400,6 +28369,12 @@
 /obj/structure/window/solid,
 /turf/open/floor/ruinedwood/turned/darker,
 /area/indoors/town)
+"mVW" = (
+/obj/structure/door/window,
+/obj/effect/mapping_helpers/access/locker,
+/obj/effect/mapping_helpers/access/keyset/forest_guard/general,
+/turf/open/floor/wood,
+/area/indoors/villagegarrison)
 "mVY" = (
 /obj/structure/closet/crate/chest/wicker/random_soilson,
 /obj/item/neuFarm/seed/cabbage,
@@ -28699,6 +28674,10 @@
 	},
 /turf/open/floor/carpet/lord/center,
 /area/indoors/town/tavern)
+"nbH" = (
+/obj/structure/carpet/purple,
+/turf/open/floor/tile/kitchen,
+/area/indoors/town)
 "nce" = (
 /turf/closed/wall/mineral/wooddark,
 /area/indoors/town/smithy)
@@ -29454,6 +29433,12 @@
 	},
 /turf/open/floor/carpet/lord/center,
 /area/indoors/town/tavern)
+"ntj" = (
+/obj/structure/door/viewport,
+/obj/effect/mapping_helpers/access/locker,
+/obj/effect/mapping_helpers/access/keyset/forest_guard/general,
+/turf/open/floor/metal,
+/area/indoors/town/cell)
 "ntu" = (
 /obj/structure/rack,
 /obj/item/weapon/mace/woodclub,
@@ -29593,6 +29578,14 @@
 /obj/structure/bridge_stakes,
 /turf/open/floor/ruinedwood/darker,
 /area/outdoors/town)
+"nwO" = (
+/obj/structure/door/viewport{
+	dir = 4
+	},
+/obj/effect/mapping_helpers/access/locker,
+/obj/effect/mapping_helpers/access/keyset/forest_guard/general,
+/turf/open/floor/metal/alt,
+/area/indoors/town/cell)
 "nwQ" = (
 /obj/effect/decal/cleanable/blood/tracks,
 /obj/structure/fluff/walldeco/church/line{
@@ -31515,6 +31508,14 @@
 	},
 /turf/open/floor/wood,
 /area/indoors/town/keep/garrison)
+"opZ" = (
+/obj/structure/door/green{
+	name = "forest garrison barracks"
+	},
+/obj/effect/mapping_helpers/access/locker,
+/obj/effect/mapping_helpers/access/keyset/forest_guard/general,
+/turf/open/floor/ruinedwood/darker,
+/area/indoors/villagegarrison)
 "oqj" = (
 /obj/item/toy/cards/deck{
 	pixel_x = -4;
@@ -31708,6 +31709,14 @@
 /obj/item/bedsheet/double_pelt,
 /turf/open/floor/greenstone,
 /area/indoors/town/keep/magician)
+"otx" = (
+/obj/structure/door/green{
+	name = "forest warden bedroom"
+	},
+/obj/effect/mapping_helpers/access/locker,
+/obj/effect/mapping_helpers/access/keyset/forest_guard/general,
+/turf/open/floor/ruinedwood/darker,
+/area/indoors/villagegarrison)
 "otz" = (
 /obj/structure/stairs,
 /turf/open/floor/cobblerock,
@@ -32762,6 +32771,12 @@
 "oQl" = (
 /turf/closed/wall/mineral/decorstone/window,
 /area/indoors/town/keep/halls/s)
+"oQC" = (
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/structure/fermentation_keg,
+/obj/structure/carpet/purple,
+/turf/open/floor/tile/kitchen,
+/area/indoors/town)
 "oQI" = (
 /obj/structure/chair/wood/alt{
 	dir = 1
@@ -33735,6 +33750,11 @@
 	},
 /turf/open/floor/cobble,
 /area/under/cave)
+"pll" = (
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/structure/carpet/purple,
+/turf/open/floor/tile/kitchen,
+/area/indoors/town)
 "plo" = (
 /obj/effect/decal/cleanable/blood/tracks{
 	dir = 1
@@ -34417,14 +34437,6 @@
 	},
 /turf/open/floor/carpet/purple,
 /area/indoors/town/tavern)
-"pBZ" = (
-/obj/structure/door/green{
-	name = "forest garrison barracks"
-	},
-/obj/effect/mapping_helpers/access/locker,
-/obj/effect/mapping_helpers/access/keyset/gallowband/general,
-/turf/open/floor/ruinedwood/darker,
-/area/indoors/villagegarrison)
 "pCb" = (
 /turf/open/floor/grass,
 /area/outdoors/basin)
@@ -39743,10 +39755,6 @@
 /obj/structure/flora/newtree,
 /turf/open/floor/dirt,
 /area/outdoors/town)
-"rSk" = (
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/tile/kitchen,
-/area/indoors/town)
 "rSx" = (
 /obj/machinery/light/fueled/torchholder/metal_torch/east,
 /turf/open/floor/cobblerock,
@@ -40786,10 +40794,6 @@
 	},
 /turf/open/water/clean,
 /area/outdoors/exposed/under/basement)
-"spk" = (
-/obj/structure/carpet/purple,
-/turf/open/floor/tile/kitchen,
-/area/indoors/town)
 "spu" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood/nosmooth,
@@ -40962,12 +40966,6 @@
 /obj/effect/landmark/stall,
 /turf/open/floor/ruinedwood/darker,
 /area/outdoors/town)
-"stM" = (
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/structure/carpet/purple,
-/turf/open/floor/tile/kitchen,
-/area/indoors/town)
 "stS" = (
 /obj/structure/water_pipe,
 /turf/open/openspace,
@@ -41958,14 +41956,6 @@
 /obj/structure/flora/grass/bush_meagre,
 /turf/open/floor/dirt,
 /area/indoors/town/church)
-"sPK" = (
-/obj/structure/mannequin/male,
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/decal/cleanable/ritual_rune/arcyne/crafting/sigil,
-/obj/structure/carpet/purple,
-/turf/open/floor/tile/kitchen,
-/area/indoors/town)
 "sPM" = (
 /obj/structure/fluff/walldeco/church/line{
 	dir = 1
@@ -46430,12 +46420,6 @@
 /obj/effect/spawner/map_spawner/loot/weapon,
 /obj/machinery/light/fueled/wallfire/candle/l,
 /turf/open/floor/ruinedwood/darker,
-/area/indoors/town)
-"uQN" = (
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/structure/carpet/purple,
-/turf/open/floor/tile/kitchen,
 /area/indoors/town)
 "uQR" = (
 /obj/effect/decal/cleanable/debris/stone{
@@ -152837,7 +152821,7 @@ xtp
 qkX
 uke
 uke
-dsU
+mVW
 hcs
 hcs
 hcs
@@ -193241,7 +193225,7 @@ hKN
 dNX
 dNX
 dNX
-caI
+otx
 dNX
 vwG
 dNX
@@ -194452,7 +194436,7 @@ oLF
 oLF
 ico
 dNX
-iDM
+lfF
 dNX
 dNX
 dNX
@@ -197426,9 +197410,9 @@ hZn
 rft
 fXE
 uPW
-apV
-stM
-spk
+etG
+etG
+nbH
 tgX
 pKj
 hJj
@@ -197628,9 +197612,9 @@ hZn
 fgv
 fXE
 uwP
-gJq
-sPK
-jxA
+oQC
+dyq
+pll
 oUC
 azo
 mqz
@@ -197830,9 +197814,9 @@ hZn
 rft
 fXE
 uKB
-gYI
-uQN
-rSk
+bOq
+etG
+oUC
 nHx
 fXE
 fXE
@@ -233642,7 +233626,7 @@ eaA
 uJM
 kxM
 vvX
-cKc
+nwO
 vvX
 kxM
 kxM
@@ -234044,7 +234028,7 @@ kxM
 ngE
 rKW
 rKW
-aks
+ntj
 poy
 poy
 aJr
@@ -234453,7 +234437,7 @@ poy
 poy
 poy
 poy
-pBZ
+opZ
 aJl
 aJl
 aJl

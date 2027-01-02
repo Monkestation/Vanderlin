@@ -1,4 +1,77 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aaa" = (
+/obj/effect/decal/borderfall{
+	dir = 1
+	},
+/turf/open/water/swamp/deep,
+/area/outdoors/bog/witch)
+"aab" = (
+/obj/structure/fluff/railing/wood{
+	dir = 2
+	},
+/obj/structure/fluff/railing/wood{
+	dir = 4
+	},
+/obj/structure/fluff/railing/wood{
+	dir = 8
+	},
+/obj/machinery/light/fueled/firebowl/blackfire,
+/turf/open/floor/ruinedwood/alt,
+/area/outdoors/bog/witch)
+"aac" = (
+/obj/structure/fluff/railing/wood{
+	dir = 2
+	},
+/obj/structure/fluff/railing/wood{
+	dir = 8
+	},
+/turf/open/floor/ruinedwood/alt,
+/area/outdoors/bog/witch)
+"aad" = (
+/turf/open/floor/ruinedwood/darker,
+/area/outdoors/bog/witch)
+"aae" = (
+/obj/structure/fluff/railing/wood{
+	dir = 2
+	},
+/obj/structure/fluff/railing/wood{
+	dir = 4
+	},
+/turf/open/floor/ruinedwood/alt,
+/area/outdoors/bog/witch)
+"aaf" = (
+/obj/structure/fluff/railing/wood{
+	dir = 8
+	},
+/turf/open/floor/ruinedwood/alt,
+/area/outdoors/bog/witch)
+"aag" = (
+/obj/structure/fluff/traveltile/bog_gallowband{
+	name = "To the Plains"
+	},
+/turf/open/floor/ruinedwood/darker,
+/area/outdoors/bog/witch)
+"aah" = (
+/turf/open/floor/ruinedwood/alt,
+/area/outdoors/bog/witch)
+"aai" = (
+/obj/structure/fluff/railing/wood{
+	dir = 1
+	},
+/obj/structure/fluff/railing/wood{
+	dir = 8
+	},
+/turf/open/floor/ruinedwood/alt,
+/area/outdoors/bog/witch)
+"aaj" = (
+/obj/structure/fluff/railing/wood{
+	dir = 1
+	},
+/obj/structure/fluff/railing/wood{
+	dir = 4
+	},
+/turf/open/floor/ruinedwood/alt,
+/area/outdoors/bog/witch)
 "aak" = (
 /obj/structure/fluff/walldeco/church/line{
 	dir = 4
@@ -8,6 +81,19 @@
 	color = "#314C5D"
 	},
 /area/under/tomb/indoors/magic)
+"aal" = (
+/obj/structure/fluff/railing/wood{
+	dir = 1
+	},
+/obj/structure/fluff/railing/wood{
+	dir = 8
+	},
+/obj/structure/fluff/railing/wood{
+	dir = 4
+	},
+/obj/machinery/light/fueled/firebowl/blackfire,
+/turf/open/floor/ruinedwood/alt,
+/area/outdoors/bog/witch)
 "aar" = (
 /obj/structure/flora/grass/water/reeds,
 /turf/open/water/ocean,
@@ -248,13 +334,6 @@
 	color = "#29404E"
 	},
 /area/under/tomb/indoors/magic)
-"aef" = (
-/obj/structure/fluff/signage{
-	dir = 1;
-	name = "GALLOWBAND"
-	},
-/turf/open/floor/dirt/road,
-/area/outdoors/bog/witch)
 "aek" = (
 /obj/structure/fluff/walldeco/church/line,
 /turf/open/floor/abyss_tile/three{
@@ -1760,12 +1839,6 @@
 	color = "#547285"
 	},
 /area/under/cavewet)
-"aJX" = (
-/obj/structure/bridge_stakes{
-	dir = 4
-	},
-/turf/open/floor/wood,
-/area/outdoors/bog/witch)
 "aKe" = (
 /obj/structure/fluff/walldeco/church/line{
 	dir = 4
@@ -3311,10 +3384,6 @@
 "bOm" = (
 /turf/open/floor/cobblerock,
 /area/outdoors/bog/lich)
-"bOv" = (
-/obj/structure/fluff/traveltile/bog_gallowband,
-/turf/open/floor/ruinedwood/spiral,
-/area/outdoors/bog/witch)
 "bPL" = (
 /obj/structure/chair/stool,
 /obj/effect/decal/cleanable/dirt/dust,
@@ -4681,6 +4750,13 @@
 	color = "#29404E"
 	},
 /area/under/cavewet)
+"dmh" = (
+/obj/effect/decal/cleanable/ritual_rune/arcyne/crafting/sigil{
+	icon_state = "zizocircle";
+	icon = 'icons/roguetown/misc/96x96.dmi'
+	},
+/turf/open/floor/tile/diamond/purple,
+/area/indoors/shelter/bog/lich)
 "dmo" = (
 /obj/effect/decal/cleanable/blood,
 /obj/structure/fluff/walldeco/bath/wallpipes/innie{
@@ -5547,18 +5623,6 @@
 /obj/item/bedsheet/double_pelt,
 /turf/open/floor/ruinedwood/turned/alt,
 /area/indoors/shelter/bog)
-"eaR" = (
-/obj/structure/fluff/railing/wood{
-	dir = 4
-	},
-/obj/structure/fluff/railing/wood{
-	dir = 1;
-	pixel_y = 8
-	},
-/obj/structure/chair/stool,
-/obj/effect/landmark/start/late/bogwitch,
-/turf/open/floor/wood,
-/area/outdoors/bog/witch)
 "ebH" = (
 /obj/structure/door/abyss{
 	color = "#CD7F32";
@@ -5983,14 +6047,6 @@
 	},
 /turf/open/floor/tile,
 /area/indoors/shelter/bog/lich)
-"ewz" = (
-/obj/structure/fluff/railing/wood{
-	dir = 8
-	},
-/obj/structure/fluff/railing/wood,
-/obj/structure/chair/stool,
-/turf/open/floor/wood,
-/area/outdoors/bog/witch)
 "ewD" = (
 /obj/machinery/light/fueled/wallfire/candle/weak/r,
 /turf/open/floor/carpet/red,
@@ -6120,6 +6176,10 @@
 	color = "#547285"
 	},
 /area/under/cavewet)
+"eDa" = (
+/obj/effect/landmark/start/late/bogwitch,
+/turf/open/floor/dirt,
+/area/outdoors/bog/witch)
 "eDb" = (
 /obj/structure/fluff/railing/stonehedge{
 	dir = 1
@@ -8678,12 +8738,6 @@
 	color = "#547285"
 	},
 /area/under/tomb/indoors/magic)
-"hbP" = (
-/obj/structure/fluff/railing/wood{
-	dir = 8
-	},
-/turf/open/floor/wood,
-/area/outdoors/bog/witch)
 "hbS" = (
 /obj/machinery/light/fueled/firebowl/stumpb,
 /turf/open/floor/abyss_tile/three{
@@ -9864,19 +9918,6 @@
 /obj/item/natural/stone,
 /turf/open/floor/abyss_sand,
 /area/outdoors/bog/south/east)
-"irL" = (
-/obj/structure/fluff/railing/wood{
-	dir = 1;
-	pixel_y = 8
-	},
-/obj/structure/fluff/railing/wood{
-	dir = 8
-	},
-/obj/structure/fluff/railing/wood{
-	dir = 4
-	},
-/turf/open/floor/wood,
-/area/outdoors/bog/witch)
 "isc" = (
 /turf/open/floor/metal,
 /area/indoors/shelter/bog/lich)
@@ -12469,12 +12510,6 @@
 /obj/structure/fluff/steamvent,
 /turf/open/floor/herringbone,
 /area/indoors/shelter/bog/lich)
-"kNs" = (
-/obj/structure/bridge_stakes{
-	dir = 8
-	},
-/turf/open/floor/dirt/road,
-/area/outdoors/bog/witch)
 "kNv" = (
 /turf/open/floor/rooftop{
 	dir = 8
@@ -13622,12 +13657,6 @@
 	desc = "A Hard to destroy wall stands before you with the godly might of Abyssor coursing through it."
 	},
 /area/under/cavewet)
-"lYy" = (
-/obj/structure/bridge{
-	dir = 4
-	},
-/turf/open/water/swamp,
-/area/outdoors/bog/witch)
 "lYI" = (
 /mob/living/carbon/human/species/orc/tribal,
 /turf/open/floor/ruinedwood/darker,
@@ -13687,17 +13716,6 @@
 /obj/structure/fluff/walldeco/church/line,
 /turf/open/floor/ruinedwood/turned/alt,
 /area/indoors/shelter/bog/witch)
-"mdJ" = (
-/obj/structure/fluff/railing/wood{
-	dir = 8
-	},
-/obj/structure/fluff/railing/wood{
-	dir = 1;
-	pixel_y = 8
-	},
-/obj/structure/chair/stool,
-/turf/open/floor/wood,
-/area/outdoors/bog/witch)
 "mdT" = (
 /turf/closed/mineral/random/med,
 /area/outdoors/bog/west)
@@ -14183,19 +14201,6 @@
 /obj/structure/flora/rock/coral,
 /turf/open/floor/abyss_sand/path,
 /area/outdoors/bog/north/west)
-"mEw" = (
-/obj/structure/fluff/railing/wood,
-/obj/structure/fluff/railing/wood{
-	dir = 4
-	},
-/obj/structure/fluff/railing/wood{
-	dir = 8
-	},
-/obj/machinery/light/fueled/firebowl/stumpb{
-	pixel_y = 10
-	},
-/turf/open/floor/wood,
-/area/outdoors/bog/witch)
 "mFF" = (
 /obj/structure/flora/pillar,
 /turf/open/floor/abyss_tile,
@@ -14918,13 +14923,6 @@
 "nrr" = (
 /obj/effect/decal/cleanable/food/flour,
 /turf/open/floor/tile,
-/area/indoors/shelter/bog/lich)
-"nsb" = (
-/obj/effect/decal/cleanable/ritual_rune/arcyne/crafting/sigil{
-	icon_state = "zizocircle";
-	icon = 'icons/roguetown/misc/96x96.dmi'
-	},
-/turf/open/floor/tile/diamond/purple,
 /area/indoors/shelter/bog/lich)
 "nsi" = (
 /turf/open/floor/ruinedwood/darker,
@@ -16404,6 +16402,10 @@
 	color = "#7D9BAE"
 	},
 /area/under/tomb/indoors/magic)
+"paY" = (
+/obj/structure/flora/grass/water/reeds,
+/turf/open/floor/grass,
+/area/outdoors/bog/witch)
 "pbg" = (
 /obj/effect/decal/cobbleedge/alt{
 	dir = 5
@@ -19742,9 +19744,6 @@
 	color = "#29404E"
 	},
 /area/under/cavewet)
-"sZe" = (
-/turf/open/water/bath,
-/area/under/cavewet)
 "sZN" = (
 /obj/structure/flora/pillar,
 /turf/open/water/ocean,
@@ -22391,17 +22390,6 @@
 	},
 /turf/open/floor/ruinedwood/turned/darker,
 /area/outdoors/bog/beach/east)
-"vEj" = (
-/obj/structure/fluff/railing/wood{
-	dir = 4
-	},
-/obj/structure/fluff/railing/wood,
-/obj/structure/chair/stool,
-/obj/effect/landmark/start/late/bogwitch{
-	dir = 1
-	},
-/turf/open/floor/wood,
-/area/outdoors/bog/witch)
 "vEx" = (
 /obj/structure/fluff/walldeco/bath/wallpipes/innie,
 /obj/structure/fluff/walldeco/bath/wallpipes/innie{
@@ -24072,6 +24060,12 @@
 /obj/item/reagent_containers/food/snacks/cooked/coppiette,
 /turf/open/floor/dirt/road,
 /area/indoors/shelter/bog/inhumen_camp)
+"xjU" = (
+/obj/effect/landmark/start/late/bogwitch{
+	dir = 1
+	},
+/turf/open/floor/dirt,
+/area/outdoors/bog/witch)
 "xjZ" = (
 /obj/structure/table/map/vanderlin,
 /obj/structure/carpet/blue,
@@ -41781,13 +41775,13 @@ cJo
 cJo
 cJo
 cJo
-nuG
 neZ
-nuG
-nuG
 neZ
-vSz
-vSz
+neZ
+neZ
+neZ
+neZ
+neZ
 rLh
 wKK
 wKK
@@ -41983,13 +41977,13 @@ cJo
 yfu
 cJo
 cJo
-nuG
 neZ
-mdJ
-hbP
-ewz
-vSz
-nuG
+neZ
+aai
+aaf
+aac
+aaa
+neZ
 jsZ
 rLh
 wKK
@@ -42186,12 +42180,12 @@ yfu
 cJo
 gmP
 neZ
-irL
-bOv
-bOv
-bOv
-mEw
-neZ
+aal
+aad
+aag
+aad
+aab
+aaa
 wKK
 uKN
 wKK
@@ -42389,11 +42383,11 @@ cJo
 cJo
 neZ
 neZ
-eaR
-aJX
-vEj
+aaj
+aah
+aae
+aaa
 neZ
-vSz
 rLh
 wKK
 uKN
@@ -42590,11 +42584,11 @@ cJo
 cJo
 yfu
 neZ
-bKe
-bKe
-lYy
-fGz
-bKe
+neZ
+neZ
+ybv
+neZ
+neZ
 neZ
 rLh
 rLh
@@ -42792,10 +42786,10 @@ cXD
 yfu
 vSz
 neZ
-cwA
-aef
-kNs
-cwA
+ePU
+paY
+ybv
+ePU
 bdk
 neZ
 neZ
@@ -42993,7 +42987,7 @@ cJo
 yfu
 neZ
 mJM
-cwA
+ePU
 cwA
 plD
 cwA
@@ -45426,11 +45420,11 @@ scN
 scN
 eqe
 kEk
-cwA
+eDa
 daQ
 cwA
 dYs
-cwA
+xjU
 kUw
 rAi
 neZ
@@ -70585,7 +70579,7 @@ vxa
 ayr
 ajJ
 vxa
-sZe
+vxa
 vxa
 aoB
 aQU
@@ -70783,7 +70777,7 @@ aWL
 aWL
 aeQ
 lvO
-sZe
+vxa
 muV
 kqh
 vxa
@@ -71390,7 +71384,7 @@ aWL
 aqR
 cYF
 vxa
-sZe
+vxa
 vPX
 aKr
 vxa
@@ -142546,7 +142540,7 @@ xCL
 fOo
 xCL
 xCL
-nsb
+dmh
 whe
 enE
 kMD
