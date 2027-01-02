@@ -8,6 +8,9 @@ GLOBAL_LIST_INIT(roleplay_readme, file2list("strings/rt/Lore_Primer.txt"))
 	hud_possible = list()
 
 	var/ready = FALSE
+	/// Accepted Hand invitation for the roundstart job roll.
+	var/mob/dead/new_player/chosen_hand
+	COOLDOWN_DECLARE(hand_invite_cooldown)
 	/// Referenced when you want to delete the new_player later on in the code.
 	var/spawning = FALSE
 	/// Used to make sure someone doesn't get spammed with messages if they're ineligible for roles
@@ -130,6 +133,47 @@ GLOBAL_LIST_INIT(roleplay_readme, file2list("strings/rt/Lore_Primer.txt"))
 		P.job_preferences = list()
 
 	return TRUE
+
+/mob/dead/new_player/verb/invite_bro_hand()
+	set name = "Choose Hand"
+	set category = "OOC"
+	set desc = "Invite a player to be your Hand if you roll Monarch."
+
+	if(SSticker.current_state > GAME_STATE_PREGAME)
+		to_chat(src, span_warning("Hand invitations close when round setup begins."))
+		return
+	if(chosen_hand?.client)
+		to_chat(src, span_notice("[chosen_hand.ckey] has already accepted your invitation."))
+		return
+	if(!COOLDOWN_FINISHED(src, hand_invite_cooldown))
+		to_chat(src, span_warning("Please wait before inviting another player."))
+		return
+
+	var/list/players = list()
+	for(var/mob/dead/new_player/player as anything in GLOB.new_player_list)
+		if(player != src && player.client)
+			players[player.ckey] = player
+	if(!length(players))
+		to_chat(src, span_warning("There are no other players in the lobby."))
+		return
+
+	var/selection = browser_input_list(src, "Who should have priority for Hand if you roll Monarch?", "Choose Hand", players)
+	var/mob/dead/new_player/invitee = players[selection]
+	if(!client || !invitee?.client || SSticker.current_state > GAME_STATE_PREGAME || chosen_hand?.client || !COOLDOWN_FINISHED(src, hand_invite_cooldown))
+		return
+
+	COOLDOWN_START(src, hand_invite_cooldown, 30 SECONDS)
+	to_chat(src, span_notice("You invited [selection] to be your Hand."))
+	var/answer = browser_alert(invitee, "[ckey] invites you to be their Hand if they roll Monarch. Ready up with Hand enabled to receive priority within your preference tier. Acceptance leaves your preferences unchanged.", "Hand invitation", list("Accept", "Decline"), timeout = 30 SECONDS)
+	if(!client || SSticker.current_state > GAME_STATE_PREGAME)
+		return
+	if(answer != "Accept" || !invitee?.client)
+		to_chat(src, span_notice("[selection] did not accept your invitation."))
+		return
+
+	chosen_hand = invitee
+	to_chat(src, span_notice("[selection] accepted your invitation."))
+	to_chat(invitee, span_notice("You accepted [ckey]'s invitation to be their Hand."))
 
 /mob/dead/new_player/Topic(href, href_list[])
 	if(src != usr)
