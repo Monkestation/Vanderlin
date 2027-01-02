@@ -65,7 +65,6 @@
 	spawned.hud_used?.bloodpool?.desc = "Grace: [spawned.bloodpool]/[spawned.maxbloodpool]"
 	spawned.maxbloodpool = 1000
 	spawned.AddComponent(/datum/component/bloodpool_regen, 0.5)
-	spawned.set_accent(ACCENT_GRENZ)
 
 /datum/job/inquisitor/remove_job(mob/living/carbon/human/spawned)
 	. = ..()

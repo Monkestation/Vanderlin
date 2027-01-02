@@ -1,4 +1,4 @@
 author: "grungussuss"
 delete-after: True
 changes:
-  - rscadd: "Hollow-kin now have autotomy"
+  - bugfix: "fixed blinking causing immense lag"

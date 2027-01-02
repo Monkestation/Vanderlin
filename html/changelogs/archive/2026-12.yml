@@ -158,3 +158,135 @@
   - rscadd: Sneaking against NPCs, uses player's sneaking skill, light level and distance
       to NPC
   - rscadd: NPC's no longer instantly break out of cuffs
+2026-12-30:
+  Ardcrumb:
+  - code_imp: added definitions for m_titles
+  - rscadd: added male-tron for the matron, called the headmaster
+  - rscadd: Added more job titles! woohoo.
+  Banditwithdrugs:
+  - balance: Opera Hood no longer protects the neck, but it's durability was increased.
+  - balance: Opera Visage now reflects the fact it is made of silver, and grants the
+      same protection as an iron mask.
+  - balance: Paladin's cuirass was replaced with a half plate, the chain gloves replaced
+      with plate gloves and it's hauberk and jack chains removed.
+  - rscadd: Paladins now spawn with a scabbard
+  - rscadd: Paladins no longer spawn with generic tabard but fitting cloaks to their
+      patron if it is in the game or the generic patron's order surcoat.
+  - balance: 'Eoran Templar and Paladin now have an iron gorget with the removal of
+      their mask''s neck protection.
+
+      :cl:
+
+      <!-- Both :cl:''s are required for the changelog to work! You can put your name
+      to the right of the first :cl: if you want to overwrite your GitHub username
+      as author ingame. -->
+
+      <!-- You can use multiple of the same prefix (they''re only used for the icon
+      ingame) and delete the unneeded ones. Despite some of the tags, changelogs should
+      generally represent how a player might be affected by the changes rather than
+      a summary of the PR''s contents. -->
+
+      ## Pre-Merge Checklist
+
+      <!-- Don''t bother filling these in while creating your Pull Request, just click
+      the checkboxes after the Pull Request is opened and you are redirected to the
+      page. -->
+
+      - [ ] You tested this on a local server.
+
+      - [ ] This code did not runtime during testing.
+
+      - [ ] You documented all of your changes.
+
+      <!-- Neither the compiler nor workflow checks are perfect at detecting runtimes
+      and errors. It is important to test your code/feature/fix locally. -->'
+  Blundir:
+  - bugfix: fixed snelf not being able to be apprentices
+  - bugfix: fixed prafekt not spawning with a whip
+  DustanHache:
+  - bugfix: Silver nosechains bought by the merchants are now actually silver and
+      not solid gold. The Goldface restockers and merchants involved have been arrested
+      for false advertising.
+  MissyNym:
+  - map: The soilsons no longer have trees right by their fences.
+  ModDownloading:
+  - rscadd: Clinic Apprentices now have Sewing skill (10 for children, 20 for everyone
+      else).
+  - rscadd: Baothan Iconoclasts now can select a Swordstaff instead of Daggers.
+  - rscadd: Barbarians, Fighters, Monster Hunters, Woodcutters, and Swashbucklers
+      can now be any species.
+  - rscadd: Rakshari can now be Dungeoneers.
+  - rscadd: The Guards for the Prisoner Wave and the Teacher for the Magic School
+      Expedition can now be any species except Kobolds and Snow Elf/Half-Snow Elf.
+      The Students for the latter can be any species, like Mage Apprentices can.
+  - rscadd: Feldshers can now be any species the Apothecaries can, like before.
+  - bugfix: Loadout no longer has a generic placeholder alongside the real items.
+  - bugfix: Tabard, Toga, and Surcoat are now available and no longer getting overwritten
+      in the loadout screen.
+  Monkeke2:
+  - bugfix: fixes mail being impossible to pick up.
+  - refactor: changed mail signing to item_interaction from attackby
+  - bugfix: Faceless now cant get mail
+  NotDeirun:
+  - spellcheck: Grammar fix for LT town watch helmet, adjusts the description of two
+      other helmets to be gender neutral.
+  - bugfix: Fixes dark wooden walls not being properly buildable
+  - bugfix: Made the normal tent door buildable.
+  Savemanul:
+  - rscadd: Added more fish to ocean.
+  - bugfix: fixed fish icons not showing.
+  - rscadd: Added more kite shield sprite for Ravox and Pestra
+  Tilk1:
+  - bugfix: Fixes character setup window being cut off on smaller screens
+  grungussuss:
+  - bugfix: fixed golden calendula and soothing valerian tea recipes
+  - bugfix: fixed mouth muffles not preventing emote sounds
+  - rscadd: Golden Calendula tea is now made in teapots and pots
+  - rscadd: Soothing Valerian tea is now made in teapots and pots
+  - rscadd: Improved the examine closer panel,
+  - bugfix: fixed teapots not brewing tea and coffee
+  - bugfix: fixed critical hits not playing a sound effect
+  - bugfix: fixed displaying of some abstract loadout items.
+  - sound: added sfx for boots
+  - sound: added sfx for gloves
+  - sound: added sfx for cloths
+  - sound: added sfx for bandaging
+  - sound: added sfx for ore
+  - sound: added sfx for hide
+  - sound: added sfx for writing
+  - sound: added sfx for planks
+  - sound: added sfx for backpacks (satchels)
+  - rscadd: combat throwables now work like projectiles (spears, throwing knives).
+  - rscadd: projectiles can embed into walls (click to retrieve).
+  - rscadd: projectiles can embed into mobs, leaving a clickable overlay (click to
+      retrieve).
+  - bugfix: '- fixed arrows playing the casing ejection animation.'
+  - rscadd: Hollow-kin now have autotomy
+  - bugfix: fixed aheal not fixing paralyze on all limbs
+  - rscdel: Removed the delay when picking up items.
+  - qol: being unable to speak now tells you why
+  - rscadd: automaton brains can no longer be inserted into organic heads
+  - rscadd: organic brains can no longer be inserted into automaton heads
+  - bugfix: fixed limbs being severed and reconnected count as not getting blood flow
+      - resulting in constant infection
+  - refactor: refactored the AI pathing code.
+  - admin: made a button to allow admins to enable and disable all jobs with one button
+  - bugfix: fixes infinite resources exploits
+  - rscadd: added a new animation for placing an item on a table.
+  - rscadd: Hollowkin can now meow.
+  - bugfix: fixed Rakshari being unable to meow.
+  - bugfix: fixed colorable features not being applied to the player character.
+  - bugfix: fixed nets being legible for crafting a net as a rope
+  - bugfix: fixed bandages bundling with cloth, destroying them.
+  - rscadd: Secular diagnosis now shows organ damage
+  - bugfix: fixed grenzel mett being elligible for making sausage
+  - admin: admin health scan now shows more information on infection
+  - admin: made the admin wave spawner better
+  - bugfix: fixes baothan wretch equipment sometimes not spawning
+  - qol: made picking up an item set your intent to that item's first intent.
+  - rscadd: Made some sfx have variants
+  - refactor: refactored the sfx code.
+  ta3754859-max:
+  - bugfix: Fixes runechat stuttering when client character is damaged
+  - rscadd: Knives (and daggers) can be used to sharpen weapons similliary to stones
+      (but their max sharpness cost was reduced to -1/4)

@@ -29,41 +29,24 @@
 		prefs.write_preference(/datum/preference/text/ooc_extra, null)
 		prefs.write_preference(/datum/preference/text/ooc_extra_link, null)
 		to_chat(user, span_notice("Successfully deleted OOC Extra."))
-	var/static/list/valid_extensions = list("jpg", "png", "jpeg", "gif", "mp4", "mp3")
-	if(!is_valid_headshot_link(user, new_extra_link, FALSE, valid_extensions))
-		new_extra_link = null
 		prefs.update_menu_data(user)
 		return
 
-	var/list/value_split = splittext(new_extra_link, ".")
+	if(!validated_ooc_extra_link(new_extra_link, user))
+		prefs.update_menu_data(user)
+		return
 
-	// extension will always be the last entry
-	var/extension = value_split[length(value_split)]
-	var/info
-	if(extension in valid_extensions)
-		prefs.write_preference(/datum/preference/text/ooc_extra_link, new_extra_link)
-		var/ooc_extra = null
-		ooc_extra = "<div align ='center'><center>"
-		if(extension == "jpg" || extension == "png" || extension == "jpeg" || extension == "gif")
-			ooc_extra += "<br>"
-			ooc_extra += "<img src='[prefs.read_preference(/datum/preference/text/ooc_extra_link)]'/>"
-			info = "an embedded image."
-		else
-			switch(extension)
-				if("mp4")
-					ooc_extra = "<br>"
-					ooc_extra += "<video width=["288"] height=["288"] controls=["true"]>"
-					ooc_extra += "<source src='[prefs.read_preference(/datum/preference/text/ooc_extra_link)]' type=["video/mp4"]>"
-					ooc_extra += "</video>"
-					info = "a video."
-				if("mp3")
-					ooc_extra = "<br>"
-					ooc_extra += "<audio controls>"
-					ooc_extra += "<source src='[prefs.read_preference(/datum/preference/text/ooc_extra_link)]' type=["audio/mp3"]>"
-					ooc_extra += "Your browser does not support the audio element."
-					ooc_extra += "</audio>"
-					info = "embedded audio."
-		ooc_extra += "</center></div>"
-		to_chat(user, span_notice("Successfully updated OOC Extra with [info]"))
-		log_game("[user] has set their OOC Extra to '[prefs.read_preference(/datum/preference/text/ooc_extra_link)]'.")
-		prefs.write_preference(/datum/preference/text/ooc_extra, ooc_extra)
+	prefs.write_preference(/datum/preference/text/ooc_extra_link, new_extra_link)
+	to_chat(user, span_notice("Successfully updated OOC Extra."))
+	log_game("[user] has set their OOC Extra to '[new_extra_link]'.")
+
+/proc/validated_ooc_extra_link(value, mob/user)
+	var/static/list/valid_extensions = list("jpg", "png", "jpeg", "gif", "mp4", "mp3")
+	if(!is_valid_headshot_link(user, value, isnull(user), valid_extensions))
+		return ""
+	// Share links accepted for headshots cannot be embedded directly.
+	if(has_headshot_link_resolver_for_share_url(value))
+		if(user)
+			to_chat(user, span_warning("OOC Extra requires a direct media link."))
+		return ""
+	return value

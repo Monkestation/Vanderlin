@@ -459,6 +459,8 @@
 /datum/customizer_choice/bodypart_feature/hair/facial/humanoid
 	sprite_accessories = list(
 		/datum/sprite_accessory/hair/facial/none,
+		/datum/sprite_accessory/hair/facial/stubble,
+		/datum/sprite_accessory/hair/facial/shadow,
 		/datum/sprite_accessory/hair/facial/shaved,
 		/datum/sprite_accessory/hair/facial/brew,
 		/datum/sprite_accessory/hair/facial/chops,

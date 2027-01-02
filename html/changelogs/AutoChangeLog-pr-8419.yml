@@ -1,5 +1,0 @@
-author: "ModDownloading"
-delete-after: True
-changes:
-  - bugfix: "Loadout no longer has a generic placeholder alongside the real items."
-  - bugfix: "Tabard, Toga, and Surcoat are now available and no longer getting overwritten in the loadout screen."

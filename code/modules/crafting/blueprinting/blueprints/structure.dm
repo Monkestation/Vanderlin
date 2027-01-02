@@ -525,7 +525,7 @@
 	skillcraft = /datum/attribute/skill/misc/sewing
 
 /datum/blueprint_recipe/structure/sunrug
-	name = "Sug Rug"
+	name = "Sun Rug"
 	desc = "A decorative rug depicting the sun."
 	result_type = /obj/structure/fluff/sunrug
 	required_materials = list(
